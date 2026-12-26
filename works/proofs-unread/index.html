@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<!--
+  Proofs, Unread · 校樣 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data sources and licences: see notes.md beside this file.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofs, Unread · 校樣 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<script>console.log("%cProofs, Unread · 校樣%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/", "font:600 14px sans-serif;color:#8fe3ff", "color:#8aa");</script>
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+html,body{margin:0;background:#07080b;color:#ece5d6;overflow-x:hidden}
+body.eink{background:#fff;overflow:auto}
+canvas{display:block;touch-action:pan-y}
+.note{position:absolute;left:-9999px}
+</style></head><body>
+<canvas id="c" role="img" aria-label="校樣：Erdős 問題題庫 1,221 題排成八開印刷大版，一題一頁。人讀過的頁有紅勾；88 頁印好了機器檢查過的 Lean 證明，題庫寫著還沒有人讀過，狀態仍是 open。"></canvas>
+<p class="note">電子書版：加上 ?mode=eink；某一天的狀態：?mode=eink&amp;t=2026-06-30。資料與授權見同資料夾 notes.md。</p>
+<script>
+const D = {"weeks":[["2025-08-25",992,355,0,148],["2025-09-01",1002,357,3,165],["2025-09-08",1037,368,3,165],["2025-09-15",1048,374,3,168],["2025-09-22",1062,378,3,175],["2025-09-29",1076,383,3,181],["2025-10-06",1080,387,3,185],["2025-10-13",1103,398,3,193],["2025-10-20",1103,402,4,199],["2025-10-27",1105,407,4,201],["2025-11-03",1105,408,5,203],["2025-11-10",1105,409,5,215],["2025-11-17",1108,410,6,224],["2025-11-24",1108,410,16,241],["2025-12-01",1111,415,17,245],["2025-12-08",1111,420,20,262],["2025-12-15",1111,422,23,269],["2025-12-22",1113,428,33,273],["2025-12-29",1133,441,38,294],["2026-01-05",1135,448,46,311],["2026-01-12",1135,457,52,332],["2026-01-19",1178,468,61,346],["2026-01-26",1179,476,72,355],["2026-02-02",1179,480,94,361],["2026-02-09",1179,481,98,370],["2026-02-16",1179,481,100,371],["2026-02-23",1179,483,110,374],["2026-03-02",1183,486,116,377],["2026-03-09",1183,486,120,381],["2026-03-16",1183,487,121,386],["2026-03-23",1183,490,122,386],["2026-03-30",1184,497,128,388],["2026-04-06",1212,509,133,389],["2026-04-13",1212,512,149,404],["2026-04-20",1217,524,164,406],["2026-04-27",1217,530,170,409],["2026-05-04",1217,535,174,413],["2026-05-11",1217,538,183,420],["2026-05-18",1217,540,183,425],["2026-05-25",1217,544,186,430],["2026-06-01",1217,545,186,436],["2026-06-08",1217,545,190,441],["2026-06-15",1217,547,191,449],["2026-06-22",1217,547,199,470],["2026-06-29",1217,549,200,486],["2026-07-06",1217,551,200,496],["2026-07-13",1217,557,204,497],["2026-07-20",1217,559,206,509],["2026-07-27",1217,559,210,509],["2026-08-03",1217,559,210,607],["2026-08-10",1217,559,210,609],["2026-08-17",1217,559,210,610],["2026-08-24",1217,559,291,612],["2026-08-31",1217,577,298,623],["2026-09-07",1217,578,298,671],["2026-09-14",1221,579,303,764],["2026-09-21",1221,579,317,785],["2026-09-28",1221,579,317,786],["2026-10-05",1221,579,317,847],["2026-10-12",1221,579,318,872],["2026-10-19",1221,579,318,964],["2026-10-26",1221,579,318,1000],["2026-11-02",1221,579,318,1011],["2026-11-09",1221,579,318,1018],["2026-11-16",1221,591,323,1021],["2026-11-23",1221,591,435,1024],["2026-11-30",1221,591,490,1028],["2026-12-07",1221,591,506,1060],["2026-12-14",1221,592,533,1106],["2026-12-21",1221,593,545,1110],["2026-12-24",1221,593,545,1110]],"unread":[[1112,0,"open (Lean)","2026-07-25"],[593,500,"open (Lean)","2026-07-29"],[390,0,"open (Lean)","2026-08-28"],[550,0,"open (Lean)","2026-09-11"],[522,0,"open (Lean)","2026-09-25"],[1220,0,"open (Lean)","2026-09-26"],[973,0,"open (Lean)","2026-10-11"],[3,5000,"open (Lean)","2026-10-16"],[138,500,"open (Lean)","2026-10-16"],[184,0,"open (Lean)","2026-10-16"],[371,0,"open (Lean)","2026-10-16"],[130,0,"open (Lean)","2026-11-29"],[172,0,"open (Lean)","2026-11-29"],[181,0,"open (Lean)","2026-11-29"],[254,0,"open (Lean)","2026-11-29"],[260,0,"open (Lean)","2026-11-29"],[267,0,"open (Lean)","2026-11-29"],[306,0,"open (Lean)","2026-11-29"],[341,0,"open (Lean)","2026-11-29"],[394,0,"open (Lean)","2026-11-29"],[424,0,"open (Lean)","2026-11-29"],[431,0,"open (Lean)","2026-11-29"],[486,0,"open (Lean)","2026-11-29"],[489,0,"open (Lean)","2026-11-29"],[520,0,"open (Lean)","2026-11-29"],[521,0,"open (Lean)","2026-11-29"],[604,500,"open (Lean)","2026-11-29"],[670,0,"open (Lean)","2026-11-29"],[689,0,"open (Lean)","2026-11-29"],[701,0,"falsifiable (Lean)","2026-11-29"],[742,0,"decidable (Lean)","2026-11-29"],[769,0,"open (Lean)","2026-11-29"],[796,0,"open (Lean)","2026-11-29"],[817,0,"open (Lean)","2026-11-29"],[821,0,"open (Lean)","2026-11-29"],[824,0,"open (Lean)","2026-11-29"],[836,0,"open (Lean)","2026-11-29"],[952,0,"open (Lean)","2026-11-29"],[968,0,"open (Lean)","2026-11-29"],[970,0,"open (Lean)","2026-11-29"],[1033,0,"open (Lean)","2026-11-29"],[1041,0,"falsifiable (Lean)","2026-11-29"],[1054,0,"open (Lean)","2026-11-29"],[1139,0,"open (Lean)","2026-11-29"],[1150,0,"open (Lean)","2026-11-29"],[1182,0,"open (Lean)","2026-11-29"],[1188,0,"open (Lean)","2026-11-29"],[1212,0,"open (Lean)","2026-11-29"],[111,0,"open (Lean)","2026-12-04"],[173,0,"open (Lean)","2026-12-04"],[252,0,"open (Lean)","2026-12-04"],[408,0,"open (Lean)","2026-12-04"],[643,0,"open (Lean)","2026-12-04"],[881,0,"open (Lean)","2026-12-04"],[289,0,"open (Lean)","2026-12-06"],[655,0,"open (Lean)","2026-12-06"],[60,0,"open (Lean)","2026-12-09"],[524,0,"open (Lean)","2026-12-09"],[995,0,"open (Lean)","2026-12-09"],[156,0,"open (Lean)","2026-12-10"],[566,0,"open (Lean)","2026-12-10"],[569,0,"open (Lean)","2026-12-10"],[573,0,"open (Lean)","2026-12-10"],[620,0,"open (Lean)","2026-12-10"],[624,0,"open (Lean)","2026-12-10"],[725,0,"open (Lean)","2026-12-10"],[740,0,"not provable (Lean)","2026-12-10"],[1097,0,"open (Lean)","2026-12-10"],[1132,0,"open (Lean)","2026-12-10"],[935,0,"open (Lean)","2026-12-12"],[510,0,"open (Lean)","2026-12-13"],[809,0,"open (Lean)","2026-12-13"],[1133,0,"open (Lean)","2026-12-13"],[1173,0,"open (Lean)","2026-12-13"],[398,0,"falsifiable (Lean)","2026-12-15"],[588,100,"open (Lean)","2026-12-15"],[132,100,"open (Lean)","2026-12-16"],[1111,0,"open (Lean)","2026-12-16"],[509,0,"open (Lean)","2026-12-17"],[911,0,"open (Lean)","2026-12-18"],[943,0,"open (Lean)","2026-12-18"],[944,0,"open (Lean)","2026-12-18"],[1062,0,"open (Lean)","2026-12-18"],[1201,0,"open (Lean)","2026-12-18"],[1144,0,"open (Lean)","2026-12-19"],[872,0,"open (Lean)","2026-12-22"],[1017,0,"open (Lean)","2026-12-22"],[52,250,"open (Lean)","2026-12-23"]],"openLean":[["2026-06-30",0],["2026-07-31",1],["2026-09-30",4],["2026-11-15",5],["2026-11-30",44],["2026-12-10",54],["2026-12-24",83]],"final":{"problems":1221,"solved":593,"lean":545,"formal":1110,"unread":88,"date":"2026-12-24"},"rates":{"since":"2026-10-06","human":5.4,"lean":87.7,"before":{"human":16.3,"lean":26.2}},"forum":{"claims":427,"onOpen":278,"openProblems":149},"prizes":{"total":59465,"openTotal":30445,"openCount":46,"onOpenLean":6950},"fc":[["2025-05-31",136],["2025-08-31",310],["2025-11-30",432],["2026-02-28",589],["2026-05-31",737],["2026-08-31",1196],["2026-09-30",1416],["2026-10-31",1713],["2026-11-30",1911],["2026-12-24",2436]],"src":[["ErdosProblems",1110],["OEIS",417],["Wikipedia",266],["WrittenOnTheWallII",143],["Arxiv",143],["Paper",87],["GreensOpenProblems",85],["Kourovka",81],["Books",28],["Other",26],["Mathoverflow",19],["OpenQuantumProblems",11],["OptimizationConstants",6],["Millennium",5],["Subsets",4],["HilbertProblems",3],["Randomstrasse",1],["LittProblems",1]]};
+// 校樣 Proofs, Unread — xxeye
+// 資料 D。網頁：Canvas 2D；電子書：?mode=eink，1200×760，16 階灰，決定性。
+(() => {
+'use strict';
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d', EINK ? { willReadFrequently: true } : undefined);
+if (EINK) document.body.classList.add('eink');
+
+// ── 小工具 ───────────────────────────────────────────
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const day = s => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
+const dstr = d => new Date(d * 864e5).toISOString().slice(0, 10);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const F = {
+  num: '"Bahnschrift SemiCondensed","Bahnschrift","DIN Condensed","Inter Display","Liberation Sans Narrow","Arial Narrow",sans-serif',
+  mono: '"Consolas","DejaVu Sans Mono","Liberation Mono",monospace',
+  cjk: '"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif',
+  serif: '"Palatino Linotype","Book Antiqua","Noto Serif CJK TC","Liberation Serif",serif'
+};
+
+// ── 每日時間序列 ─────────────────────────────────────
+const D0 = day(D.weeks[0][0]), D1 = day(D.final.date), ND = D1 - D0 + 1;
+const SER = { P: new Float32Array(ND), S: new Float32Array(ND), L: new Float32Array(ND), Fm: new Float32Array(ND), U: new Float32Array(ND) };
+{
+  const w = D.weeks.map(r => [day(r[0]), r[1], r[2], r[3], r[4]]);
+  for (let d = 0; d < ND; d++) {
+    const t = D0 + d; let k = 0; while (k < w.length - 2 && w[k + 1][0] <= t) k++;
+    const a = w[k], b = w[k + 1], f = clamp((t - a[0]) / (b[0] - a[0]), 0, 1);
+    SER.P[d] = Math.floor(a[1] + (b[1] - a[1]) * f); SER.S[d] = Math.floor(a[2] + (b[2] - a[2]) * f);
+    SER.L[d] = Math.floor(a[3] + (b[3] - a[3]) * f); SER.Fm[d] = Math.floor(a[4] + (b[4] - a[4]) * f);
+    const m = D.openLean.map(r => [day(r[0]), r[1]]); let u = 0;
+    if (t >= m[0][0]) { let j = 0; while (j < m.length - 2 && m[j + 1][0] <= t) j++; const g = clamp((t - m[j][0]) / (m[j + 1][0] - m[j][0]), 0, 1); u = Math.floor(m[j][1] + (m[j + 1][1] - m[j][1]) * g); }
+    SER.U[d] = u + (t >= D1 ? D.final.unread - D.openLean[D.openLean.length - 1][1] : 0); // 其他 5 題日期沒抽，只在最後一天出現
+  }
+}
+const at = (k, d) => SER[k][clamp(Math.round(d - D0), 0, ND - 1)];
+const firstOver = (k, n) => { const a = SER[k]; for (let i = 0; i < ND; i++) if (a[i] > n) return D0 + i; return Infinity; };
+
+// ── 1,221 頁 ─────────────────────────────────────────
+const N = D.final.problems, NR = D.final.solved, NU = D.final.unread;
+const S0 = SER.S[0];
+const pages = [];
+const R = rng(20261224);
+for (let i = 0; i < N; i++) {
+  const p = { i, kind: i < NR ? 'read' : i < NR + NU ? 'unread' : 'blank', claims: 0 };
+  p.tExist = i < SER.P[0] ? -Infinity : firstOver('P', i);
+  if (p.kind === 'read') p.tRead = i < S0 ? -Infinity : firstOver('S', i);
+  if (p.kind === 'unread') { p.u = D.unread[i - NR]; p.tSeal = firstOver('U', i - NR); }
+  pages.push(p);
+}
+// Lean 標記：457 頁「機器證過、人也讀過」，哪幾頁沒有逐題對，用亂數排（示意）
+{
+  const LR = new Float32Array(ND); for (let d = 0; d < ND; d++) LR[d] = Math.max(0, SER.L[d] - SER.U[d]);
+  const idx = []; for (let i = 0; i < NR; i++) idx.push(i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  const nMark = Math.round(LR[ND - 1]);
+  idx.slice(0, nMark).forEach((pi, m) => { let t = Infinity; for (let d = 0; d < ND; d++) if (LR[d] > m) { t = D0 + d; break; } pages[pi].tMark = t; });
+}
+// 論壇「我證出來了」427 次：278 次在仍是 open 的 149 題、其餘 149 次在其他題（分布示意）
+{
+  const spread = (from, to, nPages, nClaims) => {
+    const pool = []; for (let i = from; i < to; i++) pool.push(i);
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const chosen = pool.slice(0, nPages); chosen.forEach(i => pages[i].claims = 1);
+    for (let c = nPages; c < nClaims; c++) pages[chosen[Math.floor(Math.pow(R(), 2.2) * nPages)]].claims++;
+  };
+  spread(NR, N, D.forum.openProblems, D.forum.onOpen);
+  spread(0, NR, Math.min(NR, D.forum.claims - D.forum.onOpen), D.forum.claims - D.forum.onOpen);
+}
+// 每頁的字（手排：參差；機排：縮排的程式樣）
+for (const p of pages) {
+  const r = rng(1000 + p.i * 7919);
+  const hand = [];
+  for (let ln = 0; ln < 7; ln++) {
+    const y = 4 + ln * 2; let x = 3 + (r() < .3 ? 1 : 0); const end = ln === 6 ? 7 + Math.floor(r() * 5) : 14 + Math.floor(r() * 2);
+    while (x < end) { const w = 1 + Math.floor(r() * 4); hand.push([x, y, Math.min(w, end - x)]); x += w + 1; }
+  }
+  const mach = []; let ind = 0;
+  for (let ln = 0; ln < 8; ln++) {
+    const y = 3 + ln * 2; const end = 16 - (r() < .25 ? Math.floor(r() * 6) : 0); let x = 3 + ind;
+    while (x < end) { const w = 1 + Math.floor(r() * 3); mach.push([x, y, Math.min(w, end - x)]); x += w + 1; }
+    ind = ln === 0 ? 2 : clamp(ind + (r() < .4 ? 2 : r() < .5 ? -2 : 0), 2, 6);
+  }
+  const sq = []; for (let c = 0; c < Math.min(p.claims, 4); c++) sq.push([3 + Math.floor(r() * 9), 4 + Math.floor(r() * 11)]);
+  Object.assign(p, { hand, mach, sq });
+}
+
+// ── 八開拼版：一張紙 16 頁，正反兩面各 8 頁，上排倒印 ──────
+const IMPO = { 5: [0, 0, 1], 12: [0, 1, 1], 9: [0, 2, 1], 8: [0, 3, 1], 4: [1, 0, 0], 13: [1, 1, 0], 16: [1, 2, 0], 1: [1, 3, 0],
+               7: [2, 0, 1], 10: [2, 1, 1], 11: [2, 2, 1], 6: [2, 3, 1], 2: [3, 0, 0], 15: [3, 1, 0], 14: [3, 2, 0], 3: [3, 3, 0] };
+const CW = 19, CH = 22, SW = 76, SH = 88, GX = 4, GY = 4, COLS = 11, NSHEET = Math.ceil(N / 16);
+const GRIDW = COLS * SW + (COLS - 1) * GX, GRIDH = Math.ceil(NSHEET / COLS) * SH + (Math.ceil(NSHEET / COLS) - 1) * GY;
+for (const p of pages) {
+  const s = Math.floor(p.i / 16), pn = p.i % 16 + 1, [row, col, inv] = IMPO[pn];
+  p.sheet = s; p.pn = pn; p.inv = inv;
+  p.x = (s % COLS) * (SW + GX) + col * CW; p.y = Math.floor(s / COLS) * (SH + GY) + row * CH;
+  p.cx = p.x + CW / 2; p.cy = p.y + CH / 2;
+}
+
+// ── 某一天的狀態 ───────────────────────────────────────
+function stateAt(p, t) {
+  if (t < p.tExist) return 'none';
+  if (p.kind === 'read') return t >= p.tRead ? (t >= p.tMark ? 'readL' : 'read') : 'blank';
+  if (p.kind === 'unread') return t >= p.tSeal ? 'unread' : 'blank';
+  return 'blank';
+}
+
+// ── 畫一頁（設計座標；gx, gy = 網格原點） ─────────────────
+function drawSheetBase(c, pal, gx, gy, t) {
+  for (let s = 0; s < NSHEET; s++) {
+    const x = gx + (s % COLS) * (SW + GX), y = gy + Math.floor(s / COLS) * (SH + GY);
+    c.fillStyle = pal.paper; c.fillRect(x, y, SW, SH);
+    c.fillStyle = pal.edge; c.fillRect(x, y, SW, 1); c.fillRect(x, y + SH - 1, SW, 1); c.fillRect(x, y, 1, SH); c.fillRect(x + SW - 1, y, 1, SH);
+    // 摺線（虛線）：中間橫摺、直摺
+    c.fillStyle = pal.fold;
+    for (let k = 2; k < SW - 2; k += 3) c.fillRect(x + k, y + SH / 2, 1, 1);
+    for (let k = 2; k < SH - 2; k += 3) { c.fillRect(x + SW / 2, y + k, 1, 1); }
+    for (let k = 2; k < SW - 2; k += 6) { c.fillRect(x + k, y + CH, 1, 1); c.fillRect(x + k, y + 3 * CH, 1, 1); }
+    // 裁切記號
+    c.fillStyle = pal.crop;
+    for (const [cx, cy, dx, dy] of [[x, y, -1, -1], [x + SW, y, 1, -1], [x, y + SH, -1, 1], [x + SW, y + SH, 1, 1]]) {
+      c.fillRect(cx + (dx < 0 ? -3 : 0), cy + (dy < 0 ? -1 : 0), 3, 1); c.fillRect(cx + (dx < 0 ? -1 : 0), cy + (dy < 0 ? -3 : 0), 1, 3);
+    }
+  }
+}
+function drawPage(c, pal, gx, gy, p, st) {
+  c.save(); c.translate(gx + p.cx, gy + p.cy); if (p.inv) c.rotate(Math.PI); c.translate(-CW / 2, -CH / 2);
+  c.fillStyle = st === 'none' ? pal.hole : pal.paper; c.fillRect(1, 1, CW - 2, CH - 2);
+  if (st === 'none') { c.restore(); return; }
+  if (st === 'blank') {
+    c.fillStyle = pal.guide; c.fillRect(3, 19, 13, 1);
+  } else if (st === 'read' || st === 'readL') {
+    c.fillStyle = pal.hand; for (const [x, y, w] of p.hand) c.fillRect(x, y, w, 1);
+    c.fillStyle = pal.tick; for (const [x, y] of [[12, 18], [13, 19], [14, 18], [15, 17], [16, 16]]) c.fillRect(x, y, 1, 1);
+    if (st === 'readL') { c.fillStyle = pal.stamp; c.fillRect(15, 1, 2, 2); }
+  } else if (st === 'unread') {
+    c.fillStyle = pal.plate; c.fillRect(1, 1, CW - 2, CH - 2);
+    c.fillStyle = pal.mach; for (const [x, y, w] of p.mach) c.fillRect(x, y, w, 1);
+    c.fillStyle = pal.seal; for (let k = 1; k < CW - 1; k += 2) { c.fillRect(k, 1, 1, 1); c.fillRect(k, CH - 2, 1, 1); }
+    for (let k = 1; k < CH - 1; k += 2) { c.fillRect(1, k, 1, 1); c.fillRect(CW - 2, k, 1, 1); }
+  }
+  if (p.claims && st !== 'none') { c.fillStyle = pal.pencil; for (const [x, y] of p.sq) for (let k = 0; k < 6; k++) c.fillRect(x + k, y + (k & 1 ? 0 : 1), 1, 1); }
+  c.restore();
+}
+// 讀者的路線：照頁序連起來（拼版讓它在每張紙裡折來折去）
+function pathPts(from, to) { const a = []; for (let i = from; i < to; i++) a.push(pages[i]); return a; }
+
+// ── 版面 ─────────────────────────────────────────────
+const W = 1200, H = 760, GX0 = 20, GY0 = 32, TAPE_Y = GY0 + GRIDH + 12, TAPE_H = 40, PX = 914, PW = 268;
+
+// ── 文字：片名牌與工單 ─────────────────────────────────
+function txt(c, s, x, y, font, color, align = 'left') { c.font = font; c.fillStyle = color; c.textAlign = align; c.fillText(s, x, y); }
+function wrap(c, s, x, y, maxW, lh, font, color) {
+  c.font = font; c.fillStyle = color; c.textAlign = 'left';
+  let line = ''; const out = [];
+  for (const ch of Cz(s)) {
+    const tryL = line + ch;
+    if (c.measureText(tryL).width > maxW && line) {
+      if ('，。、；：」）》'.includes(ch)) { out.push(tryL); line = ''; continue; }
+      out.push(line); line = Ez && !ch.trim() ? '' : ch;
+    } else line = tryL;
+  }
+  if (line) out.push(line);
+  out.forEach((l, k) => c.fillText(l, x, y + k * lh));
+  return y + out.length * lh;
+}
+function drawTape(c, pal, tNow, x0, y0, wAll, h) {
+  const LABW = 132, w = wAll - LABW;
+  const tx = t => x0 + (t - D0) / (D1 - D0) * w, ty = v => y0 + h - v / N * h;
+  c.fillStyle = pal.tapeBg; c.fillRect(x0, y0, wAll, h);
+  // 月刻度
+  c.font = `7px ${F.mono}`; c.textAlign = 'center';
+  for (let y = 2025, m = 9; y < 2027 || m <= 12; m++) {
+    if (m > 12) { m = 1; y++; } const t = day(`${y}-${String(m).padStart(2, '0')}-01`); if (t > D1) break;
+    c.fillStyle = pal.axis; c.fillRect(Math.round(tx(t)), y0 + h, 1, m === 1 ? 4 : 2);
+    if (m % 3 === 1 || m === 9 && y === 2025) { c.fillStyle = pal.axisT; c.fillText(m === 1 ? String(y) : Tz(`${m}月`, ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]), tx(t), y0 + h + 11); }
+  }
+  // 10-06：網站不再顯示狀態
+  const tOff = day(D.rates.since); c.fillStyle = pal.mark; for (let k = 0; k < h; k += 2) c.fillRect(Math.round(tx(tOff)), y0 + k, 1, 1);
+  c.font = `8px ${F.cjk}`; c.textAlign = 'right'; c.fillStyle = pal.markT; c.fillText(Tz('10-06 網站不再顯示狀態', "10-06: site stops showing status"), tx(tOff) - 3, y0 + 9);
+  const line = (k, col, dash, upto) => {
+    c.fillStyle = col;
+    for (let d = 0; d < ND && D0 + d <= upto; d++) { if (dash && d % 3 === 2) continue; const v = SER[k][d]; c.fillRect(Math.round(tx(D0 + d)), Math.round(ty(v)), 1, k === 'L' || k === 'S' ? 2 : 1); }
+  };
+  const up = tNow;
+  line('P', pal.lineP, false, up); line('Fm', pal.lineF, true, up); line('S', pal.lineS, false, up); line('L', pal.lineL, false, up);
+  // 未校的面積
+  c.fillStyle = pal.areaU;
+  for (let d = 0; d < ND && D0 + d <= up; d++) { const u = SER.U[d]; if (u > 0) c.fillRect(Math.round(tx(D0 + d)), Math.round(ty(u)), 1, Math.max(1, Math.round(u / N * h))); }
+  const dE = clamp(Math.round(up - D0), 0, ND - 1), xe = tx(D0 + dE);
+  c.font = `8px ${F.cjk}`;
+  const labs = [['P', Tz(`題目 ${fmt(SER.P[dE])}`, `problems ${fmt(SER.P[dE])}`), pal.lineP], ['Fm', Tz(`題目寫成 Lean ${fmt(SER.Fm[dE])}`, `stated in Lean ${fmt(SER.Fm[dE])}`), pal.lineF], ['S', Tz(`人讀過、狀態已解 ${fmt(SER.S[dE])}`, `read by people, solved ${fmt(SER.S[dE])}`), pal.lineSt], ['L', Tz(`有 Lean 解答 ${fmt(SER.L[dE])}`, `with a Lean solution ${fmt(SER.L[dE])}`), pal.lineLt]];
+  labs.sort((a, b) => SER[b[0]][dE] - SER[a[0]][dE]);
+  c.textAlign = 'left'; const lx = x0 + w + 8;
+  let lastY = y0 - 1; for (const [k, s, col] of labs) { let y = ty(SER[k][dE]) + 3; if (y < lastY + 9) y = lastY + 9; lastY = y; c.fillStyle = col; c.fillText(s, lx, y);
+    c.fillRect(Math.round(xe) + 1, Math.round(ty(SER[k][dE])), Math.max(0, lx - xe - 3), 1); }
+}
+
+// ── 電子書 ───────────────────────────────────────────
+function renderEink() {
+  cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const qd = Q.get('t'); const T = qd ? clamp(day(qd), D0, D1) : D1;
+  const pal = { paper: '#fff', edge: '#d6d6d6', fold: '#b4b4b4', crop: '#555', hole: '#f0f0f0', guide: '#d0d0d0', hand: '#a2a2a2', tick: '#3a3a3a', stamp: '#000',
+    plate: '#111', mach: '#d8d8d8', seal: '#888', pencil: '#333', tapeBg: '#fff', axis: '#777', axisT: '#555', mark: '#666', markT: '#333',
+    lineP: '#c4c4c4', lineF: '#9a9a9a', lineS: '#777', lineL: '#000', lineSt: '#555', lineLt: '#000', areaU: '#2a2a2a' };
+  const c = ctx; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  // 讀者的路線（在紙上、字的底下）
+  const readNow = Math.round(at('S', T)), uNow = Math.round(at('U', T));
+  drawSheetBase(c, pal, GX0, GY0, T);
+  const route = (a, col, dash) => { c.strokeStyle = col; c.lineWidth = 1; c.setLineDash(dash || []); c.beginPath(); a.forEach((p, k) => k ? c.lineTo(GX0 + p.cx, GY0 + p.cy) : c.moveTo(GX0 + p.cx, GY0 + p.cy)); c.stroke(); c.setLineDash([]); };
+  for (const p of pages) drawPage(c, pal, GX0, GY0, p, stateAt(p, T));
+  route(pathPts(0, readNow), 'rgba(0,0,0,.42)');
+  if (uNow > 0) route(pathPts(NR, NR + uNow), 'rgba(255,255,255,.7)', [2, 2]);
+  // 筆停的地方
+  const last = pages[Math.max(0, readNow - 1)];
+  { const x = GX0 + last.cx, y = GY0 + last.cy; c.strokeStyle = '#000'; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, 6, 0, 7); c.stroke();
+    c.beginPath(); c.moveTo(x + 4, y + 5); c.lineTo(x + 14, y + 26); c.stroke(); }
+  // 未校那一圈（手畫的橢圓）
+  if (uNow > 0) {
+    const us = pages.slice(NR, NR + uNow); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const p of us) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x + CW); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y + CH); }
+    const cx = GX0 + (x0 + x1) / 2, cy = GY0 + (y0 + y1) / 2, rx = (x1 - x0) / 2 + 16, ry = (y1 - y0) / 2 + 12; const r = rng(88);
+    c.strokeStyle = '#000'; c.lineWidth = 1.4;
+    for (let pass = 0; pass < 2; pass++) { c.beginPath(); for (let a = 0; a <= 6.6; a += .05) { const j = 1 + (r() - .5) * .025; const x = cx + Math.cos(a - .3) * rx * j, y = cy + Math.sin(a - .3) * ry * j; a ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+    c.save(); c.translate(cx - rx * .55, cy + ry + 18); c.rotate(-.03);
+    txt(c, Tz(`未校 ${uNow} 頁`, `${uNow} unread`), 0, 0, `bold 15px ${F.cjk}`, '#000');
+    txt(c, Tz('有 Lean 檢查過的證明，題庫寫「還沒有人讀過」', "Lean-checked proofs the database marks as not yet read by a human"), 76, -1, `9.5px ${F.cjk}`, '#222'); c.restore();
+  }
+  // 頭：對位記號、灰階楔
+  const reg = (x, y) => { c.strokeStyle = '#000'; c.lineWidth = 1; c.beginPath(); c.arc(x, y, 5, 0, 7); c.moveTo(x - 8, y); c.lineTo(x + 8, y); c.moveTo(x, y - 8); c.lineTo(x, y + 8); c.stroke(); };
+  reg(GX0 + 6, 16); reg(GX0 + GRIDW - 6, 16);
+  for (let k = 0; k < 16; k++) { const g = Math.round(k * 17); c.fillStyle = `rgb(${g},${g},${g})`; c.fillRect(GX0 + GRIDW - 140 + k * 7, 11, 7, 10); }
+  txt(c, Tz(`ERDŐS PROBLEMS · 校樣 · 8vo · ${NSHEET} 台 · ${fmt(N)} 頁 · ${dstr(T)}`, `ERDŐS PROBLEMS · PROOF · 8vo · ${NSHEET} SHEETS · ${fmt(N)} PAGES · ${dstr(T)}`), GX0 + 20, 20, `9px ${F.mono}`, '#000');
+  const hw = c.measureText(Tz(`ERDŐS PROBLEMS · 校樣 · 8vo · ${NSHEET} 台 · ${fmt(N)} 頁 · ${dstr(T)}`, `ERDŐS PROBLEMS · PROOF · 8vo · ${NSHEET} SHEETS · ${fmt(N)} PAGES · ${dstr(T)}`)).width;
+  txt(c, Tz('一題一頁，每台 16 頁、上排倒印。頁序照狀態與時間排，不是題號；細線是讀者照頁序走的路', "One problem a page, upper row upside down, ordered by status and time"), GX0 + 30 + hw, 20, `9px ${F.cjk}`, '#333');
+  // 帶子
+  drawTape(c, pal, T, GX0, TAPE_Y, GRIDW, TAPE_H);
+  // 右欄
+  panel(c, pal, T, PX, 30, PW, true);
+  quantize();
+}
+function legendCell(c, pal, x, y, st, sample) {
+  const p = pages[sample]; c.save(); c.translate(x, y); c.scale(1, 1);
+  const q = Object.assign({}, p, { cx: CW / 2, cy: CH / 2, inv: 0 }); drawPage(c, pal, 0, 0, q, st);
+  c.fillStyle = pal.edge; c.fillRect(0, 0, CW, 1); c.fillRect(0, CH - 1, CW, 1); c.fillRect(0, 0, 1, CH); c.fillRect(CW - 1, 0, 1, CH); c.restore();
+}
+function panel(c, pal, T, x, y, w, eink, view) {
+  const ink = eink ? '#000' : '#ece5d6', ink2 = eink ? '#333' : '#a9a59b', ink3 = eink ? '#555' : '#7b7a76', hi = eink ? '#000' : '#8fe3ff', red = eink ? '#000' : '#ff6a4a';
+  const S = Math.round(at('S', T)), L = Math.round(at('L', T)), U = Math.round(at('U', T)), Pn = Math.round(at('P', T));
+  txt(c, Tz('JOB 2026-12-24 · PRESS PROOF · 請校', "JOB 2026-12-24 · PRESS PROOF · 請校"), x, y + 6, `8px ${F.mono}`, ink3);
+  txt(c, Tz('校樣', "Proofs, Unread"), x - 2, y + (Ez ? 40 : 46), `${Ez ? 30 : 44}px ${F.serif}`, ink);
+  txt(c, Tz('Proofs, Unread', '校樣'), x + (Ez ? 202 : 98), y + (Ez ? 39 : 28), `italic 17px ${F.serif}`, ink);
+  txt(c, Tz('沒人讀過的證明', ""), x + (Ez ? 1 : 98), y + (Ez ? 55 : 46), `13px ${F.cjk}`, ink2);
+  let yy = wrap(c, Tz(`Erdős 問題題庫的 ${fmt(N)} 題排成八開印刷大版，一題一頁。${NU} 頁已經印好：機器檢查過的 Lean 證明（或反證）都在，題庫寫著「還沒有人讀過」，所以狀態仍是 open。英文的 proof 也是校樣。`, `${fmt(N)} problems of an Erdős database, imposed on one octavo press sheet, one problem a page. ${NU} pages are printed: the Lean-checked proof (or disproof) is there, the database says no human has read it yet, so the status is still open. A proof is also a printer’s proof.`), x, y + 68, w, 14, `10.5px ${F.cjk}`, ink2) + 4;
+  const rows = [['read', 3, Tz(`手排、校過`, "hand-set, read"), fmt(Math.max(0, S - (L - U))), Tz('人證的、人讀過', "proved and read by people")],
+                ['readL', 5, Tz(`手排、校過 ＋ Lean`, "hand-set, read, with Lean"), fmt(Math.max(0, L - U)), Tz('也有機器證明（位置示意）', "machine proof too (position illustrative)")],
+                ['unread', NR, Tz(`機排、未校`, "machine-set, unread"), fmt(U), Tz('證明在，沒人讀', "proof there, nobody has read it")],
+                ['blank', NR + NU + 3, Tz(`空白`, "blank"), fmt(Pn - S - U), Tz(`還沒有證明`, "no proof yet")]];
+  for (const [st, sm, a, n, b] of rows) {
+    legendCell(c, pal, x, yy, st, sm);
+    txt(c, a, x + 26, yy + 9, `10px ${F.cjk}`, ink); txt(c, b, x + 26, yy + 20, `9px ${F.cjk}`, ink3);
+    txt(c, n, x + w, yy + 17, `bold 19px ${F.num}`, st === 'unread' ? hi : ink, 'right'); yy += 27;
+  }
+  txt(c, '∿', x + 4, yy + 9, `12px ${F.serif}`, ink2);
+  txt(c, Tz(`鉛筆 ${D.forum.claims} 筆：論壇裡的「我證出來了」`, `${D.forum.claims} pencil marks: “I have proved it” on the forum`), x + 26, yy + 9, `9.5px ${F.cjk}`, ink2);
+  txt(c, Tz(`${D.forum.onOpen} 筆在仍是 open 的 ${D.forum.openProblems} 題上（分布示意）`, `${D.forum.onOpen} on ${D.forum.openProblems} problems still open (spread is illustrative)`), x + 26, yy + 21, `9px ${F.cjk}`, ink3); yy += 34;
+  // 速度
+  c.fillStyle = eink ? '#000' : '#3a3d45'; c.fillRect(x, yy, w, 1); yy += 14;
+  txt(c, Tz(`${D.rates.since} 以後，每個月${T < day(D.rates.since) ? '（這一天之後的事）' : ''}`, `Each month since ${D.rates.since}${T < day(D.rates.since) ? Tz('（這一天之後的事）', " (after this day)") : ''}`), x, yy, `9.5px ${F.cjk}`, ink2); yy += 6;
+  const bar = (lab, v, max, col, by) => { txt(c, lab, x, by + 9, `9.5px ${F.cjk}`, ink); const bw = (w - 92) * v / max; c.fillStyle = col; c.fillRect(x + 52, by + 2, Math.max(1, bw), 8); txt(c, String(v), x + 56 + bw, by + 10, `bold 12px ${F.num}`, ink); };
+  bar(Tz('人校', "read"), D.rates.human, D.rates.lean, red, yy); bar(Tz('機印', "printed"), D.rates.lean, D.rates.lean, hi, yy + 14); yy += 34;
+  yy = wrap(c, Tz(`照這個速度，讀完現在這 ${NU} 頁要 ${(NU / D.rates.human).toFixed(0)} 個月（算術，不是預測；隊伍還在變長）。前一年是每月 ${D.rates.before.human} 對 ${D.rates.before.lean}，慢下來在網站關掉狀態之前就開始了。`, `At this pace the ${NU} pages waiting take ${(NU / D.rates.human).toFixed(0)} months to read (arithmetic, not a forecast). The year before it was ${D.rates.before.human} a month against ${D.rates.before.lean}; the slowdown began before the site switched its status off.`), x, yy, w, 13, `9.5px ${F.cjk}`, ink3) + 6;
+  // 未校清單：頁碼就是題號
+  c.fillStyle = eink ? '#000' : '#3a3d45'; c.fillRect(x, yy, w, 1); yy += 13;
+  txt(c, Tz(`未校清單（頁碼＝題號，依 Lean 最後更新日）`, "Unread list (page = problem number, by last Lean update)"), x, yy, `9.5px ${F.cjk}`, ink2); yy += 4;
+  const list = D.unread.slice(0, U); const per = 10, cw = w / per;
+  list.forEach((u, k) => {
+    const cx = x + (k % per) * cw, cy = yy + 10 + Math.floor(k / per) * 10;
+    const pr = u[1]; txt(c, String(u[0]), cx, cy, `${pr ? 'bold ' : ''}8px ${F.mono}`, pr ? (pr >= 1000 ? hi : ink) : ink3);
+    if (u[2] !== 'open (Lean)') { c.fillStyle = ink3; c.fillRect(cx, cy + 2, c.measureText(String(u[0])).width, 1); }
+  });
+  yy += 12 + Math.ceil(Math.max(1, list.length) / per) * 10;
+  if (U > 0) yy = wrap(c, Tz(`粗體有獎金，合計 $${fmt(D.prizes.onOpenLean)}（第 3 題 $5,000）；底線的 5 題不是 open，是可證偽／可判定／不可證（Lean）。`, `Bold = with a prize, $${fmt(D.prizes.onOpenLean)} in all (no. 3: $5,000). The 5 underlined are not open but falsifiable, decidable or not provable (Lean).`), x, yy + 2, w, 12, `9px ${F.cjk}`, ink3) + 4;
+  // 下一批工單
+  c.fillStyle = eink ? '#000' : '#3a3d45'; c.fillRect(x, yy, w, 1); yy += 13;
+  const fcT = D.fc.filter(r => day(r[0]) <= T + 31).pop() || D.fc[0];
+  txt(c, Tz(`下一批工單：formal-conjectures 已寫成 Lean 的題目 ${fmt(fcT[1])} 份`, `Next jobs: formal-conjectures has ${fmt(fcT[1])} statements in Lean`), x, yy, `9.5px ${F.cjk}`, ink2); yy += 4;
+  const top = D.src.slice(0, 7), mx = top[0][1];
+  top.forEach(([f, n], k) => {
+    const by = yy + 4 + k * 10; txt(c, f.replace('WrittenOnTheWallII', 'WrittenOnTheWall II'), x, by + 7, `7.5px ${F.mono}`, f.startsWith('Written') ? ink : ink3);
+    const bw = (w - 132) * n / mx; c.fillStyle = f.startsWith('Written') ? (eink ? '#000' : '#d9c79a') : (eink ? '#9a9a9a' : '#4a4f5a'); c.fillRect(x + 104, by + 1, Math.max(1, bw), 6);
+    txt(c, fmt(n), x + 108 + bw, by + 7, `7.5px ${F.mono}`, ink3);
+  });
+  yy += 8 + top.length * 10;
+  yy = wrap(c, Tz(`分類是 12-24 的。2025-05 只有 ${D.fc[0][1]} 份。WrittenOnTheWall II 的 143 份出自會自己提猜想的程式 Graffiti.pc（背景知識，沒到原站核）：程式提、程式證，人只剩讀。`, `Sorted as of 12-24; in 2025-05 there were ${D.fc[0][1]}. 143 in WrittenOnTheWall II come from Graffiti.pc, a program that makes conjectures (background, not checked at source): a program proposes, a program proves, people only read.`), x, yy + 2, w, 12, `9px ${F.cjk}`, ink3) + 2;
+  // 來源
+  const src = Tz('資料：teorth/erdosproblems（Apache-2.0）題庫狀態與每週統計；google-deepmind/formal-conjectures（Apache-2.0）檔案樹。皆為 2026-12-24 的彙總。論壇與獎金數同出處。', "Data: teorth/erdosproblems (Apache-2.0), statuses and weekly counts; google-deepmind/formal-conjectures (Apache-2.0), file tree. Totals as of 2026-12-24. Forum and prize counts from the same source.");
+  wrap(c, src, x, Math.max(yy + 6, (view && view.h ? view.h : H) - 34), w, 11, `8px ${F.cjk}`, ink3);
+}
+
+// 16 階量化：連續灰階先 Bayer 4×4 抖色
+function quantize() {
+  const im = ctx.getImageData(0, 0, W, H), d = im.data;
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4; const v = (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / 255 * 15;
+    const th = (B[(y & 3) * 4 + (x & 3)] + .5) / 16; let q = Math.floor(v) + (v - Math.floor(v) > th ? 1 : 0); q = clamp(q, 0, 15) * 17;
+    d[i] = d[i + 1] = d[i + 2] = q; d[i + 3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+}
+
+// ── 網頁 ─────────────────────────────────────────────
+function web() {
+  const PAL = { paper: '#121318', edge: '#22252d', fold: '#2d313a', crop: '#525866', hole: '#08090c', guide: '#262a32', hand: 'rgba(236,224,200,.5)', tick: 'rgba(255,106,74,.7)', stamp: '#59d0ff',
+    plate: '#061722', mach: '#a8ecff', seal: 'rgba(110,210,255,.6)', pencil: '#a3a8b2', tapeBg: '#0c0d11', axis: '#4b505b', axisT: '#7b808a', mark: '#ff6a4a', markT: '#ff8b70',
+    lineP: '#3b3f49', lineF: '#7d8494', lineS: '#ff6a4a', lineL: '#59d0ff', lineSt: '#ff8b70', lineLt: '#8fe3ff', areaU: 'rgba(143,227,255,.45)' };
+  let vw, vh, dpr, phone, G, TP, PN, stat, sctx, keys;
+  const BG = '#07080b'; let vig = null, tapeC = null, panC = null;
+  function layout() {
+    vw = innerWidth; vh = innerHeight; dpr = Math.min(2, devicePixelRatio || 1); phone = vw < 760;
+    if (!phone) {
+      const s = Math.min(vw / W, vh / H); const ox = (vw - W * s) / 2, oy = (vh - H * s) / 2;
+      G = { s, ox: ox + GX0 * s, oy: oy + GY0 * s }; TP = { s, ox: ox + GX0 * s, oy: oy + TAPE_Y * s }; PN = { s, ox: ox + PX * s, oy: oy + 30 * s, h: H - 30 }; cv.height = vh * dpr; cv.style.height = vh + 'px';
+    } else {
+      const s = (vw - 16) / GRIDW; G = { s, ox: 8, oy: 84 }; TP = { s, ox: 8, oy: 70 + (GRIDH + 18) * s };
+      const s2 = (vw - 24) / PW; PN = { s: s2, ox: 12, oy: TP.oy + (TAPE_H + 28) * s, h: 690 };
+      const tot = PN.oy + 700 * s2 + 20; cv.height = tot * dpr; cv.style.height = tot + 'px';
+    }
+    cv.width = vw * dpr; cv.style.width = vw + 'px';
+    stat = document.createElement('canvas'); stat.width = cv.width; stat.height = Math.ceil((G.oy + (GRIDH + 4) * G.s) * dpr); sctx = stat.getContext('2d');
+    sctx.fillStyle = BG; sctx.fillRect(0, 0, stat.width, stat.height);
+    sctx.setTransform(G.s * dpr, 0, 0, G.s * dpr, G.ox * dpr, G.oy * dpr); drawSheetBase(sctx, PAL, 0, 0, 0);
+    keys = new Array(N).fill(''); tapeC = null; panC = null;
+  }
+  layout(); addEventListener('resize', layout);
+  // 光暈
+  const glow = (r, col) => { const g = document.createElement('canvas'); g.width = g.height = r * 2; const c = g.getContext('2d'); const gr = c.createRadialGradient(r, r, 0, r, r, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, r * 2, r * 2); return g; };
+  const GC = glow(32, 'rgba(90,200,255,.55)'), GR = glow(32, 'rgba(255,100,70,.8)'), GW = glow(32, 'rgba(255,240,210,.7)');
+  const fl = []; const parts = []; const PR = rng(7);
+  for (let k = 0; k < 900; k++) parts.push({ x: PR() * GRIDW, y: PR() * GRIDH, vx: (PR() - .5) * 4, vy: -2 - PR() * 6, a: PR(), life: PR() });
+  const pen = { x: 0, y: 0, tx: 0, ty: 0 }, head = { x: 0, y: 0, tx: 0, ty: 0 };
+  const park = t => { const a = pages[Math.max(0, Math.round(at('S', t)) - 1)], u = Math.round(at('U', t)), b = u ? pages[NR + u - 1] : a; pen.x = pen.tx = a.cx; pen.y = pen.ty = a.cy; head.x = head.tx = b.cx; head.y = head.ty = b.cy; };
+  // 時間
+  const PLAY = 48, HOLD = 10; const fixed = Q.get('t') ? clamp(day(Q.get('t')), D0, D1) : null;
+  let t0 = performance.now(), paused = false, pauseT = 0, scrubT = null, scrubUntil = 0;
+  const cycleDay = e => { const k = e % (PLAY + HOLD); return k < PLAY ? D0 + (D1 - D0) * k / PLAY : D1; };
+  // 觀眾自己讀過的
+  let mine = {}; try { mine = JSON.parse(localStorage.getItem('proofs-unread-mine') || '{}'); } catch (e) { }
+  let hover = Q.get('hover') != null ? pages[+Q.get('hover')] : null, holdP = null, holdT = 0, mouse = null;
+  const pageAt = (mx, my) => { const gx = (mx - G.ox) / G.s, gy = (my - G.oy) / G.s; for (const p of pages) if (gx >= p.x && gx < p.x + CW && gy >= p.y && gy < p.y + CH) return p; return null; };
+  const onTape = (mx, my) => mx >= TP.ox && mx <= TP.ox + GRIDW * TP.s && my >= TP.oy - 6 && my <= TP.oy + (TAPE_H + 14) * TP.s;
+  const tapeDay = mx => clamp(D0 + (mx - TP.ox) / ((GRIDW - 132) * TP.s) * (D1 - D0), D0, D1);
+  let dragging = false;
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; if (Q.get('hover') == null) hover = pageAt(...mouse); if (dragging) { scrubT = tapeDay(mouse[0]); scrubUntil = performance.now() + 6000; } if (holdP && hover !== holdP) holdP = null; });
+  cv.addEventListener('pointerleave', () => { if (Q.get('hover') == null) hover = null; holdP = null; dragging = false; });
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); const m = [e.clientX - r.left, e.clientY - r.top]; if (onTape(...m)) { dragging = true; scrubT = tapeDay(m[0]); scrubUntil = performance.now() + 6000; return; } const p = pageAt(...m); if (p && curState(p) === 'unread') { holdP = p; holdT = performance.now(); } });
+  addEventListener('pointerup', () => { dragging = false; holdP = null; });
+  addEventListener('keydown', e => { if (e.code === 'Space') { paused = !paused; if (paused) pauseT = nowDay; else t0 = performance.now() - ((pauseT - D0) / (D1 - D0) * PLAY) * 1000; e.preventDefault(); } });
+  let scan = 0, nowDay = D0, lastDay = D0; const curState = p => stateAt(p, nowDay);
+  function frame(now) {
+    const e = Math.max(0, now - t0) / 1000;
+    if (fixed != null) nowDay = fixed; else if (scrubT != null && now < scrubUntil) nowDay = scrubT; else if (paused) nowDay = pauseT;
+    else { if (scrubT != null) { t0 = now - ((scrubT - D0) / (D1 - D0) * PLAY) * 1000; scrubT = null; } nowDay = cycleDay(e); }
+    // 靜態層：只重畫變了的頁
+    let readNew = null, printNew = null;
+    for (const p of pages) {
+      const st = stateAt(p, nowDay), k = st + (mine[p.i] ? '*' : '');
+      if (k !== keys[p.i]) {
+        const was = keys[p.i]; keys[p.i] = k; drawPage(sctx, PAL, 0, 0, p, st);
+        if (mine[p.i]) { sctx.save(); sctx.translate(p.cx, p.cy); sctx.fillStyle = '#ffd35a'; for (const [x, y] of [[-5, 4], [-4, 5], [-3, 4], [-2, 3], [-1, 2]]) sctx.fillRect(x, y, 1, 1); sctx.restore(); }
+        if (was && was !== 'none' && was !== 'blank' || was === '') continue;
+        if (st === 'read' || st === 'readL') { fl.push([p, 'r', now]); readNew = p; }
+        if (st === 'unread') { fl.push([p, 'u', now]); printNew = p; }
+      } else if (st === 'readL' && false) { }
+    }
+    for (const p of pages) if (p.tMark != null && Math.abs(p.tMark - nowDay) < .6 && p.kind === 'read') { if (!p._fl || now - p._fl > 3000) { p._fl = now; fl.push([p, 'm', now]); printNew = p; } }
+    if (Math.abs(nowDay - lastDay) > 20) park(nowDay); lastDay = nowDay;
+    if (readNew) { pen.tx = readNew.cx; pen.ty = readNew.cy; }
+    if (printNew) { head.tx = printNew.cx; head.ty = printNew.cy; }
+    const c = ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = BG; c.fillRect(0, 0, cv.width, cv.height);
+    c.drawImage(stat, 0, 0);
+    c.setTransform(G.s * dpr, 0, 0, G.s * dpr, G.ox * dpr, G.oy * dpr);
+    // 讀者路線與機器路線
+    const Sn = Math.round(at('S', nowDay)), Un = Math.round(at('U', nowDay));
+    c.globalCompositeOperation = 'lighter';
+    c.strokeStyle = 'rgba(255,106,74,.22)'; c.lineWidth = .6; c.beginPath(); for (let i = 0; i < Sn; i++) { const p = pages[i]; i ? c.lineTo(p.cx, p.cy) : c.moveTo(p.cx, p.cy); } c.stroke();
+    if (Un) { c.strokeStyle = 'rgba(110,210,255,.5)'; c.setLineDash([2, 2]); c.beginPath(); for (let i = NR; i < NR + Un; i++) { const p = pages[i]; i > NR ? c.lineTo(p.cx, p.cy) : c.moveTo(p.cx, p.cy); } c.stroke(); c.setLineDash([]); }
+    // 未校的光：慢慢呼吸
+    for (let i = NR; i < NR + Un; i++) { const p = pages[i], a = .35 + .25 * Math.sin(now / 900 + i * .7); c.globalAlpha = a; c.drawImage(GC, p.cx - 20, p.cy - 20, 40, 40); }
+    c.globalAlpha = 1;
+    // 印刷機的光：一道掃過大版的光，速度跟著近 8 週的機印速度
+    { const d = Math.round(nowDay - D0), bb = Math.max(0, d - 56), rL = (SER.L[d] - SER.L[bb]) / Math.max(1, d - bb) * 30.44;
+      scan += (0.4 + rL * 1.6) * 0.016; const sx = scan % (GRIDW + 120) - 60;
+      const gr = c.createLinearGradient(sx - 50, 0, sx + 10, 0); gr.addColorStop(0, 'rgba(90,200,255,0)'); gr.addColorStop(.85, `rgba(90,200,255,${(0.03 + Math.min(rL, 90) / 900).toFixed(3)})`); gr.addColorStop(1, 'rgba(160,230,255,.0)');
+      c.fillStyle = gr; c.fillRect(sx - 50, -6, 60, GRIDH + 12); c.fillStyle = `rgba(170,235,255,${(0.08 + Math.min(rL, 90) / 400).toFixed(3)})`; c.fillRect(sx + 9, -6, .6, GRIDH + 12); }
+    // 閃光
+    for (let k = fl.length - 1; k >= 0; k--) {
+      const [p, kind, t] = fl[k], a = 1 - (now - t) / (kind === 'r' ? 1400 : 1000); if (a <= 0) { fl.splice(k, 1); continue; }
+      c.globalAlpha = a; const g = kind === 'r' ? GR : GC, r = kind === 'u' ? 34 : 22; c.drawImage(g, p.cx - r, p.cy - r, r * 2, r * 2);
+    }
+    c.globalAlpha = 1;
+    // 印字頭（快）與紅筆（跟著讀到的頁）
+    head.x += (head.tx - head.x) * .35; head.y += (head.ty - head.y) * .35; pen.x += (pen.tx - pen.x) * .06; pen.y += (pen.ty - pen.y) * .06;
+    c.drawImage(GC, head.x - 14, head.y - 14, 28, 28); c.drawImage(GR, pen.x - 10, pen.y - 10, 20, 20);
+    // 墨霧
+    for (const q of parts) {
+      q.life += .004; if (q.life > 1) { q.life = 0; q.x = head.x + (PR() - .5) * 30; q.y = head.y + (PR() - .5) * 20; q.vx = (PR() - .5) * 8; q.vy = -3 - PR() * 8; }
+      q.x += q.vx * .016; q.y += q.vy * .016; c.fillStyle = `rgba(140,215,255,${(.35 * (1 - q.life)).toFixed(3)})`; c.fillRect(q.x, q.y, .7, .7);
+    }
+    c.globalCompositeOperation = 'source-over';
+    // 筆尖
+    c.strokeStyle = '#ff6a4a'; c.lineWidth = 1; c.beginPath(); c.moveTo(pen.x + 1, pen.y + 1); c.lineTo(pen.x + 11, pen.y + 20); c.stroke();
+    c.fillStyle = '#ff6a4a'; c.beginPath(); c.arc(pen.x, pen.y, 1.6, 0, 7); c.fill();
+    // 未校的圈
+    if (Un > 0) {
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = NR; i < NR + Un; i++) { const p = pages[i]; x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x + CW); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y + CH); }
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2 + 14, ry = (y1 - y0) / 2 + 11;
+      c.strokeStyle = 'rgba(143,227,255,.7)'; c.lineWidth = 1; c.setLineDash([4, 3]); c.lineDashOffset = -now / 60; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.stroke(); c.setLineDash([]);
+      c.font = `bold 13px ${F.cjk}`; c.fillStyle = '#bff0ff'; c.textAlign = 'left'; c.fillText(Tz(`未校 ${Un}`, `unread ${Un}`), cx + rx - 44, cy - ry - 5);
+    }
+    // 觀眾在讀
+    if (holdP) {
+      const k = clamp((now - holdT) / 4000, 0, 1); c.strokeStyle = '#ffd35a'; c.lineWidth = 1.5; c.beginPath(); c.arc(holdP.cx, holdP.cy, 14, -Math.PI / 2, -Math.PI / 2 + k * 6.283); c.stroke();
+      if (k >= 1) { mine[holdP.i] = 1; try { localStorage.setItem('proofs-unread-mine', JSON.stringify(mine)); } catch (e) { } keys[holdP.i] = ''; holdP = null; }
+    }
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!vig || vig.w !== vw) { vig = { w: vw, g: c.createRadialGradient(vw * .4, vh * .45, Math.min(vw, vh) * .3, vw * .4, vh * .45, Math.max(vw, vh) * .8) }; vig.g.addColorStop(0, 'rgba(0,0,0,0)'); vig.g.addColorStop(1, 'rgba(0,0,0,.45)'); }
+    if (!phone) { c.fillStyle = vig.g; c.fillRect(0, 0, vw, vh); }
+    hud(c, now);
+    // 帶子與工單：文字多，畫進快取，數字變了才重畫
+    const dk = Math.round(nowDay - D0);
+    if (!tapeC || tapeC.s !== TP.s || (tapeC.k !== dk && now - tapeC.at > 200)) {
+      tapeC = tapeC && tapeC.s === TP.s ? tapeC : { cv: document.createElement('canvas'), s: TP.s };
+      if (!tapeC.at) { tapeC.cv.width = Math.ceil((GRIDW + 4) * TP.s * dpr); tapeC.cv.height = Math.ceil((TAPE_H + 20) * TP.s * dpr); }
+      tapeC.at = now; const tc = tapeC.cv.getContext('2d'); tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, tapeC.cv.width, tapeC.cv.height); tc.setTransform(TP.s * dpr, 0, 0, TP.s * dpr, 0, 6 * TP.s * dpr); drawTape(tc, PAL, nowDay, 0, 0, GRIDW, TAPE_H); tapeC.k = dk;
+    }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(tapeC.cv, TP.ox * dpr, (TP.oy - 6 * TP.s) * dpr);
+    c.setTransform(TP.s * dpr, 0, 0, TP.s * dpr, TP.ox * dpr, TP.oy * dpr);
+    { const x = (nowDay - D0) / (D1 - D0) * (GRIDW - 132); c.fillStyle = '#ece5d6'; c.fillRect(x, -4, 1, TAPE_H + 8); }
+    const fcI = D.fc.filter(r => day(r[0]) <= nowDay + 31).length;
+    const pk = [at('S', nowDay), at('L', nowDay), at('U', nowDay), at('P', nowDay), fcI, PN.s].join();
+    if (!panC || (panC.k !== pk && now - panC.at > 700)) {
+      if (!panC) { panC = { cv: document.createElement('canvas') }; panC.cv.width = Math.ceil((PW + 8) * PN.s * dpr); panC.cv.height = Math.ceil((PN.h + 10) * PN.s * dpr); }
+      panC.at = now; const pc = panC.cv.getContext('2d'); pc.setTransform(1, 0, 0, 1, 0, 0); pc.clearRect(0, 0, panC.cv.width, panC.cv.height); pc.setTransform(PN.s * dpr, 0, 0, PN.s * dpr, 0, 0); panel(pc, PAL, nowDay, 0, 0, PW, false, PN); panC.k = pk;
+    }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(panC.cv, PN.ox * dpr, PN.oy * dpr);
+    if (hover) tip(c, hover);
+    window.__ready = true; window.__day = nowDay; window.__fl = fl.length;
+    requestAnimationFrame(frame);
+  }
+  function hud(c, now) {
+    const s = phone ? 1 : G.s; const x = G.ox, y = phone ? 26 : G.oy - 9 * s;
+    c.textAlign = 'left';
+    c.font = `${Math.round(phone ? 22 : 20 * s)}px ${F.num}`; c.fillStyle = '#ece5d6'; c.fillText(dstr(nowDay), x, y);
+    c.font = `${Math.max(9, Math.round(9.5 * s))}px ${F.mono}`; c.fillStyle = '#8a8f9a';
+    const L = Math.round(at('L', nowDay)), S = Math.round(at('S', nowDay)), U = Math.round(at('U', nowDay));
+    const d = Math.round(nowDay - D0), b = Math.max(0, d - 56), rate = k => ((SER[k][d] - SER[k][b]) / Math.max(1, d - b) * 30.44).toFixed(1);
+    const line = Tz(`印好 ${fmt(L)}   校過 ${fmt(S)}   未校 ${fmt(U)}   這天之前 8 週，每月：人校 ${rate('S')} · 機印 ${rate('L')}`, `printed ${fmt(L)}  read ${fmt(S)}  unread ${fmt(U)}   8 weeks, monthly: read ${rate('S')}, printed ${rate('L')}`);
+    if (phone) c.fillText(line.replace(Tz('   近', "   8 weeks"), Tz('\u2002近', " 8 weeks")), x, y + 16, Ez ? innerWidth - x - 8 : undefined); else c.fillText(line, x + 118 * s, y - 2);
+    const n = Object.keys(mine).length; if (n) { c.fillStyle = '#ffd35a'; c.fillText(Tz(`你讀過 ${n} 頁 · 題庫照舊`, `you have read ${n} · the database hasn’t moved`), phone ? x : x + 118 * s, phone ? y + 44 : y + 10 * s); }
+    c.font = `${phone ? 11 : Math.max(10, Math.round(9.5 * s))}px ${F.cjk}`; c.fillStyle = '#6b707a'; c.textAlign = phone ? 'left' : 'right';
+    c.fillText(Tz('按住發亮的頁 4 秒 = 你讀一頁；拖下面的帶子換日子；空白鍵暫停', "hold a glowing page 4 s = you read it · drag the band · space pauses"), phone ? x : G.ox + GRIDW * G.s, phone ? y + 32 : y - 2);
+  }
+  function tip(c, p) {
+    const st = curState(p); let L = []; c.textAlign = 'left';
+    if (st === 'unread') { const u = p.u; L = [Tz(`第 ${u[0]} 題${u[1] ? ` · 獎金 $${fmt(u[1])}` : ''}`, `problem ${u[0]}${u[1] ? Tz(` · 獎金 $${fmt(u[1])}`, ` · prize $${fmt(u[1])}`) : ''}`), Tz(`題庫狀態：${u[2]}`, `database status: ${u[2]}`), Tz(`Lean 最後更新 ${u[3]}`, `last Lean update ${u[3]}`), u[0] === 3 ? Tz('註記：「Not yet digested by a human reader」', "note: “Not yet digested by a human reader”") : Tz('有 Lean 解答，題庫還沒讀、沒改狀態', "has a Lean solution; the database hasn’t read it or changed the status"), Tz('按住 4 秒 = 你讀它（只記在你的瀏覽器）', "hold 4 seconds = you read it (kept in your browser only)")]; }
+    else if (st === 'read' || st === 'readL') L = [Tz('人讀過，狀態已解', "read by people, solved"), st === 'readL' ? Tz('也有 Lean 證明（哪一頁是示意）', "also has a Lean proof (which page is illustrative)") : Tz('沒有 Lean 證明', "no Lean proof"), Tz('頁序照狀態排，這一頁不對應題號', "pages are ordered by status; this one is no particular problem")];
+    else if (st === 'blank') L = [Tz('還沒有證明', "no proof yet"), p.claims ? Tz(`鉛筆 ${p.claims} 筆「我證出來了」（分布示意）`, `${p.claims} pencil marks: “I have proved it” (spread is illustrative)`) : Tz('頁序照狀態排，不對應題號', "pages are ordered by status, not by problem number")];
+    else L = [Tz('這天這題還不在題庫裡', "not in the database yet on this day")];
+    if (mine[p.i]) L.push(Tz('你讀過了。題庫的狀態沒有變。', "You have read it. The database status did not change."));
+    c.setTransform(G.s * dpr, 0, 0, G.s * dpr, G.ox * dpr, G.oy * dpr);
+    const fs = 10 / Math.min(1, G.s) * (phone ? 1.1 : 1); c.font = `${fs}px ${F.cjk}`;
+    const w = Math.max(...L.map(l => c.measureText(l).width)) + 14, h = L.length * fs * 1.45 + 10;
+    let x = p.x + CW + 6, y = p.y - 4; if (x + w > GRIDW) x = p.x - w - 6; if (y + h > GRIDH + 30) y = GRIDH + 30 - h;
+    c.fillStyle = 'rgba(8,9,12,.92)'; c.fillRect(x, y, w, h); c.strokeStyle = st === 'unread' ? '#8fe3ff' : '#4b505b'; c.lineWidth = .8; c.strokeRect(x, y, w, h);
+    c.strokeRect(p.x + .5, p.y + .5, CW - 1, CH - 1);
+    L.forEach((l, k) => { c.fillStyle = k ? '#b9b5ab' : '#ece5d6'; c.fillText(l, x + 7, y + 6 + fs + k * fs * 1.45); });
+  }
+  park(fixed != null ? fixed : D0);
+  requestAnimationFrame(frame);
+}
+
+if (EINK) { renderEink(); window.__ready = true; } else web();
+})();
+
+</script>
+</body></html>

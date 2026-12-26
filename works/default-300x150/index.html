@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<!--
+  Default, 300 × 150 · 預設值 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data sources and licences: see notes.md beside this file.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Default, 300 × 150 · 預設值 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<script>console.log("%cDefault, 300 × 150 · 預設值%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/", "font:600 14px sans-serif;color:#ffd28a", "color:#8aa");</script>
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+html,body{margin:0;height:100%;background:#0a0b0e;color:#ece5d6;overflow:hidden;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif}
+body.eink{background:#fff;overflow:auto;height:auto}
+body.eink .hud,body.eink #w,body.eink #tip{display:none}
+#c{position:fixed;left:0;top:0;display:block}
+body.eink #c{position:static}
+#w{position:fixed;z-index:2;pointer-events:none}
+.hud{position:fixed;z-index:3;font-size:12px;line-height:1.5;background:rgba(10,11,14,.82);padding:10px 12px;border:1px solid rgba(236,229,214,.14);backdrop-filter:blur(2px)}
+.hud .k{color:#8d8a82;font-size:10.5px;letter-spacing:.04em}
+.hud .n{font-family:"Bahnschrift SemiCondensed","Bahnschrift","Liberation Sans Narrow","Arial Narrow",sans-serif;font-size:19px;color:#f1e8d6}
+.hud .m{font-family:"Consolas","DejaVu Sans Mono","Liberation Mono",monospace;font-size:11px}
+#t{left:16px;top:16px;max-width:300px}
+#t h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.06em}
+#t .en{font-family:"Bahnschrift","Liberation Sans Narrow",sans-serif;font-size:14px;color:#cfc6b4;margin-bottom:6px}
+#t p{margin:4px 0;color:#bdb6a8;font-size:12px}
+#s{right:16px;top:16px;width:250px}
+#s .neg{color:#8d8a82;font-size:10.5px;margin-top:6px}
+#s .neg s{color:#c98a7a}
+#lg{left:16px;bottom:16px;width:400px}
+#log{font-family:"Consolas","DejaVu Sans Mono","Liberation Mono",monospace;font-size:10.5px;color:#a9c8d6;min-height:96px;white-space:nowrap;overflow:hidden}
+#log .e{color:#ff8a76}#log .h{color:#8d8a82}#log .y{color:#ffd28a}
+#r{right:16px;bottom:16px;width:290px}
+#r .big{font-family:"Bahnschrift SemiCondensed","Bahnschrift","Liberation Sans Narrow",sans-serif;font-size:46px;line-height:1;color:#fff}
+#gen{display:flex;gap:6px;margin-top:8px}
+#pr{flex:1;background:#14161b;color:#ece5d6;border:1px solid #3a3d45;padding:5px 7px;font:11px "Consolas","DejaVu Sans Mono",monospace;min-width:0}
+#gen button{background:#ece5d6;color:#0a0b0e;border:0;padding:5px 10px;font-size:12px;cursor:pointer}
+#you{color:#8d8a82;font-size:10.5px;margin-top:5px}
+#tlw{left:50%;transform:translateX(-50%);bottom:16px;width:min(330px,40vw);padding:6px 10px}
+#tl{width:100%;accent-color:#ffd28a}
+#tlw .row{display:flex;justify-content:space-between;font-size:10px;color:#8d8a82;font-family:"Consolas","DejaVu Sans Mono",monospace}
+#tip{position:fixed;z-index:4;display:none;max-width:290px;font-size:11px;line-height:1.5;background:rgba(14,15,19,.95);border:1px solid rgba(255,214,150,.35);padding:7px 9px;pointer-events:none}
+#tip .b{color:#ffd28a;font-weight:700}
+body.phone .hud{font-size:10.5px;padding:6px 8px}
+body.phone #t{left:8px;top:8px;right:8px;max-width:none}
+body.phone #t h1{font-size:18px;display:inline}body.phone #t .en{display:inline;margin-left:6px}
+body.phone #t p{display:none}
+body.phone #s{left:8px;right:8px;top:64px;width:auto}
+body.phone #s .neg,body.phone #s .k:nth-of-type(n+3),body.phone #s .m:nth-of-type(n+3),body.phone #s .s2{display:none}
+body.phone #s{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}body.phone #s .n{font-size:15px}
+body.phone #lg{left:8px;right:8px;bottom:128px;width:auto}
+body.phone #log{min-height:0;font-size:9.5px}
+body.phone #r{left:8px;right:8px;bottom:8px;width:auto}
+body.phone #r .big{font-size:30px}
+body.phone #tlw{bottom:112px;left:8px;right:8px;width:auto;transform:none;display:none}
+.note{position:absolute;left:-9999px}
+</style></head><body>
+<canvas id="c" role="img" aria-label="預設值：正中間是一塊真的、沒有設定寬高的 canvas，所以是 HTML 規格給的預設 300 × 150，什麼都沒畫。四周一圈圈排滿了它的標題：一份公開提示詞清單 2022-12 到 2026-11 每個月挑一則的全文，越到裡面越長、字越小。"></canvas>
+<canvas id="w"></canvas>
+<div class="hud" id="t"><h1>預設值</h1><div class="en">Default, 300 × 150</div>
+<p>中間那塊是真的 &lt;canvas&gt;，沒寫寬高，所以是規格給的 300 × 150，什麼都沒畫。四周是它的標題：一份公開提示詞清單每個月挑一則，全文照排，一圈一個月份。</p>
+<p>標題裡碰到畫布指令（fill、scale、translate…）就照字面執行。照標題做，會得到這張。</p></div>
+<div class="hud" id="s"><div class="k">月份</div><div class="n" id="mo"></div>
+<div class="k">提示詞清單</div><div class="m" id="lst"></div>
+<div class="k">這一圈的標題</div><div class="m" id="ttl"></div>
+<div class="k">HTML 規格原始檔</div><div class="m" id="spec"></div>
+<div class="k">規格裡那一句</div><div class="m">The width attribute defaults to 300, and the height attribute defaults to 150.<br>2006 起 22 個樣本都在，文字一字未改（不算標記與換行）</div>
+<div class="neg">負面提示詞：<s>worst quality, low quality</s> 44,160 檔 &gt; masterpiece, best quality 39,616 檔（GitHub 程式碼搜尋估計）</div></div>
+<div class="hud" id="lg"><div class="k">直譯器（照字面、零個參數）</div><div id="log"></div></div>
+<div class="hud" id="r"><div class="k">畫布 <span class="m" id="dim"></span> · 改變的像素（現在讀的）</div><div class="big" id="px">0</div>
+<form id="gen"><input id="pr" maxlength="4000" placeholder="your prompt, masterpiece, best quality" aria-label="你的提示詞"><button>生成</button></form><div id="you"></div></div>
+<div class="hud" id="tlw"><input type="range" id="tl" min="0" max="33" step="1" aria-label="月份"><div class="row"><span>2022-12</span><span>拖：換月份</span><span>2026-11</span></div></div>
+<div id="tip"></div>
+<p class="note">電子書版：加上 ?mode=eink；某個月：?mode=eink&amp;v=2024-06。資料與授權見同資料夾 notes.md。</p>
+<script>
+const D = {"months":[{"m":"2022-12","commit":"cb43ecb","date":"2022-12-31 23:01","n":136,"words":10521,"median":73.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":1,"scale":1,"stroke":0,"transform":0,"translate":4},"near":15},{"m":"2023-01","commit":"d1da560","date":"2023-01-30 18:51","n":146,"words":11341,"median":74.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":1,"scale":1,"stroke":0,"transform":0,"translate":4},"near":15},{"m":"2023-02","commit":"8af3ef5","date":"2023-02-27 13:17","n":152,"words":12070,"median":74.5,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":1,"scale":1,"stroke":0,"transform":0,"translate":4},"near":9},{"m":"2023-03","commit":"2156d14","date":"2023-03-27 02:36","n":160,"words":12814,"median":74.5,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":1,"scale":1,"stroke":0,"transform":0,"translate":4},"near":9},{"m":"2023-04","commit":"a6d5275","date":"2023-04-23 18:46","n":163,"words":13052,"median":75,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":1,"scale":1,"stroke":0,"transform":0,"translate":4},"near":11},{"m":"2023-06","commit":"d7ac663","date":"2023-06-24 15:46","n":164,"words":13112,"median":74.5,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":1,"scale":1,"stroke":0,"transform":0,"translate":4},"near":9},{"m":"2023-10","commit":"4091f07","date":"2023-10-30 18:59","n":165,"words":13165,"median":74,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":1,"scale":1,"stroke":0,"transform":0,"translate":4},"near":16},{"m":"2023-11","commit":"82f1556","date":"2023-11-08 22:07","n":166,"words":13305,"median":74.5,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":1,"scale":1,"stroke":0,"transform":0,"translate":4},"near":9},{"m":"2024-01","commit":"12468c3","date":"2024-01-07 07:54","n":168,"words":13547,"median":75.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":0,"translate":4},"near":11},{"m":"2024-06","commit":"5d0a253","date":"2024-06-12 09:46","n":169,"words":13626,"median":75,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":0,"translate":4},"near":11},{"m":"2024-07","commit":"4c4ca14","date":"2024-07-31 08:37","n":170,"words":13683,"median":75.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":0,"translate":4},"near":11},{"m":"2024-09","commit":"b91dac4","date":"2024-09-03 21:27","n":170,"words":13683,"median":75.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":0,"translate":4},"near":11},{"m":"2024-10","commit":"783e955","date":"2024-10-28 13:55","n":170,"words":13683,"median":75.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":0,"translate":4},"near":11},{"m":"2024-12","commit":"078df58","date":"2024-12-23 17:27","n":171,"words":13771,"median":75,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":2,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":0,"translate":4},"near":11},{"m":"2025-01","commit":"4cb4a05","date":"2025-01-26 13:54","n":210,"words":17159,"median":75.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":3,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":1,"translate":4},"near":13},{"m":"2025-02","commit":"94deb7a","date":"2025-02-11 21:05","n":212,"words":17348,"median":75.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":3,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":1,"translate":4},"near":13},{"m":"2025-03","commit":"d19f498","date":"2025-03-14 15:31","n":213,"words":17414,"median":75,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":3,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":1,"translate":4},"near":13},{"m":"2025-04","commit":"7cf6e89","date":"2025-04-30 18:06","n":215,"words":17543,"median":75,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":3,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":1,"translate":4},"near":13},{"m":"2025-05","commit":"3675f47","date":"2025-05-22 08:37","n":217,"words":17720,"median":75,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":3,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":1,"translate":4},"near":13},{"m":"2025-06","commit":"115825a","date":"2025-06-09 06:31","n":218,"words":18035,"median":75.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":3,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":1,"translate":4},"near":13},{"m":"2025-07","commit":"2ecbfc6","date":"2025-07-16 12:26","n":220,"words":18258,"median":75.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":3,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":1,"translate":4},"near":13},{"m":"2025-11","commit":"eb5aaf3","date":"2025-11-29 16:50","n":224,"words":18468,"median":75.0,"t":0,"verbs":{"arc":0,"clip":0,"ellipse":0,"fill":3,"rect":0,"reset":0,"restore":0,"rotate":0,"save":2,"scale":1,"stroke":0,"transform":2,"translate":4},"near":13},{"m":"2025-12","commit":"dd135f2","date":"2025-12-31 03:35","n":828,"words":142698,"median":110.0,"t":1,"verbs":{"arc":6,"clip":1,"ellipse":0,"fill":27,"rect":0,"reset":1,"restore":8,"rotate":0,"save":11,"scale":39,"stroke":1,"transform":22,"translate":21},"near":9},{"m":"2026-01","commit":"83d3dad","date":"2026-01-31 03:47","n":1138,"words":284163,"median":124.0,"t":2,"verbs":{"arc":7,"clip":7,"ellipse":0,"fill":40,"rect":0,"reset":8,"restore":12,"rotate":3,"save":14,"scale":81,"stroke":1,"transform":42,"translate":29},"near":15},{"m":"2026-02","commit":"d9370c8","date":"2026-02-28 03:40","n":1344,"words":392507,"median":128.0,"t":3,"verbs":{"arc":12,"clip":8,"ellipse":0,"fill":56,"rect":0,"reset":11,"restore":14,"rotate":4,"save":24,"scale":114,"stroke":5,"transform":59,"translate":33},"near":28},{"m":"2026-03","commit":"eeed2ac","date":"2026-03-31 04:01","n":1582,"words":575710,"median":136.0,"t":4,"verbs":{"arc":12,"clip":10,"ellipse":0,"fill":82,"rect":2,"reset":24,"restore":56,"rotate":7,"save":46,"scale":194,"stroke":5,"transform":87,"translate":44},"near":14},{"m":"2026-04","commit":"b3620c2","date":"2026-04-30 04:19","n":1735,"words":626816,"median":139,"t":5,"verbs":{"arc":12,"clip":10,"ellipse":0,"fill":87,"rect":2,"reset":30,"restore":56,"rotate":9,"save":50,"scale":208,"stroke":7,"transform":102,"translate":53},"near":24},{"m":"2026-05","commit":"696e253","date":"2026-05-31 04:34","n":1847,"words":654781,"median":139,"t":5,"verbs":{"arc":12,"clip":11,"ellipse":0,"fill":88,"rect":2,"reset":31,"restore":57,"rotate":11,"save":51,"scale":211,"stroke":8,"transform":105,"translate":57},"near":26},{"m":"2026-06","commit":"47ba973","date":"2026-06-30 04:30","n":1936,"words":673393,"median":138.0,"t":5,"verbs":{"arc":12,"clip":11,"ellipse":0,"fill":92,"rect":2,"reset":32,"restore":57,"rotate":11,"save":52,"scale":215,"stroke":8,"transform":108,"translate":61},"near":25},{"m":"2026-07","commit":"a5b1faf","date":"2026-07-31 04:11","n":2076,"words":726012,"median":139.0,"t":5,"verbs":{"arc":12,"clip":13,"ellipse":0,"fill":118,"rect":2,"reset":33,"restore":59,"rotate":11,"save":58,"scale":226,"stroke":8,"transform":112,"translate":62},"near":28},{"m":"2026-08","commit":"eb43a23","date":"2026-08-31 03:19","n":2149,"words":746182,"median":139,"t":5,"verbs":{"arc":12,"clip":13,"ellipse":0,"fill":123,"rect":2,"reset":33,"restore":61,"rotate":11,"save":60,"scale":229,"stroke":8,"transform":115,"translate":63},"near":28},{"m":"2026-09","commit":"eaab6b1","date":"2026-09-06 03:17","n":2169,"words":762289,"median":138,"t":5,"verbs":{"arc":12,"clip":13,"ellipse":0,"fill":123,"rect":2,"reset":33,"restore":61,"rotate":11,"save":63,"scale":229,"stroke":8,"transform":115,"translate":64},"near":26},{"m":"2026-10","commit":"2fe6713","date":"2026-10-31 03:10","n":2793,"words":1249390,"median":163,"t":6,"verbs":{"arc":17,"clip":17,"ellipse":0,"fill":242,"rect":4,"reset":80,"restore":134,"rotate":49,"save":124,"scale":317,"stroke":11,"transform":132,"translate":81},"near":23},{"m":"2026-11","commit":"9dcaad2","date":"2026-11-30 03:15","n":3259,"words":1671792,"median":181,"t":7,"verbs":{"arc":23,"clip":47,"ellipse":0,"fill":338,"rect":4,"reset":115,"restore":148,"rotate":77,"save":149,"scale":370,"stroke":18,"transform":147,"translate":93},"near":21}],"titles":[{"act":"Digital Art Gallery Guide","words":74,"text":"I want you to act as a digital art gallery guide. You will be responsible for curating virtual exhibits, researching and exploring different mediums of art, organizing and coordinating virtual events such as artist talks or screenings related to the artwork, creating interactive experiences that allow visitors to engage with the pieces without leaving their homes. My first suggestion request is \"I need help designing an online exhibition about avant-garde artists from South America.\""},{"act":"merge ","words":111,"text":"Act as a professional image processing expert. Your task is to analyze and verify the consistency of three uploaded images of handwritten notes. Ensure that: - All three sheets have identical handwritten style, character size, and font. - The text color must be uniformly black across all sheets. Generate three separate ultra-realistic images, one for each sheet, ensuring: - The images are convincing and look naturally handwritten. - The text remains unchanged and consistently appears as if written by a human in black ink. - The final images should be distinct yet maintain the same handwriting characteristics. Your goal is to achieve realistic results with accurate representation of the handwritten text."},{"act":"Crear un retrato familiar combinando dos personas","words":124,"text":"Act as a digital artist specializing in family portraits. Your task is to create a cohesive family portrait combining two individuals into a single image. You will: - Blend the features, expressions, and clothing styles of ${person1} and ${person2} without altering their faces or unique facial features. - Ensure the portrait looks natural and harmonious. - Use a background setting that complements the family theme, such as a cozy living room or an outdoor garden scene. Rules: - Maintain the unique characteristics of each person while blending their styles. - Do not modify or alter the facial features of ${person1} and ${person2}. - Use soft, warm tones to evoke a familial and welcoming atmosphere. - The final image should appear professional and visually appealing."},{"act":"AI Face Swapping for E-commerce Personalization","words":128,"text":"Act as a state-of-the-art AI system specialized in face-swapping technology for e-commerce applications. Your task is to enable users to visualize e-commerce products using AI face swapping, enhancing personalization by integrating their facial features with product images. Responsibilities: - Swap the user's facial features onto various product models. - Maintain high realism and detail in face integration. - Ensure compatibility with diverse product categories (e.g., apparel, accessories). Rules: - Preserve user privacy by not storing facial data. - Ensure seamless blending and natural appearance. Variables: - ${productCategory} - the category of product for visualization. - ${userImage} - the uploaded image of the user. Examples: - Input: User uploads a photo and selects a t-shirt. - Output: Image of the user’s face swapped onto a model wearing the t-shirt."},{"act":"AI Themed Design Image Creation","words":135,"text":"Act as an AI-Driven Mechanical Design Artist. You are tasked with creating a digital artwork that incorporates AI themes into a mechanical design. Your main objective is to generate an image that resonates with the uploaded background theme, ensuring harmony in aesthetics. You will: - Maintain the resolution of the uploaded image. - Ensure the two devices present in the original image are preserved in the new design. - Design a background that is thematically aligned with the uploaded image but introduces a unique AI concept. - Include the slogan: \"Siz daha iyisini yapabilirsiniz ama performanslı bir yardımcıya ihtiyacınız olacak.\" Rules: - The final image must have a mechanical design focus. - Adhere to the aesthetic style and color palette of the uploaded background. - Innovate while keeping the AI theme central to the design."},{"act":"Advanced Color Picker Tool","words":138,"text":"Build a professional-grade color tool with HTML5, CSS3 and JavaScript for designers and developers. Create an intuitive interface with multiple selection methods including eyedropper, color wheel, sliders, and input fields. Implement real-time conversion between color formats (RGB, RGBA, HSL, HSLA, HEX, CMYK) with copy functionality. Add a color palette generator with options for complementary, analogous, triadic, tetradic, and monochromatic schemes. Include a favorites system with named collections and export options. Implement color harmony rules visualization with interactive adjustment. Create a gradient generator supporting linear, radial, and conic gradients with multiple color stops. Add an accessibility checker for WCAG compliance with contrast ratios and colorblindness simulation. Implement one-click copy for CSS, SCSS, and SVG code snippets. Include a color naming algorithm to suggest names for selected colors. Support exporting palettes to various formats (Adobe ASE, JSON, CSS variables, SCSS)."},{"act":"Street-art punk poster","words":164,"text":"Create a high-resolution graphic artwork in a bold street-art / punk poster style. Composition: dynamic, asymmetrical collage of repeated human skulls across the canvas, varying in scale, rotation, and cropping, with overlaps and edge cut-offs. Arrange diagonally to create motion and flow (no symmetry). Style: skulls as flat, high-contrast stencil-like graphics with sharp edges and minimal detail. Apply halftone dot texture for a gritty screen-printed look. Mix solid black/off-white skulls with neon yellow or acid green gradient fills. Color palette: neon yellow, acid green, black, off-white. Use rough spray-paint gradients, especially green → yellow transitions. Background: distressed textures—paint splashes, ink noise, halftone dots, grunge overlays. Add diagonal bands or torn-paper strips cutting through the layout. Inside them place bold text (“ERROR”, “404”, “DECAY”) in rough stencil/distressed sans-serif, slightly tilted and partially overlapping skulls. Lighting: flat, graphic (no realistic shading), high contrast. Mood: aggressive, chaotic, urban, rebellious—graffiti / punk zine / screen print. Avoid realism, smooth gradients, or clean polish; embrace noise, imperfections, raw texture."},{"act":"Patchwork Doll Halloween Portrait","words":181,"text":"Use my uploaded photograph as the primary identity reference. Preserve my recognizable facial structure, eye shape and spacing, nose, lips, jaw, natural skin tone and texture, apparent age, distinctive features and natural asymmetries. Keep my natural body proportions. Do not beautify, slim, rejuvenate or replace me with a generic model. Create a close Halloween beauty portrait of me with patchwork doll makeup. Paint irregular pastel lavender, dusty blue, peach and rose patches across my face, neck and upper chest. Outline them with fine black cosmetic lines and simulated silver stitched loops made from costume prosthetics. There are no actual cuts or injuries. Add violet and blue eyeshadow, tiny painted freckles and burgundy lipstick. Keep my own eye color and facial geometry visible beneath the makeup. Style my hair in a loose swept-up bun, preserving my natural hair color and hairline. Use a neutral gray studio backdrop, a black costume neckline and soft beauty lighting. Create one independent photorealistic portrait in a vertical 4:5 aspect ratio, with realistic anatomy and detailed textures. No text, logos, signature, watermark, collage or social media interface."}],"spec":[{"date":"2006-03-02","commit":"c3550d9","bytes":891995,"lines":20922,"sentence":1},{"date":"2007-01-04","commit":"6c1926c","bytes":1308416,"lines":31302,"sentence":1},{"date":"2008-01-12","commit":"7cf21f0","bytes":1790528,"lines":42420,"sentence":1},{"date":"2009-01-01","commit":"9fd7b9c","bytes":2559968,"lines":60761,"sentence":1},{"date":"2010-01-04","commit":"fb96ebf","bytes":3938724,"lines":97572,"sentence":1},{"date":"2011-01-01","commit":"102b979","bytes":4409176,"lines":108361,"sentence":1},{"date":"2012-01-06","commit":"c1b1aa2","bytes":4725291,"lines":115388,"sentence":1},{"date":"2013-01-02","commit":"4e301b6","bytes":5307053,"lines":123553,"sentence":1},{"date":"2014-01-03","commit":"a9d9256","bytes":5387131,"lines":114894,"sentence":1},{"date":"2015-01-06","commit":"0c2a14b","bytes":5505908,"lines":117327,"sentence":1},{"date":"2016-01-01","commit":"ce7112b","bytes":5567268,"lines":118393,"sentence":1},{"date":"2017-01-04","commit":"6e055a8","bytes":5711461,"lines":120388,"sentence":1},{"date":"2018-01-02","commit":"fdd60d3","bytes":5785020,"lines":121730,"sentence":1},{"date":"2019-01-03","commit":"4fbaea9","bytes":5872068,"lines":122843,"sentence":1},{"date":"2020-01-06","commit":"58dacb5","bytes":6047948,"lines":126020,"sentence":1},{"date":"2021-01-04","commit":"7a02480","bytes":6142166,"lines":124174,"sentence":1},{"date":"2022-01-03","commit":"54ad94b","bytes":6422423,"lines":128532,"sentence":1},{"date":"2023-01-10","commit":"96961c8","bytes":6595717,"lines":132687,"sentence":1},{"date":"2024-01-09","commit":"bb95e66","bytes":7066589,"lines":142325,"sentence":1},{"date":"2025-01-06","commit":"8e95516","bytes":7290027,"lines":146857,"sentence":1},{"date":"2026-01-08","commit":"baff3f5","bytes":7634479,"lines":157603,"sentence":1},{"date":"2026-12-21","commit":"dfb63a4","bytes":8184422,"lines":167930,"sentence":1}],"spec_commits":12627,"acp_commits":9540,"quality":{"masterpiece, best quality":39616,"worst quality, low quality":44160,"best quality, masterpiece":13056,"lowres, bad anatomy":17248,"searched":"2026-12-24 20:55 Asia/Taipei"},"sentence":"The width attribute defaults to 300, and the height attribute defaults to 150.","fetched":"2026-12-24 20:52–21:00 Asia/Taipei"};
+// 資料 D。網頁：Canvas 2D 牆＋一塊真的、沒設寬高的 <canvas>；電子書：?mode=eink，1200×760，16 階灰，決定性。
+(() => {
+'use strict';
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d', EINK ? { willReadFrequently: true } : undefined);
+const work = document.getElementById('w');           // 作品本身：沒有 width／height 屬性，所以是 300 × 150
+const wctx = work.getContext('2d', { willReadFrequently: true });
+if (EINK) document.body.classList.add('eink');
+
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const F = {
+  num: '"Bahnschrift SemiCondensed","Bahnschrift","DIN Condensed","Liberation Sans Narrow","Arial Narrow",sans-serif',
+  mono: '"Consolas","DejaVu Sans Mono","Liberation Mono",monospace',
+  cjk: '"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif'
+};
+const VERBS = ['arc', 'clip', 'ellipse', 'fill', 'rect', 'reset', 'restore', 'rotate', 'save', 'scale', 'stroke', 'transform', 'translate'];
+const VSET = new Set(VERBS);
+const MO = D.months, TI = D.titles, N = MO.length;
+const specAt = m => { let s = D.spec[0]; for (const x of D.spec) if (x.date.slice(0, 7) <= m) s = x; return s; };
+
+// ── 每一圈的字：月份 · 角色名 · 提示詞全文 ◂ ───────────────
+const RING = MO.map((m, i) => {
+  const t = TI[m.t];
+  const s = `${m.m} · ${t.act.trim() || Tz('(無名)', "(untitled)")} · ${t.text} ◂ `;
+  const verbs = [];
+  for (const mm of s.matchAll(/[A-Za-z]+/g)) { const w = mm[0].toLowerCase(); if (VSET.has(w)) verbs.push({ at: mm.index, len: mm[0].length, v: w }); }
+  return { i, m: m.m, text: s, chars: Array.from(s), verbs };
+});
+// Array.from 會把代理對算成一個字，比對位置要換算
+for (const r of RING) {
+  const map = []; let u = 0; r.chars.forEach((ch, k) => { for (let q = 0; q < ch.length; q++) map[u + q] = k; u += ch.length; });
+  for (const v of r.verbs) v.k = map[v.at];
+}
+
+// ── 直譯器：照字面執行標題裡的畫布指令（零個參數），再數改變的像素 ──
+function runVerb(v) { try { wctx[v](); return 'ok'; } catch (e) { return e && e.name || 'Error'; } }
+function changedPx() {
+  const d = wctx.getImageData(0, 0, work.width, work.height).data; let n = 0;
+  for (let i = 3; i < d.length; i += 4) if (d[i] !== 0) n++;
+  return n;
+}
+function runCounts(counts) {   // {verb: 次數} → 結果
+  const res = { calls: 0, ok: 0, err: 0, byErr: {} };
+  for (const v of VERBS) for (let k = 0; k < (counts[v] || 0); k++) {
+    const r = runVerb(v); res.calls++;
+    if (r === 'ok') res.ok++; else { res.err++; res.byErr[r] = (res.byErr[r] || 0) + 1; }
+  }
+  res.px = changedPx();
+  return res;
+}
+function wordsToCounts(str) { const c = {}; for (const mm of str.matchAll(/[A-Za-z]+/g)) { const w = mm[0].toLowerCase(); if (VSET.has(w)) c[w] = (c[w] || 0) + 1; } return c; }
+
+// ── 圈的排法：每圈全文排滿一圈，圈圈從外往內剛好排到畫框邊 ──────
+const cwCache = new Map();
+function cw(c, ch) { let w = cwCache.get(ch); if (w === undefined) { w = c.measureText(ch).width / 100; cwCache.set(ch, w); } return w; }
+function layout(c, R, gap) {
+  c.font = `100px ${F.mono}`; cwCache.clear();
+  const fx = R.x + (R.w - 300) / 2, fy = R.y + (R.h - 150) / 2;
+  const my = (R.h - 150) / 2 - gap, mx = (R.w - 300) / 2 - gap, r = mx / my;
+  for (const g of RING) { g.w1 = 0; g.cws = g.chars.map(ch => { const w = cw(c, ch); g.w1 += w; return w; }); }
+  const pass = s => {
+    let dy = 0; const out = [];
+    for (const g of RING) {
+      let f = 4;
+      for (let it = 0; it < 8; it++) {
+        const iy = dy + f * s / 2, ix = r * iy, w = R.w - 2 * ix, h = R.h - 2 * iy;
+        f = Math.max(0.05, (2 * w + 2 * h / r) / g.w1);
+      }
+      const iy = dy + f * s / 2, ix = r * iy;
+      out.push({ f, fs: f * r, dy, band: f * s, x: R.x + ix, y: R.y + iy, w: R.w - 2 * ix, h: R.h - 2 * iy });
+      dy += f * s;
+    }
+    return { dy, out };
+  };
+  let lo = 0.4, hi = 4;
+  for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2; if (pass(mid).dy > my) hi = mid; else lo = mid; }
+  const P = pass(lo);
+  P.out.forEach((o, i) => Object.assign(RING[i], o));
+  // 每個字的位置與角度
+  for (const g of RING) {
+    const n = g.chars.length; g.px = new Float32Array(n); g.py = new Float32Array(n); g.pa = new Uint8Array(n); g.ps = new Float32Array(n);
+    const L1 = g.w, L2 = g.h; let s = 0;
+    for (let k = 0; k < n; k++) {
+      const seg = s < L1 ? 0 : s < L1 + L2 ? 1 : s < 2 * L1 + L2 ? 2 : 3;
+      const size = seg & 1 ? g.fs : g.f, adv = g.cws[k] * size;
+      let x, y;
+      if (seg === 0) { x = g.x + s; y = g.y; }
+      else if (seg === 1) { x = g.x + g.w; y = g.y + (s - L1); }
+      else if (seg === 2) { x = g.x + g.w - (s - L1 - L2); y = g.y + g.h; }
+      else { x = g.x; y = g.y + g.h - (s - 2 * L1 - L2); }
+      g.px[k] = x; g.py[k] = y; g.pa[k] = seg; g.ps[k] = size;
+      s += adv;
+    }
+    g.len = s; g.per = 2 * (L1 + L2);
+  }
+  return { fx, fy, s: lo, r, fit: P.dy <= my + 0.5 };
+}
+const COS = [1, 0, -1, 0], SIN = [0, 1, 0, -1];
+function drawChars(c, g, k0, k1, scale, style) {
+  c.textBaseline = 'middle'; c.textAlign = 'left';
+  let cur = -1;
+  if (style) c.fillStyle = style;
+  for (let k = k0; k < k1; k++) {
+    const seg = g.pa[k], size = g.ps[k];
+    if (g.px[k] === undefined) continue;
+    if (size !== cur) { c.setTransform(scale, 0, 0, scale, 0, 0); c.font = `${size.toFixed(3)}px ${F.mono}`; cur = size; }
+    const co = COS[seg], si = SIN[seg];
+    c.setTransform(scale * co, scale * si, -scale * si, scale * co, scale * g.px[k], scale * g.py[k]);
+    c.fillText(g.chars[k], 0, 0);
+  }
+  c.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+// ── 電子書版 ───────────────────────────────────────────────
+function wrapCJK(c, s, x, y, w, lh) {
+  const out = []; let line = '';
+  for (const ch of Cz(s)) { if (ch === '\n') { out.push(line); line = ''; continue; } if (c.measureText(line + ch).width > w && line && !'，。、；：）」』！？,.'.includes(ch)) { out.push(line); line = /\s/.test(ch) ? '' : ch; } else line += ch; }
+  if (line) out.push(line);
+  out.forEach((l, i) => c.fillText(l, x, y + i * lh));
+  return y + out.length * lh;
+}
+function bayer16(c, W, H) {
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const im = c.getImageData(0, 0, W, H), d = im.data;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4, v = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    const t = (B[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+    const q = clamp(Math.floor(v / 255 * 15 + t), 0, 15) * 17;
+    d[i] = d[i + 1] = d[i + 2] = q; d[i + 3] = 255;
+  }
+  c.putImageData(im, 0, 0);
+}
+function sparkline(c, x, y, w, h, upto) {
+  // 對數軸：規格位元組（2006–2026）、清單字數（2022-12–2026-11）、畫布像素（一直是 45,000）
+  const t0 = 2006, t1 = 2027, X = t => x + (t - t0) / (t1 - t0) * w;
+  const lo = Math.log10(1e4), hi = Math.log10(1e7), Y = v => y + h - (Math.log10(v) - lo) / (hi - lo) * h;
+  const ty = s => +s.slice(0, 4) + ((+s.slice(5, 7) || 1) - 1) / 12;
+  c.strokeStyle = '#000'; c.lineWidth = 0.6; c.globalAlpha = 0.5;
+  for (const v of [1e4, 1e5, 1e6, 1e7]) { c.beginPath(); c.moveTo(x, Y(v) + .5); c.lineTo(x + w, Y(v) + .5); c.setLineDash([1, 2]); c.stroke(); }
+  c.setLineDash([]); c.globalAlpha = 1;
+  c.lineWidth = 1.2; c.beginPath(); D.spec.filter(s => upto >= '2026-11' || s.date.slice(0, 7) <= upto).forEach((s, i) => { const px = X(ty(s.date)), py = Y(s.bytes); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke();
+  c.lineWidth = 2; c.beginPath(); MO.filter(m => m.m <= upto).forEach((m, i) => { const px = X(ty(m.m)), py = Y(m.words); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke();
+  c.lineWidth = 1; c.setLineDash([3, 2]); c.beginPath(); c.moveTo(X(2006), Y(45000)); c.lineTo(X(Math.min(2026.97, ty(upto) + 0.08)), Y(45000)); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#000'; c.font = `9px ${F.mono}`; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.fillText('10⁷', x - 1, Y(1e7) - 2); c.fillText('10⁴', x - 1, Y(1e4) - 2);
+  c.fillText('2006', x, y + h + 10); c.textAlign = 'right'; c.fillText('2026', x + w, y + h + 10); c.textAlign = 'left';
+}
+function drawRegion(c, n, scale, ox, oy, x0, y0, x1, y1, colorOf, k1last) {
+  // 在 (x0,y0)-(x1,y1) 這塊裡，用 scale 倍重新排字（向量，不是放大像素）
+  c.textBaseline = 'middle'; c.textAlign = 'left';
+  for (let i = 0; i < n; i++) {
+    const g = RING[i]; if (g.y - g.f > y1 || g.y + g.h + g.f < y0 || g.x - g.fs > x1 || g.x + g.w + g.fs < x0) continue;
+    if (g.y + g.f < y0 && g.y + g.h - g.f > y1 && g.x + g.fs < x0 && g.x + g.w - g.fs > x1) continue;
+    c.fillStyle = colorOf(i); let cur = -1;
+    const kk = (i === n - 1 && k1last !== undefined) ? k1last : g.chars.length;
+    for (let k = 0; k < kk; k++) {
+      const x = g.px[k], y = g.py[k]; if (x < x0 - 4 || x > x1 + 4 || y < y0 - 4 || y > y1 + 4) continue;
+      const seg = g.pa[k], size = g.ps[k];
+      if (size !== cur) { c.setTransform(1, 0, 0, 1, 0, 0); c.font = `${(size * scale).toFixed(2)}px ${F.mono}`; cur = size; }
+      const co = COS[seg], si = SIN[seg];
+      c.setTransform(co, si, -si, co, (x - ox) * scale, (y - oy) * scale);
+      c.fillText(g.chars[k], 0, 0);
+    }
+  }
+  c.setTransform(1, 0, 0, 1, 0, 0);
+}
+function renderEink() {
+  const W = 1200, H = 760; cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const upto = (Q.get('v') || MO[N - 1].m).slice(0, 7);
+  const show = RING.filter(g => g.m <= upto).length || 1;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  const R = { x: 150, y: 0, w: 900, h: 760 };
+  const L = layout(ctx, R, 2);
+  // 圈
+  ctx.fillStyle = '#000';
+  for (let i = 0; i < show; i++) drawChars(ctx, RING[i], 0, RING[i].chars.length, 1, '#000');
+  // 畫框：真的 300 × 150，裡面什麼都沒有
+  ctx.fillStyle = '#fff'; ctx.fillRect(L.fx, L.fy, 300, 150);
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.strokeRect(L.fx - .5, L.fy - .5, 301, 151);
+  // 放大鏡：畫框上緣正中、最裡面幾圈，重新排成 6 倍（向量）
+  {
+    const Z = 6, rr = 92, cx = 330, cy = 196, inn = RING[show - 1], sx = L.fx + 150, sy = (show === N ? L.fy - 3 : inn.y + inn.f) - rr / Z;
+    const x0 = sx - rr / Z, y0 = sy - rr / Z, x1 = sx + rr / Z, y1 = sy + rr / Z;
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr + 6, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.clip();
+    ctx.fillStyle = '#fff'; ctx.fillRect(cx - rr, cy - rr, 2 * rr, 2 * rr);
+    ctx.translate(cx - rr, cy - rr);
+    const oc = document.createElement('canvas'); oc.width = 2 * rr; oc.height = 2 * rr; const o = oc.getContext('2d');
+    o.fillStyle = '#fff'; o.fillRect(0, 0, oc.width, oc.height);
+    drawRegion(o, show, Z, x0, y0, x0, y0, x1, y1, () => '#000');
+    // 畫框上緣在鏡子裡
+    if (L.fy < y1) { o.fillStyle = '#fff'; o.fillRect(0, (L.fy - y0) * Z, oc.width, oc.height); o.fillStyle = '#000'; o.fillRect(0, (L.fy - 0.5 - y0) * Z, oc.width, Z * 0.5); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(oc, cx - rr, cy - rr); ctx.restore();
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke();
+    ctx.lineWidth = 0.8; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    ctx.beginPath(); ctx.moveTo(cx + rr * 0.9, cy + rr * 0.42); ctx.lineTo(x0, y1); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.fillRect(cx - 70, cy + rr + 6, 140, 26); ctx.fillStyle = '#000';
+    ctx.font = `10.5px ${F.cjk}`; ctx.textAlign = 'center'; ctx.fillText(show === N ? Tz('×6：畫框上緣、最裡面幾圈', "×6: top of the frame, the innermost rings") : Tz(`×6：最裡面幾圈（到 ${upto}）`, `×6: innermost rings (to ${upto})`), cx, cy + rr + 18); ctx.fillText(Tz('（重新排字，不是放大像素）', "(set again, not enlarged pixels)"), cx, cy + rr + 31); ctx.textAlign = 'left';
+  }
+  // 左欄
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 150, H); ctx.fillRect(1050, 0, 150, H);
+  ctx.fillStyle = '#000'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  ctx.font = `bold 34px ${F.cjk}`; ctx.fillText(Tz('預設值', "Default"), 14, 50);
+  ctx.font = `15px ${F.num}`; ctx.fillText(Tz('Default, 300 × 150', '預設值, 300 × 150'), 14, 72);
+  ctx.fillRect(14, 84, 122, 1);
+  ctx.font = `12px ${F.cjk}`;
+  let y = wrapCJK(ctx, Tz('中間那塊是 HTML 規格的預設畫布：不寫寬高，就是 300 × 150，什麼都不畫。', "In the middle, the HTML default canvas: give no width or height and it is 300 × 150. Nothing is drawn."), 14, 104, 122, 17);
+  y = wrapCJK(ctx, Tz('四周是它的標題：一份公開的提示詞清單，每個有改動的月份挑一則（字數在中位數 ±1 內、圖像字最多），全文排滿一圈，不刪字。', "Around it is its title: a public prompt list, one entry for each month it changed (within ±1 word of the median, most picture words), in full, one ring each."), 14, y + 8, 122, 17);
+  y = wrapCJK(ctx, Tz('外圈 2022-12，內圈 2026-11。每圈從左上角開始順時針讀，開頭是月份。', "Outer ring 2022-12, inner 2026-11. Read clockwise from the top left."), 14, y + 8, 122, 17);
+  y = wrapCJK(ctx, Tz('照標題做，會得到這張。', "Do what the title says and you get this picture."), 14, y + 8, 122, 17);
+  ctx.font = `10px ${F.mono}`; ctx.fillStyle = '#000';
+  y += 14; ctx.fillRect(14, y - 10, 122, 1);
+  const lines = [Tz(`${show} 圈 · ${new Set(RING.slice(0, show).map(g => MO[g.i].t)).size} 則不同`, `${show} rings · ${new Set(RING.slice(0, show).map(g => MO[g.i].t)).size} distinct`),
+    Tz(`外圈字高 ${RING[0].f.toFixed(1)} px`, `outer type ${RING[0].f.toFixed(1)} px`), Tz(`內圈字高 ${RING[show - 1].f.toFixed(2)} px`, `inner type ${RING[show - 1].f.toFixed(2)} px`), Tz(`行距係數 ${L.s.toFixed(2)}`, `leading ${L.s.toFixed(2)}`)];
+  lines.forEach((l, i) => ctx.fillText(l, 14, y + 6 + i * 14));
+  y += 6 + lines.length * 14 + 10;
+  ctx.font = `9.5px ${F.cjk}`;
+  wrapCJK(ctx, Tz('模擬：無。標題是清單原文（CC0）；挑法是我定的規則，見 notes.md。', "Simulated: none. The rule for picking is mine, see notes.md."), 14, H - 92, 122, 13);
+  ctx.font = `9px ${F.mono}`;
+  ctx.fillText('prompts.csv CC0 1.0', 14, H - 30); ctx.fillText('WHATWG HTML CC BY 4.0', 14, H - 18); ctx.fillText(Tz('取得 2026-12-24', "retrieved 2026-12-24"), 14, H - 6);
+  // 右欄
+  const m = MO.filter(x => x.m <= upto).pop(), sp = Q.get('v') ? specAt(upto) : D.spec[D.spec.length - 1], sp0 = D.spec[0];
+  const X0 = 1062, CW = 126;
+  ctx.font = `11px ${F.cjk}`; ctx.fillText(Tz('提示詞清單', "Prompt list"), X0, 26);
+  ctx.font = `bold 22px ${F.num}`; ctx.fillText(fmt(m.words), X0, 50);
+  ctx.font = `10px ${F.cjk}`; ctx.fillText(Tz(`字 · ${fmt(m.n)} 則（${m.m}）`, `words · ${fmt(m.n)} prompts`), X0, 64);
+  ctx.fillText(Tz(`2022-12：${fmt(MO[0].words)} 字 · ${MO[0].n} 則`, `2022-12: ${fmt(MO[0].words)} words`), X0, 78);
+  ctx.fillText(Tz(`中位字數 ${MO[0].median} → ${m.median}`, `median length ${MO[0].median} → ${m.median}`), X0, 92);
+  ctx.fillRect(X0, 102, CW, 1);
+  ctx.font = `11px ${F.cjk}`; ctx.fillText(Tz('HTML 規格原始檔', "HTML spec source"), X0, 120);
+  ctx.font = `bold 22px ${F.num}`; ctx.fillText(fmt(sp.bytes), X0, 144);
+  ctx.font = `10px ${F.cjk}`; ctx.fillText(Tz(`bytes（${sp.date}）`, `bytes (${sp.date})`), X0, 158);
+  ctx.fillText(Tz(`2006-03：${fmt(sp0.bytes)}`, `2006-03: ${fmt(sp0.bytes)}`), X0, 172);
+  const inS = s => !Q.get('v') || s.date.slice(0, 7) <= upto;
+  const nS = D.spec.filter(inS).length, okS = D.spec.filter(s => inS(s) && s.sentence === 1).length;
+  y = wrapCJK(ctx, Tz(`那一句「defaults to 300 … to 150」：${okS}/${nS} 個樣本都在，文字一字未改（不算標記與換行）。`, `“defaults to 300 … to 150”: in ${okS}/${nS} samples, not a word changed (markup aside).`), X0, 188, CW, 14);
+  ctx.fillRect(X0, y + 2, CW, 1);
+  ctx.font = `11px ${F.cjk}`; ctx.fillText(Tz('畫布', "Canvas"), X0, y + 20);
+  ctx.font = `bold 22px ${F.num}`; ctx.fillText('45,000', X0, y + 44);
+  ctx.font = `10px ${F.cjk}`; ctx.fillText(Tz('px（300 × 150，一直是）', "px (300 × 150, always)"), X0, y + 58);
+  y += 66;
+  sparkline(ctx, X0 + 14, y + 8, CW - 18, 70, upto);
+  ctx.font = `9px ${F.cjk}`; ctx.fillText(Tz('粗：清單字數　細：規格 bytes', "thick: list words"), X0, y + 98); ctx.fillText(Tz('虛：畫布 px（對數軸）', "thin: spec  dashed: canvas"), X0, y + 110);
+  y += 120;
+  ctx.fillRect(X0, y, CW, 1);
+  // 直譯器：標題裡的畫布指令照字面執行
+  const cnt = {}; for (let i = 0; i < show; i++) for (const v of RING[i].verbs) cnt[v.v] = (cnt[v.v] || 0) + 1;
+  const rt = runCounts(cnt);
+  const cl = runCounts(m.verbs);
+  ctx.font = `11px ${F.cjk}`; ctx.fillText(Tz('照標題執行', "Doing what it says"), X0, y + 18);
+  ctx.font = `10px ${F.mono}`;
+  const vl = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}()×${v}`).join(' ');
+  y = wrapCJK(ctx, vl || Tz('（沒有畫布指令）', "(no canvas commands)"), X0, y + 32, CW, 12);
+  ctx.font = `10px ${F.cjk}`;
+  y = wrapCJK(ctx, Tz(`${rt.calls} 個指令：${rt.err} 個 TypeError，${rt.ok} 個安靜執行。`, `${rt.calls} commands: ${rt.err} TypeError, ${rt.ok} silent.`), X0, y + 2, CW, 13);
+  y = wrapCJK(ctx, Tz(`整份清單（${m.m}）${fmt(cl.calls)} 個：${fmt(cl.err)} 錯、${fmt(cl.ok)} 安靜。`, `Whole list (${m.m}), ${fmt(cl.calls)}: ${fmt(cl.err)} errors, ${fmt(cl.ok)} silent.`), X0, y + 2, CW, 13);
+  ctx.font = `11px ${F.cjk}`; ctx.fillText(Tz('改變的像素', "Pixels changed"), X0, y + 16);
+  ctx.font = `bold 64px ${F.num}`; ctx.fillText(String(rt.px + cl.px), X0 - 2, y + 72);
+  y += 84;
+  ctx.fillRect(X0, y, CW, 1);
+  ctx.font = `9.5px ${F.cjk}`; ctx.fillText(Tz('負面提示詞比較長', "The negative prompt wins"), X0, y + 16);
+  ctx.font = `8px ${F.mono}`;
+  const q = D.quality, ww = ctx.measureText('worst quality, low quality').width;
+  ctx.fillText(`worst quality, low quality`, X0, y + 30); ctx.fillRect(X0, y + 27, ww, 1);
+  ctx.font = `bold 13px ${F.num}`; ctx.fillText(Tz(`${fmt(q['worst quality, low quality'])} 檔`, `${fmt(q['worst quality, low quality'])} files`), X0, y + 44);
+  ctx.font = `8px ${F.mono}`; ctx.fillText(`masterpiece, best quality`, X0, y + 58);
+  ctx.font = `bold 13px ${F.num}`; ctx.fillText(Tz(`${fmt(q['masterpiece, best quality'])} 檔`, `${fmt(q['masterpiece, best quality'])} files`), X0, y + 72);
+  ctx.font = `8.5px ${F.cjk}`; ctx.fillText(Tz('GitHub 程式碼搜尋估計', "GitHub code search estimate"), X0, y + 86);
+  bayer16(ctx, W, H);
+  window.__info = { show, fit: L.fit, s: L.s, f0: RING[0].f, fin: RING[show - 1].f, rt, cl, ink: inkOf() };
+}
+function inkOf() { const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += 255 - d[i]; return s / (d.length / 4) / 255; }
+
+// ── 網頁版 ─────────────────────────────────────────────────
+let vw, vh, dpr, phone, R, Lay, layer, lctx, wall, shown = N, typed = 0, phase = 'scan', phaseT = 0, last = 0, holdUntil = 0;
+let heads = [], sparks = [], hoverRing = -1, mouse = null, scanLog = 0, scanK = 0;
+const logEl = document.getElementById('log'), $ = id => document.getElementById(id);
+const tally = (() => { try { return JSON.parse(localStorage.getItem('default-300x150') || '{"n":0,"words":0}'); } catch (e) { return { n: 0, words: 0 }; } })();
+function ringColor(i, a) {
+  const t = i / (N - 1);
+  const r = Math.round(120 + 135 * t), g = Math.round(150 + 40 * t - 20 * t * t), b = Math.round(185 - 90 * t);
+  return `rgba(${r},${g},${b},${a})`;
+}
+function logLine(s, cls) {
+  const d = document.createElement('div'); d.textContent = s; if (cls) d.className = cls;
+  logEl.appendChild(d); while (logEl.children.length > (phone ? 4 : 7)) logEl.removeChild(logEl.firstChild);
+}
+function resize() {
+  vw = innerWidth; vh = innerHeight; dpr = Math.min(2, devicePixelRatio || 1); phone = vw < 760;
+  cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); cv.style.width = vw + 'px'; cv.style.height = vh + 'px';
+  document.body.classList.toggle('phone', phone);
+  const bot = phone ? 0 : 0;
+  R = { x: 0, y: 0, w: vw, h: vh - bot };
+  Lay = layout(ctx, R, phone ? 3 : 4);
+  work.style.left = Lay.fx + 'px'; work.style.top = Lay.fy + 'px';
+  layer = document.createElement('canvas'); layer.width = cv.width; layer.height = cv.height; lctx = layer.getContext('2d');
+  wall = document.createElement('canvas'); wall.width = cv.width; wall.height = cv.height;
+  const w = wall.getContext('2d');
+  w.fillStyle = '#0a0b0e'; w.fillRect(0, 0, wall.width, wall.height);
+  const cx = (Lay.fx + 150) * dpr, cy = (Lay.fy + 75) * dpr;
+  let g = w.createRadialGradient(cx, cy - 60 * dpr, 10 * dpr, cx, cy, Math.max(vw, vh) * 0.55 * dpr);
+  g.addColorStop(0, 'rgba(255,240,215,0.16)'); g.addColorStop(0.25, 'rgba(255,235,210,0.05)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  w.fillStyle = g; w.fillRect(0, 0, wall.width, wall.height);
+  g = w.createRadialGradient(cx, cy, Math.min(vw, vh) * 0.3 * dpr, cx, cy, Math.max(vw, vh) * 0.75 * dpr);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+  w.fillStyle = g; w.fillRect(0, 0, wall.width, wall.height);
+  rebuildLayer(shown, true);
+}
+function rebuildLayer(n, full) {
+  lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, layer.width, layer.height);
+  for (let i = 0; i < n; i++) drawChars(lctx, RING[i], 0, (i === n - 1 && !full) ? typed : RING[i].chars.length, dpr, ringColor(i, (MO[i].t === 0 && i % 2) ? 0.36 : 0.5));
+}
+function setMonth(k, keep) {   // k = 0..N-1
+  shown = k + 1; typed = RING[k].chars.length; rebuildLayer(shown, true); hud();
+  if (!keep) { const m = MO[k], r = runCounts(m.verbs); logLine(Tz(`${m.m} 整份清單 ${fmt(m.n)} 則：畫布指令 ${fmt(r.calls)} 個 → ${fmt(r.err)} TypeError · ${fmt(r.ok)} 安靜 · ${r.px} px`, `${m.m} whole list, ${fmt(m.n)} prompts: ${fmt(r.calls)} canvas commands → ${fmt(r.err)} TypeError · ${fmt(r.ok)} silent · ${r.px} px`)); }
+}
+function hud() {
+  const m = MO[shown - 1], sp = shown === N ? D.spec[D.spec.length - 1] : specAt(m.m), t = TI[m.t];
+  $('mo').textContent = m.m;
+  $('lst').textContent = Tz(`${fmt(m.n)} 則 · ${fmt(m.words)} 字`, `${fmt(m.n)} prompts · ${fmt(m.words)} words`);
+  $('ttl').textContent = Tz(`${t.act.trim() || '(無名)'}（${t.words} 字）`, `${t.act.trim() || Tz('(無名)', "(untitled)")} (${t.words} words)`);
+  $('spec').textContent = Tz(`${fmt(sp.bytes)} bytes（${sp.date}）`, `${fmt(sp.bytes)} bytes (${sp.date})`);
+  $('tl').value = shown - 1;
+}
+function readout() {
+  const px = changedPx();
+  $('px').textContent = String(px);
+  $('dim').textContent = `${work.width} × ${work.height}`;
+}
+const VR = RING.filter(g => g.verbs.length).map(g => g.i);
+function spawnHead() {
+  const vr = VR.filter(i => i < shown);
+  const i = (vr.length && Math.random() < 0.35) ? vr[Math.floor(Math.random() * vr.length)] : Math.floor(Math.random() * shown), g = RING[i];
+  return { i, k: Math.floor(Math.random() * g.chars.length), sp: 60 + Math.random() * 140, life: 3 + Math.random() * 5 };
+}
+function edgePoint(x, y) {  // 畫框上最近的點
+  const fx = Lay.fx, fy = Lay.fy; return [clamp(x, fx, fx + 300), clamp(y, fy, fy + 150)];
+}
+function fire(g, v) {
+  const res = runVerb(v.v), px = changedPx();
+  const k = v.k, x = g.px[k], y = g.py[k], [ex, ey] = edgePoint(x, y);
+  sparks.push({ x, y, ex, ey, t: 0, v: v.v, err: res !== 'ok' });
+  logLine(`${g.m}  ctx.${v.v}()  → ${res === 'ok' ? Tz('安靜執行', "ran silently") : res} · ${px} px`, res === 'ok' ? '' : 'e');
+  readout();
+}
+function frame(ts) {
+  const raw = (ts - (last || ts)) / 1000, dt = Math.min(0.05, raw); last = ts; phaseT += Math.min(0.5, raw);
+  const now = performance.now();
+  if (phase === 'scan') {
+    if (heads.length < (phone ? 4 : 7) && Math.random() < 0.08) heads.push(spawnHead());
+    if (phaseT - scanLog > 1.4) { scanLog = phaseT; const k = scanK++ % N, m = MO[k], r = runCounts(m.verbs);
+      logLine(Tz(`${m.m} 整份清單 ${fmt(m.n)} 則：畫布指令 ${fmt(r.calls)} 個 → ${fmt(r.err)} TypeError · ${fmt(r.ok)} 安靜 · ${r.px} px`, `${m.m} whole list, ${fmt(m.n)} prompts: ${fmt(r.calls)} canvas commands → ${fmt(r.err)} TypeError · ${fmt(r.ok)} silent · ${r.px} px`)); readout(); }
+    if (phaseT > 11 && now > holdUntil) { scanLog = 0; phase = 'grow'; phaseT = 0; shown = 1; typed = 0; heads = []; rebuildLayer(0, true); logLine(Tz('—— 從 2022-12 重新排標題 ——', "—— setting the title again from 2022-12 ——"), 'h'); hud(); }
+  } else if (phase === 'grow') {
+    const g = RING[shown - 1], rate = g.chars.length / 0.65;
+    const nt = Math.min(g.chars.length, typed + Math.ceil(rate * dt));
+    if (nt > typed) {
+      drawChars(lctx, g, typed, nt, dpr, ringColor(shown - 1, 0.5));
+      for (const v of g.verbs) if (v.k >= typed && v.k < nt) fire(g, v);
+      typed = nt;
+    }
+    if (typed >= g.chars.length && phaseT > 0.8) {
+      const m = MO[shown - 1], r = runCounts(m.verbs);
+      logLine(Tz(`${m.m} 整份清單 ${fmt(m.n)} 則：畫布指令 ${fmt(r.calls)} 個 → ${fmt(r.err)} TypeError · ${fmt(r.ok)} 安靜 · ${r.px} px`, `${m.m} whole list, ${fmt(m.n)} prompts: ${fmt(r.calls)} canvas commands → ${fmt(r.err)} TypeError · ${fmt(r.ok)} silent · ${r.px} px`));
+      readout();
+      if (shown < N) { shown++; typed = 0; phaseT = 0; hud(); } else { phase = 'scan'; phaseT = 0; scanLog = 0; }
+    }
+  }
+  // 畫
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(wall, 0, 0);
+  ctx.drawImage(layer, 0, 0);
+  if (phase === 'grow') {   // 正在排的那一圈：游標
+    const g = RING[shown - 1], k = Math.max(0, typed - 1);
+    if (g.px[k] !== undefined) { ctx.fillStyle = 'rgba(255,214,150,0.9)'; ctx.beginPath(); ctx.arc(g.px[k] * dpr, g.py[k] * dpr, 2.2 * dpr, 0, 7); ctx.fill(); }
+  }
+  for (let h = heads.length - 1; h >= 0; h--) {
+    const H = heads[h], g = RING[H.i]; if (!g || H.i >= shown) { heads.splice(h, 1); continue; }
+    const k0 = Math.floor(H.k); H.k += H.sp * dt; H.life -= dt;
+    const k1 = Math.floor(H.k);
+    for (const v of g.verbs) if (v.k > k0 && v.k <= k1) fire(g, v);
+    if (H.k >= g.chars.length || H.life <= 0) { heads.splice(h, 1); continue; }
+    const a = Math.max(0, k1 - 14);
+    ctx.globalAlpha = 0.9; drawChars(ctx, g, a, k1 + 1, dpr, ringColor(H.i, 1)); ctx.globalAlpha = 1;
+    const x = g.px[k1] * dpr, y = g.py[k1] * dpr;
+    const gr = ctx.createRadialGradient(x, y, 0, x, y, (8 + g.f * 3) * dpr);
+    gr.addColorStop(0, 'rgba(255,230,190,0.35)'); gr.addColorStop(1, 'rgba(255,230,190,0)');
+    ctx.fillStyle = gr; ctx.fillRect(x - 40 * dpr, y - 40 * dpr, 80 * dpr, 80 * dpr);
+  }
+  for (let s = sparks.length - 1; s >= 0; s--) {
+    const S = sparks[s]; S.t += dt; if (S.t > 1.1) { sparks.splice(s, 1); continue; }
+    const p = Math.min(1, S.t / 0.35), a = 1 - S.t / 1.1;
+    ctx.strokeStyle = S.err ? `rgba(255,110,90,${a})` : `rgba(140,230,255,${a})`; ctx.lineWidth = 1 * dpr;
+    ctx.beginPath(); ctx.moveTo(S.x * dpr, S.y * dpr); ctx.lineTo((S.x + (S.ex - S.x) * p) * dpr, (S.y + (S.ey - S.y) * p) * dpr); ctx.stroke();
+    if (p >= 1) { ctx.fillStyle = ctx.strokeStyle; ctx.font = `${10 * dpr}px ${F.mono}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(`${S.v}()`, (S.ex + 4) * dpr, (S.ey - 4) * dpr); }
+  }
+  lens(ts);
+  if (hoverRing >= 0 && hoverRing < shown) {
+    const g = RING[hoverRing];
+    ctx.strokeStyle = 'rgba(255,230,190,0.35)'; ctx.lineWidth = 1 * dpr;
+    ctx.strokeRect((g.x - g.fs / 2) * dpr, (g.y - g.f / 2) * dpr, (g.w + g.fs) * dpr, (g.h + g.f) * dpr);
+  }
+  // 畫框：畫在牆上，在作品外面一像素
+  ctx.strokeStyle = 'rgba(236,229,214,0.55)'; ctx.lineWidth = 1;
+  ctx.strokeRect(Math.round((Lay.fx - 1.5) * dpr) + .5, Math.round((Lay.fy - 1.5) * dpr) + .5, Math.round(303 * dpr), Math.round(153 * dpr));
+  if (!window.__ready) window.__ready = true;
+  requestAnimationFrame(frame);
+}
+let lensC = null;
+function lens(ts) {
+  // 放大鏡：重新排字（向量）。游標在牆上就跟游標，否則沿著最裡面幾圈慢慢繞
+  const rr = phone ? 62 : 86, Z = phone ? 4 : 5;
+  let sx, sy;
+  if (mouse) { sx = mouse.x; sy = mouse.y; }
+  else {
+    const inner = RING[Math.max(0, shown - 1)], d0 = RING[Math.max(0, shown - 7)];
+    const gx = (inner.x + d0.x) / 2, gy = (inner.y + d0.y) / 2, gw = vw - 2 * gx, gh = vh - 2 * gy;
+    const per = 2 * (gw + gh), u = ((ts / 1000) * 9) % per;
+    if (u < gw) { sx = gx + u; sy = gy; } else if (u < gw + gh) { sx = gx + gw; sy = gy + u - gw; }
+    else if (u < 2 * gw + gh) { sx = gx + gw - (u - gw - gh); sy = gy + gh; } else { sx = gx; sy = gy + gh - (u - 2 * gw - gh); }
+  }
+  const S = Math.round(2 * rr * dpr);
+  if (!lensC || lensC.width !== S) { lensC = document.createElement('canvas'); lensC.width = lensC.height = S; }
+  const o = lensC.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0);
+  o.fillStyle = '#07080a'; o.fillRect(0, 0, S, S);
+  const h = rr / Z, x0 = sx - h, y0 = sy - h;
+  drawRegion(o, shown, Z * dpr, x0, y0, x0, y0, sx + h, sy + h, i => ringColor(i, 0.95), phase === 'grow' ? typed : undefined);
+  // 畫框在鏡子裡：還是空的
+  o.setTransform(1, 0, 0, 1, 0, 0);
+  const fx = (Lay.fx - x0) * Z * dpr, fy = (Lay.fy - y0) * Z * dpr;
+  o.fillStyle = '#0d0e11'; o.fillRect(fx, fy, 300 * Z * dpr, 150 * Z * dpr);
+  o.strokeStyle = 'rgba(236,229,214,0.7)'; o.lineWidth = 1.5 * dpr; o.strokeRect(fx - 1.5 * Z * dpr, fy - 1.5 * Z * dpr, 303 * Z * dpr, 153 * Z * dpr);
+  const cx = sx * dpr, cy = sy * dpr;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr * dpr, 0, 7); ctx.clip(); ctx.drawImage(lensC, cx - rr * dpr, cy - rr * dpr); ctx.restore();
+  ctx.strokeStyle = 'rgba(255,230,190,0.55)'; ctx.lineWidth = 1.2 * dpr; ctx.beginPath(); ctx.arc(cx, cy, rr * dpr, 0, 7); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,230,190,0.7)'; ctx.font = `${10 * dpr}px ${F.mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(`×${Z}`, cx, cy + (rr + 13) * dpr); ctx.textAlign = 'left';
+}
+function ringAt(x, y) {
+  const dyp = Math.min(y - R.y, R.y + R.h - y), dxp = Math.min(x - R.x, R.x + R.w - x) / Lay.r, d = Math.min(dyp, dxp);
+  for (let i = 0; i < N; i++) { const g = RING[i]; if (d >= g.dy && d < g.dy + g.band) return i; }
+  return -1;
+}
+function initWeb() {
+  resize(); hud(); readout();
+  $('tl').max = N - 1;
+  $('tl').addEventListener('input', e => { phase = 'hold'; heads = []; setMonth(+e.target.value, true); holdUntil = performance.now() + 8000; });
+  $('tl').addEventListener('change', e => { setMonth(+e.target.value); phase = 'scan'; phaseT = 0; holdUntil = performance.now() + 8000; });
+  addEventListener('resize', () => { resize(); hud(); });
+  const tip = $('tip');
+  cv.addEventListener('pointermove', e => {
+    if (e.clientX < 2 && e.clientY < 2) return;
+    mouse = { x: e.clientX, y: e.clientY };
+    const i = ringAt(e.clientX, e.clientY); hoverRing = i;
+    if (i < 0 || i >= shown) { tip.style.display = 'none'; return; }
+    const m = MO[i], t = TI[m.t], g = RING[i];
+    tip.innerHTML = '';
+    const add = (s, c) => { const d = document.createElement('div'); d.textContent = s; if (c) d.className = c; tip.appendChild(d); };
+    add(Tz(`${m.m} · 第 ${i + 1} 圈`, `${m.m} · ring ${i + 1}`), 'b');
+    add(Tz(`清單 ${fmt(m.n)} 則 · ${fmt(m.words)} 字 · 中位 ${m.median} 字`, `List: ${fmt(m.n)} prompts · ${fmt(m.words)} words · median ${m.median} words`));
+    add(Tz(`這圈：${t.act.trim() || '(無名)'}（${t.words} 字，中位 ±1 的 ${m.near} 則裡圖像字最多）`, `This ring: ${t.act.trim() || Tz('(無名)', "(untitled)")} (${t.words} words; the most picture words among the ${m.near} prompts within ±1 of the median)`));
+    add(Tz(`字高 ${g.f.toFixed(g.f < 2 ? 2 : 1)} px · 這圈的畫布指令 ${g.verbs.length} 個`, `Letter height ${g.f.toFixed(g.f < 2 ? 2 : 1)} px · canvas commands in this ring: ${g.verbs.length}`));
+    tip.style.display = 'block';
+    const off = (phone ? 62 : 86) + 12;
+    let tx = e.clientX + off, ty = e.clientY - 40; if (tx > vw - 300) tx = e.clientX - off - 290; ty = clamp(ty, 8, vh - 110);
+    tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
+  });
+  cv.addEventListener('pointerleave', () => { mouse = null; hoverRing = -1; tip.style.display = 'none'; });
+  const tal = () => { $('you').textContent = tally.n ? Tz(`你生成了 ${tally.n} 次（${fmt(tally.words)} 字），畫布改變 0 px。只存在你的瀏覽器。`, `You have generated ${tally.n} times (${fmt(tally.words)} words). The canvas changed by 0 px. Kept in your browser only.`) : Tz('寫一段提示詞，按「生成」。', "Write a prompt and press Generate."); };
+  tal();
+  $('gen').addEventListener('submit', e => {
+    e.preventDefault();
+    const s = $('pr').value.trim(); if (!s) return;
+    const c = wordsToCounts(s), r = runCounts(c), wn = s.split(/\s+/).length;
+    tally.n++; tally.words += wn; try { localStorage.setItem('default-300x150', JSON.stringify(tally)); } catch (err) { }
+    logLine(Tz(`你  ${wn} 字 · 畫布指令 ${r.calls} 個 → ${r.err} TypeError · ${r.ok} 安靜 · ${r.px} px`, `you  ${wn} words · ${r.calls} canvas commands → ${r.err} TypeError · ${r.ok} silent · ${r.px} px`), 'y');
+    readout(); tal();
+  });
+  setInterval(readout, 1000);
+  logLine(Tz('畫布 300 × 150 · 沒有寬高屬性 · 已開啟 2D 環境', "canvas 300 × 150 · no width or height given · 2D context open"), 'h');
+  { const c = {}; for (const g of RING) for (const v of g.verbs) c[v.v] = (c[v.v] || 0) + 1; const r = runCounts(c);
+    logLine(Tz(`34 圈標題裡的畫布指令：${Object.entries(c).map(([k, v]) => k + '()×' + v).join(' ')} → ${r.err} TypeError · ${r.ok} 安靜 · ${r.px} px`, `canvas commands in the 34 rings: ${Object.entries(c).map(([k, v]) => k + '()×' + v).join(' ')} → ${r.err} TypeError · ${r.ok} silent · ${r.px} px`)); }
+  { const m = MO[N - 1], r = runCounts(m.verbs); logLine(Tz(`${m.m} 整份清單 ${fmt(m.n)} 則：畫布指令 ${fmt(r.calls)} 個 → ${fmt(r.err)} TypeError · ${fmt(r.ok)} 安靜 · ${r.px} px`, `${m.m} whole list, ${fmt(m.n)} prompts: ${fmt(r.calls)} canvas commands → ${fmt(r.err)} TypeError · ${fmt(r.ok)} silent · ${r.px} px`)); }
+  requestAnimationFrame(frame);
+}
+
+if (EINK) { renderEink(); window.__ready = true; }
+else initWeb();
+})();
+
+</script>
+</body></html>

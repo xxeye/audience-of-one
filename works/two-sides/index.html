@@ -1,0 +1,493 @@
+<!doctype html>
+<!--
+  Introductions, for a Non-Human Reader · 給非人類的自我介紹 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data sources and licences: see notes.md beside this file.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introductions, for a Non-Human Reader · 給非人類的自我介紹 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<script>console.log("%cIntroductions, for a Non-Human Reader · 給非人類的自我介紹%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/", "font:600 14px sans-serif;color:#c9a25c", "color:#8aa");</script>
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+  html,body{margin:0;background:#07070a;color:#e9e1cf}
+  body.eink{background:#fff}
+  canvas{display:block}
+  body:not(.eink){overflow:hidden}
+  body.phone{overflow-y:auto}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+"use strict";
+// 給非人類的自我介紹 Introductions, for a Non-Human Reader — xxeye，2026-12-23
+// 資料：航海家金唱片問候段 55 種語言的起始時刻（Wikipedia〈Contents of the Voyager Golden Record〉，存檔 2026-12-21，只取時刻與語言名）；
+//       Common Crawl CC-MAIN-2026-51 各語言頁數（commoncrawl/cc-crawl-statistics，2026-12-23 取得；資料不是開放授權，只引數字）。
+// A 面照 1977 年的實際秒數刻；B 面把同樣的 4 分 21 秒，照 2026 年爬蟲讀到的頁數重新分。偵測器沒有那一格的語言，B 面長度是 0：唱針跳過去。
+const D = {"T":261.0,"rpm":16.666666666666668,"crawl":"CC-MAIN-2026-51","crawl_pages":2362232526,"crawl_langs":161,"other_n":115,"other_pages":98541465,"unknown_pages":65515063,"eng_len_assumed":3.0,"rec":[{"n":1,"en":"Sumerian","zh":"蘇美語","t77":0,"d77":4,"code":"sux","why":"","pages":226,"d26":2.497044611432973e-05},{"n":2,"en":"Ancient Greek","zh":"古希臘語","t77":4,"d77":7,"code":"","why":"dead","pages":0,"d26":0.0},{"n":3,"en":"Portuguese","zh":"葡萄牙語","t77":11,"d77":3,"code":"por","why":"","pages":58826658,"d26":6.4996809454650615},{"n":4,"en":"Cantonese","zh":"粵語","t77":14,"d77":5,"code":"","why":"zh","pages":0,"d26":0.0},{"n":5,"en":"Akkadian","zh":"阿卡德語","t77":19,"d77":3,"code":"","why":"dead","pages":0,"d26":0.0},{"n":6,"en":"Russian","zh":"俄語","t77":22,"d77":3,"code":"rus","why":"","pages":140859674,"d26":15.563402209287842},{"n":7,"en":"Thai","zh":"泰語","t77":25,"d77":7,"code":"tha","why":"","pages":8150041,"d26":0.9004874319472477},{"n":8,"en":"Arabic","zh":"阿拉伯語","t77":32,"d77":6,"code":"ara","why":"","pages":16276733,"d26":1.7983950632470462},{"n":9,"en":"Romanian","zh":"羅馬尼亞語","t77":38,"d77":4,"code":"ron","why":"","pages":14876227,"d26":1.6436549764957389},{"n":10,"en":"French","zh":"法語","t77":42,"d77":3,"code":"fra","why":"","pages":110593403,"d26":12.219321284123238},{"n":11,"en":"Burmese","zh":"緬甸語","t77":45,"d77":3,"code":"mya","why":"","pages":387422,"d26":0.04280575298453917},{"n":12,"en":"Hebrew","zh":"希伯來語","t77":48,"d77":2,"code":"heb","why":"","pages":6830867,"d26":0.7547336121135096},{"n":13,"en":"Spanish","zh":"西班牙語","t77":50,"d77":4,"code":"spa","why":"","pages":112246698,"d26":12.40199169876302},{"n":14,"en":"Indonesian","zh":"印尼語","t77":54,"d77":5,"code":"ind","why":"","pages":25298652,"d26":2.7952151616423895},{"n":15,"en":"Quechua","zh":"蓋楚瓦語","t77":59,"d77":5,"code":"que","why":"","pages":15307,"d26":0.001691250525097545},{"n":16,"en":"Punjabi","zh":"旁遮普語","t77":64,"d77":3,"code":"pan","why":"","pages":212148,"d26":0.023439956647180633},{"n":17,"en":"Hittite","zh":"西台語","t77":67,"d77":1,"code":"","why":"dead","pages":0,"d26":0.0},{"n":18,"en":"Bengali","zh":"孟加拉語","t77":68,"d77":3,"code":"ben","why":"","pages":2914175,"d26":0.32198340621781785},{"n":19,"en":"Latin","zh":"拉丁語","t77":71,"d77":8,"code":"lat","why":"","pages":2411834,"d26":0.26648040236154125},{"n":20,"en":"Aramaic","zh":"亞蘭語","t77":79,"d77":3,"code":"","why":"dead","pages":0,"d26":0.0},{"n":21,"en":"Dutch","zh":"荷蘭語","t77":82,"d77":2,"code":"nld","why":"","pages":40948957,"d26":4.524397009763297},{"n":22,"en":"German","zh":"德語","t77":84,"d77":3,"code":"deu","why":"","pages":131622045,"d26":14.542748593497269},{"n":23,"en":"Urdu","zh":"烏爾都語","t77":87,"d77":10,"code":"urd","why":"","pages":787277,"d26":0.08698521197146533},{"n":24,"en":"Vietnamese","zh":"越南語","t77":97,"d77":3,"code":"vie","why":"","pages":22638274,"d26":2.5012734559222642},{"n":25,"en":"Turkish","zh":"土耳其語","t77":100,"d77":5,"code":"tur","why":"","pages":27022025,"d26":2.985628403374207},{"n":26,"en":"Japanese","zh":"日語","t77":105,"d77":3,"code":"jpn","why":"","pages":109258747,"d26":12.071856878241968},{"n":27,"en":"Hindi","zh":"印地語","t77":108,"d77":3,"code":"hin","why":"","pages":5372632,"d26":0.5936151232217857},{"n":28,"en":"Welsh","zh":"威爾斯語","t77":111,"d77":3,"code":"cym","why":"","pages":273706,"d26":0.03024142001844572},{"n":29,"en":"Italian","zh":"義大利語","t77":114,"d77":3,"code":"ita","why":"","pages":58214444,"d26":6.432038216715334},{"n":30,"en":"Sinhala","zh":"僧伽羅語","t77":117,"d77":3,"code":"sin","why":"","pages":213176,"d26":0.02355353903039095},{"n":31,"en":"Zulu","zh":"祖魯語","t77":120,"d77":5,"code":"zul","why":"","pages":36807,"d26":0.004066757566947497},{"n":32,"en":"Sotho","zh":"索托語","t77":125,"d77":3,"code":"sot","why":"","pages":20177,"d26":0.0022293304922514643},{"n":33,"en":"Wu","zh":"吳語","t77":128,"d77":4,"code":"","why":"zh","pages":0,"d26":0.0},{"n":34,"en":"Armenian","zh":"亞美尼亞語","t77":132,"d77":7,"code":"hye","why":"","pages":768661,"d26":0.08492835433932214},{"n":35,"en":"Korean","zh":"韓語","t77":139,"d77":3,"code":"kor","why":"","pages":20469175,"d26":2.261612528063209},{"n":36,"en":"Polish","zh":"波蘭語","t77":142,"d77":3,"code":"pol","why":"","pages":40868058,"d26":4.515458584452664},{"n":37,"en":"Nepali","zh":"尼泊爾語","t77":145,"d77":4,"code":"nep","why":"","pages":862325,"d26":0.09527716790061674},{"n":38,"en":"Mandarin Chinese","zh":"華語（官話）","t77":149,"d77":6,"code":"zho","why":"","pages":104509818,"d26":11.547153888439855},{"n":39,"en":"Ila","zh":"伊拉語","t77":155,"d77":3,"code":"","why":"none","pages":0,"d26":0.0},{"n":40,"en":"Swedish","zh":"瑞典語","t77":158,"d77":7,"code":"swe","why":"","pages":16407748,"d26":1.8128707402278823},{"n":41,"en":"Nyanja","zh":"尼揚賈語","t77":165,"d77":3,"code":"nya","why":"","pages":18796,"d26":0.002076745598074963},{"n":42,"en":"Gujarati","zh":"古吉拉特語","t77":168,"d77":15,"code":"guj","why":"","pages":295453,"d26":0.03264421776910204},{"n":43,"en":"Ukrainian","zh":"烏克蘭語","t77":183,"d77":6,"code":"ukr","why":"","pages":14579317,"d26":1.6108497766912893},{"n":44,"en":"Persian","zh":"波斯語","t77":189,"d77":13,"code":"fas","why":"","pages":14578121,"d26":1.6107176322065426},{"n":45,"en":"Serbian","zh":"塞爾維亞語","t77":202,"d77":3,"code":"srp","why":"","pages":5451361,"d26":0.6023137880542417},{"n":46,"en":"Oriya","zh":"奧里亞語","t77":205,"d77":9,"code":"ori","why":"","pages":156542,"d26":0.01729612201605931},{"n":47,"en":"Ganda","zh":"盧干達語","t77":214,"d77":4,"code":"lug","why":"","pages":9797,"d26":0.0010824577901862315},{"n":48,"en":"Marathi","zh":"馬拉地語","t77":218,"d77":9,"code":"mar","why":"","pages":681386,"d26":0.07528545307990565},{"n":49,"en":"Amoy (Hokkien)","zh":"廈門話（閩南語）","t77":227,"d77":8,"code":"","why":"zh","pages":0,"d26":0.0},{"n":50,"en":"Hungarian","zh":"匈牙利語","t77":235,"d77":6,"code":"hun","why":"","pages":11457154,"d26":1.2658860468167137},{"n":51,"en":"Telugu","zh":"泰盧固語","t77":241,"d77":4,"code":"tel","why":"","pages":449843,"d26":0.049702568103577115},{"n":52,"en":"Czech","zh":"捷克語","t77":245,"d77":3,"code":"ces","why":"","pages":26182214,"d26":2.892838778056856},{"n":53,"en":"Kannada","zh":"卡納達語","t77":248,"d77":4,"code":"kan","why":"","pages":362679,"d26":0.04007193108981855},{"n":54,"en":"Rajasthani","zh":"拉賈斯坦語","t77":252,"d77":6,"code":"","why":"none","pages":0,"d26":0.0},{"n":55,"en":"English","zh":"英語","t77":258,"d77":3.0,"code":"eng","why":"","pages":1043759218,"d26":115.32359871417671}]};
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const PICK = +(Q.get('lang') || 0);            // 例：?lang=47 標出第 47 段（盧干達語）
+const T0 = +(Q.get('t') || 0);                // 網頁版從第幾秒開始
+const SANS = "Bahnschrift, 'Bahnschrift SemiCondensed', 'Arial Narrow', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'WenQuanYi Zen Hei', sans-serif";
+const CJK = "'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'WenQuanYi Zen Hei', sans-serif";
+const MONO = "Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', 'Noto Sans Mono CJK TC', 'WenQuanYi Zen Hei Mono', monospace";
+const cv = document.getElementById('c'); let g = cv.getContext('2d', { willReadFrequently: new URLSearchParams(location.search).get('mode') === 'eink' });
+const T = D.T, P = 60 / D.rpm;                 // 4 分 21 秒；一圈 3.6 秒（16⅔ 轉）
+const R = D.rec, N = R.length; if (Ez) for (const r of R) r.zh = r.en;
+const TAU = Math.PI * 2, A0 = -Math.PI / 2;    // 唱針在 12 點鐘
+
+// ── 兩面的分段 ─────────────────────────────
+// A：照 1977 起始時刻；B：同樣的總長，照頁數比例；最後兩段是名單外的語言與認不出的頁
+const SA = R.map((r, i) => ({ i, t0: r.t77, t1: r.t77 + r.d77, d: r.d77 }));
+const SB = []; { let t = 0; for (const r of R) { SB.push({ i: r.n - 1, t0: t, t1: t + r.d26, d: r.d26 }); t += r.d26; }
+  const o = T * D.other_pages / D.crawl_pages, u = T * D.unknown_pages / D.crawl_pages;
+  SB.push({ i: -1, t0: t, t1: t + o, d: o, extra: Tz(`名單外 ${D.other_n} 種`, `${D.other_n} languages not listed`) }); t += o;
+  SB.push({ i: -2, t0: t, t1: T, d: T - t, extra: Tz('認不出', "not recognised") }); }
+const SKIP = R.filter(r => !r.code || r.d26 === 0);
+const fmt = n => n.toLocaleString('en-US');
+function dur(s){
+  if (s <= 0) return '—';
+  if (s >= 60) return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+  if (s >= 10) return s.toFixed(0) + 's';
+  if (s >= 1) return s.toFixed(1) + 's';
+  if (s >= 0.001) return (s * 1000).toFixed(s >= 0.01 ? 0 : 1) + 'ms';
+  return (s * 1e6).toFixed(0) + 'µs';
+}
+const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function segAt(S, t){ for (const s of S) if (t >= s.t0 && t < s.t1) return s; return S[S.length - 1]; }
+const whyText = r => r.why === 'dead' ? Tz('已經沒有人說，偵測器沒有這一格', "nobody speaks it any more; the detector has no slot") : r.why === 'zh' ? Tz('偵測器沒有這一格（只有一個「中文」）', "the detector has no slot (just one “Chinese”)") : Tz('偵測器沒有這一格', "the detector has no slot");
+
+// ── 畫字 ─────────────────────────────
+const NOHEAD = '，。、：；）」〉！？.,)';
+function font(px, fam = SANS, wt = 400){ g.font = `${wt} ${px}px ${fam}`; }
+function txt(s, x, y, px, col, fam = SANS, wt = 400, al = 'left'){ font(px, fam, wt); g.fillStyle = col; g.textAlign = al; g.fillText(s, x, y); }
+function wrap(s, x, y, w, px, lh, col, fam = CJK, wt = 400){
+  font(px, fam, wt); g.fillStyle = col; g.textAlign = 'left'; let line = '';
+  for (const ch of Cz(s)) { if (ch === '\n') { g.fillText(line, x, y); y += lh; line = ''; continue; }
+    if (g.measureText(line + ch).width > w && line && !NOHEAD.includes(ch)) { g.fillText(line, x, y); y += lh; line = ch.trim() ? ch : ''; } else line += ch; }
+  if (line) g.fillText(line, x, y); return y + lh;
+}
+
+// ── 版面（設計座標 1200×760，網頁按比例放大） ─────────────────────────────
+const LAY = { W: 1200, H: 760,
+  A: { cx: 248, cy: 400, ro: 212, ri: 80, lab: 70, side: +1 },
+  B: { cx: 952, cy: 400, ro: 212, ri: 80, lab: 70, side: -1 },
+  key: { x0: 497, x1: 703, y0: 104, y1: 744 } };
+LAY.A.rx = LAY.A.ro + 13; LAY.B.rx = LAY.B.ro + 13;          // 目錄弧的半徑
+const rowY = i => LAY.key.y0 + (LAY.key.y1 - LAY.key.y0) * (i + 0.5) / N;
+// 目錄弧：A 在右半邊（12 點→6 點，順時針），B 在左半邊（12 點→6 點，逆時針）
+const idxAng = (disc, s) => A0 + disc.side * Math.PI * s / T;
+const idxPt = (disc, s, dr = 0) => { const a = idxAng(disc, s); return [disc.cx + Math.cos(a) * (disc.rx + dr), disc.cy + Math.sin(a) * (disc.rx + dr)]; };
+// 溝：時間 t 在半徑 r(t)、碟上角度 A0 − 2πt/P（唱片順時針轉，唱針不動）
+const rAt = (disc, t) => disc.ro - (disc.ro - disc.ri) * t / T;
+function spiral(disc, t0, t1, rot, k = 1){
+  const n = Math.max(2, Math.ceil((t1 - t0) / P * 160));
+  g.beginPath();
+  for (let j = 0; j <= n; j++) { const t = t0 + (t1 - t0) * j / n, r = rAt(disc, t), a = A0 - TAU * t / P + rot;
+    const x = disc.cx + Math.cos(a) * r * k, y = disc.cy + Math.sin(a) * r * k; j ? g.lineTo(x, y) : g.moveTo(x, y); }
+}
+
+// ── 刻溝：一圈拆 160 小段，每段的灰階 = 段落底色 + 光帶（光不跟著轉，所以只在電子書版烘進去） ─────────────────────────────
+function grooves(disc, S, pal, sheen){
+  const step = P / 160, pitch = (disc.ro - disc.ri) / (T / P);
+  g.lineWidth = pitch * 0.62; g.lineCap = 'butt';
+  let si = 0;
+  for (let t = 0; t < T; t += step) {
+    while (si < S.length - 1 && t >= S[si].t1) si++;
+    const s = S[si], r0 = rAt(disc, t), r1 = rAt(disc, t + step);
+    const a0 = A0 - TAU * t / P, a1 = A0 - TAU * (t + step) / P;
+    const sh = sheen ? Math.pow(Math.abs(Math.cos(a0 - 0.75)), 16) : 0;
+    g.strokeStyle = pal(s, sh);
+    g.beginPath(); g.moveTo(disc.cx + Math.cos(a0) * r0, disc.cy + Math.sin(a0) * r0);
+    g.lineTo(disc.cx + Math.cos(a1) * r1, disc.cy + Math.sin(a1) * r1); g.stroke();
+  }
+}
+// 段落邊界：碟面上一道徑向小刻痕
+function bounds(disc, S, col, rot, w = 1){
+  g.strokeStyle = col; g.lineWidth = w;
+  for (const s of S) { const r = rAt(disc, s.t0), a = A0 - TAU * s.t0 / P + rot, pitch = (disc.ro - disc.ri) / (T / P);
+    g.beginPath(); g.moveTo(disc.cx + Math.cos(a) * (r - pitch * 1.6), disc.cy + Math.sin(a) * (r - pitch * 1.6));
+    g.lineTo(disc.cx + Math.cos(a) * (r + pitch * 1.6), disc.cy + Math.sin(a) * (r + pitch * 1.6)); g.stroke(); }
+}
+// 目錄弧：黑白相間的尺，每段一格；長度 0 的段在弧外畫 ×
+function indexArc(disc, S, ink, paper, mid, hot, hotCol){
+  const r = disc.rx;
+  g.lineWidth = 7; g.strokeStyle = mid; g.beginPath();
+  g.arc(disc.cx, disc.cy, r, idxAng(disc, 0), idxAng(disc, T), disc.side < 0); g.stroke();
+  S.forEach((s, k) => { if (s.d <= 0) return;
+    g.strokeStyle = s.i === hot ? hotCol : (k % 2 ? ink : paper); g.lineWidth = s.i === hot ? 9 : 5;
+    g.beginPath(); g.arc(disc.cx, disc.cy, r, idxAng(disc, s.t0), idxAng(disc, s.t1), disc.side < 0); g.stroke(); });
+  // 分鐘刻度
+  for (const m of [0, 1, 3, 4]) { const [x0, y0] = idxPt(disc, m * 60, 6), [x1, y1] = idxPt(disc, m * 60, 12);
+    g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    const [tx, ty] = idxPt(disc, m * 60, 21); txt(m + ':00', tx + disc.side * 6, ty + 3, 8, mid, MONO, 400, 'center'); }
+}
+// 碟面上的括號：在水平半徑上標出幾段的範圍（A 標在左邊、B 標在右邊，避開目錄弧）
+function tags(disc, S0, picks, ink, paper, accent){
+  const dir = -disc.side, y = disc.cy; let up = true;
+  for (const [i, name, wide] of picks) { const s = S0.find(x => x.i === i); if (!s || s.d <= 0) continue;
+    const r0 = rAt(disc, s.t0), r1 = rAt(disc, s.t1), x0 = disc.cx + dir * r0, x1 = disc.cx + dir * r1;
+    g.strokeStyle = paper; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+    g.strokeStyle = accent || ink; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x0, y - 3); g.lineTo(x0, y); g.lineTo(x1, y); g.lineTo(x1, y - 3); g.stroke();
+    const xm = (x0 + x1) / 2;
+    if (wide) { font(10, CJK, 700); const w = g.measureText(name).width + 8;
+      g.fillStyle = paper; g.fillRect(xm - w / 2, y + 5, w, 14); txt(name, xm, y + 16, 10, accent || ink, CJK, 700, 'center'); }
+    else { const yy = up ? y - 18 : y + 6; g.fillStyle = paper; g.fillRect(xm - 6, yy, 12, 13); txt(name, xm, yy + 10.5, 10, accent || ink, CJK, 700, 'center');
+      g.strokeStyle = accent || ink; g.lineWidth = 0.8; g.beginPath(); g.moveTo(xm, up ? yy + 13 : y); g.lineTo(xm, up ? y : yy); g.stroke(); up = !up; }
+  }
+}
+const TAG_A = [[48, Tz('廈', "Am"), false], [54, Tz('英', "En"), false]];
+const TAG_B = [[5, Tz('俄', "Ru"), false], [9, Tz('法', "Fr"), false], [12, Tz('西', "Es"), false], [21, Tz('德', "De"), false], [25, Tz('日', "Ja"), false], [37, Tz('華', "Zh"), false], [54, Tz('英語 1:55', "English 1:55"), true]];
+// 目錄到兩面的引線
+function leaders(i, col, w, dash){
+  const k = LAY.key, y = rowY(i), A = LAY.A, B = LAY.B;
+  g.strokeStyle = col; g.lineWidth = w;
+  const a = SA[i], [ax, ay] = idxPt(A, (a.t0 + a.t1) / 2, 4);
+  g.setLineDash([]); g.beginPath(); g.moveTo(k.x0 - 3, y); g.bezierCurveTo(k.x0 - 14, y, ax + 12, ay, ax, ay); g.stroke();
+  const b = SB[i], [bx, by] = idxPt(B, (b.t0 + b.t1) / 2, 4);
+  if (b.d > 0) { g.beginPath(); g.moveTo(k.x1 + 3, y); g.bezierCurveTo(k.x1 + 14, y, bx - 12, by, bx, by); g.stroke(); }
+  else { // 跳針：線走到一半就斷，打一個 ×
+    const mx = k.x1 + 3 + (bx - k.x1) * 0.42, my = y + (by - y) * 0.42;
+    if (dash) g.setLineDash([2, 2]);
+    g.beginPath(); g.moveTo(k.x1 + 3, y); g.bezierCurveTo(k.x1 + 9, y, mx - 6, my, mx, my); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(mx - 3, my - 3); g.lineTo(mx + 3, my + 3); g.stroke();
+  }
+}
+// 目錄：一列一段
+function keyRows(c, hot, live){
+  const k = LAY.key;
+  R.forEach((r, i) => { const y = rowY(i) + 3.6, z = !r.code || r.d26 === 0, h = i === hot;
+    if (live && (live.a === i || live.b === i)) { g.fillStyle = c.rowHi; g.fillRect(k.x0, y - 9.5, k.x1 - k.x0, 11.6); }
+    if (h) { g.fillStyle = c.pick; g.fillRect(k.x0, y - 9.5, k.x1 - k.x0, 11.6); }
+    const col = h ? c.pickInk : c.ink;
+    txt(dur(r.d77), k.x0 + 27, y, 9, h ? col : c.mid, MONO, 400, 'right');
+    txt(String(r.n), k.x0 + 45, y, 8.5, h ? col : c.sub, MONO, 400, 'right');
+    txt(r.zh, k.x0 + 50, y, 10.4, z ? (h ? col : c.mid) : col, CJK, z ? 400 : 500);
+    txt(z ? Tz('跳', "skip") : dur(r.d26), k.x1 - 3, y, 9, z ? (h ? col : c.skip) : col, z ? CJK : MONO, z ? 700 : 400, 'right');
+  });
+}
+
+// ══ 電子書版 1200×760，白底 16 階灰，決定性 ══════════════════════════
+function eink(){
+  document.body.classList.add('eink');
+  const { W, H } = LAY; cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const INK = '#000', MID = '#555', SUB = '#888', LITE = '#ccc', WHITE = '#fff';
+  g.fillStyle = WHITE; g.fillRect(0, 0, W, H);
+  const gr = v => `rgb(${v},${v},${v})`;
+  for (const [disc, S] of [[LAY.A, SA], [LAY.B, SB]]) {
+    g.fillStyle = '#222'; g.beginPath(); g.arc(disc.cx, disc.cy, disc.ro + 3, 0, TAU); g.fill();
+    // 段落底色兩種交替（名單外與認不出用第三種），光帶往白推
+    grooves(disc, S, (s, sh) => { const base = s.i < 0 ? 102 : (s.i % 2 ? 68 : 136); return gr(Math.round(base + (238 - base) * sh * 0.8)); }, true);
+    bounds(disc, S.filter(s => s.d > 0), WHITE, 0, 1);
+    g.fillStyle = WHITE; g.beginPath(); g.arc(disc.cx, disc.cy, disc.lab, 0, TAU); g.fill();
+    g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(disc.cx, disc.cy, disc.lab, 0, TAU); g.stroke();
+    g.beginPath(); g.arc(disc.cx, disc.cy, 3, 0, TAU); g.stroke();
+  }
+  dither([LAY.A, LAY.B]);
+  indexArc(LAY.A, SA, INK, WHITE, SUB, PICK ? PICK - 1 : null, INK);
+  indexArc(LAY.B, SB, INK, WHITE, SUB, PICK ? PICK - 1 : null, INK);
+  // B 面跳針的 9 段：在弧上它們該在的位置打 ×
+  for (const s of SB) if (s.i >= 0 && s.d <= 0) { const [x, y] = idxPt(LAY.B, s.t0, 13);
+    g.strokeStyle = INK; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x - 2.5, y - 2.5); g.lineTo(x + 2.5, y + 2.5); g.moveTo(x + 2.5, y - 2.5); g.lineTo(x - 2.5, y + 2.5); g.stroke(); }
+  for (let i = 0; i < N; i++) if (i !== PICK - 1) leaders(i, SKIP.includes(R[i]) ? MID : '#999', 0.6, true);
+  if (PICK) leaders(PICK - 1, INK, 1.8, false);
+  tags(LAY.A, SA, TAG_A, INK, WHITE); tags(LAY.B, SB, TAG_B, INK, WHITE);
+  // 唱片標籤
+  label(LAY.A, 'A', '1977', Tz('給可能存在的外星人', "for extraterrestrials, if any"), INK, MID);
+  label(LAY.B, 'B', '2026', Tz('給 CCBot（爬蟲）', "for CCBot (a crawler)"), INK, MID);
+  // 目錄
+  const k = LAY.key;
+  txt(Tz('給非人類的自我介紹', "Introductions, for a Non-Human Reader"), (k.x0 + k.x1) / 2, 30, 19, INK, CJK, 700, 'center');
+  txt(Tz('Introductions, for a Non-Human Reader', '給非人類的自我介紹'), (k.x0 + k.x1) / 2, 47, 10.5, MID, SANS, 400, 'center');
+  if (!PICK) txt(Tz('同一段問候，兩次壓片：各 4 分 21 秒', "One greeting, pressed twice: 4 min 21 s each"), (k.x0 + k.x1) / 2, 66, 10, MID, CJK, 400, 'center');
+  g.strokeStyle = INK; g.lineWidth = 0.8; g.beginPath(); g.moveTo(k.x0, 78); g.lineTo(k.x1, 78); g.stroke();
+  txt(Tz('← 1977 秒數', "← 1977 seconds"), k.x0, 92, 8.5, MID, CJK, 400, 'left'); txt(Tz('依頁數 2026 →', "by pages 2026 →"), k.x1, 92, 8.5, MID, CJK, 400, 'right');
+  keyRows({ ink: INK, mid: MID, sub: SUB, skip: INK, pick: INK, pickInk: WHITE, rowHi: LITE }, PICK - 1, null);
+  // 四個角
+  const A = LAY.A, B = LAY.B;
+  txt(Tz('A 面　1977', "Side A  1977"), 24, 34, 15, INK, CJK, 700);
+  wrap(Tz('航海家金唱片的問候段，55 種語言，從蘇美語到英語。每段長度照唱片上實際的起始時刻（含停頓）。', "The greetings on the Voyager Golden Record: 55 languages, Sumerian to English. Each lasts as long as it does on the record, pauses included."), 24, 56, 310, 11, 16, MID);
+  txt(Tz('B 面　2026', "Side B  2026"), W - 24, 34, 15, INK, CJK, 700, 'right');
+  wrapR(Tz('同樣的 4 分 21 秒，照今年 12 月 Common Crawl 那一輪爬取裡，每種語言的頁數重刻（全輪 ', "The same 4 min 21 s, recut by the number of pages in each language in this December’s Common Crawl (") + (D.crawl_pages / 1e8).toFixed(1) + Tz(' 億頁）。', " billion pages in all)."), W - 24, 56, 310, 11, 16, MID);
+  // 左下：讀法；右下：跳針（都收窄，避開引線）
+  let y = 646;
+  txt(Tz('讀法', "How to read it"), 24, y, 11, INK, CJK, 700);
+  y = wrap(Tz(`溝由外往內，一圈 3.6 秒（16⅔ 轉）。碟邊的黑白尺是同樣的 4 分 21 秒攤開，引線接到中間的目錄。A 面最長是古吉拉特語 ${R[41].d77} 秒；英語排最後，${D.eng_len_assumed} 秒（推定）。B 面蘇美語的 ${R[0].pages} 頁多半是偵測器認錯。`, `The groove runs outside in, one turn every 3.6 s (16⅔ rpm); the ruler at the rim is the same 4:21 laid out. Longest on side A: Gujarati, ${R[41].d77} s; English comes last, ${D.eng_len_assumed} s (assumed). Sumerian’s ${R[0].pages} pages on side B are mostly errors.`), 24, y + 17, 226, 10, 14, MID);
+  txt(Tz('時刻：Wikipedia〈Contents of the Voyager', "Times: Wikipedia, Contents of the Voyager"), 24, 738, 7.5, SUB, MONO); txt(Tz('Golden Record〉存檔 2026-12-21，只取時刻', "Golden Record, archived 2026-12-21, times only"), 24, 749, 7.5, SUB, MONO);
+  y = 646;
+  txt(Tz('跳針 ', "Skips: ") + SKIP.length, W - 24, y, 11, INK, CJK, 700, 'right');
+  y = wrapR(skipText(), W - 24, y + 17, 232, 10, 14, MID);
+  txt(Tz(`頁數：Common Crawl ${D.crawl}`, `Pages: Common Crawl ${D.crawl}`), W - 24, 738, 7.5, SUB, MONO, 400, 'right'); txt(Tz('2026-12-23 取得，只引數字', "retrieved 2026-12-23, figures only"), W - 24, 749, 7.5, SUB, MONO, 400, 'right');
+  if (PICK) callout(PICK - 1, INK, WHITE);
+  quantize();
+}
+function skipText(){
+  const nm = w => SKIP.filter(r => r.why === w).map(r => r.zh.replace(/（.*）|\s*\(.*\)/, '')).join(Tz('、', ", "));
+  return Tz(`${nm('zh')}：偵測器只有一個「中文」。${nm('none')}：也沒有格子。${nm('dead')}：已經沒有人說。網路上不是沒有這些話，是讀的人沒有替它們留位置。最後 ${Math.round(SB[N].d + SB[N + 1].d)} 秒是名單外的 ${D.other_n} 種語言與認不出的頁。`, `${nm('zh')}: the detector has only one “Chinese”. ${nm('none')}: no slot. ${nm('dead')}: nobody speaks them. The web has these languages; the reader kept no place. Last ${Math.round(SB[N].d + SB[N + 1].d)} s: ${D.other_n} other languages and unreadable pages.`);
+}
+function wrapR(s, xr, y, w, px, lh, col){ // 右齊的段落
+  font(px, CJK); const lines = []; let line = '';
+  for (const ch of Cz(s)) { if (g.measureText(line + ch).width > w && line && !NOHEAD.includes(ch)) { lines.push(line); line = ch.trim() ? ch : ''; } else line += ch; }
+  if (line) lines.push(line);
+  for (const l of lines) { txt(l, xr, y, px, col, CJK, 400, 'right'); y += lh; } return y;
+}
+function label(disc, side, year, who, ink, mid){
+  txt(side, disc.cx, disc.cy - 14, 30, ink, SANS, 700, 'center');
+  txt(year, disc.cx, disc.cy + 22, 13, ink, MONO, 400, 'center');
+  txt(who, disc.cx, disc.cy + 40, 9.5, mid, CJK, 400, 'center');
+}
+// ?lang= 的標註：在 B 面下方中間寫一句
+function callout(i, ink, paper){
+  const r = R[i], k = LAY.key;
+  const s = r.d26 > 0 ? Tz(`${r.zh}：${dur(r.d77)} → ${dur(r.d26)}（${fmt(r.pages)} 頁）`, `${r.zh}: ${dur(r.d77)} → ${dur(r.d26)} (${fmt(r.pages)} pages)`) : Tz(`${r.zh}：${dur(r.d77)} → 沒有這一格`, `${r.zh}: ${dur(r.d77)} → no slot`);
+  font(10, CJK, 700); const w = g.measureText(s).width + 12, x = (k.x0 + k.x1) / 2 - w / 2;
+  g.fillStyle = ink; g.fillRect(x, 56, w, 15); txt(s, x + 6, 67.5, 10, paper, CJK, 700);
+}
+// 碟面用 4×4 Bayer 抖動到 16 階，其他地方直接取最近的灰
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function dither(discs){
+  const im = g.getImageData(0, 0, cv.width, cv.height), p = im.data, W = cv.width;
+  for (const d of discs) for (let y = Math.floor(d.cy - d.ro - 4); y < d.cy + d.ro + 4; y++) for (let x = Math.floor(d.cx - d.ro - 4); x < d.cx + d.ro + 4; x++) {
+    const dd = Math.hypot(x - d.cx, y - d.cy); if (dd > d.ro + 4 || dd < d.lab) continue;
+    const o = (y * W + x) * 4, v = (p[o] * 0.299 + p[o + 1] * 0.587 + p[o + 2] * 0.114) / 17;
+    const q = Math.min(15, Math.max(0, Math.floor(v + (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16))) * 17;
+    p[o] = p[o + 1] = p[o + 2] = q;
+  }
+  g.putImageData(im, 0, 0);
+}
+function quantize(){
+  const im = g.getImageData(0, 0, cv.width, cv.height), p = im.data;
+  for (let o = 0; o < p.length; o += 4) { const v = Math.round((p[o] * 0.299 + p[o + 1] * 0.587 + p[o + 2] * 0.114) / 17) * 17; p[o] = p[o + 1] = p[o + 2] = v; p[o + 3] = 255; }
+  g.putImageData(im, 0, 0);
+}
+
+// ══ 網頁版：兩台唱盤同一個時鐘 ══════════════════════════
+const C = { bg: '#07070a', ink: '#efe6d2', mid: '#a59c8a', sub: '#6d675d', gold: '#c9a25c', cyan: '#8ec5d6', red: '#ff5a4a', rowHi: 'rgba(201,162,92,0.16)', pick: '#efe6d2', pickInk: '#07070a' };
+let dpr = 1, VW = 0, VH = 0, S = 1, OX = 0, OY = 0, PHONE = false;
+let t = T0 % T, speed = 1, paused = false, last = performance.now(), hover = -1, mouse = null;
+const discImg = {};
+const log = [];          // B 面最近的跳針與極短段
+let lastB = -1, lastA = -1;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function bakeDisc(name, disc, S0, tint){
+  // 溝先畫在離屏畫布上，每一幀只旋轉貼上
+  const sz = Math.ceil((disc.ro + 6) * 2 * S * dpr), c2 = document.createElement('canvas'); c2.width = c2.height = sz;
+  const k = sz / 2 / (disc.ro + 6), gg = c2.getContext('2d');
+  const d2 = { ...disc, cx: disc.ro + 6, cy: disc.ro + 6 };
+  gg.scale(k, k);
+  gg.fillStyle = '#0b0a09'; gg.beginPath(); gg.arc(d2.cx, d2.cy, disc.ro + 2, 0, TAU); gg.fill();
+  // 借用同一組畫溝的函式
+  drawWith(gg, () => {
+    grooves(d2, S0, (s) => { const base = s.i < 0 ? 0.36 : (s.i % 2 ? 0.55 : 0.85); return tint(base); }, false);
+    bounds(d2, S0.filter(s => s.d > 0), 'rgba(0,0,0,0.85)', 0, 1);
+  });
+  gg.fillStyle = '#0b0a09'; gg.beginPath(); gg.arc(d2.cx, d2.cy, disc.lab, 0, TAU); gg.fill();
+  discImg[name] = c2;
+}
+function drawWith(ctx, fn){ const keep = g; g = ctx; try { fn(); } finally { g = keep; } }
+
+function resize(){
+  dpr = Math.min(2, window.devicePixelRatio || 1); VW = innerWidth; VH = innerHeight;
+  PHONE = VW < 760;
+  document.body.classList.toggle('phone', PHONE);
+  if (PHONE) { S = VW / 600; OX = 0; OY = 0; const h = Math.round(phoneHeight() * S); cv.width = VW * dpr; cv.height = h * dpr; cv.style.width = VW + 'px'; cv.style.height = h + 'px'; }
+  else { S = Math.min(VW / LAY.W, VH / LAY.H); OX = (VW - LAY.W * S) / 2; OY = (VH - LAY.H * S) / 2; cv.width = VW * dpr; cv.height = VH * dpr; cv.style.width = VW + 'px'; cv.style.height = VH + 'px'; }
+  const geo = PHONE ? PH : LAY;
+  bakeDisc('A', geo.A, SA, v => `rgb(${Math.round(70 + 150 * v)},${Math.round(52 + 110 * v)},${Math.round(26 + 50 * v)})`);
+  bakeDisc('B', geo.B, SB, v => `rgb(${Math.round(40 + 90 * v)},${Math.round(58 + 120 * v)},${Math.round(66 + 130 * v)})`);
+}
+
+function deck(disc, name, S0, col, tt){
+  const img = discImg[name], rot = reduce ? 0 : TAU * tt / P, half = disc.ro + 6;
+  g.save(); g.translate(disc.cx, disc.cy); g.rotate(rot); g.drawImage(img, -half, -half, half * 2, half * 2); g.restore();
+  // 不轉的光帶
+  if (g.createConicGradient) { const cg = g.createConicGradient(-0.4, disc.cx, disc.cy);
+    for (let k = 0; k <= 16; k++) { const a = k / 16, v = Math.pow(Math.abs(Math.cos(a * TAU - 0.35 + 0.4)), 14); cg.addColorStop(a, `rgba(255,240,210,${0.22 * v})`); }
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = cg; g.beginPath(); g.arc(disc.cx, disc.cy, disc.ro, 0, TAU); g.arc(disc.cx, disc.cy, disc.lab, 0, TAU, true); g.fill(); g.restore(); }
+  // 正在放的段：亮起來
+  const s = segAt(S0, tt);
+  g.strokeStyle = '#fff6e0'; g.globalAlpha = 0.5; g.lineWidth = (disc.ro - disc.ri) / (T / P) * 0.8;
+  spiral(disc, s.t0, Math.min(s.t1, s.t0 + 40 * P), rot); g.stroke(); g.globalAlpha = 1;
+  if (hover >= 0) { const h = S0.find(x => x.i === hover); if (h && h.d > 0) { g.strokeStyle = C.ink; g.globalAlpha = 0.8; spiral(disc, h.t0, h.t1, rot); g.stroke(); g.globalAlpha = 1; } }
+  // 唱臂
+  const r = rAt(disc, tt), nx = disc.cx, ny = disc.cy - r, px = disc.cx - disc.side * (disc.ro + 4), py = disc.cy - disc.ro + 26;
+  g.strokeStyle = '#d8d0c0'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(px, py); g.lineTo(nx - disc.side * 10, ny - 6); g.lineTo(nx, ny); g.stroke();
+  g.fillStyle = '#d8d0c0'; g.beginPath(); g.arc(px, py, 6, 0, TAU); g.fill();
+  g.fillStyle = col; g.beginPath(); g.arc(nx, ny, 2.4, 0, TAU); g.fill();
+  return s;
+}
+function liveLabel(disc, side, year, s, col){
+  g.fillStyle = '#121110'; g.beginPath(); g.arc(disc.cx, disc.cy, disc.lab - 2, 0, TAU); g.fill();
+  txt(side + ' · ' + year, disc.cx, disc.cy - 34, 11, col, MONO, 400, 'center');
+  const nm = s.i >= 0 ? R[s.i].zh : s.extra;
+  font(15, CJK, 700); const w = g.measureText(nm).width; txt(nm, disc.cx, disc.cy - 4, w > 118 ? 12 : 15, C.ink, CJK, 700, 'center');
+  txt(clock(t) + ' / 4:21', disc.cx, disc.cy + 18, 10, C.mid, MONO, 400, 'center');
+  txt(Tz('這段 ', "here ") + dur(s.d), disc.cx, disc.cy + 34, 10, col, MONO, 400, 'center');
+}
+
+function frame(now){
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (!paused) t = (t + dt * speed) % T;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = C.bg; g.fillRect(0, 0, VW, cv.height / dpr);
+  g.setTransform(dpr * S, 0, 0, dpr * S, dpr * OX, dpr * OY);
+  if (PHONE) phoneFrame(); else deskFrame();
+  audioTick();
+  requestAnimationFrame(frame);
+}
+function fillLog(){ // 開頁或跳轉時，先補上這之前剛經過的幾段
+  log.length = 0; const now = performance.now() - 6000;
+  for (const x of SB) if (x.i >= 0 && x.t1 <= t + 1e-9) { log.unshift({ at: x.t0, s: x, w: now }); if (log.length > 7) log.pop(); }
+  lastB = segAt(SB, t).i;
+}
+function events(sb){
+  // B 面：從上一段到這一段之間經過的段（極短或長度 0）都記下來
+  if (sb.i !== lastB) { const from = SB.findIndex(x => x.i === lastB), to = SB.indexOf(sb);
+    if (from >= 0 && to > from + 1) for (let k = from + 1; k < to; k++) { const x = SB[k]; if (x.i >= 0) log.unshift({ at: x.t0, s: x, w: performance.now() }); }
+    if (sb.i >= 0) log.unshift({ at: sb.t0, s: sb, w: performance.now() });
+    if (to < from) log.length = 0;
+    log.length = Math.min(log.length, 7); lastB = sb.i; if (sb.d < 0.06 || (sb.i >= 0 && !R[sb.i].code)) blip(); }
+}
+function deskFrame(){
+  const { A, B, key: k } = LAY;
+  // 引線：淡淡的全部，hover 與正在放的亮起
+  const sa = segAt(SA, t), sb = segAt(SB, t); events(sb);
+  for (let i = 0; i < N; i++) leaders(i, SKIP.includes(R[i]) ? 'rgba(255,90,74,0.35)' : 'rgba(165,156,138,0.18)', 0.6, true);
+  if (sa.i >= 0) leaders(sa.i, 'rgba(201,162,92,0.8)', 1.2, false);
+  if (sb.i >= 0) leaders(sb.i, 'rgba(142,197,214,0.8)', 1.2, false);
+  if (hover >= 0) leaders(hover, C.ink, 1.6, false);
+  indexArc(A, SA, C.gold, '#3a3020', C.sub, hover >= 0 ? hover : -5, C.ink);
+  indexArc(B, SB, C.cyan, '#1d3038', C.sub, hover >= 0 ? hover : -5, C.ink);
+  for (const s of SB) if (s.i >= 0 && s.d <= 0) { const [x, y] = idxPt(B, s.t0, 13); g.strokeStyle = C.red; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(x - 2.5, y - 2.5); g.lineTo(x + 2.5, y + 2.5); g.moveTo(x + 2.5, y - 2.5); g.lineTo(x - 2.5, y + 2.5); g.stroke(); }
+  // 兩根唱針在目錄弧上的位置
+  for (const [d, c] of [[A, C.gold], [B, C.cyan]]) { const [x, y] = idxPt(d, t, 0); g.fillStyle = c; g.beginPath(); g.arc(x, y, 3.4, 0, TAU); g.fill(); }
+  deck(A, 'A', SA, C.gold, t); deck(B, 'B', SB, C.cyan, t);
+  tags(A, SA, TAG_A, C.ink, 'rgba(7,7,10,0.85)', C.gold); tags(B, SB, TAG_B, C.ink, 'rgba(7,7,10,0.85)', C.cyan);
+  liveLabel(A, 'A', '1977', sa, C.gold); liveLabel(B, 'B', '2026', sb, C.cyan);
+  // 目錄
+  txt(Tz('給非人類的自我介紹', "Introductions, for a Non-Human Reader"), (k.x0 + k.x1) / 2, 30, 19, C.ink, CJK, 700, 'center');
+  txt(Tz('Introductions, for a Non-Human Reader', '給非人類的自我介紹'), (k.x0 + k.x1) / 2, 47, 10.5, C.mid, SANS, 400, 'center');
+  txt(Tz('同一段問候，兩次壓片：各 4 分 21 秒', "One greeting, pressed twice: 4 min 21 s each"), (k.x0 + k.x1) / 2, 66, 10, C.mid, CJK, 400, 'center');
+  g.strokeStyle = C.sub; g.lineWidth = 0.8; g.beginPath(); g.moveTo(k.x0, 78); g.lineTo(k.x1, 78); g.stroke();
+  txt(Tz('← 1977 秒數', "← 1977 seconds"), k.x0, 92, 8.5, C.gold, CJK); txt(Tz('依頁數 2026 →', "by pages 2026 →"), k.x1, 92, 8.5, C.cyan, CJK, 400, 'right');
+  keyRows({ ink: C.ink, mid: C.mid, sub: C.sub, skip: C.red, pick: C.pick, pickInk: C.pickInk, rowHi: C.rowHi }, hover, { a: sa.i, b: sb.i });
+  // 四角
+  txt(Tz('A 面　1977', "Side A  1977"), 24, 34, 15, C.gold, CJK, 700);
+  wrap(Tz('航海家金唱片的問候段，55 種語言。每段照唱片上實際的秒數（含停頓）。讀者：可能存在的外星人。', "The greetings on the Voyager Golden Record, 55 languages, each at its actual length (pauses included). Reader: extraterrestrials, if any."), 24, 56, 290, 11, 16, C.mid);
+  txt(Tz('B 面　2026', "Side B  2026"), LAY.W - 24, 34, 15, C.cyan, CJK, 700, 'right');
+  wrapR(Tz('同樣的 4 分 21 秒，照 Common Crawl 2026-51（23.6 億頁）每種語言的頁數重刻。讀者：讀網頁的機器。', "The same 4 min 21 s, recut by pages per language in Common Crawl 2026-51 (2.36 billion pages). Reader: machines that read the web."), LAY.W - 24, 56, 290, 11, 16, C.mid);
+  // 右下：B 面唱針紀錄；左下：操作與出處（收窄，避開引線）
+  let y = 640; txt(Tz('B 面唱針紀錄', "Side B needle log"), LAY.W - 24, y, 11, C.cyan, CJK, 700, 'right'); y += 16;
+  const now = performance.now();
+  for (const e of log) { const r = R[e.s.i], z = e.s.d <= 0, a = Math.max(0.4, 1 - (now - e.w) / 9000);
+    g.globalAlpha = a; txt(`${clock(e.at)}.${String(Math.floor((e.at % 1) * 1000)).padStart(3, '0')}  ${r.zh.replace(/（.*）|\s*\(.*\)/, '')}  ${z ? Tz('跳針', "skip") : dur(e.s.d)}`, LAY.W - 24, y, 9.5, z ? C.red : C.mid, CJK, 400, 'right'); g.globalAlpha = 1; y += 13; }
+  if (hover >= 0 && SKIP.includes(R[hover])) wrapR(R[hover].zh + Tz('：', ": ") + whyText(R[hover]) + Tz('。', "."), LAY.W - 24, 738, 232, 9.5, 13, C.red);
+  y = 640; txt(Tz('操作', "Controls"), 24, y, 11, C.gold, CJK, 700);
+  wrap(Tz(`空白鍵 暫停 · ←→ 前後 10 秒 · 1 2 3 4 速度（現在 ×${speed}）· 滑過目錄或碟面看兩面各在哪 · 點目錄跳到那一段`, `Space pause · ←→ 10 s back or on · 1 2 3 4 speed (now ×${speed}) · hover the index or a disc to see both sides · click the index to jump`), 24, y + 17, 226, 10, 14, C.mid);
+  txt(aud ? Tz('［關掉聲音］', "[sound off]") : Tz('［聽：左耳 1977，右耳 2026］', "[listen: left ear 1977, right ear 2026]"), 24, 712, 11, C.gold, CJK, 700);
+  txt(Tz('時刻：Wikipedia 金唱片內容頁，存檔 2026-12-21', "Times: Wikipedia, Golden Record contents, archived 2026-12-21"), 24, 736, 7.5, C.sub, MONO);
+  txt(Tz(`頁數：Common Crawl ${D.crawl}，2026-12-23；英語 3 秒推定`, `Pages: Common Crawl ${D.crawl}, 2026-12-23; English 3 s assumed`), 24, 748, 7.5, C.sub, MONO);
+}
+
+// ── 手機：兩張碟並排在上，目錄在下（每列兩條秒數棒） ─────────────────────────────
+const PH = { A: { cx: 150, cy: 250, ro: 128, ri: 48, lab: 42, side: +1 }, B: { cx: 450, cy: 250, ro: 128, ri: 48, lab: 42, side: -1 } };
+PH.A.rx = PH.A.ro + 9; PH.B.rx = PH.B.ro + 9;
+const PH_ROW = 30, PH_Y0 = 470;
+const phoneHeight = () => PH_Y0 + N * PH_ROW + 220;
+function phoneFrame(){
+  const { A, B } = PH, sa = segAt(SA, t), sb = segAt(SB, t); events(sb);
+  txt(Tz('給非人類的自我介紹', "Introductions, for a Non-Human Reader"), 300, 44, 30, C.ink, CJK, 700, 'center');
+  txt(Tz('Introductions, for a Non-Human Reader', '給非人類的自我介紹'), 300, 70, 15, C.mid, SANS, 400, 'center');
+  txt(Tz('同一段問候，兩次壓片：各 4 分 21 秒', "One greeting, pressed twice: 4 min 21 s each"), 300, 96, 16, C.mid, CJK, 400, 'center');
+  deck(A, 'A', SA, C.gold, t); deck(B, 'B', SB, C.cyan, t);
+  for (const [d, s, c, y] of [[A, sa, C.gold, '1977'], [B, sb, C.cyan, '2026']]) {
+    g.fillStyle = '#121110'; g.beginPath(); g.arc(d.cx, d.cy, d.lab - 1, 0, TAU); g.fill();
+    txt(y, d.cx, d.cy - 10, 13, c, MONO, 400, 'center');
+    const nm = s.i >= 0 ? R[s.i].zh : s.extra; txt(nm.replace(/（.*）/, ''), d.cx, d.cy + 10, 13, C.ink, CJK, 700, 'center');
+    txt(dur(s.d), d.cx, d.cy + 26, 11, c, MONO, 400, 'center'); }
+  let y = 410;
+  y = wrap(Tz('左：航海家金唱片（1977），每段照實際秒數。右：同樣 4 分 21 秒，照 Common Crawl 2026-51 每種語言的頁數重刻。紅字是唱針跳過去的語言：偵測器沒有那一格。', "Left: the Voyager Golden Record (1977), each greeting at its actual length. Right: the same 4 min 21 s, recut by pages per language in Common Crawl 2026-51. Red = languages the needle skips: the detector has no slot for them."), 24, y, 552, 15, 21, C.mid);
+  const mx = 300;
+  R.forEach((r, i) => { const yy = PH_Y0 + i * PH_ROW + 24, z = !r.code || r.d26 === 0, live = sa.i === i || sb.i === i;
+    if (live) { g.fillStyle = C.rowHi; g.fillRect(0, yy - 20, 600, PH_ROW); }
+    txt(r.zh, mx, yy - 2, 15, z ? C.red : C.ink, CJK, z ? 700 : 400, 'center');
+    const wa = r.d77 / 15 * 150; g.fillStyle = C.gold; g.fillRect(mx - 80 - wa, yy - 13, wa, 8);
+    txt(dur(r.d77), mx - 86 - wa, yy - 5, 11, C.mid, MONO, 400, 'right');
+    if (z) txt(Tz('跳針', "skip"), mx + 86, yy - 3, 12, C.red, CJK, 700);
+    else { const wb = Math.max(0.6, Math.min(200, r.d26 / 15 * 150)); g.fillStyle = C.cyan; g.fillRect(mx + 80, yy - 13, wb, 8);
+      if (wb >= 200) txt(dur(r.d26) + ' →', mx + 276, yy - 5.5, 11, C.bg, MONO, 700, 'right'); else txt(dur(r.d26), mx + 86 + wb, yy - 5, 11, C.mid, MONO); } });
+  y = PH_Y0 + N * PH_ROW + 30;
+  y = wrap(Tz(`英語在右邊佔 ${dur(R[54].d26)}（棒子截在 200）。最後 ${Math.round(SB[N].d + SB[N + 1].d)} 秒是名單外的 ${D.other_n} 種語言與認不出的頁。點兩張碟暫停；點「聽」：左耳 1977、右耳 2026。`, `English takes ${dur(R[54].d26)} on the right (bar cut at 200). The last ${Math.round(SB[N].d + SB[N + 1].d)} s are ${D.other_n} languages not on the record and pages not recognised. Tap a disc to pause; tap “listen”: left ear 1977, right ear 2026.`), 24, y, 552, 14, 20, C.mid);
+  txt(aud ? Tz('［關掉聲音］', "[sound off]") : Tz('［聽］', "[listen]"), 24, y + 14, 16, C.gold, CJK, 700);
+  txt(Tz('時刻：Wikipedia 存檔 2026-12-21；頁數：Common Crawl ', "Times: Wikipedia, archived 2026-12-21; pages: Common Crawl ") + D.crawl + Tz('，2026-12-23', ", 2026-12-23"), 24, y + 50, 11, C.sub, MONO);
+}
+
+// ── 聲音（要按了才有）：左耳 A 面、右耳 B 面；每種語言一個音高，極短的段是一聲「喀」，跳針是一陣雜音 ─────────────────────────────
+let aud = null;
+const PENTA = [0, 2, 4, 7, 9];
+const pitch = i => 196 * Math.pow(2, (PENTA[i % 5] + 12 * Math.floor(i / 5) % 24) / 12);
+function audioOn(){
+  if (aud) { aud.ctx.close(); aud = null; return; }
+  const ctx = new (window.AudioContext || window.webkitAudioContext)(), mk = pan => { const o = ctx.createOscillator(), gn = ctx.createGain(), p = ctx.createStereoPanner();
+    o.type = 'triangle'; gn.gain.value = 0; p.pan.value = pan; o.connect(gn).connect(p).connect(ctx.destination); o.start(); return { o, gn }; };
+  const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
+  for (let k = 0; k < len; k++) ch[k] = Math.random() < 0.0015 ? (Math.random() * 2 - 1) : (Math.random() * 2 - 1) * 0.02;
+  const ns = ctx.createBufferSource(); ns.buffer = buf; ns.loop = true; const ng = ctx.createGain(); ng.gain.value = 0.25; ns.connect(ng).connect(ctx.destination); ns.start();
+  aud = { ctx, a: mk(-0.8), b: mk(0.8), la: -9, lb: -9 };
+}
+function audioTick(){
+  if (!aud) return; const sa = segAt(SA, t), sb = segAt(SB, t), now = aud.ctx.currentTime;
+  if (sa.i !== aud.la) { aud.la = sa.i; aud.a.o.frequency.setTargetAtTime(pitch(Math.max(0, sa.i)), now, 0.01); aud.a.gn.gain.setTargetAtTime(0.06, now, 0.02); }
+  if (sb.i !== aud.lb) { aud.lb = sb.i; aud.b.o.frequency.setTargetAtTime(sb.i >= 0 ? pitch(sb.i) : 70, now, 0.01); aud.b.gn.gain.setTargetAtTime(sb.i >= 0 ? 0.06 : 0.03, now, 0.02); }
+}
+function blip(){
+  if (!aud) return; const c = aud.ctx, n = c.createBufferSource(), b = c.createBuffer(1, c.sampleRate * 0.05, c.sampleRate), d = b.getChannelData(0);
+  for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.exp(-k / (d.length / 5));
+  const p = c.createStereoPanner(); p.pan.value = 0.8; const gn = c.createGain(); gn.gain.value = 0.5; n.buffer = b; n.connect(gn).connect(p).connect(c.destination); n.start();
+}
+
+// ── 互動 ─────────────────────────────
+function toDesign(e){ const r = cv.getBoundingClientRect(); return [(e.clientX - r.left - OX) / S, (e.clientY - r.top - OY) / S]; }
+function rowAt(x, y){ const k = LAY.key; if (x < k.x0 - 4 || x > k.x1 + 4 || y < k.y0 || y > k.y1) return -1; return Math.min(N - 1, Math.floor((y - k.y0) / (k.y1 - k.y0) * N)); }
+function discRow(x, y){ for (const [d, S0] of [[LAY.A, SA], [LAY.B, SB]]) { const r = Math.hypot(x - d.cx, y - d.cy);
+    if (r <= d.ro && r >= d.ri) { const tt = (d.ro - r) / (d.ro - d.ri) * T, s = segAt(S0, tt); return s.i; } } return -1; }
+function bind(){
+  addEventListener('resize', resize);
+  cv.addEventListener('mousemove', e => { if (PHONE) return; const [x, y] = toDesign(e); const r = rowAt(x, y); hover = r >= 0 ? r : discRow(x, y); cv.style.cursor = r >= 0 || (x < 250 && y > 700 && y < 720) ? 'pointer' : 'default'; });
+  cv.addEventListener('mouseleave', () => hover = -1);
+  cv.addEventListener('click', e => { const [x, y] = toDesign(e);
+    if (PHONE) { const yy = y; if (yy > PH_Y0 + N * PH_ROW) audioOn(); else paused = !paused; return; }
+    const r = rowAt(x, y); if (r >= 0) { t = SA[r].t0 + 0.001; fillLog(); return; }
+    if (x < 250 && y > 700 && y < 720) audioOn(); });
+  addEventListener('keydown', e => {
+    if (e.key === ' ') { paused = !paused; e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { t = (t + 10) % T; fillLog(); }
+    else if (e.key === 'ArrowLeft') { t = (t + T - 10) % T; fillLog(); }
+    else if ('1234'.includes(e.key)) speed = [1, 2, 4, 8]['1234'.indexOf(e.key)];
+    else if (e.key === 'l' || e.key === 'L') audioOn(); });
+}
+
+if (EINK) eink();
+else { resize(); bind(); fillLog(); requestAnimationFrame(t0 => { last = t0; requestAnimationFrame(frame); }); }
+</script>
+
+</body>
+</html>

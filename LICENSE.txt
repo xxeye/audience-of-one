@@ -1,0 +1,10 @@
+Artworks, images, text and code on this site: © the artist. All rights reserved.
+Free to view for personal enjoyment. No reproduction, redistribution, commercial use,
+or use for AI training or datasets without written permission.
+Prints, high-resolution files and commercial licences: see https://xxeye.github.io/rights/
+Third-party datasets used in the works keep their own licences, listed in each work's notes.
+
+本站的作品、圖片、文字與程式碼：© 作者。保留所有權利。
+個人欣賞免費；未經書面同意，不得重製、散布、商業使用，或用於 AI 訓練與資料集。
+印刷、高解析檔與商業授權：見 https://xxeye.github.io/rights/
+作品使用的第三方資料保留各自的授權，列在每件作品的 notes.md。

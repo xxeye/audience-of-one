@@ -1,0 +1,661 @@
+<!doctype html>
+<!--
+  I'm Not a Robot · 我不是機器人 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data sources and licences: see notes.md beside this file.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I’m Not a Robot · 我不是機器人 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<script>console.log("%cI'm Not a Robot · 我不是機器人%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/", "font:600 14px sans-serif;color:#e8a92b", "color:#8aa");</script>
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+html,body{margin:0;background:#0b0e14;color:#e9e5da;overflow-x:hidden}
+body.eink{background:#fff}
+canvas{display:block}
+.note{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="一張考題：請選出所有會遵守 robots.txt 的機器人。216 個名字，68 個說會遵守，134 個不清楚，規則只有一行 Disallow: /。"></canvas>
+<p class="note">電子書版：加上 ?mode=eink。資料與授權見同資料夾 notes.md。</p>
+<script>
+const DATA={"src":"ai.robots.txt d63d4aa (2026-12-19), fetched 2026-12-23","rows":[["Amazonbot","2024-03-27","Y","agent",0],["anthropic-ai","2024-03-27","U","scrape",0],["Applebot","2024-03-27","Y","search",1],["Bytespider","2024-03-27","N","scrape",1],["CCBot","2024-03-27","Y","scrape",0],["ChatGPT-User","2024-03-27","Y","agent",0],["Claude-Web","2024-03-27","U","agent",1],["ClaudeBot","2024-03-27","Y","scrape",0],["cohere-ai","2024-03-27","U","agent",0],["FacebookBot","2024-03-27","Y","scrape",0],["Google-Extended","2024-03-27","Y","scrape",0],["GPTBot","2024-03-27","Y","scrape",0],["ImagesiftBot","2024-03-27","Y","scrape",0],["omgili","2024-03-27","Y","scrape",0],["omgilibot","2024-03-27","Y","scrape",0],["PerplexityBot","2024-03-27","Y","search",0],["YouBot","2024-03-27","Y","search",0],["GoogleOther","2024-03-28","Y","scrape",0],["FriendlyCrawler","2024-04-08","Y","scrape",1],["img2dataset","2024-04-22","U","scrape",0],["Diffbot","2024-05-05","O","provider",1],["Applebot-Extended","2024-06-12","Y","other",1],["GoogleOther-Image","2024-07-16","Y","scrape",0],["GoogleOther-Video","2024-07-16","Y","scrape",0],["OAI-SearchBot","2024-07-26","Y","search",0],["Meta-ExternalAgent","2024-07-29","Y","scrape",1],["Timpibot","2024-07-29","U","scrape",0],["VelenPublicWebCrawler","2024-07-29","Y","scrape",0],["Scrapy","2024-07-30","U","scrape",0],["facebookexternalhit","2024-07-31","N","other",1],["PetalBot","2024-07-31","Y","agent",0],["ICC-Crawler","2024-08-04","Y","scrape",0],["Meta-ExternalFetcher","2024-08-07","N","agent",1],["Webzio-Extended","2024-08-23","U","scrape",1],["AI2Bot","2024-08-29","Y","scrape",0],["Ai2Bot-Dolma","2024-08-29","Y","scrape",0],["iaskspider/2.0","2024-09-07","N","agent",1],["Kangaroo Bot","2024-09-28","U","scrape",1],["Sidetrade indexer bot","2024-09-28","U","scrape",0],["ISSCyberRiskCrawler","2024-09-30","N","scrape",0],["DuckAssistBot","2024-10-29","Y","agent",1],["PanguBot","2024-11-24","U","scrape",1],["cohere-training-data-crawler","2025-01-05","U","scrape",1],["Crawlspace","2025-01-20","Y","provider",1],["SemrushBot-OCOB","2025-02-01","Y","other",0],["SemrushBot-SWA","2025-02-01","Y","agent",0],["Brightbot 1.0","2025-02-16","U","scrape",0],["Claude-SearchBot","2025-04-01","Y","agent",0],["Claude-User","2025-04-01","Y","agent",0],["Perplexity-User","2025-04-04","N","agent",0],["NovaAct","2025-04-16","U","agent",1],["Operator","2025-04-16","U","agent",1],["aiHitBot","2025-04-22","Y","other",0],["Cotoyogi","2025-04-22","Y","scrape",0],["Factset_spyderbot","2025-04-22","U","scrape",0],["FirecrawlAgent","2025-04-22","Y","provider",0],["TikTokSpider","2025-04-22","U","scrape",1],["meta-externalagent","2025-04-24","Y","scrape",0],["meta-externalfetcher","2025-04-24","N","agent",1],["QualifiedBot","2025-05-15","U","agent",0],["Google-CloudVertexBot","2025-05-16","Y","other",0],["MistralAI-User/1.0","2025-05-21","Y","agent",0],["wpbot","2025-05-21","U","other",1],["Andibot","2025-06-03","U","agent",0],["PhindBot","2025-06-03","U","agent",0],["SBIntuitionsBot","2025-06-03","Y","scrape",0],["YandexAdditional","2025-06-03","Y","scrape",0],["YandexAdditionalBot","2025-06-03","Y","scrape",0],["Panscient","2025-06-04","Y","scrape",0],["panscient.com","2025-06-04","Y","scrape",0],["QuillBot","2025-06-04","U","other",0],["quillbot.com","2025-06-04","U","other",0],["bedrockbot","2025-06-05","Y","scrape",1],["EchoboxBot","2025-06-09","U","scrape",1],["MyCentralAIScraperBot","2025-06-13","U","scrape",1],["Poseidon Research Crawler","2025-06-14","U","search",0],["Awario","2025-06-29","U","scrape",1],["Datenbank Crawler","2025-06-29","U","scrape",1],["Devin","2025-06-29","Y","code",1],["Echobot Bot","2025-06-29","U","scrape",1],["MistralAI-User","2025-06-29","U","agent",1],["WARDBot","2025-06-29","U","scrape",1],["Gemini-Deep-Research","2025-07-02","U","agent",1],["netEstate Imprint Crawler","2025-07-02","U","scrape",1],["Thinkbot","2025-07-07","N","other",1],["GoogleAgent-Mariner","2025-07-17","U","agent",1],["YaK","2025-07-28","U","search",1],["ChatGPT Agent","2025-07-30","Y","agent",1],["AddSearchBot","2025-08-01","U","search",1],["bigsur.ai","2025-08-01","U","agent",1],["CloudVertexBot","2025-08-01","U","scrape",1],["LinerBot","2025-08-01","U","agent",1],["OpenAI","2025-08-14","Y","other",1],["Google-Firebase","2025-08-27","U","agent",1],["ShapBot","2025-08-27","Y","provider",1],["meta-webindexer","2025-09-09","U","agent",0],["TerraCotta","2025-09-10","Y","provider",1],["DeepSeekBot","2025-09-25","N","scrape",1],["Google-NotebookLM","2025-10-16","U","agent",1],["Anomura","2025-10-20","Y","search",0],["Bravebot","2025-10-20","Y","provider",1],["Cloudflare-AutoRAG","2025-10-20","Y","search",1],["Linguee Bot","2025-10-24","N","other",1],["BuddyBot","2025-11-04","U","other",1],["AmazonBuyForMe","2025-11-05","U","agent",0],["atlassian-bot","2025-11-05","Y","agent",0],["KlaviyoAIBot","2025-11-14","Y","agent",0],["NotebookLM","2025-11-14","U","agent",1],["amazon-kendra","2025-11-21","Y","search",0],["LAIONDownloader","2025-11-29","N","search",1],["AI2Bot-DeepResearchEval","2025-12-04","U","agent",1],["ChatGLM-Spider","2025-12-04","U","scrape",1],["Crawl4AI","2025-12-04","U","agent",1],["iAskBot","2025-12-04","U","agent",1],["iaskspider","2025-12-04","U","agent",1],["imageSpider","2025-12-04","U","scrape",1],["KunatoCrawler","2025-12-04","U","agent",1],["laion-huggingface-processor","2025-12-04","U","scrape",1],["LCC","2025-12-04","U","scrape",1],["LinkupBot","2025-12-04","U","search",1],["Manus-User","2025-12-04","U","agent",1],["Poggio-Citations","2025-12-04","U","agent",1],["Spider","2025-12-04","U","scrape",1],["webzio-extended","2025-12-04","U","scrape",1],["WRTNBot","2025-12-04","U","agent",1],["ZanistaBot","2025-12-04","U","search",1],["Channel3Bot","2025-12-06","U","search",1],["TwinAgent","2025-12-06","U","agent",1],["TavilyBot","2025-12-21","U","provider",1],["Amzn-SearchBot","2026-02-14","U","search",1],["Amzn-User","2026-02-14","U","agent",1],["AzureAI-SearchBot","2026-02-14","U","search",1],["kagi-fetcher","2026-02-14","U","agent",1],["ApifyBot","2026-03-07","U","provider",1],["ApifyWebsiteContentCrawler","2026-03-07","U","provider",1],["ExaBot","2026-03-07","U","provider",1],["Aranet-SearchBot","2026-03-27","U","agent",1],["Google-Agent","2026-03-27","Y","agent",1],["NagetBot","2026-05-02","U","scrape",1],["newsai","2026-05-02","U","scrape",1],["Brightbot","2026-05-13","U","provider",1],["Claude-Code","2026-05-13","U","code",1],["Code","2026-05-13","U","code",1],["Google-Gemini-CLI","2026-05-13","U","code",1],["HenkBot","2026-05-13","U","provider",1],["opencode","2026-05-13","U","code",1],["Terra Cotta","2026-05-13","U","provider",1],["Trae","2026-05-13","U","code",1],["Shap-User","2026-05-22","U","agent",1],["AgentTimes","2026-06-03","U","scrape",0],["CragCrawler","2026-06-16","U","provider",1],["GeistHaus-PageFetcher","2026-06-16","U","agent",1],["GoogleAgent-URLContext","2026-06-16","U","agent",1],["Kimi-User","2026-06-16","U","agent",1],["Querit-SearchBot","2026-06-16","U","provider",1],["QueritBot","2026-06-16","U","provider",1],["UseAI","2026-06-16","U","agent",1],["Cursor","2026-06-26","U","code",1],["AIWebIndex","2026-07-09","Y","search",0],["amazon-QBusiness","2026-07-09","U","agent",1],["Mozilla-Tabstack","2026-07-09","Y","provider",0],["TongyiBot","2026-07-09","U","agent",1],["YiyanBot","2026-07-09","U","agent",1],["ExaSearchBot","2026-08-17","U","search",1],["Lightpanda","2026-08-17","O","scrape",0],["Reflectionbot","2026-08-22","U","agent",1],["Diffbot-User","2026-08-29","Y","agent",0],["Kimi-SearchBot","2026-09-06","Y","search",0],["KimiBot","2026-09-06","Y","scrape",0],["MistralAI-Training","2026-09-06","Y","scrape",0],["OAI-AdsBot","2026-09-06","U","other",0],["DoubaoBot","2026-09-07","U","agent",1],["ERNIEBot","2026-09-07","U","other",1],["MistralAI-Index","2026-09-07","Y","search",1],["QwenBot","2026-09-07","U","other",1],["AgentDataBot","2026-09-26","U","provider",1],["BixelBot","2026-09-26","U","provider",1],["CloudflareBrowserRenderingCrawler","2026-09-26","U","provider",1],["Kimi-Agent","2026-09-26","U","agent",1],["qodercli","2026-09-26","U","code",1],["KeenableBot","2026-10-02","U","search",1],["GrokAppAndroid","2026-10-14","U","search",1],["GrokBot","2026-10-14","U","search",1],["nbot","2026-10-14","U","search",1],["Hunyuan","2026-10-17","U","scrape",1],["MoonshotBot","2026-10-17","U","scrape",1],["xAI-Grok","2026-10-17","U","other",1],["YiBot","2026-10-17","U","scrape",1],["Codex","2026-10-20","U","code",1],["Grok Bot","2026-10-21","U","agent",1],["Instinct","2026-10-21","U","agent",1],["Muse","2026-10-21","U","agent",1],["ExaUser","2026-10-22","U","agent",1],["Dot","2026-10-23","U","agent",1],["HarkBot","2026-10-23","U","agent",1],["AGI Agent","2026-10-24","U","agent",1],["CartAI Agentic Commerce","2026-10-24","U","agent",1],["CledaraBot","2026-10-24","U","agent",1],["ElevenlabsBot","2026-10-24","Y","agent",1],["Payhawk Invoice Fetching Agent","2026-10-24","U","agent",1],["ElevenlabsCrawler","2026-10-29","Y","scrape",1],["ScryBot","2026-10-29","U","agent",0],["__usage_ai-training","2026-11-05","Y","scrape",0],["Claude-Agent","2026-11-05","U","agent",1],["Google-GeminiNotebook","2026-11-12","U","agent",1],["Haiku-SearchBot","2026-11-12","U","agent",1],["Liner-User","2026-11-12","U","agent",1],["MiniMaxAgent","2026-11-12","U","agent",1],["HatchFeed","2026-11-16","N","agent",1],["GeneralRetrievalBot","2026-11-22","Y","search",1],["Sofya-User","2026-12-04","Y","agent",1],["SofyaBot","2026-12-04","Y","agent",1],["FreeSerpAIBot","2026-12-06","U","search",1],["SunriseTranscriptionReach","2026-12-10","U","scrape",1],["ClarityBot","2026-12-18","U","search",0],["Scout","2026-12-18","U","search",0]],"gone":[["AdsBot-Google","2024-03-27","2024-07-16"],["AwarioRssBot","2024-03-27","2024-06-20"],["AwarioSmartBot","2024-03-27","2024-06-20"],["DataForSeoBot","2024-03-27","2024-06-20"],["magpie-crawler","2024-03-27","2024-06-20"],["peer39_crawler","2024-03-27","2024-07-09"],["peer39_crawler/1.0","2024-03-27","2024-07-09"],["Meltwater","2024-04-03","2024-06-20"],["Seekr","2024-04-03","2024-06-20"],["PiplBot","2024-04-06","2024-06-20"],["scoop.it","2024-05-05","2024-06-20"],["ImageSift","2024-08-04","2024-08-04"],["SemrushBot","2025-01-06","2025-07-02"],["Perplexity‑User","2025-03-27","2025-04-04"],["imgproxy","2025-04-10","2025-06-03"],["SemrushBot-BA","2025-06-12","2025-07-02"],["SemrushBot-CT","2025-06-12","2025-07-02"],["SemrushBot-SI","2025-06-12","2025-07-02"],["SummalyBot","2025-07-07","2025-07-28"],["amazon-kendra-","2025-10-20","2025-11-21"],["IbouBot","2025-10-21","2026-07-31"]],"monthly":[["2024-03",25],["2024-04",30],["2024-05",32],["2024-06",23],["2024-07",30],["2024-08",36],["2024-09",40],["2024-10",41],["2024-11",41],["2025-01",44],["2025-02",46],["2025-03",47],["2025-04",57],["2025-05",63],["2025-06",86],["2025-07",88],["2025-08",95],["2025-09",98],["2025-10",105],["2025-11",111],["2025-12",130],["2026-02",134],["2026-03",139],["2026-05",150],["2026-06",159],["2026-07",163],["2026-08",167],["2026-09",180],["2026-10",202],["2026-11",210],["2026-12",216]]};
+</script>
+<script>
+// 我不是機器人 I'm Not a Robot — xxeye, 2026-12-23
+// One file, Canvas 2D only. ?mode=eink for the 1200×760 still. ?until=YYYY-MM-DD shows the list as it stood then.
+(function () {
+'use strict';
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const UNTIL = (Q.get('until') || '').match(/^\d{4}-\d{2}(-\d{2})?$/) ? (Q.get('until').length === 7 ? Q.get('until') + '-31' : Q.get('until')) : null;
+
+// ---------- data ----------
+const ROWS = DATA.rows.map((r, i) => ({ i, n: r[0], a: r[1], r: r[2], g: r[3], fu: r[4] }));
+const GONE = DATA.gone.map(g => ({ n: g[0], a: g[1], x: g[2] }));
+const MONTHLY = DATA.monthly;
+const D0 = '2024-03-27', D1 = '2026-12-18';
+const GROUP = { agent: Tz('助理／代理', "assistant / agent"), scrape: Tz('蒐集資料／訓練', "data collection / training"), search: Tz('AI 搜尋', "AI search"), provider: Tz('資料供應', "data supplier"), code: Tz('寫程式的代理', "coding agent"), other: Tz('其他', "other") };
+const RESP = { Y: Tz('說會遵守', "says it obeys"), N: Tz('說不會遵守', "says it won’t"), U: Tz('不清楚', "unclear"), O: Tz('看使用者決定', "up to the user") };
+// Searles et al. 2023, arXiv 2307.12108, Table 3. Human = their study; bot = attacks they cite from the literature.
+const EXAM = [
+  { k: Tz('勾選框', "checkbox"), h: [3.1, 4.9], ha: '71–85%', b: 1.4, bl: Tz('1.4 秒', "1.4 s"), ba: '100%' },
+  { k: Tz('扭曲文字', "distorted text"), h: [9, 15.3], ha: '50–84%', b: 0.9, bl: Tz('<1 秒', "<1 s"), ba: '99.8%' },
+  { k: Tz('選圖', "pick images"), h: [15, 26], ha: '81%', b: 17.5, bl: Tz('17.5 秒', "17.5 s"), ba: '85%' },
+];
+const ROBOTS_TXT = 1095680, HUMANS_TXT = 22272; // GitHub code search estimates, 2026-12-23
+
+// ---------- helpers ----------
+const FONT_CJK = '"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","Noto Sans TC","WenQuanYi Zen Hei",sans-serif';
+const FONT_NUM = 'Bahnschrift,"Roboto Condensed","Arial Narrow","DejaVu Sans Condensed","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif';
+const FONT_MONO = 'Consolas,"DejaVu Sans Mono","Liberation Mono","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","WenQuanYi Zen Hei",monospace';
+const f = (px, fam, w) => (w || '') + ' ' + px + 'px ' + fam;
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const dayNum = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+const fromDay = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const N0 = dayNum(D0), N1 = dayNum(D1);
+function listSizeAt(day) { return ROWS.filter(r => r.a <= day).length + GONE.filter(g => g.a <= day && g.x > day).length; } // names on the sign that day (first appearance; re-adds ignored)
+function frag(n) { return n.length <= 6 ? n : n.slice(0, 5); }
+function nf(x) { return x.toLocaleString('en-US'); }
+function counts(list) { const c = { Y: 0, N: 0, U: 0, O: 0 }; list.forEach(r => c[r.r]++); return c; }
+
+// tile texture: paper noise + interference strokes + warped text, pre-rendered per name
+function makeTile(row, T, ink, paper, seedExtra) {
+  const R = rng(hash(row.n) ^ (seedExtra || 0));
+  const base = mk(T, T), b = base.getContext('2d');
+  b.fillStyle = paper; b.fillRect(0, 0, T, T);
+  for (let k = 0; k < T * T * 0.03; k++) { b.fillStyle = R() < 0.5 ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.35)'; b.fillRect(R() * T, R() * T, 1 + R() * 1.5, 1 + R() * 1.5); }
+  const txt = mk(T, T), t = txt.getContext('2d');
+  const s = frag(row.n);
+  let fs = T * 0.44; t.font = f(fs, FONT_MONO, 'bold');
+  const w = t.measureText(s).width; if (w > T * 0.94) { fs *= T * 0.94 / w; }
+  t.font = f(fs, FONT_MONO, 'bold'); t.textBaseline = 'middle'; t.textAlign = 'center'; t.fillStyle = ink;
+  const rot = (R() - 0.5) * 0.5;
+  t.save(); t.translate(T / 2, T / 2); t.rotate(rot);
+  // per-letter jitter
+  let x = -t.measureText(s).width / 2; t.textAlign = 'left';
+  for (const ch of s) { const cw = t.measureText(ch).width; t.save(); t.translate(x, (R() - 0.5) * fs * 0.35); t.rotate((R() - 0.5) * 0.5); t.fillText(ch, 0, 0); t.restore(); x += cw * (0.82 + R() * 0.18); }
+  t.restore();
+  t.strokeStyle = ink; t.lineWidth = Math.max(1, T / 70);
+  for (let k = 0; k < 1; k++) { t.beginPath(); t.moveTo(0, R() * T); t.bezierCurveTo(T * 0.3, R() * T, T * 0.7, R() * T, T, R() * T); t.stroke(); }
+  return { base, txt, ph: R() * 6.28, amp: 0.04 + R() * 0.05, fr: 1.5 + R() * 2.5 };
+}
+let mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+function drawWarped(ctx, tile, x, y, s, phase) {
+  ctx.drawImage(tile.base, x, y, s, s);
+  const T = tile.txt.width, strips = 12, sw = T / strips;
+  for (let k = 0; k < strips; k++) {
+    const dy = Math.sin(phase + tile.ph + k / strips * tile.fr * 6.28) * tile.amp * T;
+    ctx.drawImage(tile.txt, k * sw, 0, sw, T, x + k * s / strips, y + dy * s / T, s / strips + 0.5, s);
+  }
+}
+function wrap(ctx, text, maxW) { const out = []; let line = ''; for (const ch of Cz(text)) { const t = line + ch; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = ch.trim() ? ch : ''; } else line = t; } if (line) out.push(line); return out; }
+
+function mark(ctx, k, x, y, sz, col) { // vector glyphs so no font is needed
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = Math.max(1.3, sz * 0.14); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  if (k === 'Y') { ctx.moveTo(x + sz * 0.2, y + sz * 0.52); ctx.lineTo(x + sz * 0.42, y + sz * 0.74); ctx.lineTo(x + sz * 0.8, y + sz * 0.26); ctx.stroke(); }
+  else if (k === 'N') { ctx.moveTo(x + sz * 0.25, y + sz * 0.25); ctx.lineTo(x + sz * 0.75, y + sz * 0.75); ctx.moveTo(x + sz * 0.75, y + sz * 0.25); ctx.lineTo(x + sz * 0.25, y + sz * 0.75); ctx.stroke(); }
+  else if (k === 'O') { ctx.moveTo(x + sz * 0.2, y + sz * 0.55); ctx.bezierCurveTo(x + sz * 0.38, y + sz * 0.3, x + sz * 0.62, y + sz * 0.8, x + sz * 0.8, y + sz * 0.45); ctx.stroke(); }
+  else { ctx.font = 'bold ' + Math.round(sz * 0.9) + 'px ' + FONT_NUM; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', x + sz / 2, y + sz * 0.55); }
+  ctx.restore();
+}
+if (EINK) einkMain(); else webMain();
+
+// =====================================================================
+// E-INK 1200×760
+// =====================================================================
+function einkMain() {
+  const W = 1200, H = 760;
+  const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px'; document.body.classList.add('eink');
+  const ctx = cv.getContext('2d');
+  const day = UNTIL || D1, dayLabel = UNTIL ? Q.get('until') : D1;
+  const live = ROWS.filter(r => r.a <= day), C = counts(live);
+  const BLACK = '#111', G1 = '#555', G2 = '#888', G3 = '#bbb';
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+
+  // ---- left: title + robots.txt as a strip ----
+  ctx.fillStyle = BLACK; ctx.textBaseline = 'alphabetic';
+  ctx.font = f(30, FONT_CJK, 'bold'); ctx.fillText(Tz('我不是機器人', "I’m Not a Robot"), 26, 52);
+  ctx.font = f(15, FONT_NUM); ctx.fillStyle = G1; ctx.fillText(Tz("I'm Not a Robot", "我不是機器人"), 27, 72);
+  ctx.font = f(11.5, FONT_CJK); ctx.fillStyle = '#333';
+  [Tz('一份給網站抄的 robots.txt：', "A robots.txt for sites to copy:"), Tz('名字越寫越多，規則始終一行。', "ever more names, always one rule."), Tz('旁邊是要人證明自己不是機器', "Beside it, the test for people,"), Tz('的考題。考得比較好的是機器。', "which the machines pass better.")].forEach((l, i) => ctx.fillText(l, 26, 96 + i * 16));
+  const sx = 26, sy = 176, sh = 452, sw = 196;
+  ctx.font = f(10, FONT_MONO); ctx.fillStyle = G1; ctx.fillText(Tz('robots.txt  照加入日期排', "robots.txt  by date added"), sx, sy - 8);
+  const lines = []; // current + gone, in order of first appearance
+  ROWS.forEach(r => { if (r.a <= day) lines.push({ n: r.n, a: r.a, gone: false }); });
+  GONE.forEach(g => { if (g.a <= day) lines.push({ n: g.n, a: g.a, gone: g.x <= day, x: g.x }); });
+  lines.sort((p, q) => p.a < q.a ? -1 : p.a > q.a ? 1 : p.n.localeCompare(q.n));
+  const lh = sh / 238;
+  let lastY = '';
+  lines.forEach((L, k) => {
+    const y = sy + k * lh, len = Math.min(sw - 46, 14 + L.n.length * 4.4);
+    ctx.fillStyle = L.gone ? G3 : '#333';
+    if (L.gone) { for (let xx = 0; xx < len; xx += 4) ctx.fillRect(sx + 40 + xx, y, 2, 1); }
+    else ctx.fillRect(sx + 40, y, len, Math.max(1, lh * 0.55));
+    const yy = L.a.slice(0, 4);
+    if (yy !== lastY) { ctx.fillStyle = BLACK; ctx.fillRect(sx, y, 34, 1); ctx.font = f(10, FONT_NUM); ctx.fillText(yy, sx, y + 11); lastY = yy; }
+  });
+  const ry = sy + lines.length * lh + 14;
+  ctx.font = f(10, FONT_MONO); ctx.fillStyle = G1; ctx.fillText('User-agent: …  ×' + live.length, sx + 40, ry - 1);
+  ctx.font = f(17, FONT_MONO, 'bold'); ctx.fillStyle = BLACK; ctx.fillText('Disallow: /', sx + 40, ry + 20);
+  ctx.font = f(10, FONT_CJK); ctx.fillStyle = G1; ctx.fillText(Tz('← 唯一的一行規則', "← the only rule"), sx + 40, ry + 35);
+  ctx.fillText(Tz('虛線：曾在牌上、後來撤下（', "dashed: once on the sign, later removed (") + lines.filter(l => l.gone).length + Tz('）', ")"), sx, H - 46);
+
+  // ---- center: the challenge, returned graded ----
+  const px = 252, py = 22, pw = 628;
+  const hdrH = 80;
+  ctx.fillStyle = BLACK; ctx.fillRect(px, py, pw, hdrH);
+  ctx.fillStyle = '#fff'; ctx.font = f(13, FONT_CJK); ctx.fillText(Tz('請選出所有', "Select all"), px + 16, py + 26);
+  ctx.font = f(24, FONT_CJK, 'bold'); ctx.fillText(Tz('會遵守這塊牌子的機器人', "robots that will obey this sign"), px + 16, py + 52);
+  ctx.font = f(11, FONT_CJK); ctx.fillStyle = '#ccc'; ctx.fillText(Tz('Select all robots that will obey the sign. 如果沒有，請按「略過」。', "請選出所有會遵守這塊牌子的機器人。 If there are none, press Skip."), px + 16, py + 70);
+  // the sign
+  ctx.fillStyle = '#fff'; ctx.fillRect(px + pw - 128, py + 10, 112, 60);
+  ctx.fillStyle = BLACK; ctx.font = f(9, FONT_MONO);
+  ['User-agent: …', 'User-agent: …', 'User-agent: …'].forEach((l, i) => ctx.fillText(l, px + pw - 122, py + 24 + i * 10));
+  ctx.font = f(11, FONT_MONO, 'bold'); ctx.fillText('Disallow: /', px + pw - 122, py + 62);
+  // card body
+  const gx = px + 9, gy = py + hdrH + 9, cols = 18, rows = 12, gap = 2;
+  const s = (pw - 18 - gap * (cols - 1)) / cols;
+  const bodyH = rows * (s + gap) + 166;
+  ctx.strokeStyle = BLACK; ctx.lineWidth = 1; ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, hdrH + bodyH);
+  const T = 64;
+  ROWS.forEach((r, i) => {
+    const cx = gx + (i % cols) * (s + gap), cy = gy + Math.floor(i / cols) * (s + gap);
+    if (r.a > day) { // not on the list yet: empty slot with a loading ring
+      ctx.strokeStyle = G3; ctx.setLineDash([2, 2]); ctx.strokeRect(cx + 0.5, cy + 0.5, s - 1, s - 1); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(cx + s / 2, cy + s / 2, s * 0.18, 0.3, 5); ctx.stroke(); return;
+    }
+    const tile = makeTile(r, T, r.r === 'U' ? '#333' : '#111', '#fbfbfb', 0);
+    drawWarped(ctx, tile, cx, cy, s, 0);
+    if (r.r === 'U') { // fog: a heavy ordered-dither veil; the name is still there, you just can't tell
+      for (let yy = 0; yy < s; yy++) for (let xx = 0; xx < s; xx++) { const v = (xx & 1) + 2 * (yy & 1); if (v !== 3) { ctx.fillStyle = v === 0 ? '#6a6a6a' : '#a0a0a0'; ctx.fillRect(cx + xx, cy + yy, 1, 1); } }
+    } else if (r.r === 'N') {
+      ctx.strokeStyle = '#222'; ctx.lineWidth = 1; for (let k = -s; k < s; k += 4) { ctx.beginPath(); ctx.moveTo(cx + Math.max(0, k), cy + Math.max(0, -k)); ctx.lineTo(cx + Math.min(s, s + k), cy + Math.min(s, s - k)); ctx.stroke(); }
+    } else if (r.r === 'O') {
+      for (let yy = 0; yy < s; yy++) for (let xx = (yy & 1); xx < s / 2; xx += 2) { ctx.fillStyle = '#8a8a8a'; ctx.fillRect(cx + xx, cy + yy, 1, 1); }
+    }
+    // grade badge (vector)
+    const bs = 11, bx = cx + s - bs - 1, by = cy + 1;
+    ctx.fillStyle = '#fff'; ctx.fillRect(bx, by, bs, bs);
+    ctx.strokeStyle = BLACK; ctx.lineWidth = 1; ctx.strokeRect(bx + 0.5, by + 0.5, bs - 1, bs - 1);
+    mark(ctx, r.r, bx, by, bs, BLACK);
+  });
+  // year staircase
+  ctx.strokeStyle = BLACK; ctx.lineWidth = 2;
+  ['2025', '2026'].forEach(y => {
+    const i = ROWS.findIndex(r => r.a.slice(0, 4) === y); if (i < 0) return;
+    const c = i % cols, rr = Math.floor(i / cols);
+    const X = q => gx + q * (s + gap) - gap / 2, Y = q => gy + q * (s + gap) - gap / 2;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(rr + 1)); ctx.lineTo(X(c), Y(rr + 1)); ctx.lineTo(X(c), Y(rr)); ctx.lineTo(X(cols), Y(rr)); ctx.stroke();
+    ctx.font = f(10, FONT_NUM, 'bold'); ctx.fillStyle = BLACK; ctx.fillText(y + ' →', X(c) + 3, Y(rr) - 3 < gy ? gy + 9 : Y(rr) - 3);
+  });
+  // verdict under the grid
+  let vy = gy + rows * (s + gap) + 14;
+  ctx.fillStyle = BLACK; ctx.font = f(26, FONT_NUM, 'bold'); ctx.fillText('Unclear at this time.', gx + 4, vy + 22);
+  ctx.font = f(12, FONT_CJK); ctx.fillStyle = '#333'; ctx.fillText(Tz('請再試一次。', "Please try again."), gx + 262, vy + 21);
+  vy += 40;
+  const keys = [['Y', C.Y, Tz('說會遵守', "says it obeys")], ['N', C.N, Tz('說不會', "says no")], ['U', C.U, Tz('不清楚', "unclear")], ['O', C.O, Tz('看使用者', "user decides")]];
+  let kx = gx + 4;
+  keys.forEach(([g, n, l]) => {
+    ctx.strokeStyle = BLACK; ctx.lineWidth = 1; ctx.strokeRect(kx + 0.5, vy - 11.5, 13, 13);
+    mark(ctx, g, kx, vy - 12, 14, BLACK);
+    ctx.font = f(20, FONT_NUM, 'bold'); ctx.fillText(String(n), kx + 18, vy + 2);
+    const nw = ctx.measureText(String(n)).width;
+    ctx.font = f(11, FONT_CJK); ctx.fillStyle = '#333'; ctx.fillText(l, kx + 22 + nw, vy);
+    kx += 34 + nw + ctx.measureText(l).width + 14;
+  });
+  ctx.font = f(10, FONT_CJK); ctx.fillStyle = G1; ctx.fillText(Tz('答案是名單維護者的註記（robots.json 的 respect 欄），不是爬蟲自己說的。', "Answers are the list maintainers’ notes (“respect” in robots.json), not what the crawlers say."), gx + 4, vy + 20);
+  // newer → foggier (computed)
+  vy += 40;
+  ctx.font = f(11.5, FONT_CJK, 'bold'); ctx.fillStyle = BLACK; ctx.fillText(Tz('越新加入的名字，越不清楚', "Newer names, less clear"), gx + 4, vy);
+  const yrs = ['2024', '2025', '2026'];
+  yrs.forEach((y, k) => {
+    const L = live.filter(r => r.a.slice(0, 4) === y); if (!L.length) return;
+    const u = L.filter(r => r.r === 'U').length / L.length;
+    const bx = gx + 170 + k * 148, bw = 90;
+    ctx.font = f(10, FONT_NUM); ctx.fillStyle = '#333'; ctx.fillText(y, bx, vy);
+    ctx.strokeStyle = BLACK; ctx.strokeRect(bx + 26.5, vy - 9.5, bw, 10);
+    for (let yy = 0; yy < 9; yy++) for (let xx = 0; xx < bw * u - 1; xx++) if (((xx & 1) === 0 && (yy & 1) === 0) || ((xx + yy) % 4 === 1)) { ctx.fillStyle = '#444'; ctx.fillRect(bx + 27 + xx, vy - 9 + yy, 1, 1); }
+    ctx.font = f(11, FONT_NUM, 'bold'); ctx.fillStyle = BLACK; ctx.fillText(Math.round(u * 100) + '%', bx + 26 + bw + 4, vy);
+  });
+  ctx.font = f(10, FONT_CJK); ctx.fillStyle = G1; ctx.fillText(Tz('每年新加入的名字裡，被註記「不清楚」的比例（', "Share of each year’s new names marked “unclear” (") + live.length + Tz(' 個名字，依第一次出現在牌上的日期）', " names, by the date they first appeared on the sign)"), gx + 4, vy + 16);
+  // buttons
+  const by2 = py + hdrH + bodyH - 34;
+  ctx.strokeStyle = G3; ctx.beginPath(); ctx.moveTo(px, by2 - 8); ctx.lineTo(px + pw, by2 - 8); ctx.stroke();
+  ctx.strokeStyle = BLACK; ctx.lineWidth = 1.5; ctx.strokeRect(px + 14, by2 + 1, 22, 22);
+  ctx.font = f(15, FONT_NUM, 'bold'); ctx.fillStyle = BLACK; ctx.textAlign = 'center'; ctx.fillText('?', px + 25, by2 + 18); ctx.textAlign = 'left';
+  ctx.font = f(15, FONT_CJK, 'bold'); ctx.fillText(Tz('我不是機器人', "I’m Not a Robot"), px + 46, by2 + 18);
+  ctx.font = f(10, FONT_CJK); ctx.fillStyle = G1; ctx.fillText(Tz('勾了，也是 Unclear at this time.', "      Tick it: unclear at this time."), px + 148, by2 + 17);
+  [[Tz('略過', "Skip"), 160], [Tz('驗證', "Verify"), 72]].forEach(([l, off], k) => {
+    const bx = px + pw - off - 12, bw = k ? 72 : 76;
+    if (k) { ctx.fillStyle = BLACK; ctx.fillRect(bx, by2, bw, 24); ctx.fillStyle = '#fff'; } else { ctx.strokeStyle = BLACK; ctx.strokeRect(bx + 0.5, by2 + 0.5, bw - 1, 23); ctx.fillStyle = BLACK; }
+    ctx.font = f(13, FONT_CJK, 'bold'); ctx.textAlign = 'center'; ctx.fillText(l, bx + bw / 2, by2 + 17); ctx.textAlign = 'left';
+  });
+  // ---- right: the exam results, the growth, the frequency ----
+  const rx = 904, rw = 272;
+  let y = 40;
+  ctx.fillStyle = BLACK; ctx.font = f(13, FONT_CJK, 'bold'); ctx.fillText(Tz('成績單：人與程式', "Report card: people and bots"), rx, y);
+  ctx.font = f(9.5, FONT_CJK); ctx.fillStyle = G1; ctx.fillText(Tz('Searles 等 2023，表 3。人＝1,400 人實測；程式＝文獻', "Searles et al. 2023, Table 3. people: 1,400 tested; bots: literature"), rx, y + 15);
+  y += 30;
+  const ax = rx + 2, aw = rw - 6, sec = v => ax + v / 30 * aw;
+  EXAM.forEach((e, k) => {
+    const yy = y + k * 52;
+    ctx.font = f(11.5, FONT_CJK, 'bold'); ctx.fillStyle = BLACK; ctx.fillText(e.k, ax, yy + 10);
+    ctx.fillStyle = '#f0f0f0'; ctx.fillRect(ax, yy + 16, aw, 14);
+    // human range: dithered gray
+    for (let yy2 = 0; yy2 < 14; yy2++) for (let xx = Math.floor(sec(e.h[0])); xx < sec(e.h[1]); xx++) if ((xx + yy2) % 2 === 0) { ctx.fillStyle = '#555'; ctx.fillRect(xx, yy + 16 + yy2, 1, 1); }
+    ctx.fillStyle = BLACK; ctx.fillRect(sec(e.b) - 1, yy + 12, 3, 22);
+    ctx.font = f(10, FONT_CJK); ctx.fillStyle = '#333';
+    ctx.fillText(Tz('人 ', "people ") + e.h[0] + '–' + e.h[1] + Tz(' 秒 · ', " s · ") + e.ha, ax, yy + 44);
+    ctx.textAlign = 'right'; ctx.fillStyle = BLACK; ctx.font = f(10, FONT_CJK, 'bold'); ctx.fillText(Tz('程式 ', "bot ") + e.bl + ' · ' + e.ba, ax + aw, yy + 44); ctx.textAlign = 'left';
+  });
+  y += 3 * 52 + 2;
+  ctx.font = f(9, FONT_NUM); ctx.fillStyle = G1; [0, 10, 20, 30].forEach(v => { ctx.textAlign = v === 30 ? 'right' : v ? 'center' : 'left'; ctx.fillText(v + (v === 30 ? Tz(' 秒', " s") : ''), sec(v), y); }); ctx.textAlign = 'left';
+  // growth: names vs rules
+  y += 30;
+  ctx.font = f(13, FONT_CJK, 'bold'); ctx.fillStyle = BLACK; ctx.fillText(Tz('牌子上的名字與規則', "Names and rules on the sign"), rx, y);
+  const gy0 = y + 14, gh = 92, gxx = rx + 26, gww = rw - 32;
+  const X = d => gxx + (dayNum(d + '-15') - N0) / (N1 - N0) * gww, Y = v => gy0 + gh - v / 220 * gh;
+  ctx.strokeStyle = G3; ctx.lineWidth = 1; [0, 100, 200].forEach(v => { ctx.beginPath(); ctx.moveTo(gxx, Y(v) + 0.5); ctx.lineTo(gxx + gww, Y(v) + 0.5); ctx.stroke(); ctx.font = f(9, FONT_NUM); ctx.fillStyle = G1; ctx.fillText(String(v), rx, Y(v) + 3); });
+  ctx.strokeStyle = BLACK; ctx.lineWidth = 1.6; ctx.beginPath();
+  let prev = null;
+  MONTHLY.forEach(([m, c]) => { if (m + '-01' > day) return; const xx = X(m); if (prev == null) ctx.moveTo(xx, Y(c)); else { ctx.lineTo(xx, Y(prev)); ctx.lineTo(xx, Y(c)); } prev = c; });
+  ctx.stroke();
+  ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(gxx, Y(1)); ctx.lineTo(Math.min(gxx + gww, X(day.slice(0, 7))), Y(1)); ctx.stroke();
+  ctx.font = f(10, FONT_CJK, 'bold'); ctx.fillStyle = BLACK;
+  const lastC = listSizeAt(day);
+  ctx.fillText(Tz('名字 ', "names ") + lastC, Math.min(gxx + gww - 56, X(day.slice(0, 7)) - 50), Y(lastC) - 4);
+  ctx.fillText(Tz('規則 1', "rules 1"), gxx + 4, Y(1) - 4);
+  ctx.font = f(9, FONT_NUM); ctx.fillStyle = G1; ctx.fillText('2024-03', gxx, gy0 + gh + 12); ctx.textAlign = 'right'; ctx.fillText('2026-12', gxx + gww, gy0 + gh + 12); ctx.textAlign = 'left';
+  // frequency texture
+  y = gy0 + gh + 34;
+  ctx.font = f(13, FONT_CJK, 'bold'); ctx.fillStyle = BLACK; ctx.fillText(Tz('問：多久來一次？', "Q: How often does it visit?"), rx, y);
+  const nU = live.filter(r => r.fu).length;
+  ctx.font = f(4.6, FONT_MONO); ctx.fillStyle = '#333';
+  const phrase = 'Unclear at this time.';
+  let tx = rx, ty = y + 9; const pwid = ctx.measureText(phrase).width + 3;
+  for (let k = 0; k < nU; k++) { if (tx + pwid > rx + rw + 3) { tx = rx; ty += 5.4; } ctx.fillText(phrase, tx, ty); tx += pwid; }
+  ctx.font = f(10, FONT_CJK); ctx.fillStyle = '#333'; ctx.fillText(Tz('答：上面這句，', "A: the line above, ") + nU + Tz(' 次（共 ', " times (of ") + live.length + Tz(' 個名字）', " names)"), rx, ty + 14);
+  // humans.txt
+  y = ty + 36;
+  ctx.font = f(13, FONT_CJK, 'bold'); ctx.fillStyle = BLACK; ctx.fillText(Tz('旁邊有沒有 humans.txt？', "Is there a humans.txt?"), rx, y);
+  for (let k = 0; k < 49; k++) { const cx = rx + (k % 25) * 10.6, cy = y + 8 + Math.floor(k / 25) * 10.6; ctx.strokeStyle = G2; ctx.strokeRect(cx + 0.5, cy + 0.5, 8, 8); }
+  ctx.fillStyle = BLACK; ctx.fillRect(rx + 24 * 10.6, y + 8 + 10.6, 9, 9);
+  ctx.font = f(10, FONT_CJK); ctx.fillStyle = '#333'; ctx.fillText(Tz('GitHub 上 robots.txt 約 ', "GitHub: robots.txt, about ") + nf(ROBOTS_TXT) + Tz(' 份，', " files;"), rx, y + 44);
+  ctx.fillText(Tz('humans.txt 約 ', "humans.txt, about ") + nf(HUMANS_TXT) + Tz(' 份：每 49 份才 1 份。', ": 1 for every 49."), rx, y + 58);
+
+  // footer credits
+  ctx.font = f(9, FONT_CJK); ctx.fillStyle = G1;
+  const foot = Tz('資料：ai.robots.txt（MIT，commit d63d4aa，2026-12-19，2026-12-23 取得）名單與 robots.json；Searles 等〈An Empirical Study & Evaluation of Modern CAPTCHAs〉arXiv 2307.12108 表 3（只引數字）；GitHub code search 估計值 2026-12-23。', "Data: ai.robots.txt (MIT, commit d63d4aa, 2026-12-19, retrieved 2026-12-23), list and robots.json; Searles et al., “An Empirical Study & Evaluation of Modern CAPTCHAs”, arXiv 2307.12108, Table 3 (figures only); GitHub code search estimates, 2026-12-23.") + (UNTIL ? Tz('　狀態：', " As of ") + dayLabel + Tz('，當時牌上 ', ", with ") + listSizeAt(day) + Tz(' 個名字，其中 ', " names on the sign, ") + live.length + Tz(' 個今天還在。', " of them still there today.") : Tz('　xxeye 2026-12-23', "  xxeye 2026-12-23"));
+  wrap(ctx, foot, 640).forEach((l, i) => ctx.fillText(l, 252, H - 22 + i * 11 - (wrap(ctx, foot, 640).length - 1) * 11));
+  ctx.fillText(Tz('名字只取前幾個字母並扭曲，當紋理。', "Names cut short and distorted, as texture."), 26, H - 30);
+
+  quantize(ctx, W, H);
+  document.title = Tz('我不是機器人（電子書版）', "I’m Not a Robot 我不是機器人 (e-ink version)");
+}
+
+function quantize(ctx, W, H) {
+  const im = ctx.getImageData(0, 0, W, H), d = im.data;
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4, L = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    let q = Math.floor(L / 255 * 15 + (B[(y & 3) * 4 + (x & 3)] + 0.5) / 16 - 0.5 + 0.5);
+    q = Math.max(0, Math.min(15, q)); const g = q * 17; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+}
+
+// =====================================================================
+// WEB
+// =====================================================================
+function webMain() {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, DPR = 1, LY = null;
+  const tiles = new Map();
+  let reseed = 0;
+  const S = { sel: new Set(), start: null, result: null, resultAt: 0, auto: true, lastInput: -1e9, mode: 'idle', modeT: 0, hover: -1, mx: -1, my: -1,
+    scrubDrag: false, scrubDay: null, cb: 0, cbAt: 0, humans: false, botSel: [], botT: 0 };
+  const AMBER = '#e8a92b', GREEN = '#3fae74', RED = '#e0544a', INK = '#e9e5da', DIM = '#7f8796', BG = '#0b0e14';
+
+  function resize() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; const vh = window.innerHeight;
+    LY = layout(W, vh); H = LY.H;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    tiles.clear();
+  }
+  function layout(W, vh) {
+    const narrow = W < 760 || W / vh < 0.9;
+    const L = {};
+    if (!narrow) {
+      const m = Math.max(14, Math.min(W, vh) * 0.03);
+      const sideW = Math.max(220, Math.min(320, W * 0.21)), stripW = Math.max(140, Math.min(240, W * 0.15));
+      const scrubH = 56;
+      const availW = W - sideW - stripW - m * 4, availH = vh - m * 2 - scrubH - 34;
+      const cols = 18, rows = 12, gap = 3, pad = 10;
+      let s = Math.min((availW - pad * 2 - gap * (cols - 1)) / cols, (availH * 0.72 - gap * (rows - 1)) / rows);
+      s = Math.max(18, Math.floor(s));
+      const gw = cols * s + (cols - 1) * gap, pw = gw + pad * 2;
+      const hdr = Math.max(84, Math.min(130, s * 3.1)), foot = 52;
+      const ph = hdr + pad + rows * s + (rows - 1) * gap + pad + foot;
+      const px = stripW + m * 2 + Math.max(0, (availW - pw) / 2), py = Math.max(m, (vh - scrubH - 34 - ph) / 2);
+      Object.assign(L, { narrow, m, H: vh, cols, rows, gap, pad, s, hdr, foot,
+        panel: { x: px, y: py, w: pw, h: ph },
+        grid: { x: px + pad, y: py + hdr + pad },
+        strip: { x: m, y: m + 40, w: stripW, h: vh - m * 2 - scrubH - 60 },
+        side: { x: W - sideW - m, y: m, w: sideW, h: vh - m * 2 - scrubH },
+        cbox: { x: px, y: py + ph + 12 },
+        scrub: { x: m, y: vh - m - scrubH + 8, w: W - m * 2, h: scrubH - 14 } });
+    } else {
+      const m = 14, cols = 12, rows = 18, gap = 2, pad = 8;
+      const s = Math.floor((W - m * 2 - pad * 2 - gap * (cols - 1)) / cols);
+      const pw = cols * s + (cols - 1) * gap + pad * 2, hdr = 124, foot = 50;
+      const ph = hdr + pad + rows * s + (rows - 1) * gap + pad + foot;
+      const py = 78, px = (W - pw) / 2;
+      const sideY = py + ph + 60;
+      const H = sideY + 640;
+      Object.assign(L, { narrow, m, H, cols, rows, gap, pad, s, hdr, foot,
+        panel: { x: px, y: py, w: pw, h: ph }, grid: { x: px + pad, y: py + hdr + pad },
+        strip: null, side: { x: m, y: sideY + 70, w: W - m * 2, h: 480 },
+        cbox: { x: px, y: py + ph + 12 },
+        scrub: { x: m, y: sideY, w: W - m * 2, h: 42 } });
+    }
+    return L;
+  }
+  function tileRect(i) { const L = LY, c = i % L.cols, r = Math.floor(i / L.cols); return { x: L.grid.x + c * (L.s + L.gap), y: L.grid.y + r * (L.s + L.gap), s: L.s }; }
+  function getTile(r) { let t = tiles.get(r.i); if (!t) { t = makeTile(r, 72, '#1d2230', '#dcd8cc', reseed); tiles.set(r.i, t); } return t; }
+  function btns() { const P = LY.panel, y = P.y + P.h - LY.foot + 12; return { reload: { x: P.x + 10, y, w: 30, h: 28 }, skip: { x: P.x + P.w - 10 - 84 - 8 - 84, y, w: 84, h: 28 }, verify: { x: P.x + P.w - 10 - 84, y, w: 84, h: 28 } }; }
+  const inR = (p, x, y) => x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h;
+
+  // ---- time ----
+  let t0 = null;
+  const CYCLE_BOT = 9, CYCLE_SWEEP = 26, CYCLE_HOLD = 6;
+  function autoState(t) { // returns {phase, u}
+    // the program goes first (meaning on screen within two seconds), then a quiet look, then history
+    const T = CYCLE_HOLD + CYCLE_BOT + CYCLE_SWEEP, k = (t + 0.2) % T;
+    if (k < CYCLE_BOT) return { phase: 'bot', u: k / CYCLE_BOT };
+    if (k < CYCLE_BOT + CYCLE_HOLD) return { phase: 'hold', u: (k - CYCLE_BOT) / CYCLE_HOLD };
+    return { phase: 'sweep', u: (k - CYCLE_BOT - CYCLE_HOLD) / CYCLE_SWEEP };
+  }
+  function currentDay(t) {
+    if (UNTIL) return UNTIL;
+    if (S.scrubDay) return S.scrubDay;
+    if (!S.auto) return D1;
+    const a = autoState(t); if (a.phase !== 'sweep') return D1;
+    const e = Math.min(1, a.u * 1.12); return fromDay(Math.round(N0 + (N1 - N0) * e));
+  }
+
+  // ---- input ----
+  function pos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function touchInput(now) { S.auto = false; S.lastInput = now; S.botSel = []; if (S.result && S.result.by === 'bot') S.result = null; }
+  cv.addEventListener('mousemove', e => { const [x, y] = pos(e); S.mx = x; S.my = y; S.hover = hitTile(x, y); if (S.scrubDrag) setScrub(x); });
+  cv.addEventListener('mouseleave', () => { S.hover = -1; S.mx = -1; });
+  cv.addEventListener('mousedown', e => { const [x, y] = pos(e); if (inR(LY.scrub, x, y)) { S.scrubDrag = true; touchInput(nowS()); setScrub(x); } });
+  window.addEventListener('mouseup', () => { S.scrubDrag = false; });
+  cv.addEventListener('click', e => { const [x, y] = pos(e); click(x, y); });
+  window.addEventListener('resize', resize);
+  function nowS() { return (performance.now() - (t0 || 0)) / 1000; }
+  function setScrub(x) { const u = Math.max(0, Math.min(1, (x - LY.scrub.x) / LY.scrub.w)); S.scrubDay = fromDay(Math.round(N0 + (N1 - N0) * u)); }
+  function hitTile(x, y) { const L = LY; const gx = x - L.grid.x, gy = y - L.grid.y; if (gx < 0 || gy < 0) return -1; const c = Math.floor(gx / (L.s + L.gap)), r = Math.floor(gy / (L.s + L.gap)); if (c >= L.cols || r >= L.rows) return -1; const i = r * L.cols + c; return i < ROWS.length ? i : -1; }
+  function click(x, y) {
+    const t = nowS(); const B = btns();
+    if (inR(B.verify, x, y)) { touchInput(t); verify(t, false); return; }
+    if (inR(B.skip, x, y)) { touchInput(t); verify(t, true); return; }
+    if (inR(B.reload, x, y)) { touchInput(t); reseed = (reseed + 0x9e3779b9) >>> 0; tiles.clear(); S.sel.clear(); S.result = null; S.start = null; return; }
+    const cb = LY.cbox; if (inR({ x: cb.x, y: cb.y, w: 200, h: 30 }, x, y)) { touchInput(t); S.cb = 1; S.cbAt = t; return; }
+    if (S.humansIcon && inR(S.humansIcon, x, y)) { S.humans = !S.humans; touchInput(t); return; }
+    if (S.humans) { S.humans = false; }
+    const i = hitTile(x, y); if (i < 0) { if (inR(LY.scrub, x, y)) return; S.scrubDay = null; return; }
+    const day = currentDay(t); if (ROWS[i].a > day) return;
+    touchInput(t); if (S.result) { S.result = null; S.sel.clear(); }
+    if (S.start == null) S.start = t;
+    if (S.sel.has(i)) S.sel.delete(i); else S.sel.add(i);
+  }
+  function verify(t, skip) {
+    const pick = skip ? [] : [...S.sel].map(i => ROWS[i]);
+    const c = counts(pick);
+    S.result = { skip, n: pick.length, c, secs: S.start == null ? null : t - S.start, by: 'you' };
+    S.resultAt = t; S.start = null;
+  }
+
+  // ---- draw ----
+  function frame(ms) {
+    if (t0 == null) t0 = ms; const t = (ms - t0) / 1000;
+    if (!S.auto && t - S.lastInput > 40 && !S.scrubDrag) { S.auto = true; S.sel.clear(); S.result = null; S.scrubDay = null; }
+    if (S.result && S.result.by === 'you' && t - S.resultAt > 14) { S.result = null; S.sel.clear(); }
+    const day = currentDay(t);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+    drawBackdrop(t);
+    if (LY.strip) drawStrip(t, day); else { ctx.fillStyle = INK; ctx.font = f(22, FONT_CJK, 'bold'); ctx.fillText(Tz('我不是機器人', "I’m Not a Robot"), LY.m, 38); ctx.font = f(12, FONT_NUM); ctx.fillStyle = DIM; ctx.fillText(Tz("I'm Not a Robot · 名字 ", "我不是機器人 · ") + listSizeAt(day) + Tz(' 行，規則 1 行', " names, 1 rule"), LY.m, 58); }
+    const a = S.auto ? autoState(t) : null;
+    if (a && a.phase === 'bot') botStep(t, a.u); else if (S.auto) { S.botSel = []; if (S.result && S.result.by === 'bot' && t - S.resultAt > 3.5) S.result = null; }
+    drawPanel(t, day);
+    drawSide(t, day);
+    drawScrub(t, day);
+    drawHover(t, day);
+    if (S.humans) drawHumans();
+    requestAnimationFrame(frame);
+  }
+  function drawBackdrop(t) {
+    // faint drifting "Disallow: /" lines, the only rule, repeated as weather
+    ctx.save(); ctx.globalAlpha = 0.05; ctx.fillStyle = INK; ctx.font = f(Math.max(60, W * 0.08), FONT_MONO, 'bold');
+    const tw = ctx.measureText('Disallow: /   ').width;
+    for (let k = 0; k < 6; k++) { const y = (k + 0.5) * H / 6, off = ((t * 12 * (k % 2 ? 1 : -1)) % tw + tw) % tw; for (let x = -tw + off; x < W; x += tw) ctx.fillText('Disallow: /', x, y); }
+    ctx.restore();
+  }
+  function drawStrip(t, day) {
+    const P = LY.strip;
+    ctx.fillStyle = INK; ctx.font = f(22, FONT_CJK, 'bold'); ctx.fillText(Tz('我不是機器人', "I’m Not a Robot"), P.x, P.y - 14);
+    ctx.font = f(12, FONT_NUM); ctx.fillStyle = DIM; ctx.fillText(Tz("I'm Not a Robot", "我不是機器人"), P.x, P.y + 2);
+    const top = P.y + 26;
+    ctx.font = f(10, FONT_MONO); ctx.fillStyle = DIM; ctx.fillText('robots.txt  ' + day, P.x, top);
+    const lines = [];
+    ROWS.forEach(r => { if (r.a <= day) lines.push({ n: r.n, a: r.a, r: r.r }); });
+    GONE.forEach(g => { if (g.a <= day) lines.push({ n: g.n, a: g.a, gone: g.x <= day }); });
+    lines.sort((p, q) => p.a < q.a ? -1 : p.a > q.a ? 1 : p.n.localeCompare(q.n));
+    const h = P.h - 70, lh = Math.min(10, h / 238), y0 = top + 10;
+    const fs = lh >= 5 ? lh * 0.95 : 0;
+    lines.forEach((L, k) => {
+      const y = y0 + k * lh, fresh = dayNum(day) - dayNum(L.a) < 20;
+      ctx.fillStyle = L.gone ? 'rgba(127,135,150,0.35)' : fresh ? AMBER : 'rgba(233,229,218,0.55)';
+      if (fs >= 5) { ctx.font = f(fs, FONT_MONO); ctx.fillText('User-agent: ' + L.n, P.x, y + lh * 0.8); if (L.gone) { ctx.fillRect(P.x, y + lh * 0.5, Math.min(P.w, 6 * fs * 0.6 * (12 + L.n.length)), 1); } }
+      else { const len = Math.min(P.w, 20 + L.n.length * 3.6); if (L.gone) { for (let x = 0; x < len; x += 4) ctx.fillRect(P.x + x, y, 2, 1); } else ctx.fillRect(P.x, y, len, Math.max(1, lh * 0.55)); }
+    });
+    const ry = y0 + lines.length * lh + 22;
+    ctx.fillStyle = AMBER; ctx.font = f(16, FONT_MONO, 'bold'); ctx.fillText('Disallow: /', P.x, ry);
+    ctx.font = f(10, FONT_CJK); ctx.fillStyle = DIM; ctx.fillText(Tz('名字 ', "names ") + lines.filter(l => !l.gone).length + Tz(' 行 · 規則 1 行', " · 1 rule"), P.x, ry + 16);
+  }
+  function botStep(t, u) {
+    // illustrative: a program "solves" the grid in under a second, then waits for the verdict like everyone else
+    if (!S.botSel.length || S.botT > t) { const R = rng(Math.floor(t / 50) + 7); S.botSel = ROWS.filter(() => R() < 0.3).map(r => r.i); S.botT = t; }
+    const local = u * CYCLE_BOT;
+    if (local > 1.05 && (!S.result || S.result.by !== 'bot')) { const pick = S.botSel.map(i => ROWS[i]); S.result = { skip: false, n: pick.length, c: counts(pick), secs: 0.9, by: 'bot' }; S.resultAt = t; }
+  }
+  function drawPanel(t, day) {
+    const L = LY, P = L.panel;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.fillStyle = '#d7d3c6'; ctx.fillRect(P.x, P.y, P.w, P.h); ctx.restore();
+    // header
+    ctx.fillStyle = '#141925'; ctx.fillRect(P.x, P.y, P.w, L.hdr);
+    const hs = L.hdr / 110;
+    const R = S.result;
+    if (R && (R.by === 'you' || R.by === 'bot')) {
+      const age = t - S.resultAt;
+      ctx.fillStyle = AMBER; ctx.font = f(Math.round(30 * hs + 4), FONT_NUM, 'bold');
+      const msg = 'Unclear at this time.';
+      const shown = msg.slice(0, Math.min(msg.length, Math.floor(age * 40)));
+      ctx.fillText(shown, P.x + 18, P.y + L.hdr * 0.46);
+      ctx.font = f(Math.round(12 * hs + 2), FONT_CJK); ctx.fillStyle = INK;
+      const who = R.by === 'bot' ? Tz('（示意）程式 0.9 秒選了 ', "(illustrative) a bot picked in 0.9 s: ") + R.n + Tz(' 個', " squares") : R.skip ? Tz('你按了略過：你說一個都不會守', "You pressed Skip: you say none of them will obey") : Tz('你選了 ', "You picked ") + R.n + Tz(' 個', " squares") + (R.secs != null ? Tz('，用了 ', " in ") + R.secs.toFixed(1) + Tz(' 秒', " s") : '');
+      ctx.fillText(who, P.x + 18, P.y + L.hdr * (L.narrow ? 0.62 : 0.68));
+      ctx.fillStyle = DIM; ctx.font = f(L.narrow ? 11 : Math.round(11 * hs + 2), FONT_CJK);
+      const c = R.c;
+      const tail = R.skip ? Tz('名單註記：', "Maintainers’ notes: ") + counts(ROWS.filter(r => r.a <= day)).Y + Tz(' 個說會遵守，但更多的是不清楚。請再試一次。', " say they obey, but most are unclear. Please try again.")
+        : Tz('其中 說會遵守 ', "of these, say they obey: ") + c.Y + Tz(' · 說不會 ', " · say no: ") + c.N + Tz(' · 不清楚 ', " · unclear: ") + c.U + (c.O ? Tz(' · 看使用者 ', " · user decides: ") + c.O : '') + Tz('。請再試一次。', ". Please try again.");
+      wrap(ctx, tail, P.w - 36).slice(0, 2).forEach((l, i) => ctx.fillText(l, P.x + 18, P.y + L.hdr * (L.narrow ? 0.8 : 0.86) + i * 15));
+    } else {
+      ctx.fillStyle = INK; ctx.font = f(Math.round(13 * hs + 2), FONT_CJK); ctx.fillText(Tz('請選出所有', "Select all"), P.x + 18, P.y + L.hdr * 0.3);
+      ctx.font = f(Math.round(26 * hs + 4), FONT_CJK, 'bold'); ctx.fillText(Tz('會遵守這塊牌子的機器人', "robots that will obey this sign"), P.x + 18, P.y + L.hdr * 0.6, Ez ? innerWidth - P.x - 40 : undefined);
+      ctx.font = f(Math.round(10 * hs + 2), FONT_CJK); ctx.fillStyle = DIM; ctx.fillText(Tz('Select all robots that will obey the sign. 如果沒有，請按「略過」。', "請選出所有會遵守這塊牌子的機器人。 If there are none, press Skip."), P.x + 18, P.y + L.hdr * 0.84, Ez ? innerWidth - P.x - 40 : undefined);
+    }
+    // sign in the header
+    if (!L.narrow || true) {
+      const sw = Math.min(130, P.w * 0.2), sh = L.hdr * 0.62, sx = P.x + P.w - sw - 14, sy = P.y + L.hdr * 0.19;
+      if (P.w > 420) {
+        ctx.fillStyle = '#efeadc'; ctx.fillRect(sx, sy, sw, sh);
+        ctx.fillStyle = '#4a4f5a'; ctx.font = f(Math.max(7, sh * 0.11), FONT_MONO);
+        const nL = 4, scroll = (t * 3) % ROWS.length;
+        for (let k = 0; k < nL; k++) { const r = ROWS[(Math.floor(scroll) + k) % ROWS.length]; ctx.fillText('User-agent: ' + r.n, sx + 6, sy + sh * (0.18 + k * 0.14), sw - 10); }
+        ctx.fillStyle = '#111'; ctx.font = f(Math.max(9, sh * 0.16), FONT_MONO, 'bold'); ctx.fillText('Disallow: /', sx + 6, sy + sh * 0.9);
+      }
+    }
+    // grid
+    const showKey = R && t - S.resultAt > 0.6;
+    ROWS.forEach((r, i) => {
+      const q = tileRect(i);
+      if (r.a > day) {
+        ctx.fillStyle = '#c8c3b5'; ctx.fillRect(q.x, q.y, q.s, q.s);
+        ctx.strokeStyle = 'rgba(40,45,60,0.35)'; ctx.lineWidth = 1.5; ctx.beginPath();
+        const a0 = t * 4 + i * 0.37; ctx.arc(q.x + q.s / 2, q.y + q.s / 2, q.s * 0.16, a0, a0 + 4.3); ctx.stroke();
+        return;
+      }
+      const fresh = dayNum(day) - dayNum(r.a);
+      drawWarped(ctx, getTile(r), q.x, q.y, q.s, t * 1.3);
+      if (fresh >= 0 && fresh < 25 && day !== D1) { ctx.strokeStyle = AMBER; ctx.lineWidth = 2; ctx.strokeRect(q.x + 1, q.y + 1, q.s - 2, q.s - 2); }
+      const sel = S.sel.has(i) || (S.auto && S.botSel.includes(i) && autoState(t).phase === 'bot' && (autoState(t).u * CYCLE_BOT) * ROWS.length * 1.2 > S.botSel.indexOf(i) * 3.6);
+      if (sel) {
+        ctx.fillStyle = 'rgba(20,25,37,0.35)'; ctx.fillRect(q.x, q.y, q.s, q.s);
+        ctx.strokeStyle = '#141925'; ctx.lineWidth = 3; ctx.strokeRect(q.x + 1.5, q.y + 1.5, q.s - 3, q.s - 3);
+        badge(q.x + 3, q.y + 3, Math.max(10, q.s * 0.3), '#141925', 'Y', '#fff');
+      }
+      if (showKey) {
+        const col = r.r === 'Y' ? GREEN : r.r === 'N' ? RED : r.r === 'U' ? AMBER : '#8b8b8b';
+        const blink = r.r === 'U' ? (0.5 + 0.5 * Math.sin(t * 6 + i)) : 1;
+        ctx.globalAlpha = r.r === 'U' ? 0.25 + 0.45 * blink : 0.35; ctx.fillStyle = col; ctx.fillRect(q.x, q.y, q.s, q.s); ctx.globalAlpha = 1;
+        badge(q.x + q.s - Math.max(10, q.s * 0.3) - 2, q.y + 2, Math.max(10, q.s * 0.3), col, r.r, '#111');
+      }
+      if (S.hover === i) { ctx.strokeStyle = AMBER; ctx.lineWidth = 2; ctx.strokeRect(q.x - 1, q.y - 1, q.s + 2, q.s + 2); }
+    });
+    // footer buttons
+    const B = btns();
+    ctx.strokeStyle = 'rgba(20,25,37,0.25)'; ctx.beginPath(); ctx.moveTo(P.x, B.verify.y - 10.5); ctx.lineTo(P.x + P.w, B.verify.y - 10.5); ctx.stroke();
+    ctx.strokeStyle = '#3a4050'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(B.reload.x + 14, B.reload.y + 14, 7, 0.6, 5.6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(B.reload.x + 20, B.reload.y + 4); ctx.lineTo(B.reload.x + 21, B.reload.y + 10.5); ctx.lineTo(B.reload.x + 15, B.reload.y + 10); ctx.stroke();
+    ctx.font = f(11, FONT_CJK); ctx.fillStyle = '#5a6070'; if (P.w > 460) ctx.fillText(Tz('換一題也一樣', "a new one won’t help"), B.reload.x + 32, B.reload.y + 19);
+    ctx.strokeStyle = '#141925'; ctx.lineWidth = 1.5; ctx.strokeRect(B.skip.x + 0.5, B.skip.y + 0.5, B.skip.w - 1, B.skip.h - 1);
+    ctx.fillStyle = '#141925'; ctx.font = f(14, FONT_CJK, 'bold'); ctx.textAlign = 'center'; ctx.fillText(Tz('略過', "Skip"), B.skip.x + B.skip.w / 2, B.skip.y + 19);
+    ctx.fillRect(B.verify.x, B.verify.y, B.verify.w, B.verify.h); ctx.fillStyle = INK; ctx.fillText(Tz('驗證', "Verify"), B.verify.x + B.verify.w / 2, B.verify.y + 19); ctx.textAlign = 'left';
+    if (S.start != null && !S.result) { ctx.fillStyle = '#5a6070'; ctx.font = f(12, FONT_NUM); ctx.textAlign = 'right'; ctx.fillText((t - S.start).toFixed(1) + ' s', B.skip.x - 10, B.skip.y + 19); ctx.textAlign = 'left'; }
+    // checkbox
+    const cb = L.cbox; const cbS = 26;
+    ctx.fillStyle = '#efeadc'; ctx.fillRect(cb.x, cb.y, cbS, cbS);
+    if (S.cb) {
+      const age = t - S.cbAt;
+      if (age < 2.4) { ctx.strokeStyle = '#3a6fd8'; ctx.lineWidth = 3; ctx.beginPath(); const a0 = age * 8; ctx.arc(cb.x + cbS / 2, cb.y + cbS / 2, 8, a0, a0 + 4.5); ctx.stroke(); }
+      else { ctx.fillStyle = AMBER; ctx.font = f(20, FONT_NUM, 'bold'); ctx.textAlign = 'center'; ctx.fillText('?', cb.x + cbS / 2, cb.y + 21); ctx.textAlign = 'left'; if (age > 9) S.cb = 0; }
+    }
+    ctx.fillStyle = INK; ctx.font = f(15, FONT_CJK, 'bold'); ctx.fillText(Tz('我不是機器人', "I’m Not a Robot"), cb.x + cbS + 10, cb.y + 19);
+    if (S.cb && t - S.cbAt >= 2.4) { ctx.fillStyle = AMBER; ctx.font = f(13, FONT_NUM); ctx.fillText('Unclear at this time.', cb.x + cbS + 116, cb.y + 18); }
+    else { ctx.fillStyle = DIM; ctx.font = f(11, FONT_CJK); ctx.fillText(L.narrow ? Tz('點方格作答，再按驗證', "tap squares, then Verify") : Tz('點方格作答，按驗證交卷；拖下方時間軸看名單怎麼長的', "click squares, then Verify; drag the timeline to watch the list grow"), cb.x + cbS + 116, cb.y + 18); }
+  }
+  function badge(x, y, s, bg, g, fg) { ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(x + s / 2, y + s / 2, s / 2, 0, 6.29); ctx.fill(); mark(ctx, g, x, y, s, fg); }
+  function drawSide(t, day) {
+    const P = LY.side; let y = P.y + 14;
+    const live = ROWS.filter(r => r.a <= day);
+    ctx.fillStyle = INK; ctx.font = f(14, FONT_CJK, 'bold'); ctx.fillText(Tz('成績單：人與程式', "Report card: people and bots"), P.x, y);
+    ctx.fillStyle = DIM; ctx.font = f(10, FONT_CJK); ctx.fillText(Tz('Searles 等 2023 表 3 · 人＝實測，程式＝文獻', "Searles et al. 2023, Table 3 · people tested, bots from literature"), P.x, y + 16);
+    y += 34;
+    const aw = P.w - 4, sec = v => P.x + Math.min(30, v) / 30 * aw;
+    const you = S.start != null && !S.result ? t - S.start : (S.result && S.result.by === 'you' && S.result.secs != null ? S.result.secs : null);
+    EXAM.forEach((e, k) => {
+      const yy = y + k * 56;
+      ctx.fillStyle = INK; ctx.font = f(12, FONT_CJK, 'bold'); ctx.fillText(e.k, P.x, yy + 10);
+      ctx.fillStyle = 'rgba(233,229,218,0.08)'; ctx.fillRect(P.x, yy + 16, aw, 14);
+      ctx.fillStyle = 'rgba(233,229,218,0.45)'; ctx.fillRect(sec(e.h[0]), yy + 16, sec(e.h[1]) - sec(e.h[0]), 14);
+      // the program's mark arrives instantly; pulses like a done light
+      ctx.fillStyle = AMBER; ctx.fillRect(sec(e.b) - 1.5, yy + 12, 3, 22);
+      ctx.font = f(10.5, FONT_CJK); ctx.fillStyle = DIM; ctx.fillText(Tz('人 ', "people ") + e.h[0] + '–' + e.h[1] + Tz(' 秒 · ', " s · ") + e.ha, P.x, yy + 46);
+      ctx.textAlign = 'right'; ctx.fillStyle = AMBER; ctx.fillText(Tz('程式 ', "bot ") + e.bl + ' · ' + e.ba, P.x + aw, yy + 46); ctx.textAlign = 'left';
+    });
+    if (you != null) { const x = sec(you); ctx.strokeStyle = '#7fb3ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x, y + 3 * 56 - 22); ctx.stroke(); ctx.fillStyle = '#7fb3ff'; ctx.font = f(11, FONT_CJK, 'bold'); ctx.fillText(Tz('你 ', "you ") + you.toFixed(1) + Tz(' 秒', " s"), Math.min(x + 4, P.x + aw - 64), y + 4); }
+    y += 3 * 56 + 16;
+    // frequency
+    ctx.fillStyle = INK; ctx.font = f(14, FONT_CJK, 'bold'); ctx.fillText(Tz('問：多久來一次？', "Q: How often does it visit?"), P.x, y);
+    const nU = live.filter(r => r.fu).length;
+    const ph = 'Unclear at this time. ', avail = Math.max(60, (LY.narrow ? 300 : P.y + P.h - y - 120));
+    let fs = 6.5, pwd = 0;
+    for (; fs > 3.4; fs -= 0.25) { ctx.font = f(fs, FONT_MONO); pwd = ctx.measureText(ph).width; const per = Math.max(1, Math.floor(aw / pwd)); if (Math.ceil(nU / per) * fs * 1.25 <= avail) break; }
+    let tx = P.x, ty = y + 14;
+    const lit = Math.floor((t * 9) % (nU + 30));
+    for (let k = 0; k < nU; k++) { if (tx + pwd > P.x + aw) { tx = P.x; ty += fs * 1.25; } ctx.fillStyle = k === lit ? AMBER : 'rgba(233,229,218,0.32)'; ctx.fillText(ph, tx, ty); tx += pwd; }
+    ctx.fillStyle = DIM; ctx.font = f(11, FONT_CJK); ctx.fillText(Tz('答：上面這句，', "A: the line above, ") + nU + Tz(' 次（共 ', " times (of ") + live.length + Tz(' 個名字）', " names)"), P.x, ty + 18);
+    y = ty + 44;
+    // humans.txt tiny icon (hidden in plain sight)
+    ctx.fillStyle = DIM; ctx.font = f(10, FONT_MONO); ctx.fillText('humans.txt', P.x + 14, y);
+    ctx.strokeStyle = DIM; ctx.lineWidth = 1; ctx.strokeRect(P.x + 0.5, y - 9.5, 9, 11);
+    S.humansIcon = { x: P.x - 4, y: y - 14, w: 90, h: 20 };
+    ctx.font = f(10, FONT_CJK); ctx.fillStyle = 'rgba(127,135,150,0.7)'; ctx.fillText(Tz('名單的「會不會遵守」是維護者的註記，', "“Will it obey” is a maintainers’ note,"), P.x, y + 22); ctx.fillText(Tz('不是爬蟲的自白。資料與授權見 notes.md', "not a crawler’s confession. Sources: notes.md"), P.x, y + 36);
+  }
+  function drawScrub(t, day) {
+    const P = LY.scrub;
+    const X = d => P.x + (dayNum(d) - N0) / (N1 - N0) * P.w;
+    const Y = v => P.y + P.h - v / 220 * P.h;
+    ctx.fillStyle = 'rgba(233,229,218,0.05)'; ctx.fillRect(P.x, P.y, P.w, P.h);
+    ctx.strokeStyle = 'rgba(233,229,218,0.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); let prev = null;
+    MONTHLY.forEach(([m, c]) => { const x = X(m + '-15'); if (prev == null) ctx.moveTo(P.x, Y(c)); else { ctx.lineTo(x, Y(prev)); ctx.lineTo(x, Y(c)); } prev = c; });
+    ctx.lineTo(P.x + P.w, Y(prev)); ctx.stroke();
+    ctx.strokeStyle = AMBER; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(P.x, Y(1)); ctx.lineTo(P.x + P.w, Y(1)); ctx.stroke();
+    ctx.font = f(10, FONT_CJK); ctx.fillStyle = AMBER; ctx.fillText(Tz('規則 1 行', "1 rule"), P.x + 4, Y(1) - 4);
+    const x = X(day), n = listSizeAt(day);
+    ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 0.5, P.y - 6); ctx.lineTo(x + 0.5, P.y + P.h); ctx.stroke();
+    ctx.fillStyle = INK; ctx.font = f(12, FONT_NUM, 'bold'); const lab = day + Tz(' · 名字 ', " · names: ") + n;
+    const lw = ctx.measureText(lab).width; ctx.fillText(lab, Math.max(P.x, Math.min(x - lw / 2, P.x + P.w - lw)), P.y - 9);
+    ctx.font = f(10, FONT_NUM); ctx.fillStyle = DIM; ctx.fillText('2024-03 · 25', P.x, P.y + P.h + 12); ctx.textAlign = 'right'; ctx.fillText('2026-12 · 216', P.x + P.w, P.y + P.h + 12); ctx.textAlign = 'left';
+  }
+  function drawHover(t, day) {
+    if (S.hover < 0 || S.mx < 0) return; const r = ROWS[S.hover]; if (r.a > day) return;
+    const lines = [r.n, Tz('加入牌子 ', "added ") + r.a, Tz('類別 ', "type: ") + GROUP[r.g], Tz('名單註記：', "Maintainers’ notes: ") + (S.result ? RESP[r.r] : Tz('交卷後揭曉', "shown after you hand it in")), Tz('多久來一次：', "how often: ") + (r.fu ? 'Unclear at this time.' : Tz('另有說明', "see its page"))];
+    ctx.font = f(12, FONT_CJK); const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 20, h = lines.length * 17 + 12;
+    let x = S.mx + 16, y = S.my + 16; if (x + w > W - 4) x = S.mx - w - 12; if (y + h > H - 4) y = S.my - h - 12;
+    ctx.fillStyle = 'rgba(11,14,20,0.94)'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = AMBER; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    lines.forEach((l, k) => { ctx.fillStyle = k ? INK : AMBER; ctx.font = k ? f(12, FONT_CJK) : f(13, FONT_MONO, 'bold'); ctx.fillText(l, x + 10, y + 20 + k * 17); });
+  }
+  function drawHumans() {
+    const w = Math.min(380, W - 40), h = 150, x = (W - w) / 2, y = Math.max(20, LY.panel.y + 60);
+    ctx.fillStyle = 'rgba(239,234,220,0.97)'; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = '#141925'; ctx.font = f(15, FONT_MONO, 'bold'); ctx.fillText('/humans.txt', x + 16, y + 28);
+    ctx.font = f(12, FONT_CJK); ctx.fillStyle = '#333';
+    wrap(ctx, Tz('放在 robots.txt 旁邊、寫給人看的檔案，列出做網站的人。標語：「We Are People, Not Machines.」（humanstxt.org）', "A file that sits next to robots.txt, written for people, listing who made the site. Motto: “We Are People, Not Machines.” (humanstxt.org)"), w - 32).forEach((l, i) => ctx.fillText(l, x + 16, y + 52 + i * 17));
+    ctx.fillStyle = '#141925'; ctx.font = f(13, FONT_CJK, 'bold');
+    ctx.fillText(Tz('GitHub 上每 49 份 robots.txt，才有 1 份。', "On GitHub, 1 humans.txt for every 49 robots.txt."), x + 16, y + 112);
+    ctx.font = f(10, FONT_CJK); ctx.fillStyle = '#666'; ctx.fillText(Tz('約 ', "about ") + nf(ROBOTS_TXT) + Tz('：', " : ") + nf(HUMANS_TXT) + Tz('，GitHub 搜尋估計值，2026-12-23', ", GitHub search estimates, 2026-12-23"), x + 16, y + 132);
+  }
+  resize();
+  requestAnimationFrame(frame);
+  document.title = Tz('我不是機器人', "I’m Not a Robot");
+}
+})();
+</script>
+
+</body>
+</html>

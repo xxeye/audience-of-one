@@ -1,0 +1,695 @@
+<!doctype html>
+<!--
+  Denoise · 降噪 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data sources and licences: see notes.md beside this file.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Denoise · 降噪 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<script>console.log("%cDenoise · 降噪%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/", "font:600 14px sans-serif;color:#ff5a46", "color:#8aa");</script>
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+  html,body{margin:0;height:100%;background:#07070a;overflow:hidden}
+  body.eink{background:#fff;overflow:auto}
+  canvas{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+  body.eink canvas{image-rendering:pixelated}
+  body.phone{overflow-y:auto}
+  body.phone canvas{touch-action:pan-y}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="降噪：1931–2026 年的底片印樣，一格一年。每一粒是一則撤稿；被標『電腦生成內容』的那幾粒排成那一年的件數。片孔是奧斯卡科技獎。"></canvas>
+<script>
+"use strict";
+// 《降噪 Denoise》 xxeye，2026-12-22。資料與來源見 notes.md。
+const DATA = {"years":[{"y":1931,"r":null,"g":null,"pm":null,"a":["n","","","","",""]},{"y":1932,"r":null,"g":null,"pm":null,"a":["",""]},{"y":1933,"r":null,"g":null,"pm":null,"a":["","",""]},{"y":1934,"r":null,"g":null,"pm":null,"a":["","",""]},{"y":1935,"r":null,"g":null,"pm":null,"a":["","","","","","","","",""]},{"y":1936,"r":null,"g":null,"pm":null,"a":["","","","","","",""]},{"y":1937,"r":null,"g":null,"pm":null,"a":["","","","","n","","","","","",""]},{"y":1938,"r":null,"g":null,"pm":null,"a":["",""]},{"y":1939,"r":null,"g":null,"pm":null,"a":["","","","","","","",""]},{"y":1940,"r":null,"g":null,"pm":null,"a":["",""]},{"y":1941,"r":null,"g":null,"pm":null,"a":["","","","","","",""]},{"y":1942,"r":null,"g":null,"pm":null,"a":["","","",""]},{"y":1943,"r":null,"g":null,"pm":null,"a":["","","","","",""]},{"y":1944,"r":null,"g":null,"pm":null,"a":["","","","","","","","","","",""]},{"y":1945,"r":null,"g":null,"pm":null,"a":["",""]},{"y":1946,"r":null,"g":null,"pm":null,"a":["","","","","","n","","",""]},{"y":1947,"r":null,"g":null,"pm":null,"a":["","","","","","",""]},{"y":1948,"r":null,"g":null,"pm":null,"a":["","","",""]},{"y":1949,"r":null,"g":null,"pm":null,"a":["","","","","","","",""]},{"y":1950,"r":null,"g":null,"pm":null,"a":["","",""]},{"y":1951,"r":null,"g":null,"pm":null,"a":["","","n","","","","",""]},{"y":1952,"r":null,"g":null,"pm":null,"a":["","","","","","","",""]},{"y":1953,"r":null,"g":null,"pm":null,"a":["","","",""]},{"y":1954,"r":null,"g":null,"pm":null,"a":["","","","","","","","","",""]},{"y":1955,"r":null,"g":null,"pm":null,"a":["","","","","","","","",""]},{"y":1956,"r":null,"g":null,"pm":null,"a":["","","","","",""]},{"y":1957,"r":null,"g":null,"pm":null,"a":["","","","",""]},{"y":1958,"r":null,"g":null,"pm":null,"a":["","","",""]},{"y":1959,"r":null,"g":null,"pm":null,"a":["","","","","","",""]},{"y":1960,"r":null,"g":null,"pm":null,"a":["","","",""]},{"y":1961,"r":null,"g":null,"pm":null,"a":["","","","",""]},{"y":1962,"r":null,"g":null,"pm":null,"a":["","","","","",""]},{"y":1963,"r":null,"g":null,"pm":null,"a":[""]},{"y":1964,"r":null,"g":null,"pm":null,"a":["","","","","","","","",""]},{"y":1965,"r":null,"g":null,"pm":null,"a":["",""]},{"y":1966,"r":null,"g":null,"pm":null,"a":["","","","",""]},{"y":1967,"r":null,"g":null,"pm":null,"a":["","","",""]},{"y":1968,"r":null,"g":null,"pm":null,"a":["","","","","","","","","","",""]},{"y":1969,"r":null,"g":null,"pm":null,"a":["","","","","","",""]},{"y":1970,"r":null,"g":null,"pm":null,"a":["","","","",""]},{"y":1971,"r":null,"g":null,"pm":null,"a":["","","","","",""]},{"y":1972,"r":null,"g":null,"pm":null,"a":["","c","","","","c","","",""]},{"y":1973,"r":null,"g":null,"pm":null,"a":["","","","","",""]},{"y":1974,"r":null,"g":null,"pm":null,"a":["","","","","","",""]},{"y":1975,"r":null,"g":null,"pm":null,"a":["","","","","","c","c","c","c"]},{"y":1976,"r":null,"g":null,"pm":null,"a":["","","","","","",""]},{"y":1977,"r":null,"g":null,"pm":null,"a":["","","","","","","","","","","","",""]},{"y":1978,"r":null,"g":null,"pm":null,"a":["","","","","","","","","",""]},{"y":1979,"r":null,"g":null,"pm":null,"a":["","c","c","c","","","","","",""]},{"y":1980,"r":14,"g":0,"pm":0,"a":["","","","","","","","","","c","","",""]},{"y":1981,"r":3,"g":0,"pm":0,"a":["","","","","","","","","","","","","",""]},{"y":1982,"r":5,"g":0,"pm":0,"a":["","","","","","","","","","c",""]},{"y":1983,"r":13,"g":0,"pm":0,"a":["","","","","","","","","",""]},{"y":1984,"r":8,"g":0,"pm":0,"a":["","","","","","c","","","",""]},{"y":1985,"r":14,"g":0,"pm":0,"a":["","","","","","",""]},{"y":1986,"r":28,"g":0,"pm":0,"a":["","","","","","","","","","","","","c","c",""]},{"y":1987,"r":12,"g":0,"pm":0,"a":["","","","","","","","","","n","","","","",""]},{"y":1988,"r":6,"g":0,"pm":0,"a":["","","","","","","","","","","","","","",""]},{"y":1989,"r":15,"g":0,"pm":0,"a":["","","","","","",""]},{"y":1990,"r":19,"g":0,"pm":0,"a":["","","","","","","c","","","","","","","","",""]},{"y":1991,"r":23,"g":0,"pm":0,"a":["","","","","c","","","","","","","","",""]},{"y":1992,"r":25,"g":0,"pm":0,"a":["","c","","","","","","","","","c"]},{"y":1993,"r":28,"g":0,"pm":0,"a":["","","c","","","","","",""]},{"y":1994,"r":22,"g":0,"pm":0,"a":["","","","","","","","","c","c","","","","","c","c","","","","","","c","c","","c"]},{"y":1995,"r":25,"g":0,"pm":0,"a":["","c","c","c","c","","c","","","","c","c","","","","","","c","","c","c","c",""]},{"y":1996,"r":26,"g":0,"pm":0,"a":["","","c","c","c","c","cp","c","","","c","c",""]},{"y":1997,"r":46,"g":0,"pm":0,"a":["","c","","c","c","c","c","c","","","","","","","","","","","c","c"]},{"y":1998,"r":71,"g":0,"pm":0,"a":["c","c","c","","c","","c","","","","","c","","c","","","","c","","","","c","","c","","","c","","","","","","","",""]},{"y":1999,"r":51,"g":0,"pm":0,"a":["","","","c","","","","","n","n","","c"]},{"y":2000,"r":41,"g":0,"pm":0,"a":["c","","","c","c","c","c","c","","","","","","c","c","c","c"]},{"y":2001,"r":37,"g":0,"pm":0,"a":["","","","","","","c","","","","","","","","c","c","c","c","","c",""]},{"y":2002,"r":124,"g":0,"pm":0,"a":["c","","c","c","","","c","c","c","","",""]},{"y":2003,"r":89,"g":0,"pm":0,"a":["c","","","","c","c","","c","c"]},{"y":2004,"r":128,"g":0,"pm":0,"a":["","","","c","","","cn","cn","","c","c","c","c"]},{"y":2005,"r":140,"g":0,"pm":0,"a":["c","","","","c","","","","","","","","","c","c","",""]},{"y":2006,"r":215,"g":0,"pm":0,"a":["c","c","c","","c","c","","","c","","","c"]},{"y":2007,"r":334,"g":0,"pm":0,"a":["","c","","","","","c","","",""]},{"y":2008,"r":450,"g":0,"pm":0,"a":["","c","","c"]},{"y":2009,"r":1188,"g":0,"pm":0,"a":["c","c","c","c","c","c","c","c","c","c","c","c","c","c",""]},{"y":2010,"r":5011,"g":3,"pm":0,"a":["c","","","","c","","","","c","c"]},{"y":2011,"r":4936,"g":4,"pm":0,"a":["","c","","","","n","c","c"]},{"y":2012,"r":1160,"g":6,"pm":0,"a":["","c","c","c","c","c","c","c",""]},{"y":2013,"r":1450,"g":3,"pm":0,"a":["","c","c","c","c","","c","c","c","","","c","c","","","c","","","c"]},{"y":2014,"r":1115,"g":2,"pm":0,"a":["c","","c","","","","","c","","","","c","c","","","c","c","c","",""]},{"y":2015,"r":1546,"g":9,"pm":0,"a":["","","","","","c","c","c","","",""]},{"y":2016,"r":1683,"g":0,"pm":2,"a":["c","c","","c","c","","c","c","c","","","","","c","c","","c","c"]},{"y":2017,"r":1712,"g":0,"pm":3,"a":["c","","c","c","","","","","",""]},{"y":2018,"r":2534,"g":0,"pm":4,"a":["c","c","c","","","c","","","c"]},{"y":2019,"r":2907,"g":1,"pm":4,"a":["c","","cm","c","","c","","","","c","c","","c","","","c",""]},{"y":2020,"r":3151,"g":39,"pm":246,"a":[]},{"y":2021,"r":3957,"g":481,"pm":814,"a":[]},{"y":2022,"r":5594,"g":384,"pm":934,"a":["c","c","","c","c","",""]},{"y":2023,"r":13377,"g":5622,"pm":6783,"a":["c","","","c","","c","","","","","","","c","","c","c"]},{"y":2024,"r":6523,"g":1454,"pm":1805,"a":["","cnm","","c","c","","c","cnm","","","nm","","c",""]},{"y":2025,"r":6042,"g":1276,"pm":1116,"a":["c","","","","","","","","","","n","c","","","c"]},{"y":2026,"r":3368,"g":322,"pm":13,"a":[]}],"retLast":"2026-12-10","retTotal":69266,"cgTotal":9606,"euph":4155,"sciTotal":919,"noiseAwards":14,"makeAwards":1,"mlAwards":4,"compAwards":211};
+
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get("mode") === "eink";
+const FOCUS = Math.min(2026, Math.max(1931, +(Q.get("year") || 2023)));
+const SHOW_DEN = Q.get("denoise") === "1";
+const FONT_CJK = "'Microsoft JhengHei','PingFang TC','Noto Sans CJK TC','Noto Sans CJK SC',sans-serif";
+const FONT_NARROW = "Bahnschrift,'DIN Condensed','Arial Narrow','Roboto Condensed','Noto Sans CJK TC','Noto Sans CJK SC',sans-serif";
+const FONT_MONO = "Consolas,'SFMono-Regular','DejaVu Sans Mono','Noto Sans Mono CJK SC',monospace";
+
+const YEARS = DATA.years;           // 1931..2026
+const Y0 = 1931, NY = YEARS.length; // 96 格
+const byYear = y => YEARS[y - Y0];
+
+// ── 亂數（決定性）────────────────────────────────────────────
+function rng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ── 自己畫的數字（單線筆劃，不用任何字型）─────────────────────
+// 字框：寬 1、高 1.6；筆劃半寬 HS。
+const PI = Math.PI, HS = 0.13;
+function arc(cx, cy, rx, ry, a0, a1, n) {
+  n = n || 18; const p = [];
+  for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; p.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); }
+  return p;
+}
+const STROKES = {
+  "0": [arc(.5, .8, .38, .7, 0, 2 * PI, 30)],
+  "1": [[[.2, .38], [.56, .08], [.56, 1.52]]],
+  "2": [arc(.5, .46, .4, .38, PI * 1.05, PI * 2.25, 16).concat([[.06, 1.52], [.96, 1.52]])],
+  "3": [arc(.48, .43, .36, .35, PI * 1.1, PI * 2.5, 16), arc(.48, 1.13, .42, .39, -PI * .5, PI * .9, 18)],
+  "4": [[[.72, 1.52], [.72, .08], [.04, 1.08], [.98, 1.08]]],
+  "5": [[[.9, .08], [.22, .08], [.16, .74]].concat(arc(.5, 1.08, .42, .44, -PI * .78, PI * .85, 18))],
+  "6": [arc(.5, 1.08, .4, .43, 0, 2 * PI, 24), arc(.92, 1.06, .82, .98, -PI * .53, -PI, 14)],
+  "7": [[[.04, .08], [.96, .08], [.34, 1.52]]],
+  "8": [arc(.5, .43, .33, .35, 0, 2 * PI, 22), arc(.5, 1.13, .41, .39, 0, 2 * PI, 24)],
+};
+STROKES["9"] = STROKES["6"].map(pl => pl.map(([x, y]) => [1 - x, 1.6 - y]));
+
+function distSeg(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+  let t = l ? ((px - ax) * dx + (py - ay) * dy) / l : 0; t = Math.max(0, Math.min(1, t));
+  const qx = ax + t * dx - px, qy = ay + t * dy - py; return Math.sqrt(qx * qx + qy * qy);
+}
+// 細格點陣：字的筆劃覆蓋哪些細格（撒點用）
+const DOM = { x0: -0.15, x1: 1.15, y0: -0.15, y1: 1.75 }, FW = 39, FH = 57;
+const FCW = (DOM.x1 - DOM.x0) / FW, FCH = (DOM.y1 - DOM.y0) / FH;
+const MASK = {};
+for (const d of "0123456789") {
+  const segs = [];
+  for (const pl of STROKES[d]) for (let i = 1; i < pl.length; i++) segs.push([pl[i - 1][0], pl[i - 1][1], pl[i][0], pl[i][1]]);
+  const cells = [], grid = new Uint8Array(FW * FH);
+  for (let j = 0; j < FH; j++) for (let i = 0; i < FW; i++) {
+    const x = DOM.x0 + (i + .5) * FCW, y = DOM.y0 + (j + .5) * FCH;
+    let m = 9; for (const s of segs) { m = Math.min(m, distSeg(x, y, s[0], s[1], s[2], s[3])); if (m < HS) break; }
+    if (m < HS) { cells.push(i, j); grid[j * FW + i] = 1; }
+  }
+  MASK[d] = { cells, n: cells.length / 2, grid };
+}
+// 降噪器的粗格（每個字位 4×6）與每個數字的樣板覆蓋率
+const CW = 4, CH = 6;
+const TPL = {};
+for (const d of "0123456789") {
+  const t = new Float64Array(CW * CH), cnt = new Float64Array(CW * CH);
+  for (let j = 0; j < FH; j++) for (let i = 0; i < FW; i++) {
+    const c = Math.min(CH - 1, (j * CH / FH) | 0) * CW + Math.min(CW - 1, (i * CW / FW) | 0);
+    cnt[c]++; t[c] += MASK[d].grid[j * FW + i];
+  }
+  for (let c = 0; c < t.length; c++) t[c] /= cnt[c];
+  TPL[d] = t;
+}
+
+// ── 每一格的版面（格內座標，單位 px）──────────────────────────
+// 4 個字位靠右排；數字＝那一年「電腦生成內容」撤稿的件數。
+function slotLayout(w, h) {
+  let dw = h * 0.7 / 1.6;
+  const gap = 0.32;
+  if (dw * (4 + 3 * gap) > w * 0.86) dw = w * 0.86 / (4 + 3 * gap);
+  const bw = dw * (4 + 3 * gap), dh = dw * 1.6;
+  const x0 = (w - bw) / 2, y0 = (h - dh) / 2;
+  const slots = [];
+  for (let i = 0; i < 4; i++) slots.push({ x: x0 + i * dw * (1 + gap), y: y0, s: dw });
+  return slots;
+}
+
+// 撒點：bg 個背景點（其他撤稿），g 個字點（電腦生成內容）排成 g 的數字
+function sample(yr, w, h, slots, R, out) {
+  const bg = yr.r - yr.g, g = yr.g, s = String(g);
+  const xs = out.xs, ys = out.ys, kind = out.kind;
+  let n = 0;
+  for (let i = 0; i < bg; i++) { xs[n] = R() * w; ys[n] = R() * h; kind[n] = 0; n++; }
+  if (g > 0) {
+    const ds = [], acc = []; let tot = 0;
+    for (let j = 0; j < s.length; j++) { const m = MASK[s[j]]; tot += m.n; ds.push({ m, sl: slots[4 - s.length + j] }); acc.push(tot); }
+    for (let i = 0; i < g; i++) {
+      const u = R() * tot; let j = 0; while (acc[j] < u) j++;
+      const { m, sl } = ds[j], k = (R() * m.n) | 0;
+      const ci = m.cells[2 * k], cj = m.cells[2 * k + 1];
+      xs[n] = sl.x + (DOM.x0 + (ci + R()) * FCW) * sl.s;
+      ys[n] = sl.y + (DOM.y0 + (cj + R()) * FCH) * sl.s;
+      kind[n] = 1; n++;
+    }
+  }
+  out.n = n; return out;
+}
+function bufFor(maxN) { return { xs: new Float32Array(maxN), ys: new Float32Array(maxN), kind: new Uint8Array(maxN), n: 0 }; }
+
+// ── 玩具降噪器 ─────────────────────────────────────────────
+// 樣板比對：先用字位外的點估背景密度，再逐字位比對 0–9 的筆劃樣板（Poisson 概似）。
+// 它被教成「每一格一定有一個數字」：至少讀出一位，不會回答「沒有」。
+// 不是任何得獎軟體；是本作附的玩具。
+function denoise(sp, w, h, slots) {
+  const sx0 = slots[0].x + (-0.1) * slots[0].s, sx1 = slots[3].x + 1.1 * slots[3].s;
+  const sy0 = slots[0].y - 0.1 * slots[0].s, sy1 = slots[0].y + 1.7 * slots[0].s;
+  const cnt = slots.map(() => new Float64Array(CW * CH));
+  const cwPx = 1.2 * slots[0].s / CW, chPx = 1.8 * slots[0].s / CH, A = cwPx * chPx;
+  let outside = 0;
+  for (let i = 0; i < sp.n; i++) {
+    const x = sp.xs[i], y = sp.ys[i];
+    if (x < sx0 || x >= sx1 || y < sy0 || y >= sy1) { outside++; continue; }
+    let hit = false;
+    for (let k = 0; k < 4; k++) {
+      const sl = slots[k], lx = (x - sl.x) / sl.s + 0.1, ly = (y - sl.y) / sl.s + 0.1;
+      if (lx >= 0 && lx < 1.2 && ly >= 0 && ly < 1.8) {
+        cnt[k][Math.min(CH - 1, (ly / 1.8 * CH) | 0) * CW + Math.min(CW - 1, (lx / 1.2 * CW) | 0)]++; hit = true; break;
+      }
+    }
+    if (!hit) outside++;
+  }
+  const outArea = w * h - (sx1 - sx0) * (sy1 - sy0) + 1e-9;
+  const b = Math.max(outside / outArea, 1e-4);
+  const LLblank = [], best = [], bestNZ = [];
+  for (let k = 0; k < 4; k++) {
+    const n = cnt[k]; let lb = 0;
+    for (let c = 0; c < n.length; c++) { const l = A * b; lb += n[c] * Math.log(l) - l; }
+    LLblank.push(lb);
+    let bd = null, bl = -1e300, bdz = null, blz = -1e300;
+    for (const d of "0123456789") {
+      const T = TPL[d]; let num = 0, den = 0;
+      for (let c = 0; c < n.length; c++) { num += (n[c] - A * b) * T[c]; den += A * T[c] * T[c]; }
+      const kk = Math.max(0, num / (den + 1e-12));
+      let ll = 0;
+      for (let c = 0; c < n.length; c++) { const l = A * (b + kk * T[c]) + 1e-9; ll += n[c] * Math.log(l) - l; }
+      if (ll > bl) { bl = ll; bd = d; }
+      if (d !== "0" && ll > blz) { blz = ll; bdz = d; }
+    }
+    best.push([bd, bl]); bestNZ.push([bdz, blz]);
+  }
+  let bestS = "", bestScore = -1e300;
+  for (let L = 1; L <= 4; L++) {
+    let sc = 0, s = "";
+    for (let k = 0; k < 4 - L; k++) sc += LLblank[k];
+    for (let k = 4 - L; k < 4; k++) {
+      const e = (k === 4 - L && L > 1) ? bestNZ[k] : best[k];
+      sc += e[1]; s += e[0];
+    }
+    sc -= 0.8 * L;
+    if (sc > bestScore) { bestScore = sc; bestS = s; }
+  }
+  return bestS;
+}
+
+// ── 獎的分類（獎辭關鍵字，見 notes）──────────────────────────
+// c：提到 software／computer／digital／algorithm；n：消除雜訊；p：製造雜訊；m：機器學習
+function holes(yr) {
+  const top = [], bot = [];
+  for (const c of yr.a) (c.includes("c") ? bot : top).push(c);
+  return { top, bot };
+}
+const NOISE_YEARS = YEARS.filter(d => d.a.some(c => c.includes("n"))).map(d => d.y);
+const ML_YEARS = YEARS.filter(d => d.a.some(c => c.includes("m"))).map(d => d.y);
+const MAKE_YEARS = YEARS.filter(d => d.a.some(c => c.includes("p"))).map(d => d.y);
+const fmt = n => n == null ? "—" : n.toLocaleString("en-US");
+
+// ── 底片印樣的版面 ─────────────────────────────────────────
+// P＝格距。每條底片：上片邊 RB、畫格 IH、下片邊 RB；條與條之間 GAP（印片邊字）。
+function sheetGeom(x0, y0, w, h, cols) {
+  const rows = Math.ceil(NY / cols);
+  const P = w / cols;
+  const RB = 0.105 * P, IH = 0.42 * P, GAP = 0.125 * P, IW = 0.9 * P;
+  const SH = 2 * RB + IH;
+  const totalH = rows * (SH + GAP);
+  return { x0, y0, w, cols, rows, P, RB, IH, IW, GAP, SH, totalH, h };
+}
+function frameRect(G, idx) {
+  const r = (idx / G.cols) | 0, c = idx % G.cols;
+  const sx = G.x0 + c * G.P, sy = G.y0 + r * (G.SH + G.GAP);
+  return { x: sx + (G.P - G.IW) / 2, y: sy + G.RB, w: G.IW, h: G.IH, sx, sy, r, c };
+}
+
+// 油性筆圈（手繪感，決定性）
+function wobbleLoop(ctx, cx, cy, rx, ry, seed, over) {
+  const R = rng(seed); const n = 46, a0 = R() * PI * 2, sweep = PI * 2 * (1 + (over || 0.12));
+  const ph = [R() * 6, R() * 6, R() * 6];
+  ctx.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, a = a0 + sweep * t;
+    const k = 1 + 0.05 * Math.sin(a * 2 + ph[0]) + 0.03 * Math.sin(a * 3 + ph[1]) + 0.06 * t;
+    const x = cx + rx * k * Math.cos(a), y = cy + ry * k * Math.sin(a) + 0.02 * ry * Math.sin(a * 5 + ph[2]);
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.stroke();
+}
+function drawGlyph(ctx, s, slots, ox, oy, lw) {
+  ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  for (let j = 0; j < s.length; j++) {
+    const sl = slots[4 - s.length + j];
+    for (const pl of STROKES[s[j]]) {
+      ctx.beginPath();
+      pl.forEach(([x, y], i) => { const px = ox + sl.x + x * sl.s, py = oy + sl.y + y * sl.s; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+      ctx.stroke();
+    }
+  }
+}
+
+const cv = document.getElementById("c"), ctx = cv.getContext("2d", { willReadFrequently: EINK });
+if (EINK) einkRender(); else webInit();
+
+// ═══════════════════════ 電子書版 ═══════════════════════════
+function einkRender() {
+  document.body.className = "eink";
+  const W = 1200, H = 760;
+  cv.width = W; cv.height = H; cv.style.width = W + "px"; cv.style.height = H + "px";
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+
+  const G = sheetGeom(24, 124, 1152, 0, 12);
+  // 底片條
+  ctx.fillStyle = "#151515";
+  for (let r = 0; r < G.rows; r++) ctx.fillRect(G.x0, G.y0 + r * (G.SH + G.GAP), G.w, G.SH);
+
+  // 畫格：撒點（決定性）→ 乘法變暗
+  const img = ctx.getImageData(0, 0, W, H), px = img.data;
+  const reads = {};
+  let maxN = 0; for (const d of YEARS) maxN = Math.max(maxN, d.r || 0);
+  const sp = bufFor(maxN + 8);
+  let right = 0, withData = 0;
+  for (let i = 0; i < NY; i++) {
+    const d = YEARS[i], fr = frameRect(G, i);
+    const fx = Math.round(fr.x), fy = Math.round(fr.y), fw = Math.round(fr.w), fh = Math.round(fr.h);
+    const k = new Float32Array(fw * fh);
+    if (d.r != null) {
+      const slots = slotLayout(fw, fh);
+      sample(d, fw, fh, slots, rng(d.y * 7919 + 17), sp);
+      for (let j = 0; j < sp.n; j++) { const xi = sp.xs[j] | 0, yi = sp.ys[j] | 0; if (xi >= 0 && xi < fw && yi >= 0 && yi < fh) k[yi * fw + xi]++; }
+      const rd = denoise(sp, fw, fh, slots); reads[d.y] = rd; withData++; if (rd === String(d.g)) right++;
+    }
+    for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) {
+      const v = 248 * Math.pow(0.66, k[y * fw + x]);
+      const o = ((fy + y) * W + fx + x) * 4; px[o] = px[o + 1] = px[o + 2] = v;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  // 片孔：上＝獎辭沒提電腦；下＝提到電腦
+  ctx.fillStyle = "#fff";
+  for (let i = 0; i < NY; i++) {
+    const d = YEARS[i], fr = frameRect(G, i), h = holes(d);
+    drawHoles(ctx, h.top, fr.x, fr.sy, fr.w, G.RB, "#fff", "#fff");
+    drawHoles(ctx, h.bot, fr.x, fr.sy + G.RB + G.IH, fr.w, G.RB, "#fff", "#fff");
+  }
+  // 片邊字（印在條與條之間的紙上）：年份與降噪器讀數
+  ctx.textBaseline = "alphabetic";
+  for (let i = 0; i < NY; i++) {
+    const d = YEARS[i], fr = frameRect(G, i), yy = fr.sy + G.SH + 8.5;
+    ctx.font = "9px " + FONT_MONO; ctx.fillStyle = "#555"; ctx.textAlign = "left";
+    ctx.fillText(String(d.y), fr.x, yy);
+    if (d.r != null) {
+      const rd = reads[d.y], ok = rd === String(d.g);
+      ctx.textAlign = "right"; ctx.fillStyle = ok ? "#111" : "#555";
+      ctx.font = (ok ? "bold " : "") + "9px " + FONT_MONO;
+      ctx.fillText((ok ? Tz("讀", "→") : Tz("讀", "→")) + rd + (ok ? " ✓" : " ≠" + d.g), fr.x + fr.w, yy);
+    }
+  }
+
+  // 油性筆：圈出頒給降噪的年份
+  ctx.strokeStyle = "rgba(60,60,60,0.85)"; ctx.lineWidth = 2.4;
+  for (const y of NOISE_YEARS) {
+    const fr = frameRect(G, y - Y0);
+    wobbleLoop(ctx, fr.x + fr.w / 2, fr.y + fr.h / 2, fr.w / 2 + 5, fr.h / 2 + G.RB + 2, y * 31);
+  }
+  for (const y of MAKE_YEARS) { // 製造雜訊：打個叉
+    const fr = frameRect(G, y - Y0), R = rng(y);
+    ctx.beginPath(); ctx.moveTo(fr.x - 3, fr.y - G.RB + 2 + R() * 3); ctx.lineTo(fr.x + fr.w + 3, fr.y + fr.h + G.RB - 2);
+    ctx.moveTo(fr.x + fr.w + 2, fr.y - G.RB + 1); ctx.lineTo(fr.x - 2, fr.y + fr.h + G.RB - 1 - R() * 3); ctx.stroke();
+  }
+  // 手寫註記
+  const note = (y, txt, dx, dy, size, box) => {
+    const fr = frameRect(G, y - Y0);
+    ctx.font = (size || 12) + "px " + FONT_CJK; ctx.textAlign = "left";
+    const tw = ctx.measureText(txt).width;
+    if (box) { ctx.fillStyle = "#fff"; ctx.fillRect(fr.x + dx - 2, fr.y + dy - size, tw + 4, size + 3); }
+    ctx.fillStyle = "#222"; ctx.fillText(txt, fr.x + dx, fr.y + dy);
+  };
+  note(1931, Tz("第一年就頒降噪", "for denoising"), 6, 26, 12);
+  note(1996, Tf("這年頒給造噪", "for making noise"), 9, 34, 11, true);
+  note(2024, "ML×3", 3, 11, 10, true);
+  note(2019, "ML", 3, 11, 10, true);
+
+  // ── 頁首 ──
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#000";
+  ctx.font = "bold 44px " + FONT_CJK; ctx.fillText(Tz("降噪", "Denoise"), 24, 62);
+  ctx.font = "20px " + FONT_NARROW; ctx.fillStyle = "#222"; ctx.fillText(Tz("Denoise", "降噪"), Ez ? 208 : 122, 60);
+  ctx.font = "13px " + FONT_CJK; ctx.fillStyle = "#222";
+  ctx.fillText(Tz("奧斯卡科技獎從第一年（1931）就頒給降噪；期刊撤下的", "The Academy’s Sci-Tech awards honoured noise reduction from"), 24, 88);
+  ctx.fillText(Tz("論文，越來越多被標成「電腦生成的內容」。一格一年。", "1931; journals retract ever more “computer-generated content”."), 24, 106);
+
+  ctx.font = "11px " + FONT_CJK; ctx.fillStyle = "#333";
+  const L = [
+    Tz("每一粒＝一則撤稿（依撤稿通知的年份）。標了「電腦輔助或", "Each grain = one retraction, by year of the notice. Those tagged"),
+    Tz("電腦生成內容」的那幾粒，排成那一年的件數：瞇眼看。", "“computer-aided or computer-generated” line up as the year’s count."),
+    Tz("上緣的孔＝奧斯卡科技獎（獎辭沒提電腦），下緣＝提到電腦。", "Top holes = Sci-Tech awards (no computers); bottom = computers."),
+    Tz("圈＝頒給消除雜訊；叉＝頒給製造雜訊。", "Ring = for removing noise; cross = for making it."),
+    Tz("格下小字＝本作附的玩具降噪器讀到的數字（它不是得獎軟體）。", "Small figure = read by this piece’s toy denoiser, no award winner."),
+    Tz("撤稿年表從 1980 年開始；更早的底片是空的。", "The retraction record starts in 1980; earlier film is blank."),
+  ];
+  L.forEach((t, i) => ctx.fillText(t, 432, 26 + i * 16));
+
+  // 放大圖（×2，最近鄰）＋主數字
+  const fd = byYear(FOCUS), ffr = frameRect(G, FOCUS - Y0);
+  const ex = 790, ey = 24, sc = 2;
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#151515"; ctx.fillRect(ex - 4, ey - 4, ffr.w * sc + 8, ffr.h * sc + 8);
+  ctx.drawImage(cv, Math.round(ffr.x), Math.round(ffr.y), Math.round(ffr.w), Math.round(ffr.h), ex, ey, Math.round(ffr.w) * sc, Math.round(ffr.h) * sc);
+  ctx.font = "10px " + FONT_MONO; ctx.fillStyle = "#333"; ctx.textAlign = "left";
+  let cap = FOCUS + " ×2";
+  if (fd.r != null && reads[FOCUS] !== String(fd.g)) {
+    const sl = slotLayout(Math.round(ffr.w), Math.round(ffr.h)).map(o => ({ x: o.x * sc, y: o.y * sc, s: o.s * sc }));
+    ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = "#666";
+    drawGlyph(ctx, reads[FOCUS], sl, ex, ey, 1.4); ctx.restore();
+    cap += Tz("　虛線＝降噪器讀到的 ", "  dashed = the denoiser’s reading, ") + reads[FOCUS];
+  }
+  ctx.fillText(cap, ex, ey + ffr.h * sc + 16);
+  ctx.textAlign = "right"; ctx.fillStyle = "#000";
+  const big = fd.g == null ? "—" : fmt(fd.g);
+  ctx.font = "bold 58px " + FONT_NARROW; ctx.fillText(big, 1176, 72);
+  ctx.font = "11px " + FONT_CJK; ctx.fillStyle = "#222";
+  if (fd.g == null) {
+    ctx.fillText(FOCUS + Tz(" 年：撤稿年表還沒開始", ": the retraction record has not started"), 1176, 92);
+  } else {
+    ctx.fillText(FOCUS + Tz(" 年因「電腦生成內容」撤稿", ": tagged “computer-generated”"), 1176, 92);
+    ctx.fillText(Tz("那年共撤 ", "of ") + fmt(fd.r) + Tz(" 則；降噪器讀作 ", " retracted that year; read as ") + reads[FOCUS], 1176, 108);
+  }
+
+  // ── 頁尾 ──
+  const fy0 = G.y0 + G.rows * (G.SH + G.GAP) + 6;
+  ctx.textAlign = "left"; ctx.fillStyle = "#444"; ctx.font = "9.5px " + FONT_MONO;
+  ctx.fillText(Tz("撤稿：Retraction Watch 資料庫（Crossref 2026-12-18 版，經 DataHub datasets/retractions，2026-12-22 取得；免授權、請引用）。只算 retraction，", "Retractions: Retraction Watch database (Crossref 2026-12-18, via DataHub datasets/retractions, 2026-12-22; free to reuse, please cite). Retractions only, ") + fmt(DATA.retTotal) + Tz(" 則（1980–2026-12-10，2026 未完）。", " (1980–2026-12-10, 2026 unfinished)."), 24, fy0 + 8);
+  ctx.fillText(Tz("科技獎：DLu/oscar_data（BSD-2-Clause），", "Awards: DLu/oscar_data (BSD-2-Clause), ") + DATA.sciTotal + Tz(" 座，依電影年度；資料裡 2020、2021 年沒有科技獎。分類用獎辭關鍵字＋逐筆讀過。撤稿數沒有除以論文總數；2023 年多數出自單一出版社的集體撤稿。", " by film year; none in 2020, 2021. Sorted by citation keywords and by reading. Not divided by papers published; most of 2023 is one publisher’s mass retraction."), 24, fy0 + 21);
+  let wild = null; for (const d of YEARS) if (d.r != null && reads[d.y] !== String(d.g)) { const v = +reads[d.y] - d.g; if (!wild || v > wild.v) wild = { y: d.y, v, rd: reads[d.y], r: d.r, g: d.g }; }
+  ctx.fillText(Tz("降噪器 ", "The denoiser read ") + withData + Tz(" 格讀對 ", " frames, ") + right + Tz(" 格；它被教成每格一定有數字。", " right; it was taught that every frame holds a number. ") + (wild ? wild.y + Tz(" 年那格只有 ", " has ") + wild.r + Tz(" 粒、實際 ", " grains, true count ") + wild.g + Tz("，它讀出 ", ", and it read ") + wild.rd + Tz("。", ".") : "") + Tz("另有 ", " Another ") + fmt(DATA.euph) + Tz(" 則撤稿被標「抄襲的委婉說法」。", " retractions are tagged “tortured phrases”."), 24, fy0 + 34);
+
+  quantize16(ctx, W, H);
+  document.title = Tz("降噪 Denoise（電子書版 ", "Denoise 降噪 (e-ink version ") + FOCUS + Tz("）", ")");
+  window.__einkDone = { right, withData, reads };
+}
+
+function drawHoles(ctx, list, x, y, w, rb, fill) {
+  if (!list.length) return;
+  const n = list.length;
+  const pitch = Math.min(w / n, rb * 0.95);
+  const hw = Math.max(1.2, pitch * 0.55), hh = rb * 0.48;
+  const start = x + (w - pitch * n) / 2 + (pitch - hw) / 2;
+  ctx.fillStyle = fill;
+  for (let i = 0; i < n; i++) ctx.fillRect(start + i * pitch, y + (rb - hh) / 2, hw, hh);
+}
+
+function quantize16(ctx, W, H) {
+  const im = ctx.getImageData(0, 0, W, H), p = im.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const g = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+    const q = Math.round(g / 17) * 17; p[i] = p[i + 1] = p[i + 2] = q; p[i + 3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+}
+
+// ═══════════════════════ 網頁版 ═════════════════════════════
+function webInit() {
+  let W, H, DPR, G, frames = [], bg, sheet, sctx, mouse = { x: -1, y: -1, in: false }, holding = false;
+  let alpha = 0.3, showDen = SHOW_DEN, touched = SHOW_DEN, t0 = performance.now(), lastTick = 0, hover = null;
+  let maxN = 0; for (const d of YEARS) maxN = Math.max(maxN, d.r || 0);
+  const sp = bufFor(maxN + 8);
+  const tickSeed = { v: 1 };
+
+  function layout() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    const phone = W < 700;
+    document.body.className = phone ? "phone" : "";
+    const headH = phone ? 214 : Math.max(118, Math.min(150, H * 0.155)), footH = phone ? 58 : 40;
+    const availW = W - (phone ? 20 : 48), availH = H - headH - footH;
+    let bestC = 12, bestP = 0;
+    if (phone) { bestC = 6; bestP = availW / 6; H = Math.max(H, Math.ceil(headH + 16 * 0.755 * bestP + footH + 10)); }
+    else for (const c of [8, 12, 16]) {
+      const rows = Math.ceil(NY / c), P = Math.min(availW / c, availH / (rows * 0.76));
+      if (P > bestP) { bestP = P; bestC = c; }
+    }
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    const P = bestP, w = P * bestC;
+    G = sheetGeom((W - w) / 2, headH, w, 0, bestC);
+    G.headH = headH; G.footH = footH; G.phone = phone;
+    // 每格緩衝（裝置像素）
+    frames = YEARS.map((d, i) => {
+      const fr = frameRect(G, i);
+      const fw = Math.max(8, Math.round(fr.w * DPR)), fh = Math.max(6, Math.round(fr.h * DPR));
+      return { d, fr, fw, fh, slots: slotLayout(fw, fh), A: new Float32Array(fw * fh), B: new Float32Array(fw * fh), img: new ImageData(fw, fh), read: "", reads: [] };
+    });
+    bg = document.createElement("canvas"); bg.width = cv.width; bg.height = cv.height;
+    sheet = document.createElement("canvas"); sheet.width = cv.width; sheet.height = cv.height;
+    sctx = sheet.getContext("2d");
+    drawBackground();
+  }
+
+  function drawBackground() {
+    const b = bg.getContext("2d");
+    b.setTransform(DPR, 0, 0, DPR, 0, 0);
+    b.fillStyle = "#07070a"; b.fillRect(0, 0, W, H);
+    // 燈箱的光暈
+    const gr = b.createRadialGradient(W * 0.5, H * 0.55, 0, W * 0.5, H * 0.55, Math.max(W, H) * 0.7);
+    gr.addColorStop(0, "rgba(255,240,215,0.07)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    b.fillStyle = gr; b.fillRect(0, 0, W, H);
+    for (let r = 0; r < G.rows; r++) {
+      const y = G.y0 + r * (G.SH + G.GAP);
+      b.fillStyle = "#121214"; b.fillRect(G.x0, y, G.w, G.SH);
+      b.fillStyle = "rgba(255,255,255,0.025)"; b.fillRect(G.x0, y, G.w, 1);
+    }
+    for (const f of frames) {
+      const h = holes(f.d);
+      drawHolesGlow(b, h.top, f.fr.x, f.fr.sy, f.fr.w, G.RB);
+      drawHolesGlow(b, h.bot, f.fr.x, f.fr.sy + G.RB + G.IH, f.fr.w, G.RB);
+      b.fillStyle = "#0a0b0e"; b.fillRect(f.fr.x, f.fr.y, f.fr.w, f.fr.h);
+    }
+    // 頁首
+    const ph = G.phone;
+    b.textBaseline = "alphabetic"; b.textAlign = "left";
+    b.fillStyle = "#f2ede4"; b.font = "600 " + (ph ? 30 : 38) + "px " + FONT_CJK; b.fillText(Tz("降噪", "Denoise"), 24, ph ? 44 : 50);
+    b.fillStyle = "#b9b2a6"; b.font = (ph ? 15 : 18) + "px " + FONT_NARROW; b.fillText(Tz("Denoise", "降噪"), Ez ? (ph ? 144 : 176) : ph ? 94 : 112, ph ? 42 : 48);
+    b.font = (ph ? 11.5 : 13) + "px " + FONT_CJK; b.fillStyle = "#a9a39a";
+    const sub = ph ? [Tz("奧斯卡科技獎從第一年（1931）就頒給", "The Academy’s Sci-Tech awards honoured noise"), Tz("降噪；期刊撤下的論文，越來越多被標成", "reduction from year one (1931); journals now"), Tz("「電腦生成的內容」。一格一年。", "retract papers as “computer-generated content”.")]
+                   : [Tz("奧斯卡科技獎從第一年（1931）就頒給降噪；期刊撤下的", "The Academy’s Sci-Tech awards honoured noise reduction from"), Tz("論文，越來越多被標成「電腦生成的內容」。一格一年，1931–2026。", "1931; journals retract ever more “computer-generated content”. One frame a year, 1931–2026.")];
+    sub.forEach((t, i) => b.fillText(t, 24, (ph ? 66 : 74) + i * (ph ? 16 : 18)));
+    if (!ph) {
+      b.font = "11px " + FONT_MONO; b.fillStyle = "#7d786f";
+      const L = [Tz("每一粒＝一則撤稿；冷色那幾粒（電腦生成內容）排成那年的件數", "Each grain = one retraction; cool ones = computer-generated"),
+                 Tz("上緣的孔＝科技獎（沒提電腦）· 下緣＝提到電腦 · 紅圈＝頒給降噪", "Top holes = awards, no computers; bottom = computers; ring = denoising"),
+                 Tz("按住＝拉長曝光 · D＝玩具降噪器 · 移到格上＝放大", "hold = expose · D = denoise · hover = zoom")];
+      const lx = Math.max(560, W * 0.42);
+      L.forEach((t, i) => b.fillText(t, lx, 34 + i * 17));
+    }
+    // 頁尾
+    b.font = (ph ? 9.5 : 10.5) + "px " + FONT_MONO; b.fillStyle = "#6c675f";
+    const F = ph ? [Tz("撤稿：Retraction Watch（Crossref，經 DataHub，2026-12-22）", "Retractions: Retraction Watch (Crossref, via DataHub, 2026-12-22)"), Tz("科技獎：DLu/oscar_data（BSD-2）。撤稿數未除以論文總數。", "Awards: DLu/oscar_data (BSD-2). Not divided by papers published."), Tz("按住＝拉長曝光 · 點兩下＝玩具降噪器", "hold = longer exposure · double tap = toy denoiser")]
+                 : [Tz("撤稿：Retraction Watch 資料庫（Crossref 2026-12-18 版，經 DataHub，2026-12-22 取得；免授權、請引用），只算 retraction，1980 起；2026 未完。數字沒有除以論文總數。", "Retractions: Retraction Watch database (Crossref 2026-12-18, via DataHub, retrieved 2026-12-22; free to reuse, please cite), retractions only, from 1980; 2026 unfinished. Not divided by papers published."),
+                    Tz("科技獎：DLu/oscar_data（BSD-2-Clause），依電影年度；分類用獎辭關鍵字＋逐筆讀過。降噪器是本作附的玩具（樣板比對），不是任何得獎軟體。", "Awards: DLu/oscar_data (BSD-2-Clause), by film year; sorted by citation keywords and by reading. The denoiser is this piece’s toy (template matching), not any award-winning software.")];
+    F.forEach((t, i) => b.fillText(t, ph ? 10 : 24, H - G.footH + 14 + i * 14));
+  }
+
+  function drawHolesGlow(b, list, x, y, w, rb) {
+    if (!list.length) return;
+    const n = list.length, pitch = Math.min(w / n, rb * 0.95);
+    const hw = Math.max(1, pitch * 0.55), hh = rb * 0.5, start = x + (w - pitch * n) / 2 + (pitch - hw) / 2;
+    for (let i = 0; i < n; i++) {
+      const c = list[i];
+      b.fillStyle = c.includes("m") ? "#8fe3ff" : c.includes("n") ? "#ffb98a" : c.includes("c") ? "#dbe9ff" : "#fff1d8";
+      b.shadowColor = b.fillStyle; b.shadowBlur = 6;
+      b.fillRect(start + i * pitch, y + (rb - hh) / 2, hw, hh);
+    }
+    b.shadowBlur = 0;
+  }
+
+  function exposeTick() {
+    tickSeed.v = (tickSeed.v * 1103515245 + 12345) >>> 0;
+    const a = alpha;
+    for (const f of frames) {
+      const d = f.d; if (d.r == null) continue;
+      const R = rng(tickSeed.v ^ (d.y * 2654435761));
+      sample(d, f.fw, f.fh, f.slots, R, sp);
+      const A = f.A, B = f.B, fw = f.fw, fh = f.fh, n = A.length;
+      for (let i = 0; i < n; i++) { A[i] *= (1 - a); B[i] *= (1 - a); }
+      for (let j = 0; j < sp.n; j++) {
+        const xi = sp.xs[j] | 0, yi = sp.ys[j] | 0;
+        if (xi < 0 || xi >= fw || yi < 0 || yi >= fh) continue;
+        (sp.kind[j] ? B : A)[yi * fw + xi] += a;
+      }
+      if (showDen || hover === f) {
+        const rd = denoise(sp, fw, fh, f.slots);
+        f.reads.push(rd); if (f.reads.length > 24) f.reads.shift();
+        f.read = rd;
+      }
+      // 上色：暖白（其他撤稿）＋冷青（電腦生成內容）
+      const p = f.img.data, gain = 1.25;
+      for (let i = 0, o = 0; i < n; i++, o += 4) {
+        const ea = 1 - Math.exp(-A[i] * gain), eb = 1 - Math.exp(-B[i] * gain * 1.15);
+        p[o] = Math.min(255, 10 + 228 * ea + 120 * eb);
+        p[o + 1] = Math.min(255, 11 + 222 * ea + 225 * eb);
+        p[o + 2] = Math.min(255, 14 + 208 * ea + 255 * eb);
+        p[o + 3] = 255;
+      }
+    }
+  }
+
+  function render(now) {
+    requestAnimationFrame(render);
+    if (now - lastTick < 33) return; lastTick = now;
+    const target = holding ? 0.01 : 0.3;
+    alpha += (target - alpha) * (holding ? 0.06 : 0.12);
+    // 沒人動的時候，降噪器每 16 秒自己開 6 秒
+    if (!touched) showDen = ((now - t0) % 16000) > 10000;
+    exposeTick();
+    sctx.setTransform(1, 0, 0, 1, 0, 0);
+    sctx.drawImage(bg, 0, 0);
+    for (const f of frames) if (f.d.r != null) sctx.putImageData(f.img, Math.round(f.fr.x * DPR), Math.round(f.fr.y * DPR));
+    sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawOverlay(sctx, now);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(sheet, 0, 0);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawLoupe(now);
+    drawHUD();
+  }
+
+  function drawOverlay(c, now) {
+    // 片邊字
+    c.textBaseline = "alphabetic";
+    const fs = Math.max(8, Math.min(11, G.P * 0.11));
+    for (const f of frames) {
+      const yy = f.fr.sy + G.SH + G.GAP * 0.8, d = f.d;
+      c.font = fs + "px " + FONT_MONO; c.textAlign = "left"; c.fillStyle = "rgba(255,190,120,0.55)";
+      c.fillText(String(d.y), f.fr.x, yy);
+      if (showDen && d.r != null) {
+        const ok = f.read === String(d.g);
+        c.textAlign = "right"; c.fillStyle = ok ? "rgba(160,235,255,0.95)" : "rgba(255,205,90,0.9)";
+        c.fillText(Tz("讀", "→") + f.read, f.fr.x + f.fr.w, yy);
+      }
+    }
+    // 降噪器讀數：用同一套筆劃畫在格上
+    if (showDen) {
+      for (const f of frames) {
+        if (f.d.r == null || !f.read) continue;
+        const ok = f.read === String(f.d.g);
+        c.strokeStyle = ok ? "rgba(140,230,255,0.7)" : "rgba(255,205,90,0.72)";
+        const sl = f.slots.map(s => ({ x: s.x / DPR, y: s.y / DPR, s: s.s / DPR }));
+        drawGlyph(c, f.read, sl, f.fr.x, f.fr.y, Math.max(1, sl[0].s * 0.12));
+      }
+    }
+    // 油性筆：圈出頒給降噪的年份；叉＝造噪
+    c.lineCap = "round"; c.lineJoin = "round";
+    c.strokeStyle = "rgba(235,58,40,0.85)"; c.lineWidth = Math.max(1.6, G.P * 0.028);
+    for (const y of NOISE_YEARS) {
+      const fr = frameRect(G, y - Y0);
+      wobbleLoop(c, fr.x + fr.w / 2, fr.y + fr.h / 2, fr.w / 2 + G.P * 0.05, fr.h / 2 + G.RB + G.P * 0.02, y * 31);
+    }
+    for (const y of MAKE_YEARS) {
+      const fr = frameRect(G, y - Y0), R = rng(y);
+      c.beginPath(); c.moveTo(fr.x - 3, fr.y - G.RB + 2 + R() * 3); c.lineTo(fr.x + fr.w + 3, fr.y + fr.h + G.RB - 2);
+      c.moveTo(fr.x + fr.w + 2, fr.y - G.RB + 1); c.lineTo(fr.x - 2, fr.y + fr.h + G.RB - 1 - R() * 3); c.stroke();
+    }
+    const nfs = Math.max(10, Math.min(14, G.P * 0.14));
+    c.fillStyle = "rgba(255,92,70,0.95)"; c.font = nfs + "px " + FONT_CJK; c.textAlign = "left";
+    const note = (y, t, dx, dy) => { const fr = frameRect(G, y - Y0); c.fillText(t, fr.x + dx * G.P, fr.y + dy * G.P); };
+    note(1931, Tz("第一年就頒降噪", "for denoising"), 0.06, 0.3);
+    { const fr = frameRect(G, 1996 - Y0), t = Tf("這年頒給造噪", "for making noise"), tw = c.measureText(t).width;
+      c.fillStyle = "rgba(10,10,12,0.85)"; c.fillRect(fr.x + (fr.w - tw) / 2 - 3, fr.y + fr.h - nfs - 4, tw + 6, nfs + 4);
+      c.fillStyle = "rgba(255,92,70,0.95)"; c.fillText(t, fr.x + (fr.w - tw) / 2, fr.y + fr.h - 3); }
+    c.font = (nfs - 1) + "px " + FONT_MONO;
+    for (const [y, t] of [[2024, "ML×3"], [2019, "ML"]]) {
+      const fr = frameRect(G, y - Y0), tw = c.measureText(t).width;
+      c.fillStyle = "rgba(10,10,12,0.85)"; c.fillRect(fr.x + 2, fr.y + 2, tw + 6, nfs + 3);
+      c.fillStyle = "rgba(143,227,255,1)"; c.fillText(t, fr.x + 5, fr.y + nfs + 1);
+    }
+  }
+
+  function hitFrame(x, y) {
+    for (const f of frames) if (x >= f.fr.x && x < f.fr.x + f.fr.w && y >= f.fr.y - G.RB && y < f.fr.y + f.fr.h + G.RB) return f;
+    return null;
+  }
+
+  function drawLoupe() {
+    if (!mouse.in || !hover) return;
+    const r = G.phone ? 70 : 104, z = 3.2;
+    let cx = mouse.x, cy = mouse.y - r - 18;
+    if (cy - r < 4) cy = mouse.y + r + 18;
+    cx = Math.max(r + 4, Math.min(W - r - 4, cx));
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, PI * 2); ctx.clip();
+    ctx.fillStyle = "#050506"; ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+    ctx.imageSmoothingEnabled = false;
+    const sw = (2 * r / z) * DPR;
+    ctx.drawImage(sheet, mouse.x * DPR - sw / 2, mouse.y * DPR - sw / 2, sw, sw, cx - r, cy - r, 2 * r, 2 * r);
+    ctx.restore();
+    ctx.strokeStyle = "rgba(255,240,220,0.6)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, r, 0, PI * 2); ctx.stroke();
+    ctx.font = "10px " + FONT_MONO; ctx.fillStyle = "rgba(255,240,220,0.7)"; ctx.textAlign = "center";
+    ctx.fillText("×" + z.toFixed(1), cx, cy + r - 8);
+  }
+
+  function drawHUD() {
+    const ph = G.phone;
+    const x = W - (ph ? 14 : 24); let y = ph ? 140 : 40;
+    ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+    const f = hover || frames[FOCUS - Y0], d = f.d;
+    ctx.fillStyle = "#f4efe6"; ctx.font = "600 " + (ph ? 40 : 54) + "px " + FONT_NARROW;
+    ctx.fillText(d.g == null ? "—" : fmt(d.g), x, y + (ph ? 8 : 14));
+    ctx.font = (ph ? 11 : 12) + "px " + FONT_CJK; ctx.fillStyle = "#b8b1a5";
+    y += ph ? 22 : 36;
+    if (d.r == null) ctx.fillText(d.y + Tz("：撤稿年表從 1980 年才開始", ": the retraction record starts in 1980"), x, y);
+    else ctx.fillText(d.y + Tz(" 年因「電腦生成內容」撤稿；那年共撤 ", ": “computer-generated”, of ") + fmt(d.r) + Tz(" 則", " retracted that year"), x, y);
+    y += 16;
+    const h = holes(d);
+    const nN = d.a.filter(c => c.includes("n")).length, nM = d.a.filter(c => c.includes("m")).length;
+    let s = Tz("科技獎 ", "Sci-Tech awards ") + d.a.length + Tz(" 座（提到電腦 ", " (mention computers: ") + h.bot.length + Tz("）", ")");
+    if (nN) s += Tz("，降噪 ", ", noise reduction ") + nN; if (nM) s += Tz("，ML ", ", ML ") + nM;
+    if (d.a.some(c => c.includes("p"))) s += Tz("，造噪 1", ", making noise 1");
+    ctx.fillStyle = "#8f897f"; ctx.fillText(s, x, y);
+    y += 16;
+    ctx.font = "11px " + FONT_MONO; ctx.fillStyle = holding ? "#ffd6a8" : "#6f6a62";
+    const spp = Math.round(1 / alpha);
+    ctx.fillText((showDen ? Tz("降噪器開著 · ", "denoiser on · ") : "") + Tz("曝光 ≈ ", "exposure ≈ ") + spp + Tz(" 格", " frames") + (holding ? Tz("（按住中）", " (holding)") : ""), x, y);
+    if ((hover || showDen) && d.r != null && f.reads.length) {
+      y += 15; const ok = f.read === String(d.g);
+      const uniq = [...new Set(f.reads.slice(-12))];
+      ctx.fillStyle = ok ? "#9fe6ff" : "#ffcd5a";
+      ctx.fillText(Tz("降噪器讀作 ", "denoiser reads ") + f.read + (ok ? Tz("，對", ", right") : Tz("，實際 ", ", true count ") + d.g) + (uniq.length > 2 ? Tz("（讀數在跳：", " (the reading jumps: ") + uniq.slice(0, 5).join(" ") + Tz("）", ")") : ""), x, y);
+    }
+  }
+
+  // ── 互動 ──
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener("pointermove", e => { const p = pos(e); mouse = { x: p.x, y: p.y, in: true }; hover = hitFrame(p.x, p.y); });
+  cv.addEventListener("pointerleave", () => { mouse.in = false; hover = null; holding = false; });
+  cv.addEventListener("pointerdown", e => { const p = pos(e); mouse = { x: p.x, y: p.y, in: e.pointerType === "mouse" }; hover = hitFrame(p.x, p.y); holding = true; });
+  addEventListener("pointerup", () => { holding = false; if (!mouse.in) hover = null; });
+  cv.addEventListener("dblclick", () => { touched = true; showDen = !showDen; });
+  addEventListener("keydown", e => {
+    if (e.key === "d" || e.key === "D") { touched = true; showDen = !showDen; }
+    if (e.key === " ") { holding = true; e.preventDefault(); }
+  });
+  addEventListener("keyup", e => { if (e.key === " ") holding = false; });
+  addEventListener("resize", layout);
+  layout();
+  // 一打開就有畫面：先曝光幾格
+  for (let i = 0; i < 6; i++) exposeTick();
+  requestAnimationFrame(render);
+}
+</script>
+
+</body>
+</html>

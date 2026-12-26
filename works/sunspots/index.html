@@ -1,0 +1,590 @@
+<!doctype html>
+<!--
+  Sunspots · 黑子 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data sources and licences: see notes.md beside this file.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunspots · 黑子 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<script>console.log("%cSunspots · 黑子%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/", "font:600 14px sans-serif;color:#78f0d2", "color:#8aa");</script>
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+  html,body{margin:0;height:100%;background:#04050a;overflow:hidden}
+  body.eink{background:#fff;overflow:auto}
+  canvas{display:block}
+  #gl,#ov{position:fixed;left:0;top:0}
+  #ov{cursor:crosshair}
+  body.eink #gl{display:none}
+  body.eink #ov{position:static;cursor:default}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="ov"></canvas>
+<script>
+"use strict";
+// 資料：從 Epoch AI（CC BY 4.0）與 Ember（CC BY 4.0）整理，經 DataHub，取得 2026-12-22
+const D = {"solar":{"2008":11.932,"2009":19.875,"2010":32.278,"2011":63.643,"2012":96.997,"2013":131.792,"2014":197.777,"2015":256.095,"2016":327.496,"2017":444.232,"2018":576.397,"2019":713.546,"2020":871.142,"2021":1073.691,"2022":1355.037,"2023":1701.752,"2024":2205.079,"2025":2874.746},"nuclear":{"2024":2774.962,"2025":2805.016},"total":{"2025":31984.537},"last":2025,"fit":{"years":[2016,2026],"growth":1.9386,"full":2036.9},"runs":[{"d":"2009-01-01","mw":0.001,"h":null,"lc":null,"dom":"Speech","n":0,"cf":"C","no":1,"sy":2009,"min":null},{"d":"2011-04-29","mw":0.0002,"h":48.0,"lc":16.57,"dom":"Vision","n":0,"cf":"C","no":2,"sy":2011,"min":0.0},{"d":"2012-12-03","mw":0.0021,"h":17.0,"lc":17.68,"dom":"Vision","n":0,"cf":"C","no":3,"sy":2012,"min":0.0},{"d":"2014-09-04","mw":0.0021,"h":504.0,"lc":19.09,"dom":"Vision","n":0,"cf":"C","no":4,"sy":2014,"min":0.003},{"d":"2014-09-14","mw":0.0003,"h":40.0,"lc":16.64,"dom":"Language","n":0,"cf":"L","no":5,"sy":2014,"min":0.0},{"d":"2015-01-01","mw":0.0021,"h":null,"lc":null,"dom":"Vision","n":0,"cf":"C","no":6,"sy":2015,"min":null},{"d":"2015-04-06","mw":0.0003,"h":51.0,"lc":17.29,"dom":"Speech","n":0,"cf":"C","no":7,"sy":2015,"min":0.0},{"d":"2015-07-19","mw":0.0003,"h":null,"lc":null,"dom":"Vision","n":0,"cf":"U","no":8,"sy":2015,"min":null},{"d":"2015-07-26","mw":0.0003,"h":null,"lc":null,"dom":"Vision","n":1,"cf":"C","no":9,"sy":2015,"min":null},{"d":"2015-08-07","mw":0.0003,"h":216.0,"lc":17.68,"dom":"Vision","n":0,"cf":"C","no":10,"sy":2015,"min":0.0},{"d":"2015-10-28","mw":0.0003,"h":null,"lc":19.09,"dom":"Vision","n":1,"cf":"L","no":11,"sy":2015,"min":null},{"d":"2016-03-04","mw":0.0003,"h":8.0,"lc":16.99,"dom":"Language","n":0,"cf":"C","no":12,"sy":2016,"min":0.0},{"d":"2016-10-07","mw":0.0378,"h":720.0,"lc":20.64,"dom":"Vision","n":1,"cf":"C","no":13,"sy":2016,"min":0.044},{"d":"2016-11-05","mw":0.0042,"h":60.0,"lc":18.54,"dom":"Language","n":0,"cf":"C","no":14,"sy":2016,"min":0.0},{"d":"2016-11-06","mw":0.0003,"h":null,"lc":null,"dom":"Vision","n":0,"cf":"L","no":15,"sy":2016,"min":null},{"d":"2016-11-17","mw":0.0168,"h":null,"lc":19.81,"dom":"Vision","n":0,"cf":"L","no":16,"sy":2016,"min":null},{"d":"2016-12-15","mw":0.0004,"h":null,"lc":null,"dom":"Vision","n":0,"cf":"C","no":17,"sy":2016,"min":null},{"d":"2016-12-23","mw":0.0003,"h":24.0,"lc":17.12,"dom":"Vision","n":0,"cf":"C","no":18,"sy":2016,"min":0.0},{"d":"2017-01-23","mw":0.0329,"h":288.0,"lc":19.97,"dom":"Language","n":1,"cf":"C","no":19,"sy":2017,"min":0.011},{"d":"2017-06-12","mw":0.0042,"h":84.0,"lc":18.87,"dom":"Language","n":1,"cf":"C","no":20,"sy":2017,"min":0.0},{"d":"2017-07-07","mw":0.0003,"h":80.0,"lc":17.76,"dom":"Biology","n":0,"cf":"L","no":21,"sy":2017,"min":0.0},{"d":"2017-07-10","mw":0.0313,"h":1440.0,"lc":20.93,"dom":"Vision","n":1,"cf":"C","no":22,"sy":2017,"min":0.053},{"d":"2017-08-07","mw":0.0042,"h":35.0,"lc":18.32,"dom":"Vision","n":1,"cf":"C","no":23,"sy":2017,"min":0.0},{"d":"2018-02-05","mw":0.0003,"h":100.0,"lc":20.23,"dom":"Games","n":1,"cf":"C","no":24,"sy":2018,"min":0.0},{"d":"2018-03-22","mw":0.0003,"h":12.0,"lc":17.77,"dom":"Language","n":1,"cf":"L","no":25,"sy":2018,"min":0.0},{"d":"2018-05-02","mw":0.2092,"h":496.0,"lc":21.94,"dom":"Vision","n":1,"cf":"C","no":26,"sy":2018,"min":0.095},{"d":"2018-06-01","mw":0.0007,"h":720.0,"lc":19.24,"dom":"Language","n":1,"cf":"L","no":27,"sy":2018,"min":0.0},{"d":"2018-08-28","mw":0.0662,"h":27.666,"lc":20.68,"dom":"Language","n":1,"cf":"L","no":28,"sy":2018,"min":0.002},{"d":"2018-09-17","mw":0.005,"h":null,"lc":19.04,"dom":"Language","n":1,"cf":"C","no":29,"sy":2018,"min":null},{"d":"2018-09-28","mw":0.005,"h":67.0,"lc":19.65,"dom":"Language","n":1,"cf":"C","no":30,"sy":2018,"min":0.0},{"d":"2018-10-11","mw":0.037,"h":96.0,"lc":20.45,"dom":"Language","n":1,"cf":"C","no":31,"sy":2018,"min":0.003},{"d":"2018-11-05","mw":0.1481,"h":13.0,"lc":20.21,"dom":"Language","n":1,"cf":"C","no":32,"sy":2018,"min":0.002},{"d":"2018-11-05","mw":0.037,"h":22.0,"lc":19.84,"dom":"Language","n":1,"cf":"L","no":33,"sy":2018,"min":0.001},{"d":"2018-12-12","mw":0.005,"h":168.0,"lc":16.59,"dom":"Image generation","n":1,"cf":"C","no":34,"sy":2018,"min":0.001},{"d":"2019-01-09","mw":0.0297,"h":null,"lc":20.58,"dom":"Language","n":1,"cf":"S","no":35,"sy":2019,"min":null},{"d":"2019-03-26","mw":0.0037,"h":168.0,"lc":19.95,"dom":"Language","n":0,"cf":"C","no":36,"sy":2019,"min":0.0},{"d":"2019-04-08","mw":0.0003,"h":24.0,"lc":17.86,"dom":"Language","n":1,"cf":"L","no":37,"sy":2019,"min":0.0},{"d":"2019-07-01","mw":0.5262,"h":120.0,"lc":21.93,"dom":"Language","n":1,"cf":"C","no":38,"sy":2019,"min":0.047},{"d":"2019-08-22","mw":0.0003,"h":1080.0,"lc":19.58,"dom":"Biology","n":0,"cf":"C","no":39,"sy":2019,"min":0.0},{"d":"2019-09-17","mw":0.2626,"h":374.0,"lc":22.34,"dom":"Language","n":1,"cf":"C","no":40,"sy":2019,"min":0.072},{"d":"2019-09-17","mw":0.2626,"h":327.0,"lc":21.96,"dom":"Language","n":1,"cf":"L","no":41,"sy":2019,"min":0.063},{"d":"2019-09-17","mw":0.0003,"h":null,"lc":21.05,"dom":"Language","n":1,"cf":"C","no":42,"sy":2019,"min":null},{"d":"2019-10-23","mw":0.4724,"h":481.9,"lc":22.52,"dom":"Language","n":1,"cf":"C","no":43,"sy":2019,"min":0.168},{"d":"2019-10-30","mw":0.3542,"h":1056.0,"lc":23.03,"dom":"Games","n":1,"cf":"C","no":44,"sy":2019,"min":0.276},{"d":"2019-11-05","mw":0.2562,"h":null,"lc":22.32,"dom":"Language","n":1,"cf":"C","no":45,"sy":2019,"min":null},{"d":"2019-11-11","mw":0.9443,"h":144.0,"lc":22.42,"dom":"Vision","n":1,"cf":"C","no":46,"sy":2019,"min":0.1},{"d":"2019-12-03","mw":0.0049,"h":2016.0,"lc":null,"dom":"Image generation","n":1,"cf":"C","no":47,"sy":2019,"min":0.007},{"d":"2019-12-13","mw":0.7864,"h":7104.0,"lc":22.83,"dom":"Games","n":1,"cf":"C","no":48,"sy":2019,"min":4.115},{"d":"2019-12-13","mw":0.2621,"h":null,"lc":22.11,"dom":"Games","n":1,"cf":"C","no":49,"sy":2019,"min":null},{"d":"2019-12-19","mw":0.0393,"h":66.0,"lc":20.89,"dom":"Robotics","n":1,"cf":"L","no":50,"sy":2019,"min":0.002},{"d":"2020-01-28","mw":0.9427,"h":720.0,"lc":23.05,"dom":"Language","n":1,"cf":"C","no":51,"sy":2020,"min":0.41},{"d":"2020-02-08","mw":0.0041,"h":null,"lc":19.43,"dom":"Language","n":0,"cf":"L","no":52,"sy":2020,"min":null},{"d":"2020-02-09","mw":0.4712,"h":32.0,"lc":21.38,"dom":"Language","n":1,"cf":"S","no":53,"sy":2020,"min":0.009},{"d":"2020-02-13","mw":0.1309,"h":null,"lc":22.2,"dom":"Language","n":1,"cf":"L","no":54,"sy":2020,"min":null},{"d":"2020-02-14","mw":0.0092,"h":21.85,"lc":19.53,"dom":"Language","n":1,"cf":"C","no":55,"sy":2020,"min":0.0},{"d":"2020-03-11","mw":0.0025,"h":219.0,"lc":19.42,"dom":"Language","n":1,"cf":"S","no":56,"sy":2020,"min":0.0},{"d":"2020-03-24","mw":0.2354,"h":null,"lc":18.98,"dom":"Earth science","n":1,"cf":"S","no":57,"sy":2020,"min":null},{"d":"2020-05-02","mw":0.0073,"h":36.0,"lc":19.22,"dom":"Language","n":0,"cf":"C","no":58,"sy":2020,"min":0.0},{"d":"2020-05-06","mw":0.0003,"h":null,"lc":null,"dom":"Language","n":1,"cf":"C","no":59,"sy":2020,"min":null},{"d":"2020-05-28","mw":5.1008,"h":355.2,"lc":23.5,"dom":"Language","n":1,"cf":"C","no":60,"sy":2020,"min":1.093},{"d":"2020-06-30","mw":0.9395,"h":1008.0,"lc":22.68,"dom":"Language","n":1,"cf":"C","no":61,"sy":2020,"min":0.571},{"d":"2020-08-03","mw":0.0049,"h":30.0,"lc":18.58,"dom":"Language","n":1,"cf":"L","no":62,"sy":2020,"min":0.0},{"d":"2020-09-01","mw":0.0024,"h":18.0,"lc":18.99,"dom":"Biology","n":0,"cf":"C","no":63,"sy":2020,"min":0.0},{"d":"2020-10-02","mw":0.0098,"h":720.0,"lc":22.26,"dom":"Language","n":0,"cf":"L","no":64,"sy":2020,"min":0.004},{"d":"2020-10-20","mw":0.2343,"h":168.0,"lc":21.88,"dom":"Speech","n":1,"cf":"C","no":65,"sy":2020,"min":0.024},{"d":"2020-10-21","mw":0.0586,"h":168.0,"lc":21.15,"dom":"Language","n":1,"cf":"C","no":66,"sy":2020,"min":0.006},{"d":"2020-12-01","mw":0.039,"h":336.0,"lc":20.42,"dom":"Language","n":0,"cf":"C","no":67,"sy":2020,"min":0.008},{"d":"2020-12-15","mw":0.078,"h":null,"lc":21.71,"dom":"Biology","n":1,"cf":"C","no":68,"sy":2020,"min":null},{"d":"2020-12-23","mw":0.0041,"h":20.0,"lc":18.32,"dom":"Language","n":0,"cf":"S","no":69,"sy":2020,"min":0.0},{"d":"2020-12-25","mw":0.002,"h":null,"lc":17.73,"dom":"Language","n":1,"cf":"C","no":70,"sy":2020,"min":null},{"d":"2021-01-05","mw":0.5197,"h":null,"lc":22.67,"dom":"Image generation","n":1,"cf":"L","no":71,"sy":2021,"min":null},{"d":"2021-01-05","mw":0.1559,"h":288.0,"lc":22.02,"dom":"Multimodal","n":1,"cf":"C","no":72,"sy":2021,"min":0.022},{"d":"2021-01-11","mw":0.9354,"h":648.0,"lc":22.91,"dom":"Language","n":1,"cf":"C","no":73,"sy":2021,"min":0.297},{"d":"2021-02-09","mw":0.0003,"h":168.0,"lc":18.75,"dom":"Earth science","n":1,"cf":"C","no":74,"sy":2021,"min":0.0},{"d":"2021-02-13","mw":0.0162,"h":null,"lc":21.74,"dom":"Biology","n":1,"cf":"L","no":75,"sy":2021,"min":null},{"d":"2021-03-01","mw":0.9344,"h":264.0,"lc":22.68,"dom":"Vision","n":1,"cf":"L","no":76,"sy":2021,"min":0.121},{"d":"2021-03-05","mw":0.2433,"h":null,"lc":21.74,"dom":"Multimodal","n":1,"cf":"L","no":77,"sy":2021,"min":null},{"d":"2021-04-19","mw":0.1037,"h":840.0,"lc":22.56,"dom":"Language","n":1,"cf":"C","no":78,"sy":2021,"min":0.043},{"d":"2021-05-04","mw":0.9331,"h":null,"lc":22.59,"dom":"Biology","n":1,"cf":"C","no":79,"sy":2021,"min":null},{"d":"2021-05-20","mw":0.0003,"h":168.0,"lc":18.98,"dom":"Medicine","n":0,"cf":"L","no":80,"sy":2021,"min":0.0},{"d":"2021-05-26","mw":0.2591,"h":null,"lc":22.43,"dom":"Image generation","n":1,"cf":"L","no":81,"sy":2021,"min":null},{"d":"2021-06-08","mw":1.8647,"h":null,"lc":22.77,"dom":"Vision","n":1,"cf":"C","no":82,"sy":2021,"min":null},{"d":"2021-06-10","mw":0.1554,"h":720.0,"lc":22.41,"dom":"Language","n":1,"cf":"C","no":83,"sy":2021,"min":0.055},{"d":"2021-06-11","mw":0.4661,"h":347.3,"lc":22.41,"dom":"Multimodal","n":1,"cf":"C","no":84,"sy":2021,"min":0.079},{"d":"2021-06-21","mw":0.0049,"h":2248.0,"lc":21.39,"dom":"Image generation","n":1,"cf":"C","no":85,"sy":2021,"min":0.005},{"d":"2021-06-21","mw":0.0049,"h":1576.0,"lc":21.23,"dom":"Image generation","n":1,"cf":"C","no":86,"sy":2021,"min":0.004},{"d":"2021-06-23","mw":0.0146,"h":45.0,"lc":19.98,"dom":"Vision","n":1,"cf":"C","no":87,"sy":2021,"min":0.0},{"d":"2021-06-24","mw":0.0012,"h":null,"lc":17.15,"dom":"Biology","n":1,"cf":"S","no":88,"sy":2021,"min":null},{"d":"2021-06-28","mw":0.0049,"h":79.4,"lc":19.93,"dom":"Language","n":1,"cf":"L","no":89,"sy":2021,"min":0.0},{"d":"2021-07-05","mw":0.2329,"h":null,"lc":22.35,"dom":"Language","n":1,"cf":"C","no":90,"sy":2021,"min":null},{"d":"2021-07-29","mw":0.3104,"h":195.5,"lc":22.26,"dom":"Vision","n":1,"cf":"C","no":91,"sy":2021,"min":0.03},{"d":"2021-08-06","mw":0.0048,"h":null,"lc":20.8,"dom":"Vision","n":1,"cf":"L","no":92,"sy":2021,"min":null},{"d":"2021-09-06","mw":0.0048,"h":null,"lc":18.44,"dom":"Language","n":0,"cf":"S","no":93,"sy":2021,"min":null},{"d":"2021-09-20","mw":0.155,"h":null,"lc":22.0,"dom":"Language","n":1,"cf":"C","no":94,"sy":2021,"min":null},{"d":"2021-09-21","mw":0.0194,"h":null,"lc":null,"dom":"Vision","n":1,"cf":"C","no":95,"sy":2021,"min":null},{"d":"2021-09-28","mw":0.2067,"h":336.0,"lc":22.46,"dom":"Language","n":1,"cf":"C","no":96,"sy":2021,"min":0.034},{"d":"2021-10-04","mw":0.0581,"h":384.0,"lc":21.64,"dom":"Biology","n":1,"cf":"C","no":97,"sy":2021,"min":0.011},{"d":"2021-10-11","mw":3.6157,"h":770.0,"lc":23.93,"dom":"Language","n":1,"cf":"C","no":98,"sy":2021,"min":1.363},{"d":"2021-10-31","mw":0.0065,"h":null,"lc":19.89,"dom":"Language","n":0,"cf":"L","no":99,"sy":2021,"min":null},{"d":"2021-11-17","mw":0.0065,"h":null,"lc":null,"dom":"","n":1,"cf":"L","no":100,"sy":2021,"min":null},{"d":"2021-11-22","mw":0.4128,"h":240.0,"lc":22.68,"dom":"Vision","n":1,"cf":"C","no":101,"sy":2021,"min":0.048},{"d":"2021-12-08","mw":3.7142,"h":920.0,"lc":23.8,"dom":"Language","n":1,"cf":"C","no":102,"sy":2021,"min":1.673},{"d":"2021-12-13","mw":0.7015,"h":1366.0,"lc":23.56,"dom":"Language","n":1,"cf":"C","no":103,"sy":2021,"min":0.469},{"d":"2021-12-15","mw":0.116,"h":null,"lc":null,"dom":"Language","n":1,"cf":"C","no":104,"sy":2021,"min":null},{"d":"2021-12-20","mw":0.2063,"h":504.0,"lc":22.35,"dom":"Language","n":1,"cf":"C","no":105,"sy":2021,"min":0.051},{"d":"2022-01-07","mw":0.0193,"h":24.0,"lc":19.37,"dom":"Vision","n":1,"cf":"S","no":106,"sy":2022,"min":0.0},{"d":"2022-02-02","mw":2.566,"h":147.2,"lc":23.38,"dom":"Language","n":1,"cf":"C","no":107,"sy":2022,"min":0.147},{"d":"2022-02-09","mw":0.0773,"h":2160.0,"lc":22.97,"dom":"Language","n":0,"cf":"C","no":108,"sy":2022,"min":0.065},{"d":"2022-02-10","mw":0.9272,"h":1385.0,"lc":23.55,"dom":"Language","n":1,"cf":"C","no":109,"sy":2022,"min":0.498},{"d":"2022-02-10","mw":0.0003,"h":672.0,"lc":19.81,"dom":"Biology","n":1,"cf":"C","no":110,"sy":2022,"min":0.0},{"d":"2022-02-22","mw":0.0515,"h":16.0,"lc":20.54,"dom":"Earth science","n":1,"cf":"C","no":111,"sy":2022,"min":0.0},{"d":"2022-04-04","mw":4.1984,"h":1536.0,"lc":24.4,"dom":"Language","n":1,"cf":"C","no":112,"sy":2022,"min":2.501},{"d":"2022-04-13","mw":0.2058,"h":585.9375,"lc":22.7,"dom":"Image generation","n":1,"cf":"C","no":113,"sy":2022,"min":0.047},{"d":"2022-04-29","mw":1.049,"h":360.0,"lc":23.34,"dom":"Multimodal","n":1,"cf":"C","no":114,"sy":2022,"min":0.146},{"d":"2022-05-02","mw":0.8227,"h":793.5,"lc":23.63,"dom":"Language","n":1,"cf":"C","no":115,"sy":2022,"min":0.253},{"d":"2022-05-10","mw":0.3496,"h":744.0,"lc":23.08,"dom":"Language","n":1,"cf":"C","no":116,"sy":2022,"min":0.101},{"d":"2022-05-12","mw":0.2313,"h":96.0,"lc":21.6,"dom":"Multimodal","n":1,"cf":"C","no":117,"sy":2022,"min":0.009},{"d":"2022-05-23","mw":0.1747,"h":96.0,"lc":22.16,"dom":"Image generation","n":1,"cf":"L","no":118,"sy":2022,"min":0.007},{"d":"2022-05-27","mw":0.0514,"h":336.0,"lc":21.86,"dom":"Biology","n":1,"cf":"C","no":119,"sy":2022,"min":0.007},{"d":"2022-05-27","mw":0.0064,"h":165.6,"lc":20.95,"dom":"Language","n":0,"cf":"C","no":120,"sy":2022,"min":0.0},{"d":"2022-06-06","mw":0.0048,"h":null,"lc":18.52,"dom":"Language","n":1,"cf":"C","no":121,"sy":2022,"min":null},{"d":"2022-06-14","mw":1.3973,"h":120.0,"lc":22.86,"dom":"Vision","n":1,"cf":"C","no":122,"sy":2022,"min":0.065},{"d":"2022-06-29","mw":0.6984,"h":696.0,"lc":24.44,"dom":"Language","n":1,"cf":"C","no":123,"sy":2022,"min":0.189},{"d":"2022-07-11","mw":0.308,"h":2808.0,"lc":23.56,"dom":"Language","n":1,"cf":"C","no":124,"sy":2022,"min":0.335},{"d":"2022-07-21","mw":0.308,"h":1440.0,"lc":22.87,"dom":"Biology","n":1,"cf":"C","no":125,"sy":2022,"min":0.172},{"d":"2022-08-02","mw":0.1026,"h":2880.0,"lc":23.31,"dom":"Language","n":1,"cf":"C","no":126,"sy":2022,"min":0.115},{"d":"2022-08-04","mw":0.6157,"h":1440.0,"lc":23.55,"dom":"Language","n":0,"cf":"C","no":127,"sy":2022,"min":0.344},{"d":"2022-08-10","mw":0.1026,"h":null,"lc":23.63,"dom":"Language","n":1,"cf":"L","no":128,"sy":2022,"min":null},{"d":"2022-09-14","mw":0.6972,"h":240.0,"lc":23.23,"dom":"Language","n":1,"cf":"L","no":129,"sy":2022,"min":0.065},{"d":"2022-09-14","mw":0.0064,"h":720.0,"lc":null,"dom":"Speech","n":1,"cf":"U","no":130,"sy":2022,"min":0.002},{"d":"2022-10-05","mw":0.0576,"h":168.0,"lc":20.85,"dom":"Other","n":1,"cf":"C","no":131,"sy":2022,"min":0.004},{"d":"2022-10-20","mw":0.3483,"h":37.0,"lc":24.4,"dom":"Language","n":1,"cf":"C","no":132,"sy":2022,"min":0.005},{"d":"2022-10-20","mw":0.3483,"h":120.0,"lc":24.4,"dom":"Language","n":1,"cf":"C","no":133,"sy":2022,"min":0.016},{"d":"2022-11-14","mw":0.1024,"h":348.0,"lc":22.18,"dom":"Vision","n":0,"cf":"C","no":134,"sy":2022,"min":0.014},{"d":"2022-11-16","mw":0.1024,"h":null,"lc":23.51,"dom":"Language","n":1,"cf":"L","no":135,"sy":2022,"min":null},{"d":"2022-12-04","mw":0.2559,"h":720.0,"lc":22.89,"dom":"Language","n":0,"cf":"C","no":136,"sy":2022,"min":0.071},{"d":"2022-12-19","mw":0.0013,"h":960.0,"lc":19.46,"dom":"Biology","n":0,"cf":"L","no":137,"sy":2022,"min":0.0},{"d":"2022-12-28","mw":0.0064,"h":null,"lc":21.81,"dom":"Language","n":0,"cf":"L","no":138,"sy":2022,"min":null},{"d":"2023-01-10","mw":0.0096,"h":6528.0,"lc":20.34,"dom":"Games","n":1,"cf":"L","no":139,"sy":2023,"min":0.019},{"d":"2023-01-15","mw":0.1022,"h":672.0,"lc":21.91,"dom":"Biology","n":1,"cf":"L","no":140,"sy":2023,"min":0.021},{"d":"2023-01-16","mw":0.0435,"h":null,"lc":21.81,"dom":"Biology","n":0,"cf":"C","no":141,"sy":2023,"min":null},{"d":"2023-01-30","mw":0.0128,"h":200.0,"lc":21.08,"dom":"Vision","n":1,"cf":"C","no":142,"sy":2023,"min":0.001},{"d":"2023-02-10","mw":0.6949,"h":347.4,"lc":23.29,"dom":"Vision","n":1,"cf":"C","no":143,"sy":2023,"min":0.075},{"d":"2023-02-24","mw":1.6345,"h":500.0,"lc":23.74,"dom":"Language","n":1,"cf":"C","no":144,"sy":2023,"min":0.252},{"d":"2023-03-15","mw":19.9444,"h":2280.0,"lc":25.32,"dom":"Multimodal","n":1,"cf":"L","no":145,"sy":2023,"min":14.045},{"d":"2023-03-15","mw":0.3063,"h":1440.0,"lc":23.38,"dom":"Language","n":0,"cf":"C","no":146,"sy":2023,"min":0.136},{"d":"2023-03-20","mw":0.3165,"h":2400.0,"lc":23.67,"dom":"Language","n":1,"cf":"C","no":147,"sy":2023,"min":0.235},{"d":"2023-03-27","mw":0.0217,"h":120.0,"lc":21.69,"dom":"Vision","n":1,"cf":"C","no":148,"sy":2023,"min":0.001},{"d":"2023-03-29","mw":0.051,"h":336.0,"lc":21.99,"dom":"Video","n":0,"cf":"C","no":149,"sy":2023,"min":0.005},{"d":"2023-03-30","mw":0.4083,"h":1270.0,"lc":23.37,"dom":"Language","n":1,"cf":"C","no":150,"sy":2023,"min":0.16},{"d":"2023-04-05","mw":0.2041,"h":68.0,"lc":21.89,"dom":"Vision","n":1,"cf":"C","no":151,"sy":2023,"min":0.004},{"d":"2023-04-17","mw":0.0064,"h":10.0,"lc":22.89,"dom":"Multimodal","n":1,"cf":"C","no":152,"sy":2023,"min":0.0},{"d":"2023-05-09","mw":0.408,"h":625.5,"lc":22.93,"dom":"Language","n":1,"cf":"C","no":153,"sy":2023,"min":0.079},{"d":"2023-05-11","mw":0.0127,"h":36.0,"lc":20.29,"dom":"Multimodal","n":1,"cf":"C","no":154,"sy":2023,"min":0.0},{"d":"2023-06-13","mw":19.9044,"h":2280.0,"lc":25.32,"dom":"Multimodal","n":1,"cf":"L","no":155,"sy":2023,"min":14.017},{"d":"2023-06-27","mw":0.0064,"h":672.0,"lc":21.26,"dom":"Biology","n":0,"cf":"C","no":156,"sy":2023,"min":0.001},{"d":"2023-07-05","mw":0.1146,"h":1536.0,"lc":22.6,"dom":"Earth science","n":1,"cf":"C","no":157,"sy":2023,"min":0.054},{"d":"2023-07-06","mw":0.6112,"h":3912.0,"lc":23.79,"dom":"Biology","n":1,"cf":"C","no":158,"sy":2023,"min":0.738},{"d":"2023-07-18","mw":0.7956,"h":1728.0,"lc":23.91,"dom":"Language","n":1,"cf":"C","no":159,"sy":2023,"min":0.425},{"d":"2023-07-18","mw":0.0064,"h":null,"lc":null,"dom":"Language","n":0,"cf":"C","no":160,"sy":2023,"min":null},{"d":"2023-08-05","mw":0.0016,"h":null,"lc":21.88,"dom":"Biology","n":0,"cf":"C","no":161,"sy":2023,"min":null},{"d":"2023-08-28","mw":0.0003,"h":4.067,"lc":16.69,"dom":"Biology","n":0,"cf":"C","no":162,"sy":2023,"min":0.0},{"d":"2023-08-30","mw":0.0004,"h":0.833,"lc":16.73,"dom":"Robotics","n":1,"cf":"L","no":163,"sy":2023,"min":0.0},{"d":"2023-09-06","mw":3.255,"h":4320.0,"lc":24.58,"dom":"Language","n":0,"cf":"C","no":164,"sy":2023,"min":4.343},{"d":"2023-09-28","mw":10.9293,"h":1152.0,"lc":24.68,"dom":"Language","n":1,"cf":"L","no":165,"sy":2023,"min":3.889},{"d":"2023-10-01","mw":0.0024,"h":null,"lc":null,"dom":"Image generation","n":1,"cf":"U","no":166,"sy":2023,"min":null},{"d":"2023-10-07","mw":0.0004,"h":17.25,"lc":23.2,"dom":"Language","n":0,"cf":"L","no":167,"sy":2023,"min":0.0},{"d":"2023-10-11","mw":0.0064,"h":120.0,"lc":null,"dom":"Multimodal","n":1,"cf":"C","no":168,"sy":2023,"min":0.0},{"d":"2023-10-26","mw":0.0024,"h":11.0,"lc":18.9,"dom":"Language","n":1,"cf":"C","no":169,"sy":2023,"min":0.0},{"d":"2023-10-30","mw":0.254,"h":940.0,"lc":23.4,"dom":"Language","n":1,"cf":"C","no":170,"sy":2023,"min":0.074},{"d":"2023-11-02","mw":0.1016,"h":null,"lc":23.79,"dom":"Language","n":1,"cf":"C","no":171,"sy":2023,"min":null},{"d":"2023-11-05","mw":0.0063,"h":24.0,"lc":22.89,"dom":"Multimodal","n":1,"cf":"C","no":172,"sy":2023,"min":0.0},{"d":"2023-11-08","mw":0.0024,"h":null,"lc":18.33,"dom":"Language","n":1,"cf":"C","no":173,"sy":2023,"min":null},{"d":"2023-11-13","mw":0.0254,"h":290.0,"lc":22.48,"dom":"Vision","n":0,"cf":"L","no":174,"sy":2023,"min":0.002},{"d":"2023-11-15","mw":0.8125,"h":456.0,"lc":23.26,"dom":"Language","n":1,"cf":"C","no":175,"sy":2023,"min":0.114},{"d":"2023-11-22","mw":6.9415,"h":null,"lc":25.0,"dom":"Language","n":1,"cf":"C","no":176,"sy":2023,"min":null},{"d":"2023-11-29","mw":0.0027,"h":null,"lc":null,"dom":"Materials science","n":1,"cf":"L","no":177,"sy":2023,"min":null},{"d":"2023-12-06","mw":38.4239,"h":2400.0,"lc":25.7,"dom":"Multimodal","n":1,"cf":"S","no":178,"sy":2023,"min":28.482},{"d":"2023-12-12","mw":0.1015,"h":null,"lc":21.36,"dom":"Multimodal","n":1,"cf":"C","no":179,"sy":2023,"min":null},{"d":"2024-02-12","mw":0.0862,"h":null,"lc":null,"dom":"Language","n":1,"cf":"S","no":180,"sy":2024,"min":null},{"d":"2024-02-23","mw":9.728,"h":504.0,"lc":24.59,"dom":"Language","n":1,"cf":"S","no":181,"sy":2024,"min":1.169},{"d":"2024-03-13","mw":0.0018,"h":null,"lc":null,"dom":"Robotics","n":0,"cf":"U","no":182,"sy":2024,"min":null},{"d":"2024-05-01","mw":0.0142,"h":null,"lc":20.91,"dom":"Earth science","n":1,"cf":"C","no":183,"sy":2024,"min":null},{"d":"2024-05-03","mw":0.1012,"h":null,"lc":21.36,"dom":"Multimodal","n":1,"cf":"C","no":184,"sy":2024,"min":null},{"d":"2024-05-08","mw":0.2023,"h":480.0,"lc":22.62,"dom":"Biology","n":1,"cf":"C","no":185,"sy":2024,"min":0.023},{"d":"2024-05-20","mw":0.086,"h":14.0,"lc":20.77,"dom":"Robotics","n":1,"cf":"C","no":186,"sy":2024,"min":0.0},{"d":"2024-06-13","mw":0.0505,"h":336.0,"lc":23.04,"dom":"Robotics","n":1,"cf":"C","no":187,"sy":2024,"min":0.004},{"d":"2024-06-14","mw":8.4908,"h":2200.0,"lc":25.26,"dom":"Language","n":1,"cf":"C","no":188,"sy":2024,"min":4.452},{"d":"2024-06-24","mw":0.3436,"h":null,"lc":null,"dom":"Multimodal","n":0,"cf":"C","no":189,"sy":2024,"min":null},{"d":"2024-07-23","mw":22.6225,"h":2142.0,"lc":25.58,"dom":"Language","n":1,"cf":"C","no":190,"sy":2024,"min":11.55},{"d":"2024-07-29","mw":5.4933,"h":null,"lc":24.63,"dom":"Language","n":1,"cf":"L","no":191,"sy":2024,"min":null},{"d":"2024-07-29","mw":2.1812,"h":null,"lc":23.65,"dom":"Language","n":1,"cf":"C","no":192,"sy":2024,"min":null},{"d":"2024-09-19","mw":0.0504,"h":null,"lc":null,"dom":"Multimodal","n":1,"cf":"C","no":193,"sy":2024,"min":null},{"d":"2024-10-04","mw":8.4697,"h":331.0,"lc":24.22,"dom":"Video","n":1,"cf":"C","no":194,"sy":2024,"min":0.668},{"d":"2024-10-10","mw":0.0331,"h":720.0,"lc":22.61,"dom":"Robotics","n":0,"cf":"L","no":195,"sy":2024,"min":0.006},{"d":"2024-10-15","mw":0.1008,"h":720.0,"lc":21.89,"dom":"Biology","n":1,"cf":"C","no":196,"sy":2024,"min":0.017},{"d":"2024-10-16","mw":2.7563,"h":720.0,"lc":24.18,"dom":"Language","n":1,"cf":"C","no":197,"sy":2024,"min":0.473},{"d":"2024-10-22","mw":0.1764,"h":null,"lc":24.48,"dom":"Vision","n":1,"cf":"C","no":198,"sy":2024,"min":null},{"d":"2024-10-22","mw":0.1764,"h":null,"lc":24.48,"dom":"Vision","n":1,"cf":"L","no":199,"sy":2024,"min":null},{"d":"2024-10-22","mw":0.1764,"h":null,"lc":24.48,"dom":"Vision","n":1,"cf":"L","no":200,"sy":2024,"min":null},{"d":"2024-11-25","mw":0.0252,"h":null,"lc":null,"dom":"Multimodal","n":1,"cf":"C","no":201,"sy":2024,"min":null},{"d":"2024-12-05","mw":0.1762,"h":null,"lc":null,"dom":"Vision","n":1,"cf":"C","no":202,"sy":2024,"min":null},{"d":"2024-12-13","mw":0.1007,"h":null,"lc":null,"dom":"Multimodal","n":1,"cf":"C","no":203,"sy":2024,"min":null},{"d":"2024-12-24","mw":2.8181,"h":null,"lc":24.52,"dom":"Language","n":1,"cf":"C","no":204,"sy":2024,"min":null},{"d":"2024-12-31","mw":0.0126,"h":null,"lc":null,"dom":"3D modeling","n":1,"cf":"C","no":205,"sy":2024,"min":null},{"d":"2025-01-20","mw":0.3521,"h":130.5,"lc":22.67,"dom":"Vision","n":1,"cf":"C","no":206,"sy":2025,"min":0.008},{"d":"2025-02-17","mw":109.9487,"h":2160.0,"lc":26.54,"dom":"Language","n":1,"cf":"L","no":207,"sy":2025,"min":43.421},{"d":"2025-03-16","mw":0.7032,"h":2160.0,"lc":24.1,"dom":"Language","n":1,"cf":"C","no":208,"sy":2025,"min":0.278},{"d":"2025-03-22","mw":0.0251,"h":48.0,"lc":null,"dom":"Video","n":1,"cf":"C","no":209,"sy":2025,"min":0.0},{"d":"2025-03-24","mw":2.8125,"h":null,"lc":24.52,"dom":"Language","n":1,"cf":"C","no":210,"sy":2025,"min":null},{"d":"2025-04-05","mw":43.9335,"h":null,"lc":25.71,"dom":"Multimodal","n":1,"cf":"L","no":211,"sy":2025,"min":null},{"d":"2025-04-10","mw":6.4261,"h":null,"lc":25.03,"dom":"Language","n":1,"cf":"C","no":212,"sy":2025,"min":null},{"d":"2025-07-15","mw":0.7014,"h":3192.0,"lc":24.43,"dom":"Language","n":1,"cf":"C","no":213,"sy":2025,"min":0.409},{"d":"2025-11-20","mw":1.3987,"h":1344.0,"lc":24.04,"dom":"Language","n":0,"cf":"C","no":214,"sy":2025,"min":0.344},{"d":"2026-03-01","mw":4.6727,"h":null,"lc":null,"dom":"Language","n":1,"cf":"L","no":215,"sy":2025,"min":null},{"d":"2026-04-05","mw":0.0872,"h":2304.0,"lc":22.04,"dom":"Vision","n":1,"cf":"L","no":216,"sy":2025,"min":0.037},{"d":"2026-06-28","mw":3.2156,"h":1900.0,"lc":24.02,"dom":"Language","n":1,"cf":"L","no":217,"sy":2025,"min":1.117},{"d":"2026-08-07","mw":1.49,"h":2400.0,"lc":24.04,"dom":"Language","n":1,"cf":"C","no":218,"sy":2025,"min":0.654},{"d":"2026-09-03","mw":232.6688,"h":null,"lc":26.97,"dom":"Multimodal","n":1,"cf":"L","no":219,"sy":2025,"min":null},{"d":"2026-10-05","mw":28.4816,"h":null,"lc":24.52,"dom":"Language","n":1,"cf":"L","no":220,"sy":2025,"min":null},{"d":"2026-10-06","mw":8.8349,"h":1080.0,"lc":25.09,"dom":"Language","n":1,"cf":"C","no":221,"sy":2025,"min":1.745},{"d":"2026-10-15","mw":37.1922,"h":912.0,"lc":25.38,"dom":"Language","n":1,"cf":"C","no":222,"sy":2025,"min":6.202},{"d":"2026-11-05","mw":5.5514,"h":null,"lc":23.33,"dom":"Language","n":1,"cf":"L","no":223,"sy":2025,"min":null}],"got":"2026-12-22"};
+
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get("mode") === "eink";
+const LAST = D.last;                       // Ember 最新年份（2025）
+const ZH = '"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif';
+const MONO = 'Consolas,"SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace';
+const NARROW = '"Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow","Roboto Condensed","DejaVu Sans Condensed","Liberation Sans Narrow",sans-serif';
+
+// ── 共用 ───────────────────────────────────────────
+function rnd(n){ let t = (n * 2654435761 + 0x9e3779b9) >>> 0; t ^= t >>> 15; t = Math.imul(t, 0x85ebca6b) >>> 0; t ^= t >>> 13; t = Math.imul(t, 0xc2b2ae35) >>> 0; t ^= t >>> 16; return (t >>> 0) / 4294967296; }
+const RUNS = D.runs.map(r => {
+  const y = +r.d.slice(0,4), m = +r.d.slice(5,7), dd = +r.d.slice(8,10);
+  r.t = y + ((m - 1) * 30.44 + dd - 0.5) / 365.25;          // 發表日（小數年）
+  r.y = y;
+  // 緯度：北＝有產業參與，南＝學界與研究團體；算力越大越靠赤道（沒有算力估計的放中緯度）
+  const jit = (rnd(r.no * 7 + 1) - 0.5) * 4;
+  const mag = r.lc == null ? 16 + rnd(r.no * 13 + 5) * 16 : 35 - (Math.min(27, Math.max(17, r.lc)) - 17) / 10 * 30;
+  r.lat = (r.n ? 1 : -1) * Math.max(3, mag + jit);
+  r.lon0 = -58 + rnd(r.no * 31 + 3) * 26;                     // 浮出時離中央子午線的經度（示意）
+  r.dur = r.h ? Math.max(0.03, r.h / 8766) : 0.25;           // 訓練期（年）；沒有時數的假設一季
+  return r;
+});
+const DEG = Math.PI / 180;
+function solarTWh(y){ return D.solar[Math.min(LAST, y)]; }
+// 年平均功率 GW（含夜晚）
+function solarGW(y){ return solarTWh(y) * 1000 / 8760; }
+function solarGWt(t){ // 連續版：每年的值放在年中，線性內插；2025 年中以後沿用 2025
+  const a = t - 0.5, y0 = Math.floor(a), f = a - y0;
+  const g = y => D.solar[Math.max(2008, Math.min(LAST, y))] * 1000 / 8760;
+  return t >= LAST + 0.5 ? g(LAST) : g(y0) + (g(y0 + 1) - g(y0)) * f;
+}
+const fmt = (x, d) => x.toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+function pct(f){ const p = f * 100; return (p >= 0.01 ? fmt(p, 3) : p >= 0.001 ? fmt(p, 4) : fmt(p, 5)) + "%"; }
+function mwTxt(mw){ return mw >= 10 ? fmt(mw, 1) : mw >= 1 ? fmt(mw, 2) : fmt(mw, 3); }
+const BIGGEST = RUNS.reduce((a, b) => b.mw > a.mw ? b : a);
+const LONGEST = RUNS.filter(r => r.min != null).reduce((a, b) => b.min > a.min ? b : a);
+
+// 太陽表面上一點（緯度、經度，經度相對中央子午線）→ 圓面座標（單位 R，y 向上）
+function proj(latD, lonD){ const la = latD * DEG, lo = lonD * DEG; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; }
+
+if (EINK) einkRender(); else webInit();
+
+// ═══════════════════ 電子書版 ═══════════════════
+function einkRender(){
+  document.body.classList.add("eink");
+  const W = 1200, H = 760;
+  const cv = document.getElementById("ov");
+  cv.width = W; cv.height = H; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const c = cv.getContext("2d", {willReadFrequently:true});
+  const yearQ = parseInt(Q.get("year") || "2026", 10);
+  const Y = Math.max(2012, Math.min(2026, isFinite(yearQ) ? yearQ : 2026));
+  const SY = Math.min(Y, LAST);                      // 這顆太陽是哪一年
+  const years = Y >= LAST ? [LAST, 2026].filter((v,i,a) => a.indexOf(v) === i && v <= Y) : [Y];
+  const spots = RUNS.filter(r => years.includes(r.y));
+  const GW = solarGW(SY);
+  const CX = 300, CY = 352, R0 = 236, R = R0 * Math.sqrt(GW / solarGW(LAST));
+  const pxPerMW = Math.PI * R * R / (GW * 1000);   // 每 MW 幾平方像素
+  const rad = mw => Math.sqrt(mw * pxPerMW / Math.PI);
+
+  c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
+
+  // ── 圓面：點描的米粒組織與臨邊昏暗（決定性）
+  const img = c.getImageData(0, 0, W, H), px = img.data; // willReadFrequently 在 getContext 時設
+  const cell = 6.0;
+  function gran(x, y){ // 簡易 Worley：到最近格點的距離
+    const gx = Math.floor(x / cell), gy = Math.floor(y / cell); let f1 = 9, f2 = 9;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++){
+      const k = (gx + i) * 7919 + (gy + j) * 104729;
+      const ox = (gx + i + rnd(k)) * cell, oy = (gy + j + rnd(k + 1)) * cell;
+      const d = Math.hypot(x - ox, y - oy) / cell;
+      if (d < f1){ f2 = f1; f1 = d; } else if (d < f2) f2 = d;
+    }
+    return f2 - f1; // 小＝米粒邊緣
+  }
+  for (let y = CY - R - 1; y <= CY + R + 1; y++) for (let x = CX - R - 1; x <= CX + R + 1; x++){
+    const dx = (x - CX) / R, dy = (y - CY) / R, rr = dx * dx + dy * dy;
+    if (rr > 1) continue;
+    const mu = Math.sqrt(1 - rr);
+    const edge = Math.max(0, 0.32 - gran(x, y)) / 0.32;
+    const p = 0.004 + 0.30 * Math.pow(1 - mu, 1.8) + 0.09 * edge * edge * mu;
+    if (rnd(x * 1013 + y * 7177 + 99) < p){ const o = (y * W + x) * 4; px[o] = px[o+1] = px[o+2] = 40; }
+  }
+  c.putImageData(img, 0, 0);
+
+  // ── 經緯格（每 10°）
+  c.save(); c.beginPath(); c.arc(CX, CY, R, 0, Math.PI * 2); c.clip();
+  c.strokeStyle = "rgba(0,0,0,.30)"; c.lineWidth = 0.6;
+  for (let la = -80; la <= 80; la += 10){ c.beginPath(); for (let lo = -90; lo <= 90; lo += 3){ const p = proj(la, lo); const X = CX + p[0] * R, Yp = CY - p[1] * R; lo === -90 ? c.moveTo(X, Yp) : c.lineTo(X, Yp); } c.stroke(); }
+  for (let lo = -80; lo <= 80; lo += 10){ c.beginPath(); for (let la = -90; la <= 90; la += 3){ const p = proj(la, lo); const X = CX + p[0] * R, Yp = CY - p[1] * R; la === -90 ? c.moveTo(X, Yp) : c.lineTo(X, Yp); } c.stroke(); }
+  c.strokeStyle = "rgba(0,0,0,.55)"; c.lineWidth = 0.8; c.setLineDash([2, 3]);
+  c.beginPath(); c.moveTo(CX - R, CY); c.lineTo(CX + R, CY); c.stroke();
+  c.beginPath(); c.moveTo(CX, CY - R); c.lineTo(CX, CY + R); c.stroke(); c.setLineDash([]);
+  c.restore();
+
+  // 圓周與刻度
+  if (R < R0 - 1){ c.strokeStyle = "#000"; c.lineWidth = 0.7; c.setLineDash([3, 4]); c.beginPath(); c.arc(CX, CY, R0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+    c.font = `9.5px ${MONO}`; c.fillStyle = "#000"; c.textAlign = "left"; c.fillText(Tz(`虛線：${LAST} 年的太陽`, `dashed: the sun of ${LAST}`), CX + R0 * 0.71 + 6, CY - R0 * 0.71 - 6); }
+  c.strokeStyle = "#000"; c.lineWidth = 1.6; c.beginPath(); c.arc(CX, CY, R, 0, Math.PI * 2); c.stroke();
+  c.lineWidth = 0.8;
+  for (let a = 0; a < 360; a += 2){ const L = a % 30 === 0 ? 11 : a % 10 === 0 ? 7 : 3.5; const s = Math.sin(a * DEG), co = Math.cos(a * DEG);
+    c.beginPath(); c.moveTo(CX + s * (R + 3), CY - co * (R + 3)); c.lineTo(CX + s * (R + 3 + L), CY - co * (R + 3 + L)); c.stroke(); }
+  c.fillStyle = "#000"; c.font = `600 12px ${MONO}`; c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillText("N", CX, CY - R - 22); c.fillText("S", CX, CY + R + 22); c.fillText("E", CX - R - 22, CY); c.fillText("W", CX + R + 22, CY);
+  c.font = `9.5px ${MONO}`; c.textAlign = "left";
+  for (const la of [30, 10, -10, -30]){ const p = proj(la, -90); c.fillText((la > 0 ? "+" : "") + la + "°", CX + p[0] * R + 4, CY - p[1] * R); }
+
+  // ── 黑子（真面積）
+  const pos = r => { const lon = r.lon0 + (r.t - r.y) * 70; const p = proj(r.lat, lon); return [CX + p[0] * R, CY - p[1] * R, p[2]]; };
+  function drawSpot(cx, cy, rpx, mu, k, filaments){ // k：放大倍數
+    const rr = rpx * k; if (rr < 0.35) { c.fillStyle = "rgba(0,0,0,.55)"; c.fillRect(Math.round(cx), Math.round(cy), 1, 1); return; }
+    c.save(); c.translate(cx, cy); c.scale(1, Math.max(0.35, mu));
+    c.fillStyle = "#8a8a8a"; c.beginPath(); c.arc(0, 0, rr, 0, Math.PI * 2); c.fill();
+    if (filaments && rr > 6){ c.strokeStyle = "rgba(0,0,0,.55)"; c.lineWidth = 0.7;
+      const n = Math.round(rr * 2.2);
+      for (let i = 0; i < n; i++){ const a = i / n * Math.PI * 2 + rnd(i + rr * 100) * 0.08; const r0 = rr * (0.40 + rnd(i * 3 + 1) * 0.08), r1 = rr * (0.80 + rnd(i * 5 + 2) * 0.2);
+        c.beginPath(); c.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); c.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); c.stroke(); } }
+    c.fillStyle = "#000"; c.beginPath();
+    const n = 28; for (let i = 0; i <= n; i++){ const a = i / n * Math.PI * 2; const w = rr * 0.42 * (1 + (rnd(i + Math.round(rr)) - 0.5) * (filaments ? 0.22 : 0)); i ? c.lineTo(Math.cos(a) * w, Math.sin(a) * w) : c.moveTo(Math.cos(a) * w, Math.sin(a) * w); }
+    c.fill(); c.restore();
+  }
+  const placed = spots.map(r => { const [x, y, mu] = pos(r); return {r, x, y, mu, rp: rad(r.mw)}; });
+  for (const s of placed){ if (s.mu > 0) drawSpot(s.x, s.y, s.rp, s.mu, 1, false); }
+  // 小到畫不出來的，用角括號框起來
+  c.strokeStyle = "#000"; c.lineWidth = 0.9;
+  for (const s of placed){ if (s.mu <= 0) continue; const b = Math.max(5, s.rp + 4);
+    c.beginPath();
+    c.moveTo(s.x - b, s.y - b + 3); c.lineTo(s.x - b, s.y - b); c.lineTo(s.x - b + 3, s.y - b);
+    c.moveTo(s.x + b, s.y + b - 3); c.lineTo(s.x + b, s.y + b); c.lineTo(s.x + b - 3, s.y + b);
+    if (s.r.y === 2026 && Y >= 2026){ c.moveTo(s.x + b - 3, s.y - b); c.lineTo(s.x + b, s.y - b); c.lineTo(s.x + b, s.y - b + 3); }
+    c.stroke();
+    c.font = `8.5px ${MONO}`; c.fillStyle = "#000"; c.textAlign = "left"; c.textBaseline = "alphabetic";
+    if (s.rp > 1.6 || s.r.mw > 5) c.fillText(String(s.r.no), s.x + b + 2, s.y - b + 6);
+  }
+
+  // ── 標題
+  c.textBaseline = "alphabetic"; c.textAlign = "left"; c.fillStyle = "#000";
+  c.font = `700 40px ${ZH}`; c.fillText(Tz("黑子", "Sunspots"), 40, 54);
+  c.font = `300 24px ${NARROW}`; c.fillText(Tz("Sunspots", "黑子"), Ez ? 238 : 132, 53);
+  c.font = `14px ${ZH}`; c.fillText(Tz("把全世界一年的太陽能發電畫成一顆太陽，每一次大型 AI 訓練照它的耗電，點成上面的一顆黑子。面積按比例。", "A year of the world’s solar power drawn as one sun, and every large AI training run drawn as a spot on it by its power draw. Areas are to scale."), 40, 80);
+  c.textAlign = "right"; c.font = `10.5px ${MONO}`;
+  const sunNote = Y > LAST ? Tz(`${SY} 年的太陽（Ember 最新）· ${years.join("–")} 年的訓練`, `sun of ${SY} (latest from Ember) · training runs of ${years.join("–")}`) : Tz(`${SY} 年的太陽 · ${SY} 年的訓練`, `sun of ${SY} · training runs of ${SY}`);
+  c.fillText(Tz(`觀測紙 No.${String(Y - 2008).padStart(2, "0")} · ${sunNote}`, `Observation sheet No.${String(Y - 2008).padStart(2, "0")} · ${sunNote}`), 1160, 26);
+  c.fillText(Tz("觀測者：Epoch AI（耗電皆其估計）　底片：Ember　視寧度：良", "Observer: Epoch AI (all draws are its estimates)  Plate: Ember  Seeing: good"), 1160, 41);
+  c.fillText(Tz(`圓面 = ${fmt(solarTWh(SY), 1)} TWh/年 = 平均 ${fmt(GW, 1)} GW（含夜晚）· 1 px² ≈ ${fmt(1 / pxPerMW, 2)} MW`, `disc = ${fmt(solarTWh(SY), 1)} TWh a year = ${fmt(GW, 1)} GW on average (nights included) · 1 px² ≈ ${fmt(1 / pxPerMW, 2)} MW`), 1160, 56);
+
+  // ── 主數字
+  const top = [...spots].sort((a, b) => b.mw - a.mw);
+  const big = top[0];
+  const RX = 600;
+  c.textAlign = "left";
+  if (big){
+    c.font = `600 74px ${NARROW}`; c.fillText(pct(big.mw / (GW * 1000)), RX - 3, 178);
+    c.font = `11px ${MONO}`;
+    c.fillText(Tz(`最大的一顆：No.${big.no}，${big.d.slice(0,7)}，${mwTxt(big.mw)} MW ÷ ${fmt(GW, 1)} GW`, `largest spot: No.${big.no}, ${big.d.slice(0,7)}, ${mwTxt(big.mw)} MW ÷ ${fmt(GW, 1)} GW`), RX, 200);
+    c.fillText(Tz("一次訓練的平均耗電，佔全世界太陽能平均功率的比例", "average draw ÷ the world’s average solar power"), RX, 215);
+  }
+  const ecl = spots.filter(r => r.min != null).sort((a, b) => b.min - a.min)[0];
+  if (ecl){
+    c.font = `600 44px ${NARROW}`; const s = fmt(ecl.min, 1); c.fillText(s, RX + 382, 178);
+    const w = c.measureText(s).width; c.font = `16px ${ZH}`; c.fillText(Tz("分鐘", "minutes"), RX + 386 + w, 178);
+    c.font = `11px ${MONO}`;
+    c.fillText(Tz(`No.${ecl.no} 一整次訓練的電`, `electricity of run No.${ecl.no}`), RX + 382, 200);
+    c.fillText(Tz(`≈ 全球太陽能 ${fmt(ecl.min, 1)} 分鐘的發電`, `≈ ${fmt(ecl.min, 1)} min of world solar`), RX + 382, 215);
+  }
+  c.strokeStyle = "#000"; c.lineWidth = 0.6; c.beginPath(); c.moveTo(RX + 366, 132); c.lineTo(RX + 366, 216); c.stroke();
+
+  // ── 放大圖（同一個倍數，方便互比）
+  const K = 8, BW = 128, G = 15, IY = 246;
+  const ins = top.slice(0, 4);
+  ins.forEach((s, i) => {
+    const bx = RX + i * (BW + G), by = IY;
+    // 框內米粒
+    const sub = c.getImageData(bx, by, BW, BW), d = sub.data;
+    for (let y = 0; y < BW; y++) for (let x = 0; x < BW; x++){ const e = Math.max(0, 0.3 - gran(x * 0.62 + i * 400, y * 0.62)) / 0.3;
+      if (rnd(x * 31 + y * 977 + i * 13) < 0.02 + 0.22 * e){ const o = (y * BW + x) * 4; d[o] = d[o+1] = d[o+2] = 60; } }
+    c.putImageData(sub, bx, by);
+    c.save(); c.beginPath(); c.rect(bx, by, BW, BW); c.clip();
+    drawSpot(bx + BW / 2, by + BW / 2, rad(s.mw), 1, K, true);
+    // 參考圈：100 MW
+    c.strokeStyle = "#000"; c.lineWidth = 0.7; c.setLineDash([2, 2.5]);
+    c.beginPath(); c.arc(bx + BW / 2, by + BW / 2, rad(100) * K, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+    c.restore();
+    c.strokeStyle = "#000"; c.lineWidth = 1; c.strokeRect(bx + 0.5, by + 0.5, BW - 1, BW - 1);
+    c.font = `600 10px ${MONO}`; c.fillStyle = "#fff";
+    c.fillRect(bx + 1, by + 1, 22, 15); const nw = c.measureText(`No.${s.no}`).width; c.fillRect(bx + BW - nw - 8, by + 1, nw + 7, 15);
+    c.fillStyle = "#000"; c.textAlign = "left";
+    c.fillText(`×${K}`, bx + 4, by + 12);
+    c.textAlign = "right"; c.fillText(`No.${s.no}`, bx + BW - 4, by + 12);
+    c.textAlign = "left"; c.font = `10px ${MONO}`;
+    c.fillText(`${s.d.slice(0, 7)} · ${mwTxt(s.mw)} MW`, bx, by + BW + 13);
+    c.fillText(`${pct(s.mw / (GW * 1000))}${s.min != null ? Tz(" · 食 ", " · ecl. ") + fmt(s.min, 1) + Tz(" 分", " min") : Tz(" · 時數未知", " · hours unknown")}`, bx, by + BW + 26);
+  });
+  c.font = `9.5px ${ZH}`; c.textAlign = "left";
+  c.fillText(Tz("同倍放大；虛線圈＝100 MW 的黑子該有的大小；半影與本影只是畫法。圓面上的角括號：", "Same magnification; dashed ring = the size of a 100 MW spot; penumbra is drawing style. Corner brackets on the disc"), RX, IY + BW + 44);
+  c.fillText(Tz(`小到畫不出來的也框起來${Y >= 2026 ? "，右上多一角的是 2026 年" : ""}。`, `also mark spots too small to draw${Y >= 2026 ? Tz("，右上多一角的是 2026 年", "; an extra corner, top right, means 2026") : ""}.`), RX, IY + BW + 57);
+
+  // ── 日食表：整次訓練的電 ≈ 全球太陽能幾分鐘（有訓練時數的才算得出來）
+  const TY = 470;
+  c.font = `600 11px ${MONO}`; c.fillText(Tz("日食表　一整次訓練的總耗電，等於全世界太陽能幾分鐘的發電", "Table of eclipses: a whole run’s electricity in minutes of the world’s solar output"), RX, TY);
+  const canon = RUNS.filter(r => r.min != null).sort((a, b) => b.min - a.min).slice(0, 6);
+  c.font = `10.5px ${MONO}`;
+  const cols = [0, 52, 130, 214, 300];
+  ["No.", Tz("發表", "published"), Tz("耗電 MW", "draw, MW"), Tz("訓練天數", "days"), Tz("日食（分）", "eclipse, min")].forEach((t, i) => c.fillText(t, RX + cols[i], TY + 18));
+  c.strokeStyle = "#000"; c.lineWidth = 0.5; c.beginPath(); c.moveTo(RX, TY + 23); c.lineTo(RX + 566, TY + 23); c.stroke();
+  canon.forEach((r, j) => {
+    const yy = TY + 37 + j * 14;
+    [String(r.no), r.d.slice(0, 7), mwTxt(r.mw), fmt(r.h / 24, 0), fmt(r.min, 1)].forEach((t, i) => c.fillText(t, RX + cols[i], yy));
+    const bl = r.min / LONGEST.min * 180; c.fillStyle = "#000"; c.fillRect(RX + 370, yy - 7, bl, 6); c.fillStyle = "#000";
+  });
+  c.font = `9.5px ${ZH}`;
+  c.fillText(Tz(`223 次裡有 ${RUNS.filter(r => r.min != null).length} 次有訓練時數。年平均功率含夜晚，所以這是算術，不是真的遮住太陽。`, `${RUNS.filter(r => r.min != null).length} of the 223 runs have known hours. The average includes nights, so this is arithmetic; nothing covers the sun.`), RX, TY + 37 + 6 * 14 + 4);
+
+  // ── 蝴蝶圖
+  const BX0 = 60, BX1 = 1160, BY0 = 640, BY1 = 716, BYm = (BY0 + BY1) / 2;
+  const tx = t => BX0 + (t - 2009) / (2027 - 2009) * (BX1 - BX0);
+  const ly = la => BYm - la / 40 * (BY1 - BY0) / 2;
+  c.strokeStyle = "#000"; c.lineWidth = 0.5;
+  c.beginPath(); c.moveTo(BX0, BYm); c.lineTo(BX1, BYm); c.stroke();
+  c.setLineDash([1, 3]);
+  for (const la of [-30, 30]){ c.beginPath(); c.moveTo(BX0, ly(la)); c.lineTo(BX1, ly(la)); c.stroke(); }
+  c.setLineDash([]);
+  c.font = `9px ${MONO}`; c.textAlign = "center";
+  for (let y = 2010; y <= 2026; y += 2){ c.beginPath(); c.moveTo(tx(y), BY1); c.lineTo(tx(y), BY1 + 4); c.stroke(); c.fillText(String(y), tx(y), BY1 + 13); }
+  c.textAlign = "right"; c.fillText("+30°", BX0 - 4, ly(30) + 3); c.fillText("0°", BX0 - 4, BYm + 3); c.fillText("−30°", BX0 - 4, ly(-30) + 3);
+  for (const r of RUNS){ const x = tx(r.t), y = ly(r.lat); const s = Math.max(1, Math.min(7, 1.6 + Math.log10(r.mw / 0.01) * 1.1));
+    c.fillStyle = years.includes(r.y) ? "#000" : "#555"; c.fillRect(Math.round(x - 1), Math.round(y - s / 2), 2, s); }
+  c.fillStyle = "#000"; c.textAlign = "left"; c.font = `600 11px ${ZH}`;
+  c.fillText(Tz("蝴蝶圖", "Butterfly"), BX0, BY0 - 14);
+  c.font = `10px ${ZH}`;
+  c.fillText(Tz("一筆是一次訓練：橫軸是發表日，縱軸是它在太陽上的緯度。北＝有產業參與，南＝學界與研究團體；算力越大越靠赤道。", "One stroke = one run, by publication date and latitude. North: industry involved; south: academia; more compute, nearer the equator."), BX0 + 44, BY0 - 14);
+  c.textAlign = "right";
+  c.fillText(Tz(`黑子一年比一年靠近赤道，和真的太陽週期一樣。這裡的原因是算力。日全食（算術）：${Math.round(D.fit.full)} 年`, `The spots drift to the equator, as in the real solar cycle. Here the reason is compute. Total eclipse (arithmetic): ${Math.round(D.fit.full)}`), BX1, BY0 - 1);
+
+  // ── 頁腳
+  c.textAlign = "left"; c.font = `9px ${ZH}`; c.fillStyle = "#000";
+  c.fillText(Tz("資料：Epoch AI〈Data on AI models〉CC BY 4.0（223 個有耗電估計的知名模型）；Ember Yearly Electricity Data CC BY 4.0（2026-11-17 版）；皆經 DataHub，取得 2026-12-22。只算知名模型的訓練，且約五分之一有耗電估計；不含推論與其他資料中心用電。", "Data: Epoch AI, “Data on AI models”, CC BY 4.0 (223 notable models with a power estimate); Ember Yearly Electricity Data, CC BY 4.0 (2026-11-17 release); via DataHub, retrieved 2026-12-22. Training only, about a fifth have estimates; no inference."), 40, 742);
+  c.fillText(Tz(`電不是真的來自太陽能，太陽在這裡只是一把尺。經度與位置是示意。日全食＝2016–2026 每年最大一顆的比例照每年 ×${fmt(D.fit.growth, 2)} 外推到 100%，不是預測。黑子 Sunspots · xxeye · 2026-12-22`, `The electricity isn’t really solar; the sun is only a ruler. Longitude and position are illustrative. Total eclipse = each year’s largest share, 2016–2026, growing ×${fmt(D.fit.growth, 2)} a year to 100%; not a forecast. 黑子 Sunspots · xxeye · 2026-12-22`), 40, 755);
+
+  // ── 量化成 16 階灰
+  const all = c.getImageData(0, 0, W, H), a = all.data;
+  for (let i = 0; i < a.length; i += 4){ const v = Math.round((a[i] * 0.299 + a[i+1] * 0.587 + a[i+2] * 0.114) / 17) * 17; a[i] = a[i+1] = a[i+2] = v; a[i+3] = 255; }
+  c.putImageData(all, 0, 0);
+  document.title = Tz("黑子 Sunspots · 電子書版 ", "Sunspots 黑子 · e-ink version ") + Y;
+}
+
+// ═══════════════════ 網頁版 ═══════════════════
+function webInit(){
+  const gcv = document.getElementById("gl"), ov = document.getElementById("ov");
+  const c = ov.getContext("2d");
+  const gl = gcv.getContext("webgl", {antialias:false, premultipliedAlpha:false});
+  let W = 0, H = 0, DPR = 1;
+  let t = parseFloat(Q.get("t")); if (!isFinite(t)) t = 2022.6;
+  let paused = Q.has("pause"), hold = 0;
+  const SPEED = 1 / 7;                                    // 每秒走幾年
+  const T0 = 2012, T1 = 2026.96;
+  let mouse = null, zoom = 9, lastMove = -1e9;
+  let geo = {cx:0, cy:0, R:0, Rmax:0};
+
+  function layout(){
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    for (const cv of [gcv, ov]){ cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + "px"; cv.style.height = H + "px"; }
+    const narrow = W < 760;
+    geo.narrow = narrow;
+    geo.Rmax = narrow ? Math.min(W * 0.44, H * 0.27) : Math.min(W * 0.27, H * 0.285);
+    geo.cx = narrow ? W / 2 : W * 0.34;
+    geo.cy = narrow ? H * 0.385 : H * 0.465;
+    geo.strip = narrow ? {x0:18, x1:W - 18, y0:H * 0.80, y1:H * 0.93} : {x0:W * 0.06, x1:W * 0.94, y0:H * 0.825, y1:H * 0.925};
+  }
+  addEventListener("resize", layout); layout();
+
+  // ── shader
+  let prog = null, U = {};
+  const MAXS = 40;
+  if (gl){
+    const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+    const fs = `precision highp float;
+uniform vec2 uRes; uniform vec3 uSun; uniform float uRot, uTime; uniform vec4 uLoupe;
+uniform vec4 uS[${MAXS}]; uniform vec2 uS2[${MAXS}]; uniform int uN;
+vec3 hash3(vec3 p){ p = vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6))); return fract(sin(p)*43758.5453123); }
+vec3 worley(vec3 x){ vec3 i = floor(x), f = fract(x); float f1 = 9., f2 = 9.; float id = 0.;
+  for(int k=-1;k<=1;k++) for(int j=-1;j<=1;j++) for(int l=-1;l<=1;l++){ vec3 b = vec3(float(l),float(j),float(k)); vec3 h = hash3(i+b); vec3 r = b + h - f; float d = dot(r,r); if(d<f1){f2=f1;f1=d;id=h.z;} else if(d<f2) f2=d; }
+  return vec3(sqrt(f1), sqrt(f2), id); }
+float n3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
+  float a=hash3(i).x, b=hash3(i+vec3(1,0,0)).x, c=hash3(i+vec3(0,1,0)).x, d=hash3(i+vec3(1,1,0)).x, e=hash3(i+vec3(0,0,1)).x, g=hash3(i+vec3(1,0,1)).x, h=hash3(i+vec3(0,1,1)).x, k=hash3(i+vec3(1,1,1)).x;
+  return mix(mix(mix(a,b,f.x),mix(c,d,f.x),f.y),mix(mix(e,g,f.x),mix(h,k,f.x),f.y),f.z); }
+void main(){
+  vec2 fc = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  float z = 1.; vec2 q = fc;
+  float dl = length(fc - uLoupe.xy);
+  if (uLoupe.z > 0. && dl < uLoupe.z){ z = uLoupe.w; q = uLoupe.xy + (fc - uLoupe.xy) / z; }
+  vec2 d = (q - uSun.xy) / uSun.z; d.y = -d.y; float rr = dot(d,d);
+  float pxs = 1. / (uSun.z * z);                       // 一個螢幕像素是多少 R
+  vec3 col;
+  if (rr < 1.){
+    float mu = sqrt(1. - rr);
+    vec3 s = vec3(d, mu);
+    float cr = cos(uRot), sr = sin(uRot);
+    vec3 w = vec3(cr*s.x + sr*s.z, s.y, -sr*s.x + cr*s.z);
+    vec3 wp = w * 140.; wp += (vec3(n3(wp * .35), n3(wp * .35 + 17.), n3(wp * .35 + 31.)) - .5) * .9;
+    vec3 g = worley(wp + vec3(0., 0., uTime * .04));
+    float lane = smoothstep(0.0, 0.26, g.y - g.x);
+    float fine = mix(.70, 1.0, lane) * (0.93 + 0.10 * g.z) * (1.10 - 0.38 * g.x * g.x);
+    float kk = 1. - smoothstep(0.15 / 140., 0.55 / 140., pxs);          // 米粒比像素小就不畫，免得變雜訊
+    float mott = .97 + .05 * n3(w * 38. + uTime * .02);
+    float big = n3(w * 9. + uTime * .01);
+    float lum = (0.36 + 0.64 * pow(mu, .62)) * mix(mott * .95, fine, kk) * (0.96 + .08 * big);
+    vec3 hot = vec3(1.0, .93, .78), warm = vec3(1., .62, .24), deep = vec3(.75, .26, .07);
+    col = mix(deep, mix(warm, hot, mu), smoothstep(0., .7, mu)) * lum;
+    // 黑子
+    for (int i=0;i<${MAXS};i++){
+      if (i >= uN) break;
+      vec4 S = uS[i]; vec2 S2 = uS2[i];
+      vec3 p = S.xyz; float a = S.w; if (p.z <= 0.) continue;
+      float ang = acos(clamp(dot(s, p), -1., 1.));
+      float aa = max(pxs * 0.9, 1e-5);
+      vec3 tng0 = normalize(s - p * dot(s, p) + 1e-6);
+      vec3 ref0 = normalize(cross(p, vec3(0.,1.,0.)) + 1e-6);
+      float th0 = atan(dot(tng0, cross(p, ref0)), dot(tng0, ref0));
+      float ae = a * (1. + .26 * (n3(vec3(cos(th0) * 2.2, sin(th0) * 2.2, S2.y)) - .5));
+      float rel = ang / ae;
+      float pen = 1. - smoothstep(ae - aa, ae + aa, ang);
+      if (pen <= 0.) continue;
+      // 半影的放射纖維
+      vec3 tng = normalize(s - p * dot(s, p) + 1e-6);
+      vec3 ref = normalize(cross(p, vec3(0.,1.,0.)) + 1e-6);
+      float th = atan(dot(tng, cross(p, ref)), dot(tng, ref));
+      float fil = .42 + .48 * n3(vec3(cos(th) * 26., sin(th) * 26., rel * 1.4 + S2.y)) * (.75 + .25 * rel);
+      float ur = a * (.40 + .06 * (n3(vec3(th * 2., S2.y, 1.)) - .5));
+      float um = 1. - smoothstep(ur - aa * 1.5, ur + aa * 1.5, ang);
+      float cover = min(1., (a / aa) * (a / aa));        // 次像素的黑子按面積變淡
+      float dark = mix(1. - (1. - fil * .62) * S2.x, 1. - .93 * S2.x, um);
+      vec3 tint = mix(vec3(1.), vec3(1., .78, .62), um < .5 ? 1. : 0.);
+      col *= mix(vec3(1.), dark * tint, pen * mix(cover, 1., step(aa, a)));
+    }
+    float edge = smoothstep(1., 1. - pxs * 1.5, sqrt(rr));
+    col = mix(vec3(.02,.025,.05), col, edge);
+  } else {
+    float r = sqrt(rr);
+    float glow = exp(-(r - 1.) * 9.) * .22 + exp(-(r - 1.) * 2.2) * .05;
+    col = vec3(.015,.02,.04) + vec3(1., .55, .2) * glow;
+  }
+  if (uLoupe.z > 0. && dl < uLoupe.z) col *= .98;
+  gl_FragColor = vec4(col, 1.);
+}`;
+    const mk = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; };
+    const v = mk(gl.VERTEX_SHADER, vs), f = mk(gl.FRAGMENT_SHADER, fs);
+    if (v && f){
+      prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); prog = null; }
+    }
+    if (prog){
+      gl.useProgram(prog);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      for (const n of ["uRes","uSun","uRot","uTime","uLoupe","uS","uS2","uN"]) U[n] = gl.getUniformLocation(prog, n);
+    }
+  }
+
+  // ── 互動
+  ov.addEventListener("pointermove", e => { mouse = [e.clientX, e.clientY]; lastMove = performance.now(); });
+  ov.addEventListener("pointerleave", () => { mouse = null; });
+  ov.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(3, Math.min(40, zoom * (e.deltaY > 0 ? 0.88 : 1.14))); }, {passive:false});
+  ov.addEventListener("pointerdown", e => {
+    const s = geo.strip;
+    if (e.clientY > s.y0 - 26 && e.clientY < s.y1 + 26){ t = Math.max(T0, Math.min(T1, 2009 + (e.clientX - s.x0) / (s.x1 - s.x0) * 18)); hold = 0; }
+    else { mouse = [e.clientX, e.clientY]; lastMove = performance.now(); if (e.pointerType !== "mouse") return; paused = !paused; }
+  });
+  addEventListener("keydown", e => { if (e.key === " ") { paused = !paused; e.preventDefault(); } if (e.key === "ArrowRight") t = Math.min(T1, t + 0.25); if (e.key === "ArrowLeft") t = Math.max(T0, t - 0.25); });
+
+  // ── 每一顆黑子現在的狀態
+  const ROT_YR = 2.4;            // 太陽轉一圈＝模擬中的 2.4 年（示意）
+  function state(r, T){
+    const ts = r.t - r.dur;                       // 開始訓練
+    if (T < ts || T > r.t + 0.32) return null;
+    const grow = T < r.t ? (T - ts) / (r.t - ts) : 1;
+    const decay = T > r.t ? 1 - (T - r.t) / 0.32 : 1;
+    const area = Math.max(0, Math.min(1, grow)) * Math.max(0, decay);
+    const lon = r.lon0 + (T - ts) / ROT_YR * 360;
+    return {area, lon, fresh: T >= r.t && T < r.t + 0.08};
+  }
+
+  let prev = performance.now(), born = performance.now();
+  const ACC = "#78f0d2";
+  function frame(now){
+    const dt = Math.min(0.1, (now - prev) / 1000); prev = now;
+    if (!paused){
+      if (t >= T1){ hold += dt; if (hold > 6){ t = T0; hold = 0; } }
+      else t = Math.min(T1, t + dt * SPEED);
+    }
+    const GWt = solarGWt(t);
+    const R = geo.Rmax * Math.sqrt(GWt / solarGW(LAST));
+    geo.R = R;
+    const pxPerMW = Math.PI * R * R / (GWt * 1000);
+    const rot = (t / ROT_YR) * Math.PI * 2;
+
+    // 黑子清單
+    const live = [];
+    for (const r of RUNS){ const s = state(r, t); if (!s || s.area <= 0) continue;
+      const p = proj(r.lat, s.lon); if (p[2] <= 0.02) continue;
+      const rpx = Math.sqrt(r.mw * s.area * pxPerMW / Math.PI);
+      live.push({r, s, p, rpx}); }
+    live.sort((a, b) => b.r.mw - a.r.mw);
+
+    // 放大鏡
+    const ms = now - lastMove;
+    let L = null;
+    if (mouse && ms < 4000) L = {x:mouse[0], y:mouse[1], r: geo.narrow ? 70 : 118, z: zoom};
+    else if (live.length && live[0].rpx > 0.4 && !geo.narrow){ // 沒人操作時，鏡頭自己去看最大的一顆
+      const p = live[0].p; L = {x: geo.cx + p[0] * R, y: geo.cy - p[1] * R, r: 104, z: Math.max(6, Math.min(26, 26 / Math.max(1, live[0].rpx))), auto: true};
+    }
+
+    if (prog){
+      gl.viewport(0, 0, gcv.width, gcv.height);
+      gl.uniform2f(U.uRes, gcv.width, gcv.height);
+      gl.uniform3f(U.uSun, geo.cx * DPR, geo.cy * DPR, R * DPR);
+      gl.uniform1f(U.uRot, rot); gl.uniform1f(U.uTime, (now - born) / 1000);
+      gl.uniform4f(U.uLoupe, L ? L.x * DPR : 0, L ? L.y * DPR : 0, L ? L.r * DPR : 0, L ? L.z : 1);
+      const S = new Float32Array(MAXS * 4), S2 = new Float32Array(MAXS * 2); let n = 0;
+      for (const o of live){ if (n >= MAXS) break; const a = Math.max(1e-6, o.rpx / R); S.set([o.p[0], o.p[1], o.p[2], a], n * 4); S2.set([0.85 + 0.15 * Math.min(1, o.s.area), o.r.no % 17], n * 2); n++; }
+      gl.uniform4fv(U.uS, S); gl.uniform2fv(U.uS2, S2); gl.uniform1i(U.uN, n);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    // ── 疊加層
+    c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H);
+    if (!prog){ // 沒有 WebGL：畫一顆平面太陽
+      const g = c.createRadialGradient(geo.cx, geo.cy, 0, geo.cx, geo.cy, R); g.addColorStop(0, "#ffe9c4"); g.addColorStop(.8, "#ff9a3c"); g.addColorStop(1, "#b5410f");
+      c.fillStyle = "#04050a"; c.fillRect(0, 0, W, H); c.fillStyle = g; c.beginPath(); c.arc(geo.cx, geo.cy, R, 0, 7); c.fill();
+      for (const o of live){ c.fillStyle = "#1a0d06"; c.beginPath(); c.arc(geo.cx + o.p[0] * R, geo.cy - o.p[1] * R, Math.max(0.5, o.rpx), 0, 7); c.fill(); }
+    }
+    const cx = geo.cx, cy = geo.cy;
+    // 刻度環
+    c.strokeStyle = "rgba(200,215,230,.35)"; c.lineWidth = 1;
+    for (let a = 0; a < 360; a += 2){ const Lr = a % 30 === 0 ? 12 : a % 10 === 0 ? 7 : 3; const s = Math.sin(a * DEG), co = Math.cos(a * DEG);
+      c.beginPath(); c.moveTo(cx + s * (geo.Rmax + 10), cy - co * (geo.Rmax + 10)); c.lineTo(cx + s * (geo.Rmax + 10 + Lr), cy - co * (geo.Rmax + 10 + Lr)); c.stroke(); }
+    c.strokeStyle = "rgba(200,215,230,.18)"; c.setLineDash([2, 4]); c.beginPath(); c.arc(cx, cy, geo.Rmax, 0, 7); c.stroke(); c.setLineDash([]);
+    c.fillStyle = "rgba(200,215,230,.55)"; c.font = `10px ${MONO}`; c.textAlign = "left"; c.textBaseline = "middle";
+    if (!geo.narrow) c.fillText(Tz(`${LAST} 年的大小`, `size in ${LAST}`), cx + geo.Rmax * 0.72 + 14, cy - geo.Rmax * 0.72 - 14);
+    c.textAlign = "center"; c.font = `600 11px ${MONO}`;
+    c.fillText("N", cx, cy - geo.Rmax - 32); c.fillText("S", cx, cy + geo.Rmax + 32); c.fillText("E", cx - geo.Rmax - 32, cy); c.fillText("W", cx + geo.Rmax + 32, cy);
+
+    // 黑子的標記與標籤
+    const lab = [];
+    live.forEach((o, i) => {
+      const x = cx + o.p[0] * R, y = cy - o.p[1] * R; const b = Math.max(6, o.rpx + 5);
+      const a = 0.35 + 0.65 * Math.min(1, o.s.area);
+      c.strokeStyle = o.s.fresh ? ACC : `rgba(120,240,210,${0.55 * a})`; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(x - b, y - b + 4); c.lineTo(x - b, y - b); c.lineTo(x - b + 4, y - b); c.moveTo(x + b, y + b - 4); c.lineTo(x + b, y + b); c.lineTo(x + b - 4, y + b); c.stroke();
+      if (i < (geo.narrow ? 3 : 6)) lab.push({o, x, y, b});
+    });
+    const lx = cx + geo.Rmax + 56;
+    c.textAlign = "left"; c.textBaseline = "middle";
+    lab.sort((p, q) => p.y - q.y).forEach((l, i, arr) => {
+      if (geo.narrow) return;
+      const ly = cy - geo.Rmax * 0.55 + i * 20;
+      c.strokeStyle = "rgba(120,240,210,.35)"; c.beginPath(); c.moveTo(l.x + l.b, l.y - l.b); c.lineTo(lx - 8, ly); c.lineTo(lx - 2, ly); c.stroke();
+      const r = l.o.r;
+      c.fillStyle = l.o.s.fresh ? ACC : "rgba(214,226,236,.82)"; c.font = `11px ${MONO}`;
+      const st = t < r.t ? Tz("訓練中", "training") : Tz("發表 ", "published ") + r.d.slice(5);
+      c.fillText(`No.${String(r.no).padStart(3, "0")}  ${mwTxt(r.mw).padStart(6)} MW  ${pct(r.mw / (solarGW(r.y) * 1000)).padStart(8)}  ${r.dom.slice(0, 10).padEnd(10)} ${st}`, lx, ly);
+    });
+
+    // ── 文字
+    c.textBaseline = "alphabetic"; c.textAlign = "left";
+    const mx = geo.narrow ? 18 : 40;
+    c.fillStyle = "#f2efe8"; c.font = `700 ${geo.narrow ? 26 : 34}px ${ZH}`; c.fillText(Tz("黑子", "Sunspots"), mx, geo.narrow ? 42 : 56);
+    c.font = `300 ${geo.narrow ? 17 : 22}px ${NARROW}`; c.fillStyle = "rgba(242,239,232,.7)"; c.fillText(Tz("Sunspots", "黑子"), mx + (geo.narrow ? (Ez ? 134 : 60) : (Ez ? 174 : 78)), geo.narrow ? 41 : 55);
+    c.font = `${geo.narrow ? 12 : 13.5}px ${ZH}`; c.fillStyle = "rgba(220,226,232,.72)";
+    const sub = geo.narrow ? [Tz("全世界一年的太陽能發電是一顆太陽，", "A year of the world’s solar power is one sun."), Tz("每一次大型 AI 訓練照它的耗電，", "Every large AI training run is a spot on it,"), Tz("成為上面的一顆黑子。面積按比例。", "sized by its power draw. Areas to scale.")]
+      : [Tz("全世界一年的太陽能發電畫成一顆太陽（面積＝平均功率）。", "A year of the world’s solar power drawn as one sun (area = average power)."), Tz("每一次大型 AI 訓練照它的耗電，成為上面的一顆黑子。面積按比例，同一把尺。", "Every large AI training run is a spot on it, sized by its power draw on the same scale.")];
+    sub.forEach((s, i) => c.fillText(s, mx, (geo.narrow ? 62 : 82) + i * 19));
+
+    // 年份與太陽
+    const yr = Math.floor(t), mo = Math.floor((t - yr) * 12) + 1;
+    const est = t >= LAST + 0.5 && yr > LAST;
+    const rx = geo.narrow ? mx : W - 40;
+    c.textAlign = geo.narrow ? "left" : "right";
+    c.fillStyle = "#f2efe8"; c.font = `600 ${geo.narrow ? 44 : 64}px ${NARROW}`;
+    const yTop = geo.narrow ? H * 0.665 : 86;
+    c.fillText(`${yr}.${String(mo).padStart(2, "0")}`, rx, yTop);
+    c.font = `11px ${MONO}`; c.fillStyle = "rgba(214,226,236,.75)";
+    const info = [
+      Tz(`全球太陽能 ${fmt(GWt * 8.76, 0)} TWh/年 · 平均 ${fmt(GWt, 1)} GW`, `world solar ${fmt(GWt * 8.76, 0)} TWh a year · ${fmt(GWt, 1)} GW on average`),
+      est ? Tz(`${yr} 年 Ember 還沒發布，太陽沿用 ${LAST} 年`, `Ember has not published ${yr} yet; the sun reuses ${LAST}`) : "Ember Yearly Electricity Data · CC BY 4.0",
+      `1 px² ≈ ${fmt(1 / pxPerMW, 2)} MW`,
+    ];
+    info.forEach((s, i) => c.fillText(s, rx, yTop + 20 + i * 16));
+
+    // 今年到現在最大的一顆
+    const soFar = RUNS.filter(r => r.y === yr && r.t <= t);
+    const mxr = soFar.reduce((a, b) => (!a || b.mw > a.mw) ? b : a, null);
+    if (!geo.narrow){
+      const by = Math.max(H * 0.50, cy - geo.Rmax * 0.55 + 6 * 20 + 92);
+      c.fillStyle = "rgba(214,226,236,.6)"; c.font = `11px ${MONO}`;
+      c.fillText(Tz(`${yr} 年最大的一顆黑子`, `largest spot of ${yr}`), rx, by - 62);
+      c.fillStyle = mxr ? "#f2efe8" : "rgba(242,239,232,.25)"; c.font = `600 54px ${NARROW}`;
+      c.fillText(mxr ? pct(mxr.mw / (solarGW(yr) * 1000)) : "—", rx, by);
+      c.font = `11px ${MONO}`; c.fillStyle = "rgba(214,226,236,.72)";
+      if (mxr){
+        c.fillText(Tz(`No.${mxr.no} · ${mwTxt(mxr.mw)} MW（Epoch 估計）÷ ${fmt(solarGW(yr), 1)} GW`, `No.${mxr.no} · ${mwTxt(mxr.mw)} MW (Epoch estimate) ÷ ${fmt(solarGW(yr), 1)} GW`), rx, by + 20);
+        c.fillText(mxr.min != null ? Tz(`整次訓練的電 ≈ 全球太陽能 ${fmt(mxr.min, 1)} 分鐘`, `the whole run’s electricity ≈ ${fmt(mxr.min, 1)} minutes of world solar output`) : Tz("沒有訓練時數，算不出幾分鐘", "no training hours, so no minutes to work out"), rx, by + 36);
+      } else c.fillText(Tz("今年還沒有有耗電估計的訓練發表", "no run with a power estimate published yet this year"), rx, by + 20);
+      c.fillStyle = "rgba(214,226,236,.45)";
+      c.fillText(Tz(`日全食（算術）：${Math.round(D.fit.full)} 年 · 2016–2026 每年最大一顆 ×${fmt(D.fit.growth, 2)}/年，不是預測`, `total eclipse (arithmetic): ${Math.round(D.fit.full)} · largest share each year 2016–2026, ×${fmt(D.fit.growth, 2)} a year; not a forecast`), rx, by + 62);
+      c.fillText(Tz(`歷來最大：No.${BIGGEST.no} ${pct(BIGGEST.mw / (solarGW(BIGGEST.y) * 1000))}　最久的日食：No.${LONGEST.no} ${fmt(LONGEST.min, 1)} 分`, `largest ever: No.${BIGGEST.no} ${pct(BIGGEST.mw / (solarGW(BIGGEST.y) * 1000))}  longest eclipse: No.${LONGEST.no} ${fmt(LONGEST.min, 1)} min`), rx, by + 78);
+    }
+
+    // ── 蝴蝶圖
+    const s = geo.strip, ym = (s.y0 + s.y1) / 2;
+    const tx = T => s.x0 + (T - 2009) / 18 * (s.x1 - s.x0);
+    const ly = la => ym - la / 40 * (s.y1 - s.y0) / 2;
+    c.strokeStyle = "rgba(200,215,230,.25)"; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(s.x0, ym); c.lineTo(s.x1, ym); c.stroke();
+    c.setLineDash([1, 4]); for (const la of [-30, 30]){ c.beginPath(); c.moveTo(s.x0, ly(la)); c.lineTo(s.x1, ly(la)); c.stroke(); } c.setLineDash([]);
+    c.font = `9.5px ${MONO}`; c.textAlign = "center"; c.fillStyle = "rgba(200,215,230,.5)";
+    for (let y = 2010; y <= 2026; y += (geo.narrow ? 4 : 2)) c.fillText(String(y), tx(y), s.y1 + 14);
+    for (const r of RUNS){ if (r.t > t) continue; const x = tx(r.t), y = ly(r.lat); const sz = Math.max(1.5, Math.min(9, 2 + Math.log10(r.mw / 0.01) * 1.3));
+      const age = t - r.t; c.fillStyle = age < 0.3 ? ACC : r.y === yr ? "rgba(255,196,120,.9)" : "rgba(255,170,90,.42)"; c.fillRect(x - 0.75, y - sz / 2, 1.5, sz); }
+    c.strokeStyle = ACC; c.beginPath(); c.moveTo(tx(t), s.y0 - 6); c.lineTo(tx(t), s.y1 + 2); c.stroke();
+    c.textAlign = "left"; c.fillStyle = "rgba(214,226,236,.66)"; c.font = `${geo.narrow ? 10.5 : 11.5}px ${ZH}`;
+    c.fillText(geo.narrow ? Tz("蝴蝶圖：北＝產業、南＝學界；算力越大越靠赤道", "Butterfly: north = industry, south = academia") : Tz("蝴蝶圖　一筆是一次訓練，縱軸是它在太陽上的緯度：北＝有產業參與，南＝學界與研究團體，算力越大越靠赤道。黑子一年比一年靠近赤道，和真的太陽週期一樣。", "Butterfly diagram: one stroke is one run, by latitude on the sun. North: industry involved; south: academia; more compute, nearer the equator. The spots drift there year by year, as in the real solar cycle."), s.x0, s.y0 - 12);
+
+    // 放大鏡外框
+    if (L){
+      c.strokeStyle = L.auto ? "rgba(120,240,210,.45)" : ACC; c.lineWidth = 1; c.beginPath(); c.arc(L.x, L.y, L.r, 0, 7); c.stroke();
+      c.fillStyle = "rgba(214,226,236,.8)"; c.font = `10px ${MONO}`; c.textAlign = "left";
+      c.fillText(`×${fmt(L.z, 1)}${L.auto ? Tz("  自動", "  auto") : (geo.narrow ? "" : Tz("  滾輪調倍數", "  wheel changes the power"))}`, L.x + L.r * 0.72, L.y + L.r * 0.72 + 12);
+    }
+
+    // 頁腳
+    c.textAlign = "left"; c.fillStyle = "rgba(200,215,230,.42)"; c.font = `${geo.narrow ? 9 : 10}px ${ZH}`;
+    const foot = geo.narrow
+      ? [Tz("Epoch AI（CC BY 4.0，耗電為其估計）× Ember（CC BY 4.0），經 DataHub，2026-12-22", "Epoch AI (CC BY 4.0, draws are estimates) × Ember (CC BY 4.0), via DataHub, 2026-12-22"), Tz("只算知名模型的訓練；不含推論。電不是真的來自太陽能，太陽只是尺。", "Training only, no inference. The power isn’t really solar; the sun is a ruler.")]
+      : [Tz("資料：Epoch AI〈Data on AI models〉CC BY 4.0，223 個有耗電估計的知名模型（耗電皆 Epoch 估計）；Ember Yearly Electricity Data CC BY 4.0（2026-11-17 版）；皆經 DataHub，取得 2026-12-22。", "Data: Epoch AI, “Data on AI models”, CC BY 4.0, 223 notable models with a power estimate (all by Epoch); Ember Yearly Electricity Data, CC BY 4.0 (2026-11-17 release); via DataHub, retrieved 2026-12-22."),
+         Tz("只算知名模型的訓練，約五分之一有耗電估計；不含推論與其他資料中心用電。電不是真的來自太陽能，太陽在這裡只是一把尺。經度、位置、轉速是示意。空白鍵暫停，點蝴蝶圖跳年份，滑鼠是放大鏡。", "Training only, about a fifth have estimates; no inference or other data-centre use. The power isn’t really solar; the sun is only a ruler. Positions are illustrative. Space pauses, click the butterfly to jump, the pointer is a magnifier.")];
+    foot.forEach((f, i) => c.fillText(f, mx, H - 22 + i * 13 - (geo.narrow ? 0 : 0)));
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+
+</body>
+</html>

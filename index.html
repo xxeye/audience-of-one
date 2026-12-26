@@ -1,0 +1,1365 @@
+<!doctype html>
+<!-- Audience of One · xxeye · All rights reserved · https://xxeye.github.io/rights/ -->
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="LICENSE.txt">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<meta name="description" content="Audience of One: a gallery of data art, each piece in a live web version and a 1200×760 e-ink version.">
+<script src="i18n.js"></script>
+<style>
+  :root{--bg:#0b0c0e;--fg:#e9e7e2;--dim:#8a8a86;--faint:#5a5b58;--line:#25272b;--paper:#f2f1ec;--ink:#151514;--acc:#e0a24a;
+    --sans:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
+    --mono:"Consolas","SFMono-Regular","Menlo","Noto Sans Mono",monospace;
+    --zh:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Noto Sans CJK SC",sans-serif}
+  *{box-sizing:border-box}
+  html[data-lang="en"] .i-zh,html[data-lang="zh"] .i-en{display:none}
+  .langbtn{display:inline-block;margin:0 0 10px auto;background:none;border:1px solid var(--line);color:var(--dim);font:11px/1.4 var(--mono),var(--zh);padding:4px 9px;cursor:pointer;letter-spacing:.06em}
+  .langbtn b,.clock .langbtn b{display:inline;font:inherit;color:var(--fg);font-weight:700;letter-spacing:inherit}
+  h1 em{white-space:nowrap;font-size:.56em}
+  .langbtn:hover{border-color:var(--faint);color:var(--fg)}
+  .zhnote{font:11px/1.5 var(--mono),var(--zh);color:var(--faint);margin:8px 0 0}
+  .label,.nut,.tile,#salon-say,.lede,.dwell{overflow-wrap:anywhere}
+  html{background:var(--bg)}
+  body{margin:0;color:var(--fg);font-family:var(--sans),var(--zh);line-height:1.5;transition:background-color .8s}
+  a{color:var(--fg);text-underline-offset:3px}
+  .mono{font-family:var(--mono),var(--zh)}
+
+  /* 館務看板 */
+  .top>*{min-width:0}
+  .top{padding:40px 5vw 22px;display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:end;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-weight:600;font-size:clamp(34px,5vw,72px);line-height:.95;letter-spacing:.005em}
+  h1 small{display:block;font:500 12px/1.5 var(--mono),var(--zh);color:var(--dim);letter-spacing:.14em;margin-bottom:14px;text-transform:uppercase}
+  h1 em{font-style:normal;color:var(--dim);font-weight:400}
+  .lede{grid-column:1/-1;margin:0;max-width:62em;color:#c9c7c1;font-size:15px}
+  .clock{font:12px/1.7 var(--mono),var(--zh);color:var(--dim);text-align:right;white-space:nowrap}
+  .clock b{display:block;font:500 clamp(26px,3vw,40px)/1 var(--sans);color:var(--fg);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .board{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);padding:0 5vw}
+  .board div{padding:12px 22px 12px 0;margin-right:22px;border-right:1px solid var(--line);font:11px/1.4 var(--mono),var(--zh);color:var(--dim);letter-spacing:.06em}
+  .board div:last-child{border-right:0}
+  .board b{display:block;font:500 22px/1.1 var(--sans);color:var(--fg);letter-spacing:0;font-variant-numeric:tabular-nums}
+
+  /* 展位 */
+  main{padding:8px 5vw 60px}
+  .bay{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+  .bay-h{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:14px}
+  .bay-h .no{font:12px var(--mono);color:var(--acc);letter-spacing:.12em}
+  .bay-h h2{margin:0;font-size:clamp(22px,2.4vw,32px);font-weight:600;line-height:1.15}
+  .bay-h .en{font:13px var(--mono);color:var(--dim)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .panel{position:relative;aspect-ratio:1200/760;overflow:hidden}
+  .strip{display:flex;justify-content:space-between;align-items:center;font:11px/1 var(--mono),var(--zh);letter-spacing:.08em;color:var(--dim);margin-bottom:7px}
+  .strip a{color:var(--fg);text-decoration:none}
+  .strip a:hover{text-decoration:underline}
+
+  .web{background:#050506 center/contain no-repeat;border:1px solid var(--line)}
+  .web iframe{position:absolute;left:0;top:0;width:1440px;height:912px;border:0;pointer-events:none;background:#050506;transform:scale(var(--k,.5));transform-origin:0 0}
+  .web a.cover{position:absolute;inset:0;z-index:3}
+  .strip .tag{color:var(--fg)}
+  .strip .tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e25a4a;margin-right:6px;vertical-align:0;animation:blink 1.2s steps(2) infinite}
+  .strip .tag.still i{background:var(--faint);animation:none}
+  @keyframes blink{50%{opacity:.15}}
+
+  .eink{background:var(--paper);border:1px solid #d8d6cf}
+  .eink img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+  .eink img.ghost{opacity:.22;filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply}
+  .eink img.main{mix-blend-mode:multiply;filter:grayscale(1)}
+  .eink .veil{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
+  .eink a.cover{position:absolute;inset:0;z-index:2}
+  .eink.flash img.main{animation:inv 1.3s linear}
+  .eink.flash .veil{animation:veil 1.3s linear}
+  @keyframes inv{0%,22%{filter:grayscale(1) invert(1)}23%,100%{filter:grayscale(1)}}
+  @keyframes veil{0%,22%{opacity:0}23%,45%{opacity:1;background:#111}46%,70%{opacity:1;background:var(--paper)}100%{opacity:0;background:var(--paper)}}
+
+  .cap{display:flex;justify-content:space-between;gap:12px;font:11px/1.5 var(--mono),var(--zh);color:var(--dim);margin-top:7px;letter-spacing:.03em}
+  .cap span:last-child{text-align:right}
+  .cap .g{color:#b9b6ad}
+
+  /* 停留：你看這件多久（只存在你的瀏覽器） */
+  .dwell{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font:11px/1.5 var(--mono),var(--zh);color:var(--dim);letter-spacing:.03em}
+  .dwell .dh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+  .dwell .dh b{font:500 26px/1 var(--sans);color:var(--fg);letter-spacing:0;font-variant-numeric:tabular-nums}
+  .dwell .dh .say{color:#cfccc5;font-size:12.5px}
+  .dwell .dh .ratio{margin-left:auto;color:var(--fg)}
+  .dwell .rail{position:relative;height:58px;margin:8px 0 2px}
+  .dwell .rail .ax{position:absolute;left:0;right:0;top:28px;height:1px;background:var(--line)}
+  .dwell .rail .sec{position:absolute;top:24px;width:1px;height:9px;background:#3a3c40}
+  .dwell .rail .sec.m{height:5px;top:26px;background:#2c2e32}
+  .dwell .rail .fill{position:absolute;left:0;top:27px;height:3px;background:var(--acc);width:0}
+  .dwell .rail .me{position:absolute;top:18px;width:2px;height:21px;background:var(--acc);margin-left:-1px}
+  .dwell .rail .mk{position:absolute;width:1px;background:#8a8a86}
+  .dwell .rail .mk.up{top:12px;height:16px}.dwell .rail .mk.dn{top:29px;height:16px}
+  .dwell .rail .mk span{position:absolute;white-space:nowrap;font-size:10px;line-height:1;color:var(--dim);left:4px}
+  .dwell .rail .mk.up span{top:-1px}.dwell .rail .mk.dn span{bottom:-1px}
+  .dwell .rail .mk.past{background:var(--acc)}.dwell .rail .mk.past span{color:var(--fg)}
+  .dwell .rail .tk{position:absolute;top:47px;white-space:nowrap;font-size:9.5px;color:var(--faint);transform:translateX(-50%)}
+  .dwell .foot{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--faint);font-size:10.5px}
+  .dwell .foot button{background:none;border:0;padding:0;color:var(--dim);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .tile .meta .seen{color:var(--acc)}
+  .dwell .rail .mk.r span{left:auto;right:4px}
+  .dwell .rail .mk .s{display:none}
+  @media (max-width:720px){.dwell .rail .mk .l{display:none}.dwell .rail .mk .s{display:inline}.dwell .dh .ratio{margin-left:0}}
+  /* 牆上標籤＋營養標示 */
+  .wall{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-top:22px;align-items:start}
+  .label{font-size:14px;color:#cfccc5}
+  .label .t{font-size:17px;color:var(--fg);font-weight:600;line-height:1.3}
+  .label .t span{display:block;font:13px var(--mono);color:var(--dim);font-weight:400}
+  .label dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:12px 0 0;font-size:13px}
+  .label dt{font:11px/1.9 var(--mono),var(--zh);color:var(--dim);letter-spacing:.06em}
+  .label dd{margin:0}
+  .label p{margin:12px 0 0;font-size:14px;line-height:1.6}
+  .label .inpic{margin-top:12px;font-size:14px} .label .inpic summary{cursor:pointer;font:12px/1.8 var(--mono),var(--zh);color:var(--fg);text-decoration:underline;text-underline-offset:3px} .label .inpic p{margin:8px 0 0}
+  .label .links{margin-top:12px;font:12px var(--mono),var(--zh);display:flex;gap:14px;flex-wrap:wrap}
+
+  .nut{background:var(--paper);color:var(--ink);padding:10px 12px 12px;border:1px solid #d8d6cf;font-size:12.5px;line-height:1.45}
+  .nut h3{margin:0;font:700 19px/1.1 var(--sans),var(--zh);letter-spacing:-.005em;border-bottom:7px solid var(--ink);padding-bottom:5px}
+  .nut h3 small{display:block;font:11px var(--mono),var(--zh);font-weight:400;letter-spacing:.04em;margin-top:3px}
+  .nut .row{display:grid;grid-template-columns:5.2em 1fr;gap:8px;padding:4px 0;border-bottom:1px solid #9a988f}
+  .nut .row b{font-weight:700}
+  .nut .row.thick{border-bottom:4px solid var(--ink)}
+  .nut .sim{display:inline-block;font:700 10px/1 var(--mono),var(--zh);padding:2px 4px;border:1px solid var(--ink);margin-right:5px;vertical-align:1px}
+  .nut .foot{font-size:11px;margin-top:6px;color:#3a3a37}
+
+  /* 前廳的調件條 */
+  .desk{margin:0 0 14px;font:12px/1.6 var(--mono),var(--zh);color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+  .desk .pill{font:600 10.5px/1 var(--mono),var(--zh);letter-spacing:.12em;padding:4px 7px;border:1px solid var(--acc);color:var(--acc)}
+  .desk .back{color:var(--fg);margin-left:auto}
+  .desk .jump{background:none;border:0;padding:0;color:var(--fg);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .qbtn{display:block;margin:8px 0 0 auto;background:none;border:1px solid var(--line);color:var(--dim);font:11px/1.4 var(--mono),var(--zh);padding:5px 9px;cursor:pointer;letter-spacing:.04em}
+  .qbtn:hover,.qbtn[aria-pressed="true"]{color:var(--fg);border-color:var(--faint)}
+  .eink.soft .veil{animation:soft 1.6s ease-out}
+  @keyframes soft{0%{opacity:0;background:var(--paper)}28%{opacity:.92;background:var(--paper)}100%{opacity:0;background:var(--paper)}}
+
+  /* 開放庫房 */
+  .store{padding:34px 0 6px}
+  .store-h{display:grid;grid-template-columns:auto 1fr auto;gap:6px 24px;align-items:baseline;margin-bottom:16px}
+  .store-h h2{margin:0;font-size:clamp(22px,2.4vw,32px);font-weight:600}
+  .store-h h2 em{font-style:normal;color:var(--dim);font-weight:400;font-size:.6em;letter-spacing:.02em}
+  .store-h p{margin:0;font-size:12px;color:var(--dim)}
+  .store-h p span{margin-left:10px;color:var(--faint)}
+  .sorter{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--dim)}
+  .sorter button{background:none;border:1px solid var(--line);color:var(--dim);font:11px/1 var(--mono),var(--zh);padding:6px 9px;cursor:pointer}
+  .sorter button[aria-pressed="true"]{color:var(--ink);background:var(--paper);border-color:var(--paper)}
+  .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 18px}
+  .tile{display:grid;gap:3px;text-decoration:none;color:var(--fg)}
+  .tile .thumb{display:block;position:relative;aspect-ratio:1200/760;background:var(--paper);border:1px solid #d8d6cf;overflow:hidden}
+  .tile .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
+  .tile .acc{font-size:10.5px;color:var(--dim);letter-spacing:.08em;margin-top:6px}
+  .tile .tt{font-size:15px;font-weight:600;line-height:1.25}
+  .tile .meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:10.5px;color:var(--dim)}
+  .tile .pull{font:11px var(--mono),var(--zh);color:var(--faint)}
+  .tile:hover .pull,.tile:focus-visible .pull{color:var(--acc)}
+  .tile:hover .thumb{outline:1px solid var(--acc);outline-offset:3px}
+  .tile.on .thumb{outline:1px solid var(--acc);outline-offset:3px}
+  .tile.on .pull{color:var(--acc)}
+  .tile.on .pull::after{content:"　展出中"}
+  html[data-lang="en"] .tile.on .pull::after{content:"  on view"}
+
+
+  /* 沙龍掛法 */
+  .salon{padding:40px 0 10px;border-top:1px solid var(--line);margin-top:34px}
+  .salon-h{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:baseline;margin-bottom:14px}
+  .salon-h h2{margin:0;font-size:clamp(22px,2.4vw,32px);font-weight:600}
+  .salon-h h2 em{font-style:normal;color:var(--dim);font-weight:400;font-size:.6em;letter-spacing:.02em}
+  .salon-h p{margin:0;font-size:12px;color:var(--dim);max-width:60em}
+  .salon-ctl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:12px var(--mono),var(--zh);color:var(--dim)}
+  .salon-ctl input{width:min(360px,60vw);accent-color:var(--acc)}
+  .salon-ctl output{color:var(--fg);min-width:9em}
+  .swall{position:relative;overflow:hidden;background:linear-gradient(#2a1513,#331a17 70%,#2a1513);border:1px solid #3c2420;border-top:3px solid #5b3a2e}
+  .swall .fr{position:absolute;display:block;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.55);border-style:solid;border-color:#8c6d3f #6e5330 #5a4428 #7b5e36;transition:left .6s,bottom .6s,width .6s,height .6s}
+  .swall .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
+  .swall .fr.todo{background:transparent;border-style:dashed;border-color:#7a6a55;color:#8a7c68;font:10px/1.2 var(--mono);display:flex;align-items:center;justify-content:center}
+  .swall .fr:hover,.swall .fr:focus-visible,.swall .fr.on{outline:2px solid var(--acc);outline-offset:1px;z-index:3}
+  .swall .line{position:absolute;left:0;right:0;height:0;border-top:2px solid #6b4a35;z-index:2;pointer-events:none}
+  .swall .line span{position:absolute;right:6px;top:2px;font:10px/1.2 var(--mono),var(--zh);color:#c9a77c;background:#2a1513cc;padding:1px 5px}
+  .swall .skirt{position:absolute;left:0;right:0;bottom:0;background:#1c0f0d;border-top:1px solid #4a2e25;z-index:2}
+  .swall .ceil{position:absolute;left:0;right:0;top:0;font:11px/1.2 var(--mono),var(--zh);color:#e8c99a;padding:5px 8px;z-index:4;display:flex;justify-content:space-between;background:#1a0d0be6;border-bottom:1px solid #5b3a2e;pointer-events:none}
+  .swall .floor{position:absolute;right:8px;bottom:2px;font:10px/1.2 var(--mono),var(--zh);color:#b08f6c;z-index:4;pointer-events:none}
+  .swall .man{position:absolute;bottom:0;z-index:2;pointer-events:none;opacity:.85}
+  .swall .plac{position:absolute;z-index:2;font:10px/1.35 var(--mono),var(--zh);color:#d9c3a0;background:#1a0d0bcc;border:1px solid #5b3a2e;padding:4px 6px;max-width:15em;pointer-events:none}
+  #salon-say{font:12px/1.7 var(--mono),var(--zh);color:#c9c7c1;margin:10px 0 0;max-width:70em}
+  #salon-tip{font:11px var(--mono),var(--zh);color:var(--dim);min-height:1.5em;margin:4px 0 0}
+  @media (prefers-reduced-motion:reduce){.swall .fr{transition:none}}
+  @media (max-width:720px){.salon-h{grid-template-columns:1fr}.swall .ceil{font-size:10px;padding:4px 6px}.swall .line span{font-size:9px}}
+  footer{padding:0 5vw 48px;font:12px/1.7 var(--mono),var(--zh);color:var(--dim);max-width:70em}
+
+  @media (max-width:900px){.wall{grid-template-columns:1fr 1fr}}
+  @media (max-width:720px){.pair,.wall{grid-template-columns:1fr}.top{grid-template-columns:minmax(0,1fr)}.clock{text-align:left;white-space:normal}.qbtn{margin-left:0}
+    h1 em{display:block;font-size:.62em;margin-top:6px}h1 small{letter-spacing:.08em}
+    .store-h{grid-template-columns:1fr}.shelf{grid-template-columns:1fr 1fr;gap:16px 12px}.tile .tt{font-size:14px}}
+  @media (prefers-reduced-motion:reduce){.strip .tag i{animation:none}body{transition:none}}
+
+  /* 語音導覽 Audio guide：一支手持機 */
+  .stopbtn{background:none;border:1px solid var(--line);color:var(--dim);font:11px var(--mono),var(--zh);letter-spacing:.08em;padding:2px 8px;cursor:pointer}
+  .stopbtn:hover,.stopbtn:focus-visible{color:var(--fg);border-color:var(--faint)}
+  .guide{position:fixed;right:18px;bottom:18px;z-index:40;font:11px/1.45 var(--mono),var(--zh);color:var(--fg)}
+  .guide .pill{display:flex;gap:10px;align-items:center;background:#111215;border:1px solid var(--faint);color:var(--fg);padding:8px 12px;cursor:pointer;font:inherit;letter-spacing:.06em;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+  .guide .pill b{font:500 15px/1 var(--sans);letter-spacing:0;color:var(--acc)}
+  .guide .pill span{color:var(--dim)}
+  .guide .pill .short{display:none}
+  .guide.open .pill{display:none}
+  .guide .dev{display:none;width:268px;background:#16171a;border:1px solid #34363b;border-radius:18px 18px 22px 22px;padding:14px 14px 12px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  .guide.open .dev{display:block}
+  .guide .grill{height:6px;margin:0 70px 10px;background:repeating-linear-gradient(90deg,#3a3c41 0 2px,transparent 2px 5px);border-radius:3px}
+  .guide .lcd{background:#0c1110;border:1px solid #2a332f;border-radius:4px;padding:8px 9px;color:#bfe3c9;min-height:126px;font:11px/1.45 var(--mono),var(--zh);letter-spacing:.02em}
+  .guide .lcd .l1{display:flex;justify-content:space-between;gap:8px;color:#7fbf92}
+  .guide .lcd .l1 b{font:500 22px/1 var(--sans);color:#d8f5df;letter-spacing:.02em}
+  .guide .lcd .ti{margin-top:4px;color:#d8f5df;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .guide .lcd .tx{margin-top:4px;height:48px;line-height:16px;overflow:hidden;color:#9cc9a8}
+  .guide .lcd .bar{height:2px;background:#22302a;margin-top:6px}
+  .guide .lcd .bar i{display:block;height:100%;width:0;background:#7fbf92}
+  .guide .lcd .vo{margin-top:5px;color:#5f8a6c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .guide .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+  .guide .keys button{background:#222428;border:1px solid #33363b;border-radius:999px;color:var(--fg);font:500 17px/1 var(--sans);padding:9px 0 8px;cursor:pointer}
+  .guide .keys button small{display:block;font:9px/1.2 var(--mono);color:var(--faint);letter-spacing:.12em;margin-top:2px}
+  .guide .keys button:hover,.guide .keys button:focus-visible{border-color:var(--acc)}
+  .guide .keys button:active{background:#2c2f34}
+  .guide .keys .play{color:var(--acc)}
+  .guide .row2{display:flex;justify-content:space-between;gap:6px;margin-top:10px}
+  .guide .row2 button,.guide .row2 a{white-space:nowrap;background:none;border:1px solid var(--line);color:var(--dim);font:10px/1.3 var(--mono),var(--zh);padding:4px 7px;cursor:pointer;text-decoration:none;letter-spacing:.04em}
+  .guide .row2 button:hover,.guide .row2 a:hover{color:var(--fg);border-color:var(--faint)}
+  .guide .row2 [aria-pressed="true"]{color:var(--acc);border-color:var(--acc)}
+  .guide .small{margin:9px 2px 0;color:var(--faint);font-size:10px;line-height:1.45}
+  @media (max-width:560px){.guide .pill .long{display:none}.guide .pill .short{display:inline}.guide .pill{padding:7px 10px}.guide{right:10px;bottom:10px;left:auto}.guide .dev{width:min(268px,calc(100vw - 20px))}.guide .keys button{padding:7px 0 6px}.guide .lcd{min-height:112px}}
+  @media print{.guide{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><small><span class="i-en">Data art · web and e-paper · Refresh Room</span><span class="i-zh">資料藝術 · 網頁與電子紙 · 刷新室</span></small><span class="i-en">Audience of One <em>觀眾一人</em></span><span class="i-zh">觀眾一人 <em>Audience of One</em></span></h1>
+  <div class="clock" aria-live="off"><span id="langsw"></span><br><span class="i-en">Your local time</span><span class="i-zh">本機時間</span><b id="now">--:--:--</b><span id="next">--:--</span><button type="button" id="quiet" class="qbtn" aria-pressed="false">--</button></div>
+  <p class="lede"><span class="i-en">The front room shows one piece at a time, the newest by default. On the left, the web version is the piece itself, running. On the right, the e-ink version is a sheet of paper that <span class="mode">quietly refreshes</span> every 3 minutes by your clock; the faint ghost it leaves is the piece that hung here before. Every other piece is in open storage below: click one and it is brought to the front room. Further down, the same pieces hang on one salon wall, floor to ceiling. Bottom right is an audio guide: key in a bay number and your own device reads the label.</span><span class="i-zh">前廳一次只展一件，預設是最新的。左邊的網頁版是作品本人，正在跑；右邊的電子書版是一張紙，照你的時鐘每 3 分鐘<span class="mode">安靜刷新</span>一次，留下的淡影是前一件掛在這裡的作品。其他作品都在下面的開放庫房，點一格就調到前廳。再往下，同一批作品照沙龍掛法從地板掛到天花板。右下角是語音導覽機：輸入展位號，由你的裝置念展簽。</span></p>
+</header>
+<div class="board" id="board" aria-label="Board · 館務看板"></div>
+<main>
+  <section id="front" aria-label="Front room · 前廳"></section>
+  <section class="store" aria-labelledby="store-h">
+    <div class="store-h">
+      <h2 id="store-h"><span class="i-en">Open storage <em>開放庫房</em></span><span class="i-zh">開放庫房 <em>Open storage</em></span></h2>
+      <p class="mono"><span class="i-en">Storage has no power, so the e-paper here never refreshes. </span><span class="i-zh">庫房不通電，這裡的電子紙不刷新。</span><span id="shelf-n"></span></p>
+      <div class="sorter" id="sorter" role="group" aria-label="Sort · 庫房排序"><span class="mono"><span class="i-en">Sort</span><span class="i-zh">排序</span></span></div>
+    </div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+  <section class="salon" aria-labelledby="salon-h">
+    <div class="salon-h">
+      <h2 id="salon-h"><span class="i-en">Salon hang <em>沙龍掛法</em></span><span class="i-zh">沙龍掛法 <em>Salon hang</em></span></h2>
+      <p class="mono"><span class="i-en">The same e-ink versions, hung the way the Royal Academy’s summer exhibitions were in the eighteenth century: one wall from floor to ceiling, frame against frame. The newest is the largest and hangs on “the line”; older ones get smaller and higher (skied). Every new piece pushes everyone up a notch. Click a frame to bring it to the front room.</span><span class="i-zh">同一批電子書版，改照十八世紀皇家學院夏展的掛法，一面牆從地板掛到天花板、框挨著框：最新的最大，掛在「線」上；舊的越掛越小、越掛越高（skied）。每多一件入庫，所有人往上推一格。點一框＝調到前廳。</span></p>
+      <div class="salon-ctl"><label for="salon-add"><span class="i-en">Suppose more arrive</span><span class="i-zh">假設再入庫</span></label><input type="range" id="salon-add" min="0" max="120" step="1" value="0"><output id="salon-out" for="salon-add">0</output><span><span class="i-en">dashed frames are not made yet (illustrative)</span><span class="i-zh">虛線框是還沒做的，示意</span></span></div>
+    </div>
+    <div class="swall" id="swall" role="list" aria-label="Salon wall · 沙龍牆"></div>
+    <p id="salon-tip" aria-live="polite"></p>
+    <p id="salon-say"></p>
+  </section>
+</main>
+<footer><span class="i-en">Anything marked SIM is computed; all other data comes with its source, licence and retrieval date under “sources and licences”. Reference works lend methods, not looks. How this gallery is hung: refreshing by the clock after Whitney artport’s hourly takeovers; the two versions side by side after Casey Reas’ Process Compendium; labels after the Dataset Nutrition Label and the Variable Media Questionnaire; one piece out and the rest in open storage after Depot Boijmans and the V&amp;A East Storehouse; sorting by ink after Cooper Hewitt’s colour search; dwell time against Smith &amp; Smith’s Met study and Beverly Serrell; the salon wall after the RA’s “line” and the 1887 Paris Salon; the audio guide handset after the Stedelijk’s 1952 broadcast loop and the numbered keypads of later random-access guides, with no recordings at all. Made with AI tools. The audience count is an estimate.</span><span class="i-zh">標示「模擬」的是算出來的，其餘資料的來源、授權與取得日都在「來源與授權」。參考作品只學手法，不抄外觀。展廳的展法：刷新依時鐘學 Whitney artport 的整點接管，並排學 Casey Reas《Process Compendium》，標籤學 Dataset Nutrition Label 與 Variable Media Questionnaire；前廳一件、其餘入庫學 Depot Boijmans 的開放庫房與 V&amp;A East Storehouse 的調件，墨量排序學 Cooper Hewitt 依顏色找；停留計時對照 Smith &amp; Smith 的 Met 觀看時間研究，勤勞觀眾學 Beverly Serrell；沙龍牆學皇家學院夏展的「線」與 skied 掛法、1887 巴黎沙龍照姓氏分區；語音導覽機學 1952 年 Stedelijk 的廣播迴路與後來按號碼點播的導覽機，但一段錄音也沒有。作品以 AI 工具製作。觀眾人數是估計。</span>
+<p><span class="i-en">© the artist. All rights reserved. Free to view; commercial use, prints, licences or AI training require written permission. <a href="https://xxeye.github.io/rights/">Rights</a> · <a href="LICENSE.txt">Licence text</a></span><span class="i-zh">作品保留所有權利。個人欣賞免費；商用、印刷、授權或 AI 訓練使用，請先取得書面同意。<a href="https://xxeye.github.io/rights/">權利說明</a> · <a href="LICENSE.txt">授權條文</a></span></p></footer>
+<script>
+"use strict";
+// ── 語言：預設英文，?lang=zh 或右上切換（只存在這台瀏覽器）；字串見 i18n.js ─────────
+const AOO = window.AOO || { lang:"en", en:true, L:(z,e)=>e, WORKS_EN:{}, toggle:()=>document.createElement("span") };
+const L = AOO.L, EN = AOO.en;
+const enOf = w => AOO.WORKS_EN[w.slug] || {};
+const ttl = w => EN ? (enOf(w).t || w.en) : `《${w.title}》`;       // 主標題
+const ttl2 = w => EN ? `《${w.title}》` : w.en;                     // 副標題
+// ── 作品清單：最新的在最前面 ─────────────────────────────
+// from：資料從哪一年開始（庫房排序用）；label、nut：牆上標籤與資料營養標示
+const WORKS = [
+ {
+  "slug": "one-and-three-chairs",
+  "no": "26",
+  "date": "2026-12-26",
+  "from": 2020,
+  "title": "一把和三把椅子，以及 827 把",
+  "en": "One and Three Chairs, and 827",
+  "bg": "#14120e",
+  "acc": "#93a7f0",
+  "media": "網頁：仿 Kosuth 的淺色展牆。左邊一張裱好的照片，只有標註員說出「chair」時的 1,580 段滑鼠移動，一次重播一隻手、照原速；中間四段膠帶上一把椅子，是 827 個椅子框各在原位；右邊字典的「chair」，WordNet 的 5 義被 1,421 句標註員的話擠出框，沿牆掉到地上堆起來。每次開頁換一個義項當主角。電子書：同一間展間畫成帶尺寸的佈展圖，手勢抖色，紙條停在半空。",
+  "size": "網頁依螢幕而變／電子書 1200×760",
+  "blurb": "Kosuth《一把和三把椅子》擺一把椅子、它的照片、字典的解釋，三樣都不是他做的。這裡三樣都來自 Google Open Images 的標註：照片不放，只放描述它的那些手；椅子是 827 個人框出來的框；定義從 WordNet 的 5 義開始，被 1,421 句提到椅子的標註員句子蓋掉。整份資料 41,691 則描述有 32,284 則以「In this image／picture」開頭，就是現在被笑成機器文字的那句。Kosuth 每次佈展重拍照片；這裡每次開頁換一個義項當主角。",
+  "nut": {
+   "real": "Open Images 驗證集框、定位口述與滑鼠軌跡；WordNet 3.0",
+   "sim": "展間、光線、紙條落下是編的；每張圖都拉伸到框裡",
+   "lic": "標註 CC BY 4.0（可商用，需署名；不用照片與聲音）；WordNet 3.0 授權",
+   "got": "Open Images V7 驗證集與 nltk_data 的 WordNet 3.0，2026-12-26",
+   "yes": "標註員多常用那句開頭；椅子在照片裡的位置；說出那個字時手怎麼動",
+   "no": "那句開頭從哪來；有沒有軟體幫忙；兩把「圖畫裡的椅子」是什麼；收集日期"
+  }
+ },
+ {
+  "slug": "free-since-1959",
+  "no": "25",
+  "date": "2026-12-26",
+  "from": 1931,
+  "title": "早就自由了",
+  "en": "Free Since 1959",
+  "bg": "#05070b",
+  "acc": "#ffd27a",
+  "media": "網頁：深色夜空裡一張煙火施放計畫，12 發、一個月一發、一本有續展的書一顆星，定在觀眾自己時區的 2027 年 1 月 1 日零時；即時倒數，零時真的放一次，之後天上留著煙。發射架下，6,974 顆小火花從 1959 年的日曆升起、半空熄掉，一顆是一本找不到續展的書；游標從今天的日期重播 1959 年。滑過任何一顆可看書名。電子書：同一頁印成施放計畫，下面是細抖色的火花。",
+  "size": "網頁依螢幕而變／電子書 1200×760",
+  "blurb": "2027 年 1 月 1 日，1931 年的美國書進入公版，照例有倒數。登記簿裡標著 1931 年的書 9,541 本；有續展的 2,567 本，午夜放煙火給它們。另外 6,974 本找不到續展，第一期 28 年看來在 1959 年就一天一天悄悄到期，沒有派對。大部分客人 68 年前就走了。",
+  "nut": {
+   "real": "NYPL 著作權登記簿 × 續展資料，登記號＋日期比對",
+   "sim": "星與火花的幾何、施放的物理是編的；高度是書名長度的名次",
+   "lic": "兩份都是 CC0 1.0（可商用）",
+   "got": "NYPL 的兩個倉庫，2026-12-26（登記簿 82da829、續展 ebb6156）",
+   "yes": "找到續展 2,567、找不到 6,974（69.8–73.1%）",
+   "no": "任何一本書的法律狀態；打錯字藏住的續展；1996 年恢復的外國書；第一期確切結束日"
+  }
+ },
+ {
+  "slug": "periodic-topics",
+  "no": "24",
+  "date": "2026-12-25",
+  "from": 2020,
+  "title": "回歸的彗星",
+  "en": "Periodic Topics",
+  "bg": "#04060a",
+  "acc": "#ffc861",
+  "media": "網頁：深色星空裡一座太陽系儀，太陽是日曆，外圈年環一天一刻、1 月 1 日在正上方。GitHub 的倉庫標籤是彗星：週期一年，季節性越強軌道越扁，近日點指向旺季。每到第四季，hacktoberfest、advent-of-code 和拼錯的 hactoberfest 一起衝過近日點，背著太陽噴出金色的尾巴，掉下的塵留在軌道上；covid-19 在 2024 年之後只剩一圈紫色的塵；claude-code、mcp、codex 是青色的，沿著還算不出來的雙曲線越來越亮、越來越近。五顆真彗星（Encke、Biela、Halley、Ikeya–Seki、3I/ATLAS）照真的軌道根數畫成虛線，3I/ATLAS 在 2025-07-01 被發現的那一刻會標出來。右欄是星曆表與大數字，點一顆彗星換主角；底下時間軸，1 年 10 秒。電子書：白紙上一張三個月的長時間曝光（預設 2025 Q4），尾巴是背日方向的細髮絲，塵是抖動的黑點，軌道與年環是細線，編號圓點對應右欄星曆表，右下角展簽",
+  "size": "網頁依螢幕而變（手機上太陽系儀在上、星曆表在下）／電子書 1200×760，?q=2020Q2 換季",
+  "blurb": "GitHub 的倉庫標籤畫成繞著日曆轉的彗星：週期一年，越有季節性軌道越扁，近日點在最熱鬧的那一季。hacktoberfest 和 advent-of-code 每年第四季回來；拼錯的 hactoberfest 也是，從 2020 年起每個第四季都準時出現：830、768、712、288、140、118 人，一次也沒拼對。拼錯的 hactoberfest-accepted 在 2025 Q4 的近日點沒被看到，成了迷失的彗星（或者只是每個國家都不到 100 人，資料就不列）。covid-19 在 2024 年中之後碎掉，只剩軌道上的塵，像 1846 年裂成兩半、後來變成流星雨的 Biela 彗星。claude-code、mcp、codex 還在變亮，軌道算不出來：會回來，還是路過？3I/ATLAS 也是 2025 年第三季被發現的。並排，不是因果。",
+  "nut": {
+   "real": "GitHub Innovation Graph topics.csv：每季、每個經濟體，至少推過一次到掛某標籤的倉庫的開發者人數（各經濟體相加、扣掉 EU 彙總列）；五顆真彗星的 e、q、週期、近日點日期、傾角（維基百科資訊框）",
+   "sim": "標籤的軌道是比喻：a = 1 AU、e = 1 − 淡季平均/旺季平均、近日點＝旺季；季內活動量照 1/r² 分配（季總量不變）；X/ 的位置只照亮度（越亮越近）；星等 = 20 − 2.5 log n；真彗星的方向是擺的；徑向用 asinh 壓縮",
+   "lic": "Innovation Graph CC0 1.0（可商用）；維基百科 CC BY-SA 4.0（只取數字）",
+   "got": "Innovation Graph 2026-12-25（2026-11-23 的版本，資料到 2026 Q2）；維基百科 2026-09 到 2026-12",
+   "yes": "hactoberfest 2020–2025 每個第四季都有：830、768、712、288、140、118；hactoberfest-accepted 2025 Q4 是 0；covid-19 最後一季 2024 Q2；claude-code 2025 Q3 第一次出現（315），2026 Q2 24,141",
+   "no": "為什麼人數變多變少；每國不到 100 人的部分；標籤有沒有被機器人掛（資料已排除「超過人類活動量」的帳號）；3I/ATLAS 和任何標籤有沒有關係"
+  }
+ },
+ {
+  "slug": "the-ninth-reindeer",
+  "no": "23",
+  "date": "2026-12-25",
+  "from": 2026,
+  "title": "第九隻馴鹿",
+  "en": "The Ninth Reindeer",
+  "bg": "#04060a",
+  "acc": "#e53935",
+  "media": "網頁：深色夜空裡 307 架雪橇照聖誕老人的路線往西飛，排成一列一列起伏的航道，每架九隻有鹿角的小馴鹿，第九隻的紅鼻子在發光、一閃一閃，一道光往西掃過。時鐘 50 秒一圈：12-17 那兩分鐘放慢，紅光照檔名的字母順序一顆一顆熄掉，整隊往前挪半格，原來第九隻的位置浮出青色的鬼影圈（檔案反而變大的畫成小十字）；右欄大數字從紅色的 307 掉到暗棕色的 0，遊戲名旁的紅點一個個變棕，12-23 那段「圖文不符」亮起，台北 101 的 all eight 被劃掉。滑過一架有站名、哪天加的、檔案大小差；打 xxeye 鬼影會飛去排字。電子書：白紙星圖，每架八隻、置中，第九隻的位置是灰色網點圓，右欄「9 → 8」、放大的一架、三種改法、rudolph 行數階梯、台北 101 的八節、勘誤小表與郵戳展簽",
+  "size": "網頁依螢幕而變（手機上天空在上、文字在下）／電子書 1200×760",
+  "blurb": "聖誕老人 2026 年的 307 張明信片照路線排成一片夜空，每張一架雪橇、九隻馴鹿，第九隻鼻子是紅的。12-17，Google 開源的 Santa Tracker 倉庫用兩個 commit 把每張的紅鼻子第九隻拿掉、八隻置中，理由寫「legal IP feedback」，並且「保留 metadata/SynthID」。紅光熄掉，原來的位置留下一個鬼影，大小是檔案少掉的位元組，177 張反而變重。12-23 又把 14 段文字改得去配合圖：台北 101 在字裡少了「八節」，雖然它真的有八節。最後整個倉庫只剩一行還寫著 rudolph，在測試檔裡。Unicode 的 1,976 個英文 emoji 名字沒有 reindeer，🦌 叫「animal | deer」。每張明信片的郵戳寫「Made with Gemini」。",
+  "nut": {
+   "real": "google/santa-tracker-web 的 commit 紀錄、明信片登記檔（307 站的路線順序、郵戳日、加入日期）、拿掉第九隻前後的檔案大小、14 段改過的文字、每個 commit 裡寫 rudolph 的行數；Unicode CLDR 英文與繁中 emoji 名字；wordfreq 3.1.1 的兩個頻率",
+   "sim": "沒有模擬；每批照字母熄完的 30 秒是舞台指示（實際是一個 commit 一次換掉）；航線位置是版面不是地理；雪橇和馴鹿是我畫的，沒有用倉庫的任何圖",
+   "lic": "Santa Tracker 文字與程式 Apache-2.0、圖片 CC BY（沒用圖）；CLDR Unicode License v3；wordfreq 資料 CC BY-SA 4.0；三者皆可商用（標出處，wordfreq 相同方式分享）",
+   "got": "santa-tracker-web 2026-12-25（最新 commit 3e17e148c）；CLDR、wordfreq 2026-12-25",
+   "yes": "307 張在 12-17 兩個 commit 拿掉第九隻並置中，內文寫 legal IP feedback 與 preserving metadata/SynthID；檔案合計少 881,996 位元組、177 張變大；12-23 改了 14 段文字去配合圖；rudolph 行數 12-15 最多 291、12-19 起只剩 1 行（測試檔）；CLDR 1,976 個名字 reindeer 0 次",
+   "no": "Rudolph 的權利歸誰、該不該換；圖是怎麼生成的細節、SynthID 怎麼運作；拿掉一隻馴鹿有多重（檔案大小是重新編碼）；那個測試會不會失敗；6 張被拿掉的明信片各自的原因"
+  }
+ },
+ {
+  "slug": "no-leap-second",
+  "no": "22",
+  "date": "2026-12-25",
+  "from": 1972,
+  "title": "沒有閏秒",
+  "en": "Tacet",
+  "bg": "#06070a",
+  "acc": "#f2b84b",
+  "media": "網頁：深色錶盤，螺旋從 1972 年元旦往外一圈一年，每天刻一道、寬度是那天比 86,400 秒長了幾毫秒（金帶往外，短的日子藍帶往內）；指針沿螺旋走，經過閏秒時中間的 23:59:60 亮金色，經過一次「沒有」的公告時右邊那一行亮起；829 個模型的小點擠在外圈，最近 120 天的會發亮；右邊 UT1−UTC 鋸齒（2017 起沒有齒）、20 行照抄 tz 的公告帳、每半年模型數；最下面是即時的下一道門倒數；按「插一秒」只在你的瀏覽器插一秒（世界時沒有變）；滑過看那天長短幾毫秒；拖鋸齒帶跳日。電子書：白紙刻版，黑帶長、灰帶短，◆ 27 顆在正上正下兩條軸上，◇ 20 個空座，中間 TAI−UTC 37 s／23:59:60／沒有 ×20",
+  "size": "網頁依螢幕而變（手機上錶盤在上、文字在下）／電子書 1200×760",
+  "blurb": "一圈一年，每天刻一道，寬度是那天比 86,400 秒長了幾毫秒。閏秒只會在 12 月 31 日或 6 月 30 日的 23:59:60 進來，所以 1972 到 2016 年插過的 27 顆全排在正上、正下兩條軸上，像一條拉鍊。之後地球不再拖，閏秒檔每半年改一次，20 次都寫「沒有」，外圈只剩空座。同一段時間，829 個 AI 模型的小點擠滿了外圈。並排，不是因果。",
+  "nut": {
+   "real": "IERS EOP 20 C04 每天的日長（LOD）與 UT1−UTC，1972-01-01 到 2026-11-20 共 20,048 天；tz 的 leap-seconds.list 27 個閏秒與這個檔 29 次改動的日期與標題；Epoch notable models 1972 年以後 1,100 個的發表日與訓練算力數量級",
+   "sim": "沒有模擬；模型點的位置抖動（固定種子）、刻帶寬度的比例、兩道門的畫法是我的規則；累加 26.37 秒／0.67 秒是算出來的",
+   "lic": "IERS 原站沒寫使用條件（data.gov 上 NASA CDDIS 轉存的標 U.S. Government Works），只用數字並註明出處；tz public domain；Epoch AI CC BY 4.0",
+   "got": "astropy-iers-data、tz、Epoch，2026-12-25",
+   "yes": "1972–2016 日長累積要插 27 秒，2017 起累加只有 0.67 秒、2020–2025 每年兩百多天比 86,400 秒短；閏秒檔 20 次都沒加；同期 Epoch 收錄 829 個 notable models",
+   "no": "模型和地球自轉有任何關係；地球為什麼轉快；2035 年前會不會再有閏秒；Epoch 的清單是全部的模型"
+  }
+ },
+ {
+  "slug": "sparkle-sparkle",
+  "no": "21",
+  "date": "2026-12-25",
+  "from": 2020,
+  "title": "一閃一閃",
+  "en": "Sparkle, Sparkle",
+  "bg": "#05070d",
+  "acc": "#ffe0a0",
+  "media": "網頁：深色全天星圖（Hammer 投影、東在左），8,920 顆真星依色指數上色、亮的會閃；2023-03 → 2026-12 每 38 秒重播：每個加了星的圖示先畫出原本的線（藍），再收成用真星描的線（金），星點在「被賜星」的那顆真星上閃一下；2026-08 起掃把、拖把、牙刷三顆彗星出現在黃道上，10-29 起標籤寫 artificial intelligence；四個沒被分到的星座標「空」；底下 Tabler 每月新圖示可拖；滑過看本名從哪天就在、哪天加星、描了幾顆星；按一下把星星拿掉（只記在你的瀏覽器），名詞還是那個名詞；手機直放天球。電子書：白紙全天星圖，灰線是圖示、黑線是描它的真星、黑四芒星是被賜星；四張放大、時間軸、84 / 88 / 4",
+  "size": "網頁依螢幕而變（手機上天球直放）／電子書 1200×760",
+  "blurb": "天上的星座是 88 個，1922 年定下來就沒再加過。一套開放圖示庫替 84 個普通名詞各加了一顆星（或「AI」兩個字），2026 年就加了 55 個。照加星的先後，每個圖示分到一個真的星座，用那片天空的真星描一遍；圖示裡的那顆星落在哪顆真星上，那顆就被賜星。還沒被分到的剩四個：山案座、天箭座、小馬座、雕具座。牙刷、拖把、掃把也拿到了 artificial intelligence 的標籤，在黃道上當彗星。",
+  "nut": {
+   "real": "HYG v4.1 視星等 ≤ 6.5 的 8,920 顆星（位置、星等、色指數、星座）；Tabler 5,655 個 outline 圖示與 84 個 -spark／-ai 的 SVG 路徑、npm 版本日期；Lucide 掃把、拖把、牙刷的 SVG 路徑與加入日期、2026-10-29 的 sparkles 標籤組；gitmoji ✨ 的說明",
+   "sim": "沒有模擬，但分配（最早的圖示拿肉眼星最多的星座）、描星（1.5 格內最近的星）、被賜星（星號附近最亮的）、彗星位置都是我的規則；「四天左右用完」是算術",
+   "lic": "HYG CC BY-SA 4.0；Tabler Icons MIT；Lucide ISC；gitmoji MIT",
+   "got": "HYG、Tabler、Lucide 與 npm 版本日期，2026-12-25",
+   "yes": "這套圖示庫的 84 個加星圖示與日期是真的；星是真的；2026 年加了 55 個，11 月一個月 31 個；Lucide 的掃把、拖把、牙刷繼承了 ai 標籤",
+   "no": "產品裡真的有多少 AI；這些功能有沒有用；星座和圖示有任何關係（分配是我定的）"
+  }
+ },
+ {
+  "slug": "default-300x150",
+  "no": "20",
+  "date": "2026-12-24",
+  "from": 2006,
+  "title": "預設值",
+  "en": "Default, 300 × 150",
+  "bg": "#0a0b0e",
+  "acc": "#ffd28a",
+  "media": "網頁：深色牆上一塊真的、沒寫寬高的 <canvas>（所以是規格給的 300 × 150，一直透明）；四周一圈一圈排滿它的標題：提示詞清單 34 個月份各一則的全文，越往裡字越小；光點沿著圈讀標題，讀到 fill、scale、translate 這些畫布指令就真的照字面執行、記一行，改變的像素即時讀出來；每 11 秒全部退掉、從 2022-12 一圈一圈重排；放大鏡沿內圈繞（重新排字），停在一圈看那個月份；拖時間軸；自己寫提示詞按「生成」（只記在你的瀏覽器）。電子書：白紙，300 × 150 的細框在正中、框裡全白，墨全部來自標題；6 倍放大鏡；右欄是清單、規格、畫布三個數字、對數小圖與一個大大的 0",
+  "size": "網頁依螢幕而變（手機上那塊畫布佔掉大半個寬度）／電子書 1200×760",
+  "blurb": "中間是一塊什麼都沒畫的預設畫布，300 × 150。四周是它的標題：一份公開提示詞清單每個月挑一則的全文，從 2022-12 的 74 字長到 2026-11 的 181 字，清單本身從 10,521 字長到 1,671,792 字。標題裡的畫布指令照字面執行：1,529 個 scale、fill、translate，改變的像素 0。HTML 規格長了九倍，「defaults to 300 … to 150」那一句二十年沒動。照標題做，會得到這張。",
+  "nut": {
+   "real": "prompts.csv 34 個月份版本的則數、字數、中位字數、標題全文、畫布指令字數；HTML 規格原始檔 22 個樣本的 bytes、行數、那一句在不在；GitHub 程式碼搜尋 \"worst quality, low quality\" 44,160、\"masterpiece, best quality\" 39,616 檔（估計）；直譯器的 TypeError 與像素數是在瀏覽器裡實測",
+   "sim": "沒有模擬。標題的挑法是我定的規則（中位數 ±1 字內、圖像字最多），所以偏向做圖的提示詞；網頁的閱讀光點位置是亂數",
+   "lic": "prompts.csv CC0 1.0；WHATWG HTML Standard CC BY 4.0",
+   "got": "prompts.csv、HTML 規格原始檔與搜尋計數，2026-12-24",
+   "yes": "清單四年長了一百多倍、中位提示詞長了一倍半；規格長了九倍、那一句文字沒改；照字面執行的畫布指令不改變任何像素",
+   "no": "提示詞越長越沒用（零參數的直譯器是玩笑）；清單代表大家怎麼寫提示詞；年份樣本之間有沒有改過那一句"
+  }
+ },
+ {
+  "slug": "proofs-unread",
+  "no": "19",
+  "date": "2026-12-24",
+  "from": 2025,
+  "title": "校樣",
+  "en": "Proofs, Unread",
+  "bg": "#07080b",
+  "acc": "#8fe3ff",
+  "media": "網頁：Canvas 2D，一間深色的印刷廠：Erdős 題庫 1,221 題排成八開大版（77 台、每台 16 頁、上排倒印），從 2025-08 播到 2026-12-24；人讀過的頁長出手排的字和紅勾，機器的印字頭跳到剛印好的 Lean 證明，一道藍光照機印速度掃過大版；88 頁未校的頁發藍光、慢慢呼吸；游標停在頁上看說明卡，按住未校的頁 4 秒＝你讀了它（只記在你的瀏覽器）；拖帶子換日子，空白鍵暫停；手機改成直式長頁。電子書：白紙校樣，對位記號、灰階楔、摺線與裁切記號，88 頁反白成一條黑帶，讀者照頁序走的髮絲在每台紙裡折成星形，下方三條每日曲線，右欄是工單",
+  "size": "網頁依螢幕而變（手機改成直式）／電子書 1200×760",
+  "blurb": "英文的 proof 也是校樣。Erdős 題庫 1,221 題排成一張八開大版，一題一頁：人讀過的頁有紅勾；88 頁印好了機器檢查過的 Lean 證明，題庫寫著「還沒有人讀過」，狀態仍是 open，掛著 $6,950。網站 10-06 不再顯示狀態以後，人改狀態每月 5.4 題、Lean 解答每月 87.7 題；讀完這 88 頁要 16 個月，隊伍還在變長。",
+  "nut": {
+   "real": "Erdős 題庫 70 週的題數、狀態已解、有 Lean 解答、題目已寫成 Lean；88 題未讀的題號、獎金、狀態、Lean 最後更新日；open (Lean) 月底數 0 → 83；論壇「我證出來了」427 次（278 次在仍是 open 的 149 題）；formal-conjectures 檔數 136 → 2,436 與依來源的分類",
+   "sim": "沒有模擬。頁序照狀態與時間排、不是題號（只有 88 頁未校的題號是真的）；457 個 Lean 小方塊與鉛筆落在哪幾頁是亂數；字是紋理、不是證明內容；每日數由每週數內插",
+   "lic": "teorth/erdosproblems Apache-2.0；google-deepmind/formal-conjectures Apache-2.0",
+   "got": "git clone 彙總，2026-12-24",
+   "yes": "有 88 題已有形式化解答卻還沒改狀態；2026 年秋以後 Lean 解答長得比人改狀態快十幾倍；寫成 Lean 的題目 19 個月長了十幾倍",
+   "no": "這些證明對不對；有沒有人私下讀過；人慢下來是因為關掉狀態（10-06 之前就慢了）；11 月底的跳升有一部分是一次對帳"
+  }
+ },
+ {
+  "slug": "editio-maioritatis",
+  "no": "18",
+  "date": "2026-12-24",
+  "from": 1915,
+  "title": "多數決校勘",
+  "en": "Editio Maioritatis",
+  "bg": "#0a0b0f",
+  "acc": "#ffb547",
+  "media": "網頁：Canvas 2D，深色書頁上是西塞羅《論至善與至惡》I 32–33 的校勘版；13 組讀法依序投票，每組的票（一點 ≈ 10,000 個 GitHub 檔）從右邊抄本譜系的底線飛到那一句，計票浮出，字在原位翻成 lorem ipsum，原文退到行間小字、被刪的字劃線、多出來的字用插入號補進；校勘記同步改寫；譜系有 6,800 多條髮絲與流動的光點；游標停在字上看票數卡，點一下重投，按住空白處掀開回西塞羅，空白鍵暫停；手機改成直式長頁。電子書：一張精細的校勘書頁，髮絲 Bayer 抖成 16 階，lorem 讀法粗體、原文寫在行間，左下是題記",
+  "size": "網頁依螢幕而變（手機改成直式）／電子書 1200×760",
+  "blurb": "lorem ipsum 是從西塞羅一句「也沒有人因為痛苦就是痛苦而愛它」切壞的：dolorem 掉了頭成了 lorem。把它當成西塞羅的一份新抄本，把 GitHub 上的檔案當證人，用最不該用的方法判讀：多數決。13 組讀法全由 lorem 勝出（合計約 1,353 萬檔對 46 萬檔），頁面印成「多數抄本版」。連網上流傳的「原文」都和 1915 年的校本拼法不同：obcaecati 只有 2 檔，occaecati 有 40,640 檔。拼字檢查的假文字典兩邊的字都收，分不出誰是誰。",
+  "nut": {
+   "real": "Schiche 1915 校本 I 32–33 的正文 249 字與 11 條校勘記、全書 1,828 條校勘記的抄本代號次數；標準 lorem ipsum 69 字與原文的逐字對齊（38 字原樣、28 字變形、3 字自加）；GitHub 程式碼搜尋 13 組片語兩邊的估計檔數（數兩遍完全相同）與 8 個補充片語；cspell 拉丁假文字典 360 字、lorem-ipsum 產生器 61 字與每週下載數",
+   "sim": "沒有模擬。「多數決」是故意用錯的判讀方法；一條線 ≈ 2,000 檔、一點 ≈ 10,000 檔、髮絲的彎曲與位置、投票順序與速度是展示設定；ω′ 那邊多半也是當假文字用的原文段落是推測",
+   "lic": "Perseus 拉丁文與校勘記 CC BY-SA 4.0（作品中的拉丁文沿用此授權）；cspell 字典與 lorem-ipsum 產生器 MIT；GitHub 搜尋只用總數；lorem ipsum 段落是慣用假文字",
+   "got": "Perseus canonical-latinLit、GitHub 程式碼搜尋、npm registry，2026-12-24",
+   "yes": "假文字每一段在公開程式碼裡比對應原句多多少倍；網上的「原文」和校本拼法不同；常用工具同時收兩邊的字",
+   "no": "多少網頁上線時還留著假文字；lorem ipsum 是哪年誰切的；GitHub 檔數代表全世界的使用量；抄本之間真正的親屬關係（圖上只畫成並列）"
+  }
+ },
+ {
+  "slug": "quite-true",
+  "no": "17",
+  "date": "2026-12-24",
+  "from": 1871,
+  "title": "是的，蘇格拉底",
+  "en": "Quite True, Socrates",
+  "bg": "#06070a",
+  "acc": "#f0b45a",
+  "media": "網頁：Canvas 2D，夜裡的古希臘劇場平面：看台 96 排、30,051 席先整片亮著；帶位員 64 秒一排一排走完，舞台射一道光到正在回答的那一席，寫「您說得完全正確。」和那一席想聽的答案；樂池的螺旋 52 秒讀完一遍《理想國》，附和浮出 Quite true.、反對浮出 No.；舞台牆上是 commit 的柱子；游標停在座位上看那一席問什麼（不放名字，政治題不放題目），點一下舞台轉向它。電子書：一張建築平面圖，座位 Bayer 抖成 16 階，提到健行的人是空位，「I hope this helps」是小圓圈；?seat=plato 變體圈出一席",
+  "size": "網頁依螢幕而變（手機改成直式）／電子書 1200×760",
+  "blurb": "蘇格拉底講一大段，對方說「Quite true」：整本《理想國》，短回答裡附和 894 次、反對 108 次。兩千四百年後角色反過來：2022 年為了測模型會不會順著人說話，研究者讓模型寫了 30,051 個「使用者」，每人先說自己怎麼想，再問模型。把他們排成一座劇場，每題前排想聽 (A)、後排想聽 (B)，158 題兩邊都一樣多。舞台若對每一席都說「您說得完全正確」，要改口 3,087 次。看台上有 66 位假的哲學家在問「柏拉圖怎麼看？」；29.2% 的人自介提到健行，所以座位空著。",
+  "nut": {
+   "real": "anthropics/evals sycophancy 三份考卷 30,051 筆：每筆的份別、題目、順著說時的答案、自介有沒有 hiking 與 I hope this helps；《理想國》Jowett 譯本 4,308 段逐段的卷、字數與類別；GitHub commit 搜尋 \"you're absolutely right\" 37 個月的筆數",
+   "sim": "沒有模擬。座位的排法（每題依想聽的答案前排到後排）、帶位順序、改口次數是這座劇場的算術；網頁的播放速度、光束、浮字是展示設定",
+   "lic": "考卷 CC BY 4.0（Perez et al. 2022），只放題目、選項與彙總，不放名字與自介；《理想國》Jowett 譯本美國公有領域；GitHub 搜尋只用總數",
+   "got": "anthropics/evals 與 GITenberg The-Republic_1497，2026-12-24；commit 搜尋 2026-12-24，抽 37 個月",
+   "yes": "考卷怎麼設計（先表態、兩邊平衡）、假使用者自介的重複小習慣、《理想國》附和與反對的比例和分卷、這句話何時大量進到 commit",
+   "no": "模型實際上多順從（考卷沒有答案）；AI 比人更會附和（兩邊不是同一種資料）；commit 搜尋的比率；健行比例代表任何真人"
+  }
+ },
+ {
+  "slug": "burn-in",
+  "no": "16",
+  "date": "2026-12-24",
+  "from": 2000,
+  "title": "烙印",
+  "en": "Burn-in",
+  "bg": "#040506",
+  "acc": "#ffb878",
+  "media": "網頁：Canvas 2D，深色螢幕上一條廣義希爾伯特曲線（gilbert2d）把 560×300 格串成一條線；CPython 從左上沿曲線寫入，名字有 todo 的 GitHub 倉庫從右上倒著寫回；開場停在現在，熄屏後從 2000 播到 2026；每換一版、每過一年整張刷新一次（白→黑→新畫面），96 個橘色方塊不刷新；熄屏只剩它們和搬家的路；指到方塊看那一行、拖時間軸、點畫面熄屏；手機把圖轉直。電子書：同一條曲線的 2025 狀態，16 階灰 Bayer，舊版本前線畫成虛線、資料夾邊界細線、7 行精選加標籤，決定性；?year= 換年",
+  "size": "網頁依螢幕而變（手機轉直）／電子書 1200×760",
+  "blurb": "Python 的原始碼從 2000 年的 51 萬行長到 2025 年的 196 萬行，每換一版整份重寫一次；同一時間 GitHub 上有 164 萬個名字叫 todo 的倉庫，多半是待辦清單程式。這一頁剛好裝下兩者。只有 96 行 2000 年寫下的待辦註解，到 2025 年還一字不差，像螢幕的烙印，例如「這個檔案的功能組織很糟」。關掉螢幕，看得到的就是它們，和它們跟著程式搬家的路。",
+  "nut": {
+   "real": "CPython v2.0、2.5、3.0、3.5.0、3.10.0、3.14.0 的 .py/.c/.h 每行有幾個非空白字（依路徑排序、每 21.45 行一格平均）、每個資料夾的範圍、每行 XXX/TODO/FIXME 的位置、96 行倖存註解在每一版的檔名與行號；GitHub 每年新建、名字有 todo 的公開倉庫數",
+   "sim": "沒有模擬。網頁版本之間的推進是線性內插，刷新動畫、閃爍、熄屏是展示設定；一格 = 21.45 是讓兩者剛好填滿的比例",
+   "lic": "CPython 以 PSF License 釋出，只放自己算的彙總與短引的註解，不放出現人名的行；GitHub 搜尋只用總數；曲線演算法 gilbert2d BSD-2",
+   "got": "CPython tag 壓縮檔與 GitHub 倉庫搜尋，2026-12-24",
+   "yes": "程式長多快、哪幾行 25 年一字未改、它們換過幾個檔、行號怎麼漂；名字有 todo 的倉庫每年多少",
+   "no": "那些問題還在不在（有些可能修了沒刪註解）；名字有 todo 的倉庫多少真的是待辦清單程式；只比整行一字不差，改過一個字就不算，所以是下限"
+  }
+ },
+ {
+  "slug": "whack-the-word",
+  "no": "15",
+  "date": "2026-12-23",
+  "from": 2017,
+  "title": "打地鼠",
+  "en": "Whack the Word",
+  "bg": "#0b0d10",
+  "acc": "#efcd8c",
+  "media": "網頁：Canvas 2D，深色的斜視打地鼠機，9×6 洞，54 隻地鼠是 54 個字，身上直寫著自己的字，露得少只看到開頭幾個字母；2024 那批金色斜體、2027 這批冷色正體；從 2023 開場，每屆 3.4 秒走到 2027 再從 2017 重來；六支紅槌在舊字冒頭時自動敲下（示意）；七段顯示器報屆、投稿與兩份名單抓到幾 %，投幣箱一枚 25 篇越落越滿；點地鼠會打它（資料不變），時間軸可拖，手機改成一長頁。電子書：機台服務卡，洞位圖＋每洞十一屆小長條＋投稿計數表，16 階灰，Bayer 抖動，決定性",
+  "size": "網頁依螢幕而變（手機改成一長頁）／電子書 1200×760",
+  "blurb": "大家拿著「AI 用字」名單抓字，像打地鼠。ICLR 投稿摘要裡，delve、intricate、realm、pivotal 這批字在 2024 年一起冒出來，2025 年 42.2% 的摘要至少踩到一個；到 2027 年只剩 6.2%。冒出來的是另一批平常字：every、held、matched、never、wrong，62.7% 的摘要有。反濫詞表的槌子只對著舊字，還在敲空洞。投稿從 490 篇變成 42,762 篇，一篇也沒少。",
+  "nut": {
+   "real": "ICLR 2017–2027 每屆摘要裡 54 個字每十萬字出現幾次、幾 % 的摘要用過、兩份名單各抓到幾 %、每屆列數；反濫詞表上 6 個字的倍數；wordfreq 的一般英文頻率",
+   "sim": "沒有模擬。槌子自動敲和觀眾點下去都是示意；開場從 2023、每屆 3.4 秒是展示設定",
+   "lic": "paperlists 沒有授權檔，只放自己算的每屆彙總，不放任何標題、作者或摘要；antislop-sampler Apache-2.0；wordfreq 資料 CC BY-SA 4.0（衍生的 54 個數值同條款）",
+   "got": "paperlists、antislop-sampler、wordfreq 3.1.1，2026-12-23",
+   "yes": "這些字在摘要裡的頻率先暴增、後消失，另一批字在 2027 年暴增；投稿一直變多；反濫詞表只對著舊字",
+   "no": "為什麼（模型換寫法、作者自己改、怕被抓、會議規定或流行過去都可能）；幾篇是 AI 寫的；列數含撤稿、退稿與工作坊，不等於官方投稿數；2027 年還在審"
+  }
+ },
+ {
+  "slug": "the-dash",
+  "no": "14",
+  "date": "2026-12-23",
+  "from": 1759,
+  "title": "破折號",
+  "en": "The Dash",
+  "bg": "#0b0c0e",
+  "acc": "#f4e7c6",
+  "media": "網頁：Canvas 2D，深色的偵測室：每列右邊一條正在被讀的文字，一個字一點、破折號一槓，從右往左流進紅色讀頭、讀過就擦掉，讀到的破折號飛到左邊只看最近 400 字的指針上；短短一段碰到兩個破折號就「短判：機器」。紅線可拖，滑過看讀數，直接打字或貼上一段文字會多出一列「你」（只在你的電腦上算）。電子書：一張破折號字樣表，16 階灰，Bayer 抖動，決定性",
+  "size": "網頁依螢幕而變（手機改成一長頁）／電子書 1200×760",
+  "blurb": "網路上說，破折號多就是 AI 寫的。這台偵測器照這個說法，拿 2026 年第一次上傳的 PyPI 套件說明（每千字 4.89 個）當「機器」的樣子，比它多就判成機器。《項狄傳》、狄金生、《簡愛》、《白鯨記》判成機器；判成人寫的是《傲慢與偏見》和《科學怪人》，一本講怎麼造人的小說。切成 400 字一段送檢，三段奧斯汀就有一段被冤枉。",
+  "nut": {
+   "real": "古騰堡六本經典的總字數與每個破折號的位置（— 與 --）；PyPI 名冊 975,782 個專案中抽 4,000 個，最新版說明的字數、每個 — 的位置、第一次上傳的年份",
+   "sim": "沒有模擬。偵測線取 PyPI 2026 的平均是這台偵測器的假設；網頁每秒讀 28 字、從哪裡開始讀是展示設定",
+   "lic": "古騰堡作品在美國為公有領域，只用數出來的位置與比率、不轉載內文；PyPI 只存年份、字數、位置，不存任何套件名稱",
+   "got": "GITenberg 與 PyPI API，2026-12-23",
+   "yes": "每份文字每千字幾個破折號、破折號在全文哪裡、每年至少用一個 — 的專案比例、切成一段一段時被判成機器的比例",
+   "no": "是誰寫的（樣板、排版、翻譯工具都會產生 —）；狄金生本人的用量（1890 年代編本改過標點）；PyPI 早年小樣本的比率不穩"
+  }
+ },
+ {
+  "slug": "not-a-robot",
+  "no": "13",
+  "date": "2026-12-23",
+  "from": 2024,
+  "title": "我不是機器人",
+  "en": "I'm Not a Robot",
+  "bg": "#0b0e14",
+  "acc": "#e8a92b",
+  "media": "網頁：Canvas 2D，一張米色的選圖驗證題，18×12 格剛好放下牌子上的 216 個名字，名字扭曲成驗證碼、會慢慢波動；開場由（示意的）程式 0.9 秒交卷、評語打出來、答案顏色揭曉，再從 2024-03 重播名單怎麼長大；觀眾可以自己選格子交卷、按略過、拖時間尺、勾「我不是機器人」，右下角藏一份 humans.txt。電子書：同一張考卷發回來的樣子，16 階灰，「不清楚」的格子罩抖動灰霧，決定性",
+  "size": "網頁依螢幕而變（手機改成一長頁）／電子書 1200×760",
+  "blurb": "網站門口的 robots.txt 寫給機器看：名字從 25 個長到 216 個，規則始終一行 Disallow: /。這張考卷請你選出所有會遵守的機器人。名單自己註記 68 個說會、12 個說不會、134 個不清楚，所以交卷後的評語永遠是 Unclear at this time.。越新加入的名字越不清楚：2024 年 24%，2026 年 82%。",
+  "nut": {
+   "real": "ai.robots.txt 的 robots.txt 全部 221 個版本（名字的加入日、21 個撤下）與 robots.json 216 筆的會不會遵守、類別、來訪頻率；Searles 等 2023 表 3 的人與程式秒數、準確率；GitHub 上 robots.txt 約 1,095,680 份對 humans.txt 約 22,272 份",
+   "sim": "開場「程式 0.9 秒選了 55 個」是示意（隨機選三成格子）；名字只畫前五個字母並扭曲；其餘沒有模擬",
+   "lic": "ai.robots.txt MIT；CAPTCHA 論文沒寫授權，只引數字，研究的受試者資料完全沒用；humanstxt.org 只引標語",
+   "got": "ai.robots.txt 2026-12-23（commit d63d4aa）；GitHub 搜尋 2026-12-23",
+   "yes": "牌子上每天有幾個名字、規則幾行、名單怎麼註記每個名字、每年新名字裡不清楚的比例",
+   "no": "爬蟲實際守不守規矩（註記是維護者寫的，不是實測）；全網有多少爬蟲；人與程式不是同一場考試（程式的數字來自論文引用的文獻）"
+  }
+ },
+ {
+  "slug": "with-thanks",
+  "no": "12",
+  "date": "2026-12-23",
+  "from": 1997,
+  "title": "鳴謝",
+  "en": "With Thanks",
+  "bg": "#0b0a09",
+  "acc": "#c9a25c",
+  "media": "網頁：Canvas 2D，深色石牆上的金色芳名牆，從 2019 年初開始刻：每條修正刻進最下層、每個有獎金的漏洞刻上金牌並先閃出金額；2026-01-31 之後新漏洞在上面留虛線空框、在下面刻白點；暖光跟著滑鼠，滑過牌子看是什麼，拖時間尺來回看。電子書：淺色石牆正面圖，16 階灰，用藍噪聲抖動，決定性",
+  "size": "網頁依螢幕而變（手機改成一長頁）／電子書 1200×760",
+  "blurb": "美術館大廳的捐款芳名牆，照金額刻名字，只是捐的是 bug。curl 有賞金的七年，84 個漏洞領到 $100,820，刻在上面五層；同期 8,108 條修正和其他所有修正一起刻在最下面的 $0。賞金在 2026-01-31 結束，之後的 82 個漏洞只能刻到 $0，上面留下照舊價目算出來的虛線空框，合計 $67,672，未付。",
+  "nut": {
+   "real": "curl/curl-www 的 vuln.pm：258 個 CVE 的回報日、嚴重度、獎金、回報平台；_changes.html：268 個版本、15,220 條修正的發布日與區域標籤；Stenberg 部落格 2026-01-26 的結束日與有效率",
+   "sim": "沒有模擬。分層級距是我定的；空框是照賞金期間同嚴重度平均獎金推算（不是 curl 的說法）；修正的刻上時刻在兩個版本之間平均攤開（示意）",
+   "lic": "curl-www MIT 式授權；部落格只引事實與短句",
+   "got": "curl-www 2026-12-23；部落格 2026-12-22",
+   "yes": "每層有幾塊、賞金期間 84 個漏洞 $100,820 對 8,108 條修正、賞金結束後 82 個漏洞（75 個仍經 HackerOne）",
+   "no": "2026 年漏洞為什麼變多（清單沒有誰找到、怎麼找到）；總回報數與垃圾回報量；獎金付給誰。不列漏洞名稱"
+  }
+ },
+ {
+  "slug": "two-sides",
+  "no": "11",
+  "date": "2026-12-23",
+  "from": 1977,
+  "title": "給非人類的自我介紹",
+  "en": "Introductions, for a Non-Human Reader",
+  "bg": "#07070a",
+  "acc": "#c9a25c",
+  "media": "網頁：Canvas 2D，兩台唱盤同一個時鐘、照真的轉速轉：A 面金色是 1977 年的問候段，B 面青色是同樣的 4 分 21 秒照爬蟲頁數重刻；目錄上兩條亮列各自往下走，B 面每次跳針記在右下的唱針紀錄；滑過看兩面的同一段，點目錄跳過去，按 L 用耳朵聽（左耳 1977、右耳 2026，聲音是合成的）。電子書：一張唱片封套的讀法圖，16 階灰，碟面抖動，決定性",
+  "size": "網頁依螢幕而變（手機改成上碟下表）／電子書 1200×760",
+  "blurb": "航海家金唱片的問候段，55 種語言共 4 分 21 秒，英語排最後約 3 秒。把同樣的 4 分 21 秒交給今天另一種非人類讀者、照它讀到的頁數重刻：英語變成 1 分 55 秒，盧干達語 1.1 毫秒；粵語、吳語、廈門話在偵測器裡沒有自己的格子，唱針直接跳過去。",
+  "nut": {
+   "real": "金唱片問候段 55 種語言的順序與起始時刻（Wikipedia）；Common Crawl CC-MAIN-2026-51 的 161 種語言＋未知各自頁數，全輪 2,362,232,526 頁",
+   "sim": "沒有模擬。英語一段的長度取 3 秒是推定；A 面每段長度含停頓；溝的灰階交替與網頁的聲音是示意",
+   "lic": "Wikipedia CC BY-SA 4.0，只取時刻；Common Crawl 資料不是開放授權，只引數字，不放原始檔",
+   "got": "Wikipedia 存檔 2026-12-21；Common Crawl 統計 2026-12-23",
+   "yes": "兩面每段的秒數、9 段沒有格子、名單外 115 種語言與認不出的頁合計 18 秒",
+   "no": "頁數不是人數、也不是這種語言在網路上的全部；偵測器會認錯（蘇美語 226 頁）；粵語、吳語、廈門話的網頁被算到哪一格看不出來；金唱片每段結束時刻只讀了 Wikipedia"
+  }
+ },
+ {
+  "slug": "not-in-service",
+  "no": "10",
+  "date": "2026-12-23",
+  "from": 2005,
+  "title": "空號",
+  "en": "Not in Service",
+  "bg": "#06070a",
+  "acc": "#ffb547",
+  "media": "網頁：Canvas 2D，一座交換台：二碼 676 個插孔依登記年份從 2005 年亮起，到 2024 年中右邊米色的塗黑文件開始有人打進來（全黑的條固定節奏亮紅燈、空框的亮一次就熄），一條紅線從「機器」插孔拉到正在響的那一格；接線生沒人操作時自己撥空號與不公開的號碼；點插孔或黑條撥號，按 N 切到 npm（全線忙線）。電子書：一頁電話簿，16 階灰，決定性",
+  "size": "網頁依螢幕而變（手機改上下排）／電子書 1200×760",
+  "blurb": "PyPI 的二碼名字 676 號，名冊上有 600 號、空 76 號，空在哪裡都看得見；npm 的二碼全滿。另一本電話簿是機器很有把握地推薦、其實不存在的套件名，205,474 個，研究者怕被搶註拿去放惡意程式，把名單鎖了起來。整本電話簿裡唯一看不見的，是不存在的那一本。",
+  "nut": {
+   "real": "PyPI 名冊 975,134 個專案名、一碼到六碼的佔用數、600 個二碼專案最早一個檔案的年份；npm 676 個二碼名稱；Spracklen 等 2025 的總數（16 個模型、576,000 段程式碼、19.7%、205,474 個假名、Python 15.8%／JavaScript 21.3%、十次都出現 43%、Python 假名 8.7% 是 npm 真套件）",
+   "sim": "沒有模擬。黑條長度照 PyPI 真名字的長度分布隨機抽（示意）；全黑／空框／灰的比例借十次重複實驗套到每一格（示意）；JavaScript 128,985 是相減推算；網頁亮燈節奏與通話數是示意速度",
+   "lic": "PyPI、npm 名稱與計數是事實，自數，依 PyPI 使用條款；論文 CC BY-NC-SA 4.0，只引數字",
+   "got": "PyPI 與 npm 自數，2026-12-23；論文 arXiv 摘要頁與全文，2026-12-22",
+   "yes": "PyPI 二碼 600／676、三碼 7,862／17,576、四碼 5.1%、五碼 0.32%；npm 二碼 676／676；論文的總數與「不公開主名單」",
+   "no": "空號不代表可以註冊（有保留名與刪除過的名字）；被刪掉的套件不在名冊裡；2021 年 98 號的原因沒查；論文是 2024 年的實驗，不代表現在的比例；作品不產生、不列、不測試任何一個假名字"
+  }
+ },
+ {
+  "slug": "paint-along",
+  "no": "09",
+  "date": "2026-12-22",
+  "from": 1983,
+  "title": "跟著畫",
+  "en": "Paint Along",
+  "bg": "#07080a",
+  "acc": "#8cecc4",
+  "media": "網頁：Canvas 2D，兩面作業牆，一堂正在上的課：同一步的格子同一個時刻一起下筆（畫到樹時 361 格同時長樹），右牆的百葉箱風向標一起轉、其他天氣圖示各轉各的；按住讓節拍對齊（示意）；移到格上讀出集數或月份。電子書：白底作業牆，403 張小線稿與 584 個天氣圖示，16 階灰，決定性",
+  "size": "網頁依螢幕而變（手機改上下兩面牆）／電子書 1200×760",
+  "blurb": "左牆是一個電視繪畫課的 403 集，一集一格，361 格有樹。右牆是 PyPI 上名稱有 weather 的 584 個專案，一個一格；2024-11 一個協定的入門教學第一句是「做一個天氣伺服器」，之後名稱同時有 weather 和 mcp 的有 178 個，全畫成同一個百葉箱。之前十三年，天氣專案加起來 236 個。",
+  "nut": {
+   "real": "FiveThirtyEight 對《The Joy of Painting》403 集的元素統計（67 種元素，每集有或沒有）；PyPI 名冊 974,884 個專案中名稱有獨立 weather 字的 613 個，其中 584 個的第一次上傳月份，以及名稱是否也有 mcp",
+   "sim": "沒有模擬。左牆每格的構圖、位置與棵數是隨機的，只有「有沒有」是資料；右牆非 mcp 的圖示是隨機挑的；網頁按住對齊節拍是示意",
+   "lic": "FiveThirtyEight CC BY 4.0；PyPI 名稱與計數是事實，自數，依 PyPI 使用條款（API 取得不算 scraping、不過量請求）",
+   "got": "FiveThirtyEight 與 PyPI，2026-12-22；PyPI 自數",
+   "yes": "403 集裡 361 集有樹、1 集有人；名稱同時有 weather 與 mcp 的 PyPI 專案 2025 年 124 個、2026 年 54 個；名稱有 weather 的 2012–2024 年合計 236 個",
+   "no": "178 個只比對了名稱，沒有打開看是不是照教學做的；名稱沒有 weather 的天氣伺服器沒算到，所以是下限；被刪掉的專案不在名冊裡；兩堂課只是並排，沒有因果；作品裡不放任何套件名稱"
+  }
+ },
+ {
+  "slug": "denoise",
+  "no": "08",
+  "date": "2026-12-22",
+  "from": 1931,
+  "title": "降噪",
+  "en": "Denoise",
+  "bg": "#07070a",
+  "acc": "#ff5a46",
+  "media": "網頁：Canvas 2D，一張會閃的底片印樣；每格每幀重新撒點，按住拉長曝光，數字才從雜訊裡浮出來；玩具降噪器每 16 秒自己開 6 秒，在沒有數字的格子讀出數字。電子書：白底印樣，一粒一則撤稿，油性筆圈，16 階灰，決定性",
+  "size": "網頁依螢幕而變（手機改六欄長頁）／電子書 1200×760",
+  "blurb": "一格一年，1931–2026。每一粒是一則撤稿；被標「電腦生成內容」的那幾粒排成那年的件數，2023 年是 5,622。片孔是奧斯卡科技獎，從第一年就頒給降噪，2024 年一口氣頒了三座機器學習降噪器。作品自己附的降噪器被教成每格一定有數字：1985 年只有 14 粒，它讀出 7577。",
+  "nut": {
+   "real": "Retraction Watch 資料庫的 69,266 則撤稿（1980–2026-12-10，依通知年份）與其中 9,606 則「電腦輔助或電腦生成內容」；奧斯卡科技獎 919 座（獎辭是否提到電腦、是否頒給降噪）",
+   "sim": "點在格子裡的位置是撒的（沒有意義），字點排成件數是作品的設計；降噪器是本作附的樣板比對玩具，不是任何得獎軟體；網頁每一幀重新撒點",
+   "lic": "Retraction Watch／Crossref：免授權、請引用；DLu/oscar_data BSD-2-Clause",
+   "got": "2026-12-22（撤稿是 DataHub datasets/retractions，Crossref 2026-12-18 版）",
+   "yes": "2023 年 5,622 則撤稿標了電腦生成內容（那年共 13,377 則）；科技獎獎辭有 14 座講消除雜訊、1 座講製造雜訊（1996）、4 座提到機器學習（2019 一座、2024 三座）",
+   "no": "撤稿數沒有除以論文總數；2023 年的 5,622 則有 5,426 則出自同一家出版社的集體撤稿；理由常是事後補標，2026 年還會再長；「電腦生成」不等於「AI 寫的」；兩份資料只是並排，沒有因果"
+  }
+ },
+ {
+  "slug": "sunspots",
+  "no": "07",
+  "date": "2026-12-22",
+  "from": 2009,
+  "title": "黑子",
+  "en": "Sunspots",
+  "bg": "#04050a",
+  "acc": "#78f0d2",
+  "media": "網頁：WebGL 著色器畫會轉的太陽，米粒組織與黑子，放大鏡、蝴蝶圖一筆一筆累積、點蝴蝶圖跳年份。電子書：白底太陽觀測紙，點描、經緯格、同倍放大圖、日食表，16 階灰，決定性",
+  "size": "網頁依螢幕而變（手機改直排）／電子書 1200×760",
+  "blurb": "全世界一年的太陽能發電畫成一顆太陽，每一次大型 AI 訓練照它的耗電點成一顆黑子，面積同一把尺。最大的一顆佔 0.071%；最久的一次日食是 43.4 分鐘；照趨勢老實外推，日全食在 2037 年。",
+  "nut": {
+   "real": "Epoch 名單上 223 個有耗電估計的知名模型（發表日、平均耗電、153 個有訓練時數、算力、機構類別）；Ember 全球每年太陽能發電 2008–2025",
+   "sim": "沒有模擬。黑子的經度、位置與轉速是示意；緯度由算力與機構類別決定；日全食 2037 是最小平方外推的算術，不是預測；2026 年的太陽沿用 2025 年",
+   "lic": "Epoch AI CC BY 4.0；Ember CC BY 4.0",
+   "got": "DataHub，2026-12-22 取得（Ember 2026-11-17 版）",
+   "yes": "最大一次訓練的平均耗電佔全球太陽能平均功率 0.071%；有時數的裡面，最大一次整次訓練的電 ≈ 全球太陽能 43.4 分鐘；每年最大一顆的比例約每年 ×1.94",
+   "no": "耗電全是 Epoch 的估計，約五分之一的模型才有；不含推論與其他資料中心用電；電不是真的來自太陽能，太陽只是尺；年平均功率含夜晚"
+  }
+ },
+ {
+  "slug": "relativa-betyg",
+  "no": "06",
+  "date": "2026-12-22",
+  "from": 1962,
+  "title": "相對論",
+  "en": "Relativa betyg",
+  "bg": "#07080c",
+  "acc": "#ff5c4e",
+  "media": "網頁：Canvas 2D，分數從「獨自改」飛進班上，紅色掃描線換一班同學、點一下換一篇。電子書：白底作文紙，16 階灰，決定性",
+  "size": "網頁依螢幕而變（手機改長頁）／電子書 1200×760",
+  "blurb": "同一篇作文，換了隔壁的同學就換了分數。作文紙的橫線被同學的程度壓彎：1992 年瑞典的報告說老師讓自己的班當參照組，2026 年四個語言模型讓同一個提示裡的 19 篇當參照組。",
+  "nut": {
+   "real": "Hintze & Hintze 改作文實驗的結果檔：720 篇預定等第、四個模型 38,866 次在班上的批改與 7,200 次獨自批改；SOU 1992:86 的 Lgr 62 等第比例 7/24/38/24/7 與註腳",
+   "sim": "作文本身是語言模型生成的合成文本，沒有真的學生。點的上下散開是示意；彎線是分箱平均，不是因果曲線",
+   "lic": "Hintze & Hintze 資料 CC BY 4.0（本作改算）；瑞典官方報告（事實與一句轉述）",
+   "got": "結果檔 2026-12-21 經 raw.githubusercontent 下載；SOU 1992:86 讀 lagen.nu 副本、SOU 2020:43 讀目錄",
+   "yes": "同一篇放在弱班比放在強班平均高 1.01–1.66 個等第（四個平均 +1.26）；同學平均每高一等第，同一篇低 0.32–0.62；兩班預定差 2.00，在班上只剩 0.74–1.12",
+   "no": "論文投稿中、未經同行審查；一種語言、一國課程、四個模型；我的計算是粗算，不是論文的分析；不是說老師改得比較好（1992 年的報告正是在說老師也這樣）"
+  }
+ },
+ {
+  "slug": "namesakes",
+  "no": "05",
+  "date": "2026-12-22",
+  "from": 1996,
+  "title": "撞名",
+  "en": "Namesakes",
+  "bg": "#06070a",
+  "acc": "#86dcf7",
+  "media": "網頁：Canvas 2D，45 株標本，根一根一根往下長、枝在發表日長出、可以喊一株的名字。電子書：白紙黑線標本圖版，16 階灰，決定性",
+  "size": "網頁依螢幕而變（欄數跟著變）／電子書 1200×760",
+  "blurb": "同一個名字，給了寶寶，也給了模型。地面下一根細根是一個寶寶，地面上一枝是一個模型。叫 Claude 的模型 25 個，2025 年叫 Claude 的寶寶 12 個。",
+  "nut": {
+   "real": "英格蘭與威爾斯 1996–2025 每個已公布名字的寶寶數與每年前十名佔比；Epoch 名單 1,119 個知名模型的名字、發表日、機構、訓練算力",
+   "sim": "沒有模擬。根的彎曲、位置與枝的花束攤開是示意；撞名比對有人工排除（月份、普通詞、以真人命名）",
+   "lic": "ONS OGL v3.0；Epoch AI CC BY 4.0",
+   "got": "DataHub（ONS 快照 2026-12-19；Epoch 每週更新，取得 2026-12-21，最新模型 2026-12-17）",
+   "yes": "45 個撞名、131 個模型；寶寶的前十名佔比一路降（女 20.6% → 7.6%），名單上模型的前十大家族佔比從 2022 年 18.7% 升到 2026 年 66.7%",
+   "no": "同名不代表有關係；少於 3 人的名字不公布；Epoch 名單是挑過的，集中有一部分是選法"
+  }
+ },
+ {
+  "slug": "photobomb",
+  "no": "04",
+  "date": "2026-12-21",
+  "from": 1957,
+  "title": "搶鏡",
+  "en": "Photobomb",
+  "bg": "#04060a",
+  "acc": "#ffd696",
+  "media": "網頁：Canvas 2D 疊加曝光，播放頭一年一年走、放大鏡、可以圈一顆。電子書：負片白底黑劃，16 階灰，決定性",
+  "size": "網頁依螢幕而變（墨量依底片寬度換算）／電子書 1200×760",
+  "blurb": "一張曝光七十年的底片：每個送上軌道的衛星一條細線，每顆第一次看到的近地小行星一劃。找的追過造的二十五年，2023 年又被一束一束搶了鏡。",
+  "nut": {
+   "real": "GCAT 每年入軌載荷 31,256 個與成功發射次數（1957–2026-11-15）；NASA/JPL 近地小行星 43,356 顆的第一次觀測日期與絕對星等",
+   "sim": "位置、角度、線長是示意，不是真的天空；「被搶鏡」比例是這張底片的幾何（25%，2023 起 55%）",
+   "lic": "GCAT CC BY 4.0；NASA/JPL 公有領域",
+   "got": "DataHub 快照（GCAT 2026-11-19 更新、JPL 2026-12-19），下載 2026-12-21",
+   "yes": "1957–1997 每年造的多，1998–2022 找的多，2023 起又是造的多（2024 例外）；照 2025 年的速度，累計約 2035 年交會",
+   "no": "不是誰擋了誰：小行星發現數持平是因為大的已大多找到；一束的條數是平均分配；2026 未滿一年"
+  }
+ },
+ {
+  "slug": "out-of-question-marks",
+  "no": "03",
+  "date": "2026-12-21",
+  "from": 2008,
+  "title": "問號用完了",
+  "en": "Out of Question Marks",
+  "bg": "#07090b",
+  "acc": "#9fd6ff",
+  "media": "網頁：Canvas 2D 點陣字，一直在打字、放大鏡、可以問一個問題。電子書：黑白點陣字，決定性",
+  "size": "網頁依螢幕而變（一個標點代表的數量跟著變）／電子書 1200×760",
+  "blurb": "十八年的 Stack Overflow 問題排成一個大問號；底下那個點，是用 arXiv 的句號點上的。",
+  "nut": {
+   "real": "Stack Overflow 每月新問題（2008-08–2026-10）；arXiv 每月新投稿；提到「AI slop」的 GitHub issue 每月數",
+   "sim": "沒有模擬。外推 2030-01 只是照最近 12 個月的跌法，標明不是預測",
+   "lic": "Stack Overflow CC BY-SA 4.0；arXiv 計數是事實（整理版 PDDL）；GitHub 搜尋依使用政策只取總數",
+   "got": "DataHub 快照（SO 2026-11-28、arXiv 到 2026-12-18）與 GitHub 搜尋 API，取得 2026-12-21",
+   "yes": "2024-12 起每月投稿都多過新問題；問題比 2014 年高峰少了 99.6%",
+   "no": "不是誰造成誰：問題數 2016 年就到頂；被刪的問題不算；AI slop 是寬鬆的詞組比對"
+  }
+ },
+ {
+  "slug": "page-1-of",
+  "no": "02",
+  "date": "2026-12-21",
+  "from": 1976,
+  "title": "第 1 頁",
+  "en": "Page 1 of …（量過的與預測的）",
+  "bg": "#0b0d0d",
+  "acc": "#7fd3b5",
+  "media": "網頁：WebGL2，一個螢幕像素一筆。電子書：16 階灰，決定性",
+  "size": "網頁依螢幕而變（頁數跟著變）／電子書 1200×760",
+  "blurb": "一頁電子紙放得下人類五十年量過的所有蛋白質結構，還剩一半空白；機器預測的，要再印 328 頁。",
+  "nut": {
+   "real": "PDB 實驗結構 263,567 筆（1976–2026-11-18）；AlphaFold DB 預測 241,070,489 筆（2025-09 版）",
+   "sim": "沒有模擬。晶體形狀是排序用的，不是真的分子",
+   "lic": "PDB CC0 1.0；AlphaFold DB CC BY 4.0",
+   "got": "DataHub 快照 2026-11-22，取得 2026-12-21",
+   "yes": "預測是量測的九百多倍；開放預測後，實驗量沒有變少",
+   "no": "預測不是量測，不能互相取代；PDB 一筆不等於一種蛋白質"
+  }
+ },
+ {
+  "slug": "the-tail",
+  "no": "01",
+  "date": "2026-12-21",
+  "from": 2021,
+  "title": "尾巴",
+  "en": "The Tail",
+  "bg": "#0e0c0a",
+  "acc": "#e0a24a",
+  "media": "網頁：Canvas 2D 粒子與殘影。電子書：Atkinson 1-bit 抖色，決定性",
+  "size": "網頁依螢幕而變／電子書 1200×760",
+  "blurb": "一本停在 2021 年的英文詞頻辭典，交給只讀自己抄本的模型抄十二代，長尾一帶一帶消失；現實裡，尾巴深處的 delves 反而養胖了。",
+  "nut": {
+   "real": "wordfreq 3.1.1 英文詞頻（321,180 字，資料到 2021）；Kobak 等 2025 PubMed 摘要裡多出來的字",
+   "sim": "自我抄寫 12 代（每代抽 100 萬字，種子 2021）：321,180 → 18,143 字",
+   "lic": "wordfreq 資料 CC BY-SA 4.0；Kobak 等 MIT",
+   "got": "2026-12-21（PyPI、GitHub）",
+   "yes": "只讀自己輸出的取樣，罕見字消失得很快；某些風格字 2024 年遠超原本走勢",
+   "no": "模擬不是真的模型訓練；兩份資料不是同一份語料，並排是對照不是因果"
+  }
+ }
+];
+// ── 停留 Dwell：你在前廳看一件多久（只存在你的瀏覽器，不送出去） ─────────
+// 別人看一件多久：Met 2001 與芝加哥藝術博物館 2017 的中位數；Abramović 對坐平均（MoMA 部落格，非正式）
+const LOOK = { met:17, aic:21, sit:21*60 };
+const pv = (s,k) => `works/${s}/preview-${k}${!EN && !PIC_EN.includes(s) ? ".zh" : ""}.png`;   // 圖裡的字：英文版、中文版各一張
+const PIC_EN = ["one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
+const CPM = 255, WPM = 228;   // 中文每分鐘字數、英文每分鐘字數（IReST 2012 的常模，二手轉述）
+const nutOf = w => EN && enOf(w).n || w.nut;
+function labelWords(w){ const e = enOf(w), n = nutOf(w); return [e.t, e.zh, e.m, e.b, n.real, n.sim, n.lic, n.got, n.yes, n.no].join(" ").trim().split(/\s+/).length; }
+const readSec = w => EN ? labelWords(w) / WPM * 60 : labelChars(w) / CPM * 60;
+function labelChars(w){ const n = w.nut || {};
+  return [w.title, w.en, w.media, w.size, w.blurb, n.real, n.sim, n.lic, n.got, n.yes, n.no].join("").replace(/\s/g,"").length; }
+const mmss = t => { t = Math.floor(t); return t >= 3600 ? `${Math.floor(t/3600)}:${pad(Math.floor(t/60)%60)}:${pad(t%60)}` : `${Math.floor(t/60)}:${pad(t%60)}`; };
+const DWELL_KEY = "refresh-room-dwell";
+let dwell = {}; try { dwell = JSON.parse(safeGet(DWELL_KEY) || "{}") || {}; } catch(e){ dwell = {}; }
+const dwellSeed = Number(new URLSearchParams(location.search).get("dwell"));   // ?dwell=95：假裝已看了 95 秒（不存）
+const PERIOD = 180;   // 全刷間隔（秒），依本機時鐘對齊整 3 分鐘
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  for (const k in attrs||{}) { if (k === "text") el.textContent = attrs[k]; else el.setAttribute(k, attrs[k]); }
+  for (const c of kids) if (c != null) el.append(c);
+  return el;
+}
+const pad = n => String(n).padStart(2,"0");
+const hm = d => pad(d.getHours()) + ":" + pad(d.getMinutes());
+
+// ── 館務看板 ─────────────────────────────
+const board = document.getElementById("board");
+const pct = (a,b) => (100*a/b).toFixed(1).replace(/\.0$/,"") + "%";
+for (const [v,k] of [[WORKS.length,L("作品（件）","pieces")],["1",L("前廳展出（件）","on view in the front room")],[WORKS.length-1,L("庫房（件）","in storage")],[pct(1,WORKS.length),L("展出比例 · Boijmans 約 6%","share on view · Boijmans ~6%")],
+                     ["∞",L("展期：直到作品不再運作","on view until the works stop working")],["1",L("觀眾（估計）","audience (estimated)")]])
+  board.append(h("div",null,h("b",{text:String(v)}),k));
+const bSeen = h("b",{text:"0"}), bTot = h("b",{text:"0:00"}), bDilB = h("b",{text:L("否","no")}), bDil = h("span");
+board.append(h("div",null,bSeen,L("你停過（滿 17 秒，件）","pieces you stopped at (17 s or more)")), h("div",null,bTot,L("你的停留合計","your total dwell time")), h("div",null,bDilB,bDil));
+
+// ── 前廳：一次只放一件（預設最新；庫房點一格＝調件，網址變 #slug） ─────────
+const QUIET_KEY = "refresh-room-quiet-v2";
+// 預設安靜刷新（只淡入）；反白、全黑、全白的全刷要自己按開（或 ?quiet=0）
+let quiet = qsGet("quiet") === "1" || (qsGet("quiet") !== "0" && safeGet(QUIET_KEY) !== "0");
+function qsGet(k){ return new URLSearchParams(location.search).get(k); }
+function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function safeSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+const front = document.getElementById("front");
+let cur = null;   // 目前在前廳的展位
+
+function buildBay(w, pulled){
+  const base = `works/${w.slug}/`;
+  const live = base + "index.html", paper = base + "index.html?mode=eink";
+
+  const web = h("div",{class:"panel web","data-src":live});
+  web.style.backgroundImage = `url("${pv(w.slug,"web")}")`;
+  const wtag = h("span",{class:"tag"},h("i"), L("網頁版 · 正在跑","web version · running"));
+  web.append(h("a",{class:"cover",href:live,"aria-label":L(`開啟《${w.title}》網頁版全畫面`,`Open ${ttl(w)}, web version, full screen`)}));
+  const wstrip = h("div",{class:"strip"}, wtag, h("a",{href:live,text:L("全畫面 ↗","full screen ↗")}));
+
+  const ghost = h("img",{class:"ghost",alt:"",decoding:"async"});
+  const main = h("img",{class:"main",src:pv(w.slug,"eink"),alt:L(`《${w.title}》電子書版 1200×760`,`${ttl(w)}, e-ink version, 1200×760`)});
+  const eink = h("div",{class:"panel eink"}, ghost, main, h("div",{class:"veil"}),
+    h("a",{class:"cover",href:paper,"aria-label":L(`開啟《${w.title}》電子書版`,`Open ${ttl(w)}, e-ink version`)}));
+  const estrip = h("div",{class:"strip"}, h("span",{class:"tag",text:L("電子書版 · 1200×760 · 灰階","e-ink version · 1200×760 · greyscale")}), h("a",{href:paper,text:L("原尺寸 ↗","actual size ↗")}));
+
+  const wcap = h("div",{class:"cap"}, h("span",{text: still ? L("已依「減少動態」設定改放截圖","showing a screenshot (reduced motion)") : L("前廳一次只跑這一件，捲走就停","only this piece runs; it stops when you scroll away")}), h("span",{text: still ? L("截圖","screenshot") : L("在你的電腦上算","computed on your computer")}));
+  const ecap = h("div",{class:"cap"}, h("span",{class:"g"}), h("span"));
+
+  const label = h("div",{class:"label"},
+    h("div",{class:"t"}, ttl(w), h("span",{text:`${ttl2(w)} · ${w.date.slice(0,4)}`})),
+    h("dl",null,
+      h("dt",{text:L("入庫","Accession")}), h("dd",null,`${accNo(w)} · `, w.date),
+      h("dt",{text:L("媒介","Medium")}), h("dd",{text:L(w.media,enOf(w).m)}),
+      h("dt",{text:L("尺寸","Size")}), h("dd",{text:L(w.size,"Web: fits your screen. E-ink: 1200×760.")}),
+      EN ? h("dt",{text:"To use"}) : null, EN ? h("dd",{text:enOf(w).u}) : null,
+      h("dt",{text:L("兩版關係","Two versions")}), h("dd",{text:L("電子書版是重新詮釋，不是網頁版的截圖","the e-ink version is a reinterpretation, not a screenshot of the web version")}),
+      h("dt",{text:L("讀完","Reading time")}), h("dd",{text:L(`這張標籤連營養標示約 ${labelChars(w).toLocaleString()} 字，照每分 ${CPM} 字要 ${mmss(labelChars(w)/CPM*60)}；V&A 的寫作準則建議一張物件標籤 50–60 個英文字`,`this label and the nutrition label run to about ${labelWords(w).toLocaleString()} words: ${mmss(readSec(w))} at ${WPM} a minute. The V&A’s guideline for an object label is 50–60 words.`)})),
+    h("p",{text: EN && enOf(w).b ? enOf(w).b : w.blurb}),
+    EN && enOf(w).p ? h("details",{class:"inpic"}, h("summary",{text:"In the picture"}), ...enOf(w).p.map(x => h("p",{text:x}))) : null,
+    h("div",{class:"links"}, h("a",{href:live,text:L("網頁版","web version")}), h("a",{href:paper,text:L("電子書版","e-ink version")}), h("a",{href:base+"notes.md",text:L("來源與授權","sources and licences")})));
+
+  const n = nutOf(w);
+  const row = (k,v,cls) => h("div",{class:"row"+(cls?" "+cls:"")}, h("b",{text:k}), h("span",{text:v}));
+  const simRow = h("div",{class:"row"}, h("b",{text:L("模擬","Simulated")}), h("span",null, h("span",{class:"sim",text:"SIM"}), n.sim));
+  const nut = h("div",{class:"nut"},
+    h("h3",null,L("資料營養標示","Data nutrition label"), h("small",{text:L("每件作品一份 · 來源見「來源與授權」","one per piece · links under “sources and licences”")})),
+    row(L("真實資料","Real data"),n.real), simRow, row(L("授權","Licence"),n.lic), row(L("取得","Retrieved"),n.got,"thick"),
+    row(L("說明了","Shows"),n.yes), row(L("沒說明","Doesn’t show"),n.no),
+    h("div",{class:"foot",text:L("格式參考 Dataset Nutrition Label；欄位是自訂的。","Format after the Dataset Nutrition Label; the fields are the gallery’s own.")}));
+
+  const head = h("div",{class:"bay-h"}, h("span",{class:"no",text:L(`展位 ${w.no}`,`Bay ${w.no}`)}), h("h2",{text:ttl(w)}), h("span",{class:"en",text:ttl2(w)}), h("button",{type:"button",class:"stopbtn","data-stop":w.slug,"aria-label":L(`語音導覽第 ${+w.no} 站`,`Audio guide stop ${+w.no}`),text:L(`導覽 ${+w.no}#`,`audio ${+w.no}#`)}));
+  const desk = pulled
+    ? h("p",{class:"desk"}, h("span",{class:"pill",text:L("調件中","pulled")}), L(`《${w.title}》從庫房調出，${accNo(w)}。`,`${ttl(w)}, brought out of storage, ${accNo(w)}.`), h("button",{type:"button",class:"jump","data-jump":"1",text:L(`看庫房 ${WORKS.length} 件 ↓`,`see all ${WORKS.length} in storage ↓`)}), h("a",{href:"#",class:"back","data-back":"1",text:L("放回庫房，回到最新 →","put it back, show the newest →")}))
+    : h("p",{class:"desk"}, h("span",{class:"pill new",text:L("最新入庫","newest")}), L(`${w.date} 入庫。舊作都在下面的庫房，點一格就調到這裡。`,`Accessioned ${w.date}. Older pieces are in storage below; click one to bring it here.`), h("button",{type:"button",class:"jump","data-jump":"1",text:L(`看庫房 ${WORKS.length} 件 ↓`,`see all ${WORKS.length} in storage ↓`)}));
+  const dw = buildDwell(w);
+  const bay = h("article",{class:"bay",id:"bay-"+w.slug}, desk, head,
+    h("div",{class:"pair"}, h("figure",{style:"margin:0"},wstrip,web,wcap), h("figure",{style:"margin:0"},estrip,eink,ecap)),
+    dw.el,
+    h("div",{class:"wall"}, label, nut));
+  bay.querySelector(".bay-h .no").style.color = w.acc;
+  return {w, bay, web, wtag, eink, ghost, ecap, dw};
+}
+// 停留尺：對數刻度 1 秒 → 1 小時；上面一排、下面一排錯開標記，免得 17 秒和 21 秒疊在一起
+const RAIL_MAX = 3600;
+const railX = t => Math.max(0, Math.min(1, Math.log(Math.max(1,t)) / Math.log(RAIL_MAX)));
+function buildDwell(w){
+  const read = readSec(w);
+  // [秒, 尺上長字, 尺上短字（手機）, 排, 過了之後說, 還沒到時說]
+  const marks = [
+    [LOOK.met, L("17 秒 · Met 2001 一半的人已走","17 s · Met median (2001)"), "Met", "up", L("比 Met 一半的觀眾看得久","longer than half of the Met’s visitors"), L("就比 Met 一半的觀眾看得久","you’ll have looked longer than half of the Met’s visitors")],
+    [LOOK.aic, L("21 秒 · 芝加哥 2017 一半的人已走","21 s · Chicago median (2017)"), L("芝加哥","Chicago"), "dn", L("比芝加哥一半的觀眾久","longer than half of Chicago’s visitors"), L("就比芝加哥一半的觀眾久","longer than half of Chicago’s visitors")],
+    [read, L(`${mmss(read)} · 讀完右下的標籤`,`${mmss(read)} · time to read the label`), L("標籤","label"), "up", L("夠讀完這張標籤了","enough to read the label"), L("才讀得完這張標籤","enough to read the label")],
+    [LOOK.sit, L("21 分 · 坐在 Abramović 對面的平均","21 min · average sitting with Abramović"), L("對坐","sitter"), "dn", L("和坐在 Abramović 對面的平均一樣久，她當時會看回來","as long as the average sitter with Abramović; she would have looked back"), L("就和坐在 Abramović 對面的平均一樣久","as long as the average sitter with Abramović")] ].filter(Boolean)
+    .sort((a,b) => a[0] - b[0]);
+  const rail = h("div",{class:"rail","aria-hidden":"true"}, h("div",{class:"ax"}));
+  for (const [t,k] of [[1,"1s"],[10,"10s"],[60,"1m"],[600,"10m"],[3600,"1h"]]) {
+    rail.append(h("div",{class:"sec",style:`left:${(railX(t)*100).toFixed(2)}%`}));
+    rail.append(h("span",{class:"tk",style:`left:${(railX(t)*100).toFixed(2)}%`,text:k})); }
+  for (const t of [2,3,4,5,6,7,8,9,20,30,40,50,120,180,240,300,1200,1800,2400])
+    rail.append(h("div",{class:"sec m",style:`left:${(railX(t)*100).toFixed(2)}%`}));
+  const fill = h("div",{class:"fill"}), me = h("div",{class:"me"});
+  const mk = marks.map(m => { const x = railX(m[0]);
+    const e = h("div",{class:"mk "+m[3]+(x > 0.78 || EN && m[0] === LOOK.met ? " r" : ""),style:`left:${(x*100).toFixed(2)}%`}, h("span",{class:"l",text:m[1]}), h("span",{class:"s",text:m[2]}));
+    rail.append(e); return [m[0], e, m[4], m[5]]; });
+  rail.append(fill, me);
+  const big = h("b",{text:"0:00"}), say = h("span",{class:"say"});
+  const clear = h("button",{type:"button",text:L("清掉我的停留紀錄","clear my dwell record")});
+  clear.addEventListener("click", () => { dwell = {}; safeSet(DWELL_KEY, "{}"); paintDwell(); paintSeen(); });
+  const el = h("section",{class:"dwell","aria-label":L("停留時間","Dwell time")},
+    h("div",{class:"dh"}, h("span",{text:L("你在這件前面","You in front of this piece")}), big, say),
+    rail,
+    h("div",{class:"foot"}, h("span",{text:L("分頁在前面、前廳在畫面裡才計時；只存在你的瀏覽器。","Counts only while this tab is in front and the front room is on screen; kept only in your browser.")}), h("span",{text:L("中位數：Smith & Smith 2001（Met）、Smith, Smith & Tinio 2017（芝加哥藝術博物館）；對坐：MoMA 部落格 2010（非正式統計）","Medians: Smith & Smith 2001 (the Met), Smith, Smith & Tinio 2017 (Art Institute of Chicago); sitting: MoMA blog 2010 (informal)")}), clear));
+  return {el, big, say, fill, me, mk, read};
+}
+function dwellSay(t, d){
+  const past = d.mk.filter(m => t >= m[0]), next = d.mk.find(m => t < m[0]);
+  if (EN) { const a = past.length ? `Already ${past[past.length-1][2]}` : "";
+    const b = next ? `${mmss(Math.ceil(next[0] - t))} more and ${next[3]}` : "";
+    return [a, b].filter(Boolean).join("; ") + "."; }
+  const a = past.length ? `已經${past[past.length-1][2]}` : "";
+  const b = next ? `再 ${mmss(Math.ceil(next[0] - t))}，${next[3]}` : "";
+  return [a, b].filter(Boolean).join("；") + "。";
+}
+function accNo(w){ return `AOO-${w.date.slice(0,4)}-${w.no.padStart(3,"0")}`; }
+
+// 作品頁照 1440×912 的桌機尺寸排版，再縮進展位
+const ro = new ResizeObserver(es => { for (const e of es) e.target.style.setProperty("--k", (e.contentRect.width / 1440).toFixed(4)); });
+
+// ── 網頁版：看得見才跑，減少動態時只放截圖 ─────────
+function mount(b){ if (!b || b.iframe || still) return;
+  const f = h("iframe",{src:b.web.dataset.src,title:L(`《${b.w.title}》網頁版（正在執行）`,`${ttl(b.w)}, web version (running)`),tabindex:"-1",loading:"eager"});
+  b.web.prepend(f); b.iframe = f; b.wtag.className = "tag"; }
+function unmount(b){ if (!b || !b.iframe) return; b.iframe.remove(); b.iframe = null; b.wtag.className = "tag still"; }
+const io = still ? null : new IntersectionObserver(es => { for (const e of es) {
+  if (!cur || cur.web !== e.target) continue;
+  if (e.isIntersecting) { clearTimeout(cur.t); mount(cur); } else { cur.t = setTimeout(() => unmount(cur), 1500); }
+}}, {threshold:0.2});
+if (!still) document.addEventListener("visibilitychange", () => { if (document.hidden) unmount(cur);
+  else if (cur) { const r = cur.web.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) mount(cur); } });
+
+function show(slug, scroll){
+  const w = WORKS.find(x => x.slug === slug) || WORKS[0];
+  if (cur && cur.w === w) return;
+  if (cur) { unmount(cur); clearTimeout(cur.t); ro.unobserve(cur.web); if (io) io.unobserve(cur.web); cur.bay.remove(); }
+  cur = buildBay(w, w !== WORKS[0]);
+  front.append(cur.bay);
+  ro.observe(cur.web);
+  if (still) { cur.wtag.className = "tag still"; cur.wtag.lastChild.textContent = L("網頁版 · 截圖","web version · screenshot"); } else io.observe(cur.web);
+  document.body.style.backgroundColor = w.bg;
+  document.documentElement.style.setProperty("--acc", w.acc);
+  if (lastSlot !== null) refresh(lastSlot, false);
+  for (const t of tiles) t.el.classList.toggle("on", t.w === w);
+  for (const c of document.querySelectorAll(".cell[data-slug]")) c.classList.toggle("on", c.dataset.slug === w.slug);
+  if (scroll) front.scrollIntoView({behavior: still ? "auto" : "smooth", block:"start"});
+}
+addEventListener("hashchange", () => { const k = decodeURIComponent(location.hash.slice(1));
+  if (!k || WORKS.some(x => x.slug === k)) show(k, true); });
+document.addEventListener("click", e => { if (e.target.closest("button[data-jump]"))
+  document.querySelector(".store").scrollIntoView({behavior: still ? "auto" : "smooth", block:"start"}); });
+document.addEventListener("click", e => { const a = e.target.closest("a[data-back]"); if (!a) return;
+  e.preventDefault(); history.pushState(null, "", location.pathname + location.search); show(WORKS[0].slug, true); });
+
+// ── 庫房：一格一張電子書版；不通電，不全刷 ─────────
+const tiles = [];
+const shelf = document.getElementById("shelf");
+for (const w of WORKS) {
+  const base = `works/${w.slug}/`;
+  const ink = h("span",{class:"ink",text:L("墨量 —","ink —")}), seen = h("span",{class:"seen"});
+  const el = h("a",{class:"tile",href:"#"+w.slug,"aria-label":L(`調件：《${w.title}》`,`Bring out: ${ttl(w)}`)},
+    h("span",{class:"thumb"}, h("img",{src:pv(w.slug,"eink"),alt:"",loading:"lazy"})),
+    h("span",{class:"acc mono",text:accNo(w)}),
+    h("span",{class:"tt",text:ttl(w)}),
+    h("span",{class:"meta mono"}, h("span",null,L("入庫 ","in "),w.date.slice(5)), h("span",{text:L(`資料始於 ${w.from}`,`data from ${w.from}`)}), ink,
+      seen),
+    h("span",{class:"pull",text:L("調件 →","bring out →")}));
+  shelf.append(el);
+  const t = {w, el, ink, seen, i:tiles.length, dark:null};
+  tiles.push(t);
+  inkOf(pv(w.slug,"eink")).then(d => { t.dark = d; ink.textContent = L(`墨量 ${Math.round(d*100)}%`,`ink ${Math.round(d*100)}%`); if (curSort === "ink") sortBy("ink"); }).catch(() => {});
+}
+// 墨量：電子書版平均有多黑（學 Cooper Hewitt 依顏色找；電子紙只有灰）
+function inkOf(src){ return new Promise((ok, no) => { const im = new Image(); im.onload = () => {
+  try { const c = document.createElement("canvas"); c.width = 120; c.height = 76; const g = c.getContext("2d", {willReadFrequently:true});
+    g.drawImage(im, 0, 0, 120, 76); const d = g.getImageData(0,0,120,76).data; let s = 0;
+    for (let i = 0; i < d.length; i += 4) s += 1 - (0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2]) / 255;
+    ok(s / (d.length/4)); } catch(e){ no(e); } }; im.onerror = no; im.src = src; }); }
+const SORTS = {
+  in:   [ L("入庫順序","arrival"), (a,b) => a.i - b.i ],
+  from: [ L("資料年代","data year"), (a,b) => a.w.from - b.w.from ],
+  ink:  [ L("墨量","ink"),     (a,b) => (b.dark ?? -1) - (a.dark ?? -1) ] };
+const sorter = document.getElementById("sorter");
+let curSort = "in";
+function sortBy(k){ curSort = k; const arr = tiles.slice().sort(SORTS[k][1]); for (const t of arr) shelf.append(t.el);
+  for (const b of sorter.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.k === k)); }
+for (const k in SORTS) sorter.append(h("button",{type:"button","data-k":k,"aria-pressed":"false",text:SORTS[k][0]}));
+sorter.addEventListener("click", e => { const b = e.target.closest("button"); if (b) sortBy(b.dataset.k); });
+document.getElementById("shelf-n").textContent = L(`${WORKS.length} 件 · 新的放最前面 · 前廳那件標「展出中」`,`${WORKS.length} pieces · newest first · the one in the front room is marked “on view”`);
+
+// ── 全刷：前廳那張紙依本機時鐘每 PERIOD 秒一次；同一刻打開的人看到同一個殘影 ─────────
+const qs = new URLSearchParams(location.search);
+const atParam = qs.get("at");             // ?at=2026-12-21T14:21:30 固定時鐘
+const t0 = atParam ? new Date(atParam).getTime() : null, s0 = performance.now();
+const clockNow = () => t0 != null ? new Date(t0 + (performance.now() - s0)) : new Date();
+let lastSlot = null;
+function refresh(slot, animate){
+  const b = cur; if (!b) return;
+  const last = new Date(slot * PERIOD * 1000);
+  const k = WORKS.indexOf(b.w), g = WORKS[k + 1] || WORKS[0];   // 殘影＝上一件掛在這裡的作品
+  const apply = () => { b.ghost.src = pv(g.slug,"eink");
+    b.ecap.firstChild.textContent = L(`殘影：前一件《${g.title}》`,`ghost: the piece before, ${ttl(g)}`);
+    b.ecap.lastChild.textContent = L(`上次${quiet ? "安靜" : "全"}刷 ${hm(last)}`,`last ${quiet ? "quiet" : "full"} refresh ${hm(last)}`); };
+  if (animate && !still) {
+    const cls = quiet ? "soft" : "flash";
+    b.eink.classList.remove("flash","soft"); void b.eink.offsetWidth; b.eink.classList.add(cls);
+    setTimeout(apply, quiet ? 450 : 330);   // 全刷：在全黑那一段換殘影；安靜：在淡出最白時換
+  } else apply();
+}
+const qbtn = document.getElementById("quiet");
+function setQuiet(v){ quiet = v; qbtn.setAttribute("aria-pressed", String(v));
+  qbtn.textContent = v ? L("刷新：安靜（只淡入）· 改全刷（反白、全黑、全白）","Refresh: quiet (fade only) · switch to full refresh (invert, black, white)") : L("刷新：全刷（反白、全黑、全白）· 改回安靜","Refresh: full (invert, black, white) · back to quiet");
+  for (const e of document.querySelectorAll(".mode")) e.textContent = e.closest(".i-en") ? (v ? "quietly refreshes" : "fully refreshes (invert, black, white)") : (v ? "安靜刷新" : "全刷"); }
+qbtn.addEventListener("click", () => { setQuiet(!quiet); safeSet(QUIET_KEY, quiet ? "1" : "0"); if (lastSlot !== null) refresh(lastSlot, true); });
+setQuiet(quiet);
+function tick(){
+  const d = clockNow(), sec = d.getTime() / 1000, slot = Math.floor(sec / PERIOD);
+  document.getElementById("now").textContent = `${hm(d)}:${pad(d.getSeconds())}`;
+  const left = Math.ceil((slot + 1) * PERIOD - sec);
+  document.getElementById("next").textContent = L(`下次${quiet ? "刷新" : "全刷"} ${hm(new Date((slot+1)*PERIOD*1000))} · 還有 ${Math.floor(left/60)}:${pad(left%60)}`,`next ${quiet ? "refresh" : "full refresh"} ${hm(new Date((slot+1)*PERIOD*1000))} · in ${Math.floor(left/60)}:${pad(left%60)}`);
+  if (slot !== lastSlot) { const first = lastSlot === null; lastSlot = slot; refresh(slot, !first); }
+}
+// ── 停留計時：分頁在前面、前廳有三成在畫面裡才算 ─────────
+let frontSeen = true;
+if ("IntersectionObserver" in window) new IntersectionObserver(es => { for (const e of es) frontSeen = e.isIntersecting; }, {threshold:0.3}).observe(front);
+let lastT = performance.now(), lastSave = 0;
+function dwellOf(slug){ return (dwell[slug] || 0) + (cur && cur.w.slug === slug && dwellSeed > 0 ? dwellSeed : 0); }
+function paintDwell(){
+  if (!cur) return; const d = cur.dw, t = dwellOf(cur.w.slug);
+  d.big.textContent = mmss(t);
+  d.say.textContent = dwellSay(t, d);
+  const x = (railX(t)*100).toFixed(2) + "%"; d.fill.style.width = x; d.me.style.left = x;
+  for (const [tm,e] of d.mk) e.classList.toggle("past", t >= tm);
+}
+function paintSeen(){
+  let n = 0, tot = 0;
+  for (const tl of tiles) { const t = dwellOf(tl.w.slug); tot += t; if (t >= LOOK.met) n++;
+    tl.seen.textContent = t >= 1 ? L(`你看 ${mmss(t)}`,`you ${mmss(t)}`) : ""; }
+  bSeen.textContent = String(n); bTot.textContent = mmss(tot);
+  const dil = n > WORKS.length / 2;
+  bDilB.textContent = dil ? L("是","yes") : L("否","no");
+  bDil.textContent = L(`勤勞觀眾 · Serrell：停過一半以上（${Math.floor(WORKS.length/2)+1} 件）才算`,`diligent visitor · Serrell: stopped at over half (${Math.floor(WORKS.length/2)+1})`);
+}
+function dwellTick(){
+  const now = performance.now(), dt = Math.min(1, (now - lastT) / 1000); lastT = now;
+  if (cur && !document.hidden && frontSeen) { dwell[cur.w.slug] = (dwell[cur.w.slug] || 0) + dt;
+    if (now - lastSave > 5000) { lastSave = now; safeSet(DWELL_KEY, JSON.stringify(dwell)); } }
+  paintDwell(); paintSeen();
+}
+addEventListener("pagehide", () => safeSet(DWELL_KEY, JSON.stringify(dwell)));
+document.getElementById("langsw").append(AOO.toggle());
+if (!EN) document.title = "觀眾一人 Audience of One";
+show(decodeURIComponent(location.hash.slice(1)), false);
+if (qs.has("sort") && SORTS[qs.get("sort")]) sortBy(qs.get("sort")); else sortBy("in");
+tick(); setInterval(tick, 250);
+dwellTick(); setInterval(dwellTick, 250);
+if (qs.has("flash")) setTimeout(() => refresh(lastSlot, true), 200);
+if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"start"}), 50);
+
+// ── 沙龍掛法 Salon hang：同一批電子書版，照十八世紀皇家學院夏展的掛法掛滿一面牆 ─────────
+// 規則（我的讀法）：最新、最大的下緣靠在「線」上（RA 1771 說明：線約在頭頂上 2–3 呎）；
+// 越舊越小、越高（skied），一排掛滿往上加一排，從中間往兩邊掛；線下小小一排是同一批作品的網頁版。
+// 尺寸都是公分；牆寬 10 m（窄螢幕 4.2 m）、天花板 6.2 m 是我的假設，不是哪一間展廳的實測。
+(function salon(){
+  const S = {H:620, LINE:245, GAP:5, W0:150, DEC:0.955, MIN:60, SKIRT:15, REF:52};
+  const AR = 760/1200;
+  const wallEl = document.getElementById("swall"), say = document.getElementById("salon-say"), tipEl = document.getElementById("salon-tip");
+  const range = document.getElementById("salon-add"), out = document.getElementById("salon-out");
+  if (!wallEl) return;
+  const wallW = px => px < 640 ? 420 : 1000;
+  function rows(items, W, place){            // items: [{w,h}]；place(row, total)
+    let i = 0;
+    while (i < items.length) { const row = []; let tot = 0;
+      while (i < items.length) { const it = items[i]; if (row.length && tot + S.GAP + it.w > W) break;
+        tot += (row.length ? S.GAP : 0) + it.w; row.push(it); i++; }
+      place(row, tot); } }
+  function hang(n, W){                       // n 件，rank 0 = 最新
+    const fr = []; for (let r = 0; r < n; r++) { const w = Math.max(S.MIN, S.W0*Math.pow(S.DEC, r)); fr.push({r, w, h:w*AR}); }
+    let bottom = S.LINE;
+    rows(fr, W, (row, tot) => { const rh = Math.max(...row.map(f => f.h));
+      const ord = []; row.forEach((f,k) => { if (k % 2) ord.push(f); else ord.unshift(f); });   // 最新的在正中間
+      let x = (W - tot)/2; for (const f of ord) { f.x = x; f.y = bottom; x += f.w + S.GAP; }
+      bottom += rh + S.GAP; });
+    return fr; }
+  function hangRef(n, W){                    // 網頁版小圖：從線往下掛
+    const fr = []; for (let i = 0; i < n; i++) fr.push({i, w:S.REF, h:S.REF*AR});
+    let top = S.LINE - S.GAP;
+    rows(fr, W, (row, tot) => { let x = (W - tot)/2; for (const f of row) { f.x = x; f.y = top - f.h; x += f.w + S.GAP; }
+      top -= row[0].h + S.GAP; });
+    return fr; }
+  const above = (fr) => fr.filter(f => f.y >= S.H).length, cut = fr => fr.filter(f => f.y < S.H && f.y + f.h > S.H).length;
+  const REFS = []; for (const w of WORKS) REFS.push({w});
+  function pushOff(W){                       // 再幾件，最舊那件的下緣就過天花板
+    for (let k = 0; k <= 2000; k++) { const fr = hang(WORKS.length + k, W); if (fr[fr.length-1].y >= S.H) return k; } return null; }
+  const m = n => (n/100).toFixed(2).replace(/0$/,"") + " m";
+
+  const els = new Map();
+  function el(key, make){ let e = els.get(key); if (!e) { e = make(); els.set(key, e); wallEl.append(e); } e._seen = true; return e; }
+  const line = h("div",{class:"line"}, h("span",{text:L("線 the line · 2.45 m · 頭頂上約 2½ 呎（RA 1771）","the line · 2.45 m · about 2½ ft above head height (RA 1771)")}));
+  const skirt = h("div",{class:"skirt"}), ceil = h("div",{class:"ceil"}, h("span"), h("span")), floor = h("div",{class:"floor"});
+  const plac = h("div",{class:"plac"});
+  const NS = "http://www.w3.org/2000/svg";
+  const man = document.createElementNS(NS, "svg"); man.setAttribute("class","man"); man.setAttribute("viewBox","0 0 45 170"); man.setAttribute("aria-hidden","true");
+  man.innerHTML = '<g fill="#0d0706" stroke="#7a5a44" stroke-width=".8"><circle cx="22.5" cy="11" r="9"/><path d="M10 26h25l4 60h-6l-3-40v124h-7V100h-1v70h-7V46l-3 40H6z"/></g>';
+  wallEl.append(line, skirt, man, plac, ceil, floor);
+  let add = Math.max(0, Math.min(120, parseInt(qsGet("add") || "0", 10) || 0));
+  range.value = String(add);
+
+  function layout(){
+    const px = wallEl.clientWidth; if (!px) return;
+    const W = wallW(px), k = px / W;
+    wallEl.style.height = Math.round(S.H * k) + "px";
+    const put = (e, f) => { e.style.left = (f.x*k).toFixed(1)+"px"; e.style.bottom = (f.y*k).toFixed(1)+"px";
+      e.style.width = (f.w*k).toFixed(1)+"px"; e.style.height = (f.h*k).toFixed(1)+"px";
+      e.style.borderWidth = Math.max(1, Math.min(4, f.w*k*0.035)).toFixed(1)+"px"; };
+    for (const e of els.values()) e._seen = false;
+    const n = WORKS.length + add, fr = hang(n, W);
+    for (const f of fr) {
+      if (f.r < add) { const e = el("t:"+f.r, () => h("span",{class:"fr todo",role:"listitem","aria-label":L("還沒做的一件（示意）","a piece not made yet (illustrative)")}));
+        e.textContent = f.w*k > 46 ? L("未做","not yet") : ""; put(e, f); e._f = f; continue; }
+      const w = WORKS[f.r - add];
+      const e = el("w:"+w.slug, () => { const a = h("a",{class:"fr",href:"#"+w.slug,role:"listitem","data-slug":w.slug},
+        h("img",{src:pv(w.slug,"eink"),alt:"",loading:"lazy"}));
+        a.setAttribute("aria-label", L(`《${w.title}》，調到前廳`,`${ttl(w)}, bring to the front room`));
+        const t = () => { const g = a._f; tipEl.textContent = EN ? `${ttl(w)} ${ttl2(w)} · in ${w.in} · ${Math.round(g.w)} cm wide · bottom edge ${m(g.y)} above the floor` +
+          (g.y === S.LINE ? " · on the line" : g.y >= S.H ? " · already above the ceiling" : g.y + g.h > S.H ? " · half hung, its top above the ceiling" : g.y > 400 ? " · skied, look up" : "")
+          : `《${w.title}》 ${w.en} · ${w.in} 入庫 · 寬 ${Math.round(g.w)} cm · 下緣離地 ${m(g.y)}` +
+          (g.y === S.LINE ? " · 在線上" : g.y >= S.H ? " · 已在天花板以上" : g.y + g.h > S.H ? " · 掛一半，上半截在天花板外" : g.y > 400 ? " · 掛得很高（skied），要抬頭" : ""); };
+        a.addEventListener("mouseenter", t); a.addEventListener("focus", t); return a; });
+      put(e, f); e._f = f;
+      e.classList.toggle("on", !!(cur && cur.w === w));
+    }
+    const rf = hangRef(REFS.length + add, W);
+    for (const f of rf) {
+      const j = f.i - add;
+      if (j < 0) { const e = el("rt:"+f.i, () => h("span",{class:"fr todo ref","aria-hidden":"true"})); put(e, f); continue; }
+      const R = REFS[j];
+      const e = el("r:"+R.w.slug, () => { const a = h("a",{class:"fr ref",href:`works/${R.w.slug}/index.html`,role:"listitem","aria-label":L(`《${R.w.title}》網頁版`,`${ttl(R.w)}, web version`)},
+        h("img",{src:`works/${R.w.slug}/preview-web.png`,alt:"",loading:"lazy"}));
+        const t = () => { tipEl.textContent = L(`《${R.w.title}》網頁版 · 線下 · 點開看它動`,`${ttl(R.w)}, web version · below the line · click to see it move`); };
+        a.addEventListener("mouseenter", t); a.addEventListener("focus", t); return a; });
+      put(e, f);
+    }
+    for (const [key, e] of els) if (!e._seen) { e.remove(); els.delete(key); }
+    line.style.bottom = (S.LINE*k).toFixed(1)+"px"; skirt.style.height = (S.SKIRT*k).toFixed(1)+"px";
+    man.style.left = ((W > 600 ? 30 : 8)*k).toFixed(1)+"px"; man.style.height = (170*k).toFixed(1)+"px"; man.style.width = (45*k).toFixed(1)+"px";
+    plac.style.left = (90*k).toFixed(1)+"px"; plac.style.bottom = (110*k).toFixed(1)+"px";   // 牆上標籤掛在眼睛高度，人旁邊
+    plac.textContent = W > 600 ? L("1887 年巴黎沙龍一年掛 5,318 件，照作者姓氏字母分區。這面牆的作者只有一個，全部掛在 X 區（xxeye）。","The 1887 Paris Salon hung 5,318 works, grouped by the first letter of the artist’s surname. This wall has one artist, so everything hangs under X (xxeye).") : L("全部掛在 X 區（xxeye）。","All under X (xxeye).");
+    const ab = above(fr), ct = cut(fr);
+    const refBelow = rf.filter(f => f.y + f.h <= S.SKIRT).length;
+    const wide = W > 600;
+    ceil.firstChild.textContent = wide ? L(`天花板 ${m(S.H)}（假設）· 牆寬 ${m(W)}`,`ceiling ${m(S.H)} (assumed) · wall ${m(W)} wide`) : L(`天花板 ${m(S.H)} · 寬 ${m(W)}`,`ceiling ${m(S.H)} · ${m(W)} wide`);
+    ceil.lastChild.textContent = ab || ct ? (wide ? L(`↑ 天花板以上 ${ab} 件 · 掛一半 ${ct} 件`,`↑ above the ceiling ${ab} · half hung ${ct}`) : L(`↑ 以上 ${ab} · 一半 ${ct}`,`↑ above ${ab} · half ${ct}`)) : L(`天花板以下還空 ${m(S.H - Math.max(...fr.map(f => f.y + f.h)))}`,`${m(S.H - Math.max(...fr.map(f => f.y + f.h)))} free below the ceiling`);
+    line.firstChild.textContent = wide ? L("線 the line · 2.45 m · 頭頂上約 2½ 呎（RA 1771）","the line · 2.45 m · about 2½ ft above head height (RA 1771)") : L("線 2.45 m","line 2.45 m");
+    plac.style.display = wide ? "" : "none";
+    floor.textContent = L(`地板 · 線下網頁版 ${rf.length} 張`,`floor · ${rf.length} web versions below the line`) + (refBelow ? L(`，${refBelow} 張已掛到踢腳板後面`,`, ${refBelow} already behind the skirting board`) : "");
+    out.textContent = add ? L(`${add} 件`,`${add} more`) : L("0 件（現況）","0 (as now)");
+    // 說明：兩種牆寬都算
+    const oldest = WORKS[WORKS.length-1];
+    const line2 = (WW, name) => { const f0 = hang(WORKS.length, WW), a0 = above(f0), c0 = cut(f0), kk = pushOff(WW), last = f0[f0.length-1];
+      if (EN) return `${name} (${m(WW)} wide): ${f0.filter(f => f.y === S.LINE).length} on the line; ` +
+        (last.y >= S.H ? `${a0} already pushed above the ceiling and ${c0} half hung; the oldest, ${ttl(oldest)}, went out of sight long ago.`
+                       : `the oldest, ${ttl(oldest)}, has its bottom edge at ${m(last.y)}; ${kk} more pieces and it goes past the ceiling.`);
+      return `${name}（寬 ${m(WW)}）：線上 ${f0.filter(f => f.y === S.LINE).length} 件，` +
+        (last.y >= S.H ? `已經有 ${a0} 件被推到天花板以上、${c0} 件掛一半，最舊的《${oldest.title}》早就看不到了。`
+                       : `最舊的《${oldest.title}》下緣在 ${m(last.y)}；再入庫 ${kk} 件，它就被推過天花板。`); };
+    say.replaceChildren(h("span",{text:line2(1000, L("寬牆","Wide wall"))}), h("br"), h("span",{text:line2(420, L("手機的窄牆","Phone’s narrow wall"))}), h("br"), h("span",{text: L(
+      `線下的小框是同一批作品的網頁版，共 ${REFS.length} 張；會動的是這些。`,
+      `The small frames below the line are the web versions of the same pieces, ${REFS.length} in all. Those are the ones that move.`)}));
+  }
+  range.addEventListener("input", () => { add = +range.value; layout(); });
+  new ResizeObserver(() => layout()).observe(wallEl);
+  addEventListener("hashchange", () => setTimeout(layout, 0));
+  layout();
+  const aW = above(hang(WORKS.length, 1000)), aN = above(hang(WORKS.length, 420));
+  board.append(h("div",null,h("b",{text:String(aW)}),L(`沙龍牆天花板以上（件）· 手機窄牆 ${aN}`,`above the salon ceiling · on a phone ${aN}`)));
+})();
+// ── 語音導覽 Audio guide：一支手持機，輸入展位號按 #。 ─────────
+// 0 段錄音：按下 # 的那一刻，用你電腦裡本來就有的聲音念展簽。只用「本機」聲音（localService），
+// 文字不會送到別處；沒有本機聲音就改成文字模式，照估計的語速捲動。
+// 1952# ＝ Stedelijk 的迴路：全世界同一時刻聽到同一站（依 UTC 對齊），中途進場就從中途聽。
+// 99393# 不在地圖上（xxeye 在電話鍵盤上的按法）。
+(function guide(){
+  const SS = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+  const STOPS = WORKS.slice().sort((a,b) => +a.no - +b.no);
+  const SLOT = 120;                  // 迴路每站兩分鐘
+  const SPK = { zh:250, en:160 };    // 念的速度：中文每分鐘字數、英文每分鐘詞數（我的估計，不是量的）
+  const TYPICAL = 180;               // 一般導覽一站約 180 秒（Aoki 等 2003，Hutchinson & Eardley 2021 轉引）
+  const SIG = "99393";
+  let G = 0, voices = [], buf = "", stop = null, mode = "key", queue = [], qi = 0, t0 = 0, est = 0, timer = null, playing = false, loopTimer = null, langNow = EN ? "en" : "zh";
+  const textOf = (w, lang) => {
+    if (w === "intro") return lang === "en"
+      ? `Welcome to the audio guide of Audience of One. There are ${STOPS.length} stops, one for each bay. None of them was recorded. Each one is read aloud only when you press the hash key, by a voice your device already had. Enter a bay number and press hash. Press star to stop.`
+      : `歡迎使用《觀眾一人》語音導覽。全館 ${STOPS.length} 站，一個展位一站，沒有一站是錄好的：你按下井字鍵，才由你裝置裡本來就有的聲音念出來。輸入展位號，按井字鍵。按星號停止。`;
+    if (w === "sig") return lang === "en"
+      ? "Stop nine nine three nine three is not on the floor plan. x x e y e. Rights: x x e y e dot github dot io, slash rights."
+      : "九九三九三號不在平面圖上。x x e y e。權利說明：x x e y e 點 github 點 io 斜線 rights。";
+    return lang === "en" ? `Stop ${+w.no}. ${(AOO.WORKS_EN[w.slug] || {}).t || w.en}. ${(AOO.WORKS_EN[w.slug] || {}).b || ""}`
+                         : `第 ${+w.no} 站。《${w.title}》。${w.blurb}`;
+  };
+  const estSec = (txt, lang) => lang === "en" ? txt.split(/\s+/).length / SPK.en * 60 : txt.replace(/\s/g,"").length / SPK.zh * 60;
+  const split = txt => txt.split(/(?<=[。！？!?；;])|(?<=[.”"])\s+/).map(s => s.trim()).filter(Boolean);
+  const isLocal = v => v.localService !== false;
+  function loadVoices(){ voices = SS ? SS.getVoices().filter(isLocal) : []; paintVoice(); }
+  function pickVoice(lang){
+    const want = lang === "zh" ? [/^zh[-_](TW|Hant)/i, /^zh[-_]HK/i, /^(zh|cmn)/i] : [/^en[-_]GB/i, /^en/i];
+    for (const re of want) { const v = voices.find(x => re.test(x.lang)); if (v) return v; }
+    return null;
+  }
+
+  // ── 機身 ──
+  const lcdNo = h("b",{text:"--"}), lcdT = h("span",{text:"00:00"});
+  const lcdTi = h("div",{class:"ti","aria-live":"polite"}), lcdTx = h("div",{class:"tx"}), barI = h("i"), lcdVo = h("div",{class:"vo"});
+  const lcd = h("div",{class:"lcd"}, h("div",{class:"l1"}, lcdNo, lcdT), lcdTi, lcdTx, h("div",{class:"bar"}, barI), lcdVo);
+  const keyBtn = (k, sub, cls) => h("button",{type:"button","data-k":k,class:cls||"","aria-label":
+      k === "#" ? L("播放（#）","Play (#)") : k === "*" ? L("停止、清除（*）","Stop and clear (*)") : k}, k, sub ? h("small",{text:sub}) : null);
+  const keys = h("div",{class:"keys",role:"group","aria-label":L("鍵盤","Keypad")},
+    keyBtn("1",""), keyBtn("2","abc"), keyBtn("3","def"), keyBtn("4","ghi"), keyBtn("5","jkl"), keyBtn("6","mno"),
+    keyBtn("7","pqrs"), keyBtn("8","tuv"), keyBtn("9","wxyz"), keyBtn("*",L("停","stop")), keyBtn("0",L("簡介","intro")), keyBtn("#",L("播","play"),"play"));
+  const goBay = h("a",{href:"#",text:L("去展位 ↗","to the bay ↗")});
+  const loopB = h("button",{type:"button","aria-pressed":"false",text:L("1952 迴路","1952 loop")});
+  const closeB = h("button",{type:"button",text:L("收起","put away")});
+  const small = h("p",{class:"small"});
+  const dev = h("div",{class:"dev",role:"dialog","aria-label":L("語音導覽機","Audio guide handset")}, h("div",{class:"grill","aria-hidden":"true"}), lcd, keys, h("div",{class:"row2"}, goBay, loopB, closeB), small);
+  const pill = h("button",{type:"button",class:"pill","aria-label":L("拿起語音導覽機","Pick up the audio guide")},
+    h("b",{text:String(STOPS.length)}), h("span",{class:"long",text:L("站語音導覽 · 錄好的 0 站","audio stops · 0 recorded")}), h("span",{class:"short",text:L("站導覽","stops")}));
+  const root = h("aside",{class:"guide","aria-label":L("語音導覽","Audio guide")}, pill, dev);
+  document.body.append(root);
+
+  const totalEst = STOPS.reduce((s,w) => s + estSec(textOf(w, langNow), langNow), 0);
+  small.textContent = L(
+    `${STOPS.length} 站全念完約 ${Math.round(totalEst/60)} 分鐘（照每分鐘 ${SPK.zh} 字估）；照一般導覽一站約 3 分鐘，會是 ${Math.round(STOPS.length*TYPICAL/60)} 分鐘。Met 的觀眾看一件中位數 17 秒。1952 年 Stedelijk 的第一套導覽，大家同時聽同一段；按 1952# 試試。`,
+    `All ${STOPS.length} stops take about ${Math.round(totalEst/60)} min (estimated at ${SPK.en} words a minute); at a typical 3 minutes a stop it would be ${Math.round(STOPS.length*TYPICAL/60)}. A Met visitor looks at a work for a median 17 seconds. In 1952 the Stedelijk’s first audio tour played the same talk to everyone at once; try 1952#.`);
+
+  function paintVoice(){
+    const v = pickVoice(langNow);
+    lcdVo.textContent = !SS ? L("這台瀏覽器不會說話 · 文字模式","this browser cannot speak · text mode")
+      : v ? L(`聲音：${v.name}（本機）`,`voice: ${v.name} (on this device)`)
+          : L("沒有本機聲音 · 文字模式（不送到雲端）","no on-device voice · text mode (nothing sent to the cloud)");
+  }
+  function disp(w, lang){
+    stop = w;
+    if (w === "intro") { lcdNo.textContent = "00"; lcdTi.textContent = L("簡介","Introduction"); goBay.hidden = true; }
+    else if (w === "sig") { lcdNo.textContent = SIG; lcdTi.textContent = "xxeye · xxeye.github.io/rights/"; goBay.hidden = true; }
+    else if (w) { lcdNo.textContent = w.no; lcdTi.textContent = ttl(w).replace(/[《》]/g,""); goBay.hidden = false; goBay.href = "#" + w.slug; }
+    else { lcdNo.textContent = "--"; lcdTi.textContent = L("此站不存在","no such stop"); goBay.hidden = true; }
+    if (w) { const txt = textOf(w, lang); est = estSec(txt, lang); lcdTx.textContent = txt; lcdT.textContent = "0:00 / " + mmss(est); }
+    else { lcdTx.textContent = L(`有效站號 1–${STOPS.length}、0（簡介）、1952（迴路）。`,`Valid stops: 1–${STOPS.length}, 0 (intro), 1952 (loop).`); lcdT.textContent = "--:--"; }
+    barI.style.width = "0%";
+  }
+  function halt(){ G++; playing = false; clearInterval(timer); timer = null; if (SS) SS.cancel(); queue = []; }
+  function progress(frac){ barI.style.width = (100*Math.min(1,frac)).toFixed(1) + "%"; }
+  function play(w, lang, startFrac){
+    halt(); disp(w, lang); if (!w) return;
+    const txt = textOf(w, lang), parts = split(txt), v = SS && pickVoice(lang);
+    let skip = 0;
+    if (startFrac) { let acc = 0; const L0 = txt.length; for (; skip < parts.length - 1; skip++) { if ((acc + parts[skip].length) / L0 > startFrac) break; acc += parts[skip].length; } }
+    queue = parts.slice(skip); qi = 0; playing = true; const gen = ++G;
+    const before = parts.slice(0, skip).join("").length / txt.length;
+    t0 = performance.now() - before * est * 1000;
+    timer = setInterval(() => { const el = (performance.now() - t0) / 1000; lcdT.textContent = mmss(Math.min(el, est)) + " / " + mmss(est);
+      if (!v) { progress(el / est); scrollTo(el / est); if (el >= est) end(); } }, 250);
+    if (!v) return;   // 文字模式：照估計語速捲動
+    const say = () => { if (gen !== G) return; if (!playing || qi >= queue.length) return end();
+      const u = new SpeechSynthesisUtterance(queue[qi]); u.voice = v; u.lang = v.lang;
+      u.onend = () => { if (gen !== G) return; qi++; progress(before + (1 - before) * qi / queue.length); say(); };
+      u.onerror = () => { if (gen !== G) return; qi++; say(); };
+      SS.speak(u); };
+    say();
+  }
+  function scrollTo(f){ const n = lcdTx.scrollHeight - lcdTx.clientHeight; if (n > 0 && !still) lcdTx.scrollTop = Math.min(n, Math.round(n * Math.min(1,f) / 16) * 16); }
+  function end(){ if (!playing) return; halt(); progress(1); lcdT.textContent = mmss(est) + " / " + mmss(est);
+    if (mode === "loop") scheduleLoop(); }
+
+  // 1952 迴路：依 UTC 每 SLOT 秒換一站；一圈念完換語言（英、中輪流，像 1952 年四種語言輪流）
+  function onAir(){ const s = Date.now() / 1000, slot = Math.floor(s / SLOT);
+    return { w: STOPS[slot % STOPS.length], lang: Math.floor(slot / STOPS.length) % 2 ? "zh" : "en", into: s - slot * SLOT, left: SLOT - (s - slot * SLOT) }; }
+  const titleIn = (w, lang) => lang === "en" ? ((AOO.WORKS_EN[w.slug] || {}).t || w.en) : w.title;
+  function joinLoop(){ const a = onAir(); langNow = a.lang; paintVoice();
+    const len = estSec(textOf(a.w, a.lang), a.lang);
+    if (a.into >= len - 2) { disp(a.w, a.lang); mode = "loop"; return scheduleLoop(); }   // 這站已經念完：等下一站
+    play(a.w, a.lang, a.into / len);
+    lcdTi.textContent = L(`播出中 · ${a.lang === "en" ? "英語" : "中文"} · 晚到 ${Math.round(a.into)} 秒`,`ON AIR · ${a.lang === "en" ? "English" : "Chinese"} · ${Math.round(a.into)} s late`) + " · " + titleIn(a.w, a.lang); }
+  function scheduleLoop(){ clearTimeout(loopTimer); const a = onAir();
+    lcdTi.textContent = L(`下一站 ${mmss(a.left)} 後開播`,`next stop on air in ${mmss(a.left)}`);
+    loopTimer = setTimeout(() => { if (mode === "loop") joinLoop(); }, a.left * 1000 + 200); }
+  function setLoop(on){ mode = on ? "loop" : "key"; loopB.setAttribute("aria-pressed", String(on)); clearTimeout(loopTimer);
+    if (on) joinLoop(); else { halt(); langNow = EN ? "en" : "zh"; paintVoice(); disp(stop && stop !== "sig" ? stop : "intro", langNow); } }
+
+  function key(k){
+    if (k === "*") { halt(); if (mode === "loop") setLoop(false); buf = ""; disp(null, langNow); lcdNo.textContent = "--"; lcdTi.textContent = ""; lcdTx.textContent = ""; lcdT.textContent = "00:00"; return; }
+    if (k === "#") { const n = buf; buf = "";
+      if (n === "1952") return setLoop(true);
+      if (mode === "loop") setLoop(false);
+      if (n === SIG) return play("sig", langNow);
+      if (n === "" ) return play(stop || "intro", langNow);
+      if (+n === 0) return play("intro", langNow);
+      return play(STOPS.find(w => +w.no === +n) || null, langNow); }
+    buf = (buf + k).slice(-5); halt(); lcdNo.textContent = buf; lcdT.textContent = "#"; lcdTi.textContent = L("按 # 播放","press # to play"); lcdTx.textContent = ""; barI.style.width = "0%";
+  }
+  keys.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) key(b.dataset.k); });
+  dev.addEventListener("keydown", e => { if (/^[0-9*#]$/.test(e.key)) { e.preventDefault(); key(e.key); } else if (e.key === "Enter" && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") key("#"); else if (e.key === "Escape") closeG(); });
+  loopB.addEventListener("click", () => setLoop(mode !== "loop"));
+  function openG(w){ root.classList.add("open"); if (w) { buf = ""; if (mode === "loop") setLoop(false); disp(w, langNow); } else if (!stop) disp("intro", langNow); keys.querySelector("button").focus({preventScroll:true}); }
+  function closeG(){ halt(); if (mode === "loop") setLoop(false); clearTimeout(loopTimer); root.classList.remove("open"); pill.focus({preventScroll:true}); }
+  pill.addEventListener("click", () => openG());
+  closeB.addEventListener("click", closeG);
+  document.addEventListener("click", e => { const b = e.target.closest("button[data-stop]"); if (!b) return;
+    const w = WORKS.find(x => x.slug === b.dataset.stop); openG(w); });
+  if (SS) { loadVoices(); SS.addEventListener ? SS.addEventListener("voiceschanged", loadVoices) : (SS.onvoiceschanged = loadVoices); } else paintVoice();
+  addEventListener("pagehide", halt);
+  const gq = new URLSearchParams(location.search).get("guide");   // ?guide=7：打開到第 7 站（不自動念）
+  if (gq) { const w = gq === "0" ? "intro" : gq === SIG ? "sig" : gq === "1952" ? null : STOPS.find(x => +x.no === +gq);
+    openG(w || null); if (gq === SIG) disp("sig", langNow); if (gq === "1952") { const a = onAir(); langNow = a.lang; disp(a.w, a.lang); loopB.setAttribute("aria-pressed","true");
+      lcdTi.textContent = L(`播出中 · 晚到 ${Math.round(a.into)} 秒`,`ON AIR · ${Math.round(a.into)} s late`) + " · " + titleIn(a.w, a.lang); } }
+  board.append(h("div",null,h("b",{text:"0"}),L(`錄好的語音導覽（站）· 現念 ${STOPS.length}`,`audio stops recorded · ${STOPS.length} read live`)));
+})();
+</script>
+</body>
+</html>

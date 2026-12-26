@@ -1,0 +1,600 @@
+<!doctype html>
+<!--
+  Whack the Word · 打地鼠 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data sources and licences: see notes.md beside this file.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whack the Word · 打地鼠 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<script>console.log("%cWhack the Word · 打地鼠%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/", "font:600 14px sans-serif;color:#efcd8c", "color:#8aa");</script>
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+html,body{margin:0;background:#0b0d10;color:#e8e4da;overflow-x:hidden}
+body.eink{background:#fff}
+canvas{display:block;touch-action:pan-y}
+.note{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="打地鼠：ICLR 2017–2027 投稿摘要裡的字當地鼠。2024 年一批字（delve、intricate、realm、pivotal 等 24 個）一起冒出來，到 2027 年幾乎都縮回洞裡；2027 年冒出來的是另一批平常字（every、held、matched、never、wrong 等 30 個）。投稿從 490 篇長到 42,762 篇。"></canvas>
+<p class="note">電子書版：加上 ?mode=eink。資料與授權見同資料夾 notes.md。</p>
+<script>
+const DATA={"years":[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027],"A":[{"w":"adaptability","f":[0.0,0.0,0.767,2.961,0.929,0.783,0.948,5.512,10.89,8.37,1.337],"s":[0.0,0.0,0.13,0.31,0.1,0.15,0.14,0.99,1.97,1.48,0.27],"z":2.86,"m":0.0467},{"w":"advancement","f":[0.0,0.611,0.767,0.683,0.743,0.783,0.843,4.326,7.362,4.403,0.848],"s":[0.0,0.1,0.13,0.12,0.13,0.15,0.16,0.84,1.42,0.84,0.17],"z":3.81,"m":null},{"w":"advancements","f":[0.0,0.611,2.3,1.139,1.672,1.566,1.581,14.86,28.096,7.452,0.554],"s":[0.0,0.1,0.32,0.19,0.3,0.26,0.3,2.82,5.34,1.4,0.12],"z":3.12,"m":0.0933},{"w":"advancing","f":[2.579,1.223,0.0,0.228,0.557,1.723,1.054,4.256,8.755,13.277,2.305],"s":[0.41,0.2,0.0,0.04,0.1,0.32,0.2,0.8,1.69,2.52,0.49],"z":3.86,"m":null},{"w":"comprehension","f":[25.787,7.337,4.6,4.328,1.858,1.41,0.843,5.581,8.538,5.297,1.098],"s":[2.45,0.9,0.51,0.58,0.3,0.2,0.16,0.95,1.28,0.82,0.19],"z":3.57,"m":null},{"w":"delve","f":[0.0,0.0,0.0,0.228,0.0,0.313,0.421,4.814,1.786,0.183,0.043],"s":[0.0,0.0,0.0,0.04,0.0,0.06,0.08,0.93,0.35,0.04,0.01],"z":3.14,"m":0.0312},{"w":"encompassing","f":[0.0,0.0,0.0,0.456,0.557,0.313,0.0,5.93,5.488,2.568,0.446],"s":[0.0,0.0,0.0,0.08,0.1,0.06,0.0,1.15,1.06,0.49,0.1],"z":3.35,"m":null},{"w":"enhance","f":[5.157,6.114,9.583,7.29,12.077,10.494,14.12,46.186,68.78,42.008,5.012],"s":[0.82,1.01,1.52,1.2,2.12,1.9,2.56,8.18,12.49,7.65,1.04],"z":4.04,"m":null},{"w":"enhances","f":[0.0,3.057,2.3,3.189,3.159,4.072,4.32,16.116,36.198,26.393,3.305],"s":[0.0,0.5,0.38,0.54,0.56,0.76,0.81,3.05,6.83,4.93,0.7],"z":3.31,"m":null},{"w":"enhancing","f":[0.0,0.0,1.533,2.961,3.53,3.289,3.899,23.93,40.205,25.292,3.196],"s":[0.0,0.0,0.19,0.5,0.63,0.61,0.73,4.48,7.55,4.66,0.66],"z":3.64,"m":null},{"w":"ensuring","f":[2.579,1.223,2.683,5.012,3.159,4.855,4.32,12.279,25.656,21.577,3.261],"s":[0.41,0.2,0.44,0.77,0.56,0.91,0.77,2.32,4.79,4.0,0.69],"z":4.0,"m":null},{"w":"excel","f":[0.0,1.834,0.767,1.822,1.301,1.096,0.738,4.814,6.752,9.241,1.652],"s":[0.0,0.3,0.13,0.31,0.23,0.2,0.14,0.93,1.29,1.74,0.35],"z":3.73,"m":null},{"w":"exceptional","f":[0.0,0.0,0.0,0.456,0.743,0.47,0.527,4.744,5.053,2.981,0.435],"s":[0.0,0.0,0.0,0.08,0.13,0.09,0.1,0.92,0.96,0.57,0.09],"z":4.05,"m":null},{"w":"facilitating","f":[2.579,0.611,0.767,1.367,1.858,1.41,1.686,8.023,11.413,4.976,0.794],"s":[0.41,0.1,0.13,0.23,0.3,0.26,0.32,1.53,2.22,0.93,0.17],"z":3.43,"m":null},{"w":"harnessing","f":[0.0,0.611,0.0,0.228,0.186,0.157,0.632,4.046,1.481,0.803,0.304],"s":[0.0,0.1,0.0,0.04,0.03,0.03,0.12,0.77,0.29,0.15,0.06],"z":2.88,"m":null},{"w":"innovative","f":[1.289,1.834,1.15,1.139,0.372,0.47,0.632,12.558,9.975,3.554,0.185],"s":[0.2,0.2,0.19,0.19,0.07,0.09,0.12,2.36,1.93,0.68,0.04],"z":4.1,"m":null},{"w":"intricate","f":[0.0,1.834,0.0,0.683,0.929,0.783,1.054,15.209,9.539,4.265,0.457],"s":[0.0,0.3,0.0,0.12,0.17,0.15,0.2,2.75,1.8,0.77,0.1],"z":3.55,"m":0.0887},{"w":"methodologies","f":[0.0,2.446,0.767,0.456,2.044,0.47,1.37,8.093,4.269,2.568,0.315],"s":[0.0,0.4,0.06,0.08,0.36,0.09,0.26,1.5,0.81,0.48,0.06],"z":3.13,"m":null},{"w":"nuanced","f":[0.0,0.0,1.533,0.228,0.557,0.47,0.421,3.14,5.227,4.196,0.37],"s":[0.0,0.0,0.25,0.04,0.1,0.09,0.08,0.59,0.99,0.79,0.08],"z":3.26,"m":null},{"w":"offering","f":[0.0,3.057,3.45,1.139,1.858,1.879,1.791,12.139,23.217,27.975,5.436],"s":[0.0,0.5,0.57,0.19,0.33,0.35,0.34,2.27,4.45,5.3,1.16],"z":4.6,"m":null},{"w":"pivotal","f":[0.0,0.0,0.383,0.683,1.301,0.47,1.159,9.558,5.576,3.394,1.011],"s":[0.0,0.0,0.06,0.12,0.23,0.09,0.22,1.78,1.09,0.64,0.17],"z":3.5,"m":null},{"w":"realm","f":[0.0,0.0,0.0,0.228,0.186,0.313,0.421,6.139,2.265,0.321,0.13],"s":[0.0,0.0,0.0,0.04,0.03,0.06,0.08,1.17,0.44,0.06,0.02],"z":4.06,"m":0.0312},{"w":"showcasing","f":[0.0,0.0,0.0,0.456,0.372,0.47,0.527,5.651,5.837,1.995,0.152],"s":[0.0,0.0,0.0,0.08,0.07,0.09,0.1,1.09,1.15,0.38,0.03],"z":3.34,"m":0.1085},{"w":"underscore","f":[0.0,0.0,0.383,0.228,0.186,0.313,0.105,4.465,5.358,4.93,0.294],"s":[0.0,0.0,0.06,0.04,0.03,0.06,0.02,0.86,1.04,0.95,0.06],"z":2.97,"m":null}],"B":[{"w":"carries","f":[1.289,1.834,1.15,0.228,0.0,0.94,1.054,0.837,0.479,0.986,10.002],"s":[0.2,0.3,0.19,0.04,0.0,0.18,0.2,0.15,0.09,0.19,2.0],"z":4.23,"m":null},{"w":"controls","f":[2.579,4.891,3.067,2.961,3.902,2.663,3.266,3.07,2.483,3.531,29.461],"s":[0.41,0.8,0.51,0.46,0.66,0.5,0.61,0.53,0.4,0.65,5.55],"z":4.41,"m":null},{"w":"every","f":[11.604,13.451,10.733,13.44,16.722,14.409,12.328,9.488,7.754,7.865,105.354],"s":[1.84,2.11,1.65,2.08,2.72,2.51,2.06,1.73,1.37,1.42,15.99],"z":5.79,"m":null},{"w":"evidence","f":[20.63,23.234,23.382,23.008,23.411,10.964,14.225,17.86,13.46,29.213,181.812],"s":[2.66,3.42,3.17,3.24,3.58,1.99,2.46,2.93,2.22,4.16,17.84],"z":5.14,"m":null},{"w":"exactly","f":[3.868,4.28,5.366,3.189,4.273,4.542,3.372,2.651,2.526,3.21,21.264],"s":[0.61,0.7,0.89,0.54,0.73,0.82,0.59,0.51,0.47,0.59,4.09],"z":5.15,"m":null},{"w":"falls","f":[0.0,0.611,0.383,1.595,0.743,0.47,1.581,2.163,2.178,1.353,10.197],"s":[0.0,0.1,0.06,0.23,0.13,0.09,0.3,0.42,0.43,0.26,2.05],"z":4.63,"m":null},{"w":"fresh","f":[0.0,0.611,1.15,0.683,0.372,0.626,0.421,1.395,1.481,1.124,8.414],"s":[0.0,0.1,0.19,0.12,0.07,0.12,0.06,0.26,0.27,0.2,1.54],"z":4.83,"m":null},{"w":"gives","f":[16.762,14.062,9.583,6.379,6.503,6.265,6.744,3.419,2.439,1.605,15.948],"s":[2.66,2.21,1.52,1.0,1.09,1.17,1.29,0.61,0.43,0.3,3.14],"z":5.03,"m":null},{"w":"held","f":[9.026,3.057,4.216,2.278,2.23,1.566,1.475,1.395,2.134,3.394,42.789],"s":[1.23,0.5,0.63,0.39,0.4,0.29,0.28,0.24,0.32,0.57,7.67],"z":5.24,"m":null},{"w":"inside","f":[2.579,3.057,3.45,5.012,2.973,3.602,3.266,2.163,0.871,1.353,9.654],"s":[0.41,0.5,0.57,0.73,0.46,0.58,0.61,0.38,0.17,0.26,1.86],"z":5.19,"m":null},{"w":"keeps","f":[0.0,2.446,1.533,1.595,0.743,2.663,1.686,0.907,0.784,1.238,17.242],"s":[0.0,0.3,0.25,0.27,0.13,0.5,0.32,0.18,0.15,0.24,3.36],"z":4.67,"m":null},{"w":"leave","f":[0.0,1.223,0.767,1.822,1.672,2.976,2.213,1.256,1.22,1.949,15.416],"s":[0.0,0.2,0.13,0.27,0.27,0.38,0.38,0.22,0.23,0.36,3.19],"z":5.34,"m":null},{"w":"leaves","f":[2.579,0.611,0.767,1.139,0.557,1.41,1.054,0.837,0.741,1.674,17.796],"s":[0.41,0.1,0.13,0.19,0.1,0.23,0.18,0.15,0.14,0.32,3.6],"z":4.79,"m":null},{"w":"lowers","f":[0.0,0.0,0.0,0.228,0.372,0.157,0.211,0.419,0.436,1.399,13.165],"s":[0.0,0.0,0.0,0.04,0.07,0.03,0.04,0.08,0.09,0.27,2.54],"z":3.36,"m":null},{"w":"lowest","f":[0.0,0.611,2.3,1.139,0.372,0.47,1.159,1.047,1.481,1.284,10.284],"s":[0.0,0.1,0.32,0.19,0.07,0.09,0.22,0.19,0.26,0.25,1.98],"z":4.41,"m":null},{"w":"matched","f":[1.289,2.446,2.683,1.822,1.858,1.41,1.897,1.953,1.873,4.586,75.621],"s":[0.2,0.4,0.44,0.27,0.33,0.26,0.32,0.35,0.33,0.8,13.06],"z":4.01,"m":null},{"w":"never","f":[5.157,4.891,2.3,3.873,3.716,3.289,3.793,2.791,1.481,2.064,15.557],"s":[0.82,0.8,0.38,0.5,0.66,0.58,0.71,0.54,0.29,0.39,2.93],"z":5.91,"m":null},{"w":"percentage","f":[1.289,1.223,0.0,2.734,1.115,1.41,2.107,1.326,1.917,3.99,37.256],"s":[0.2,0.2,0.0,0.39,0.2,0.23,0.34,0.24,0.32,0.68,6.88],"z":4.48,"m":null},{"w":"reaches","f":[3.868,3.668,2.683,1.822,3.902,2.506,2.318,2.163,1.742,4.196,33.451],"s":[0.41,0.6,0.44,0.31,0.7,0.47,0.44,0.41,0.34,0.77,6.13],"z":4.16,"m":null},{"w":"read","f":[12.894,4.28,0.383,3.873,1.858,1.566,0.948,1.465,1.655,1.674,18.514],"s":[1.64,0.6,0.06,0.42,0.27,0.23,0.14,0.18,0.21,0.28,3.0],"z":5.54,"m":null},{"w":"reads","f":[3.868,0.611,0.767,0.456,0.186,0.313,0.316,0.558,0.261,0.298,10.436],"s":[0.61,0.1,0.13,0.08,0.03,0.06,0.06,0.07,0.03,0.06,1.92],"z":4.25,"m":null},{"w":"record","f":[1.289,0.611,1.533,1.139,1.115,0.626,1.264,1.326,1.525,1.422,12.056],"s":[0.2,0.1,0.19,0.15,0.2,0.12,0.16,0.24,0.2,0.24,1.73],"z":5.21,"m":null},{"w":"recorded","f":[1.289,1.834,1.917,1.139,1.301,0.783,1.475,1.465,1.917,0.894,9.675],"s":[0.2,0.3,0.25,0.15,0.2,0.12,0.28,0.27,0.33,0.16,1.77],"z":4.66,"m":null},{"w":"repair","f":[0.0,4.891,1.15,0.683,0.372,1.723,0.632,2.233,1.394,3.371,24.645],"s":[0.0,0.2,0.06,0.12,0.07,0.18,0.1,0.2,0.15,0.36,2.85],"z":4.41,"m":null},{"w":"request","f":[0.0,1.223,0.383,0.228,1.115,0.783,0.316,1.465,1.525,2.27,15.492],"s":[0.0,0.2,0.06,0.04,0.2,0.09,0.06,0.19,0.23,0.31,2.11],"z":4.76,"m":null},{"w":"retained","f":[0.0,1.834,0.383,0.456,1.486,0.783,1.159,0.767,1.437,2.454,20.59],"s":[0.0,0.2,0.06,0.08,0.27,0.15,0.2,0.14,0.23,0.4,3.54],"z":4.07,"m":null},{"w":"stays","f":[0.0,0.0,0.0,0.456,0.929,0.783,0.738,0.209,0.392,0.55,8.458],"s":[0.0,0.0,0.0,0.08,0.17,0.15,0.14,0.04,0.07,0.11,1.69],"z":4.26,"m":null},{"w":"strongest","f":[0.0,1.834,1.917,0.456,0.929,1.566,0.738,1.326,1.35,5.366,37.984],"s":[0.0,0.3,0.32,0.08,0.17,0.26,0.14,0.23,0.26,1.01,7.48],"z":4.12,"m":null},{"w":"unchanged","f":[2.579,1.223,0.383,2.734,1.301,1.253,1.37,0.837,1.22,2.178,17.698],"s":[0.41,0.2,0.06,0.42,0.23,0.2,0.24,0.16,0.23,0.41,3.6],"z":3.74,"m":null},{"w":"wrong","f":[1.289,1.834,1.917,3.645,1.858,2.036,2.002,2.093,1.742,1.674,13.339],"s":[0.2,0.3,0.32,0.54,0.33,0.38,0.38,0.34,0.24,0.28,2.22],"z":5.39,"m":null}],"tot":[{"y":2017,"N":490,"nab":489,"W":77558},{"y":2018,"N":995,"nab":995,"W":163556},{"y":2019,"N":1579,"nab":1579,"W":260880},{"y":2020,"N":2594,"nab":2594,"W":438974},{"y":2021,"N":3014,"nab":3014,"W":538214},{"y":2022,"N":3422,"nab":3422,"W":638477},{"y":2023,"N":4955,"nab":4955,"W":949031},{"y":2024,"N":7407,"nab":7407,"W":1433342},{"y":2025,"N":11677,"nab":11675,"W":2295724},{"y":2026,"N":22748,"nab":22661,"W":4361054},{"y":2027,"N":42762,"nab":42753,"W":9198532}],"detA":[4.7,4.82,5.0,5.67,6.8,6.75,7.73,30.61,42.17,32.64,6.16],"detB":[14.31,14.57,11.91,12.53,13.24,11.86,12.35,11.34,9.87,14.3,62.73],"detB2":[1.02,1.41,1.08,0.81,1.16,1.02,0.87,0.73,0.61,1.73,36.22],"zmedA":3.525,"zmedB":4.665,"aslA":6,"aslB":0,"aslN":517,"got":Tz("2026-12-23 22:53–22:56（台北）", "2026-12-23 22:53–22:56 (Taipei)")};
+</script>
+<script>
+// 打地鼠 Whack the Word — one script, two media. ?mode=eink gives the 1200×760 16-gray still (?year=2024 for another edition).
+(function () {
+'use strict';
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const SANS = '"Bahnschrift","Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif';
+const NARROW = '"Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow","Roboto Condensed","DejaVu Sans Condensed",sans-serif';
+const MONO = 'Consolas,"Cascadia Mono",Menlo,"DejaVu Sans Mono","WenQuanYi Zen Hei Mono",monospace';
+const SERIF = 'Georgia,"Times New Roman","DejaVu Serif","Noto Serif CJK TC","WenQuanYi Zen Hei",serif';
+const D = DATA, Y = D.years, NY = Y.length;
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// ── moles: 24 words of the 2024 batch (A) + 30 of the 2027 batch (B), placed by a seeded shuffle ──
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const MOLES = D.A.map(m => Object.assign({ g: 'A' }, m)).concat(D.B.map(m => Object.assign({ g: 'B' }, m)));
+{ const r = rng(2027); for (let i = MOLES.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [MOLES[i], MOLES[j]] = [MOLES[j], MOLES[i]]; } }
+MOLES.forEach((m, i) => { m.i = i; m.peak = m.f.indexOf(Math.max(...m.f)); m.sq = 0; m.ph = (i * 0.618) % 1; });
+const ASL = MOLES.filter(m => m.m);
+const yearIdx = y => clamp(Y.indexOf(y), 0, NY - 1);
+// value at continuous edition index t (0 = 2017 … 10 = 2027), interpolated in log space
+function fAt(arr, t) { const i = clamp(Math.floor(t), 0, NY - 1), j = Math.min(NY - 1, i + 1), u = clamp(t - i, 0, 1); return Math.pow(10, lerp(Math.log10(arr[i] + .02), Math.log10(arr[j] + .02), u)) - .02; }
+function linAt(arr, t) { const i = clamp(Math.floor(t), 0, NY - 1), j = Math.min(NY - 1, i + 1); return lerp(arr[i], arr[j], clamp(t - i, 0, 1)); }
+const L0 = Math.log10(0.4), L1 = Math.log10(150);
+const emerge = f => clamp((Math.log10(Math.max(f, 1e-3)) - L0) / (L1 - L0), 0, 1);
+const holeK = z => 0.62 + 0.38 * clamp((z - 2.8) / (6.0 - 2.8), 0, 1);   // hole size by everyday frequency (wordfreq)
+const perMillion = z => Math.pow(10, z - 3);
+const cumN = []; { let s = 0; for (const t of D.tot) { s += t.N; cumN.push(s); } }
+const T = D.tot;
+const COIN = 25;   // one coin = 25 submissions
+
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+
+// ── 7-segment digits ─────────────────────────────
+const SEG = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg', '-': 'g', ' ': '' };
+function seg7(x, y, h, str, on, off, lw) {
+  const w = h * 0.52, gap = h * 0.2; lw = lw || Math.max(1.5, h * 0.11);
+  ctx.lineCap = 'round';
+  for (const ch of str) {
+    if (ch === '.' || ch === '%') {
+      ctx.fillStyle = on;
+      if (ch === '.') { ctx.beginPath(); ctx.arc(x - gap * 0.45, y + h, lw * 0.7, 0, 7); ctx.fill(); continue; }
+      ctx.font = `${h * 0.55}px ${MONO}`; ctx.textBaseline = 'alphabetic'; ctx.fillText('%', x, y + h); x += h * 0.45; continue;
+    }
+    const s = SEG[ch] || '';
+    const P = { a: [[0, 0], [1, 0]], b: [[1, 0], [1, .5]], c: [[1, .5], [1, 1]], d: [[0, 1], [1, 1]], e: [[0, .5], [0, 1]], f: [[0, 0], [0, .5]], g: [[0, .5], [1, .5]] };
+    for (const k of 'abcdefg') {
+      const p = P[k], lit = s.includes(k);
+      if (!lit && !off) continue;
+      ctx.strokeStyle = lit ? on : off; ctx.lineWidth = lw;
+      const sl = 0.12;   // italic slant
+      const X = q => x + q[0] * w + (1 - q[1]) * h * sl, Yy = q => y + q[1] * h;
+      const dx = (p[1][0] - p[0][0]) * lw * 0.6, dy = (p[1][1] - p[0][1]) * lw * 0.6;
+      ctx.beginPath(); ctx.moveTo(X(p[0]) + dx, Yy(p[0]) + dy); ctx.lineTo(X(p[1]) - dx, Yy(p[1]) - dy); ctx.stroke();
+    }
+    x += w + gap;
+  }
+  return x;
+}
+
+// ── layout ───────────────────────────────────────
+let L = null;
+function layout() {
+  const phone = !EINK && W < 760;
+  const cols = phone ? 6 : 9, rows = Math.ceil(MOLES.length / cols);
+  let bx, by, bw, bh, side;
+  if (EINK) { bx = 26; by = 116; bw = 838; bh = 600; side = { x: 890, y: 20, w: 290 }; }
+  else if (phone) { bx = 14; by = 116; bw = W - 22; bh = Math.round(W * 2.05); side = { x: 14, y: by + bh + 132, w: W - 28 }; }
+  else { const sw = clamp(W * 0.25, 280, 380); side = { x: W - sw - 24, y: 22, w: sw }; bx = 30; by = 122; bw = side.x - bx - 34; bh = H - by - 138; }
+  const cells = [];
+  for (let k = 0; k < MOLES.length; k++) {
+    const r = Math.floor(k / cols), c = k % cols;
+    const dep = rows > 1 ? r / (rows - 1) : 1;          // 0 back … 1 front
+    const s = EINK ? 0.9 + 0.1 * dep : 0.74 + 0.26 * dep;  // perspective scale
+    const rowY = by + bh * (EINK ? 0.15 + 0.745 * dep : 0.15 + 0.78 * Math.pow(dep, 0.92));
+    const span = bw * (0.86 + 0.12 * dep) * (EINK ? 1.02 : 1);
+    const cx = bx + bw / 2 + (c - (cols - 1) / 2) * span / cols;
+    cells.push({ x: cx, y: rowY, s, r, c, cw: span / cols });
+  }
+  const cell = cells[cells.length - 1].cw;
+  L = { phone, cols, rows, bx, by, bw, bh, side, cells, cell, rowH: bh * 0.8 / (rows - 1) };
+  MOLES.forEach((m, k) => { const C = cells[k]; m.col = C.c; m.x = C.x; m.y = C.y; m.ps = C.s; m.rx = C.cw * (EINK ? 0.3 : 0.32) * holeK(m.z || 3.5); m.ry = m.rx * (EINK ? 0.42 : 0.36); m.maxH = L.rowH * (EINK ? 0.62 : 0.95) * C.s; });
+}
+
+// ── drawing one hole + mole ───────────────────────
+function moleColors(m) {
+  if (EINK) return m.g === 'A' ? { body: '#ffffff', edge: '#000', ink: '#000', shade: '#cfcfcf' } : { body: '#dcdcdc', edge: '#000', ink: '#000', shade: '#9a9a9a' };
+  return m.g === 'A' ? { body: '#efe1bf', edge: '#8a6b33', ink: '#3a2a10', shade: '#b18e4e' } : { body: '#d6e9ee', edge: '#4f7884', ink: '#10262c', shade: '#86a8b2' };
+}
+function drawHoleBack(m) {
+  const g = EINK ? null : ctx.createRadialGradient(m.x, m.y - m.ry * .2, m.rx * .1, m.x, m.y, m.rx * 1.05);
+  if (g) { g.addColorStop(0, '#000'); g.addColorStop(1, '#14171c'); }
+  ctx.fillStyle = EINK ? '#1a1a1a' : g;
+  ctx.beginPath(); ctx.ellipse(m.x, m.y, m.rx, m.ry, 0, 0, 7); ctx.fill();
+}
+function drawHoleRim(m) {
+  ctx.strokeStyle = EINK ? '#000' : 'rgba(210,220,230,.28)'; ctx.lineWidth = EINK ? 1.4 : 1.2;
+  ctx.beginPath(); ctx.ellipse(m.x, m.y, m.rx, m.ry, 0, 0.05, Math.PI - 0.05); ctx.stroke();
+  ctx.strokeStyle = EINK ? '#000' : 'rgba(210,220,230,.12)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.ellipse(m.x, m.y, m.rx + 3 * m.ps, m.ry + 2 * m.ps, 0, 0, 7); ctx.stroke();
+}
+function bodyPath(m, h, wB) {
+  const x0 = m.x - wB / 2, top = m.y - h, rad = wB / 2;
+  ctx.beginPath();
+  ctx.moveTo(x0, m.y + m.ry * 1.2); ctx.lineTo(x0, top + rad);
+  ctx.arc(m.x, top + rad, rad, Math.PI, 0);
+  ctx.lineTo(x0 + wB, m.y + m.ry * 1.2); ctx.closePath();
+}
+function drawMole(m, e, opts) {
+  opts = opts || {};
+  const sq = 1 - 0.6 * m.sq;                // squash after a whack
+  const wB = m.rx * 1.18 * (1 + 0.25 * m.sq);
+  const h = Math.max(0, e * m.maxH * sq);
+  const C = moleColors(m);
+  ctx.save();
+  // visible region: above the hole's centre line, plus the hole mouth itself
+  ctx.beginPath(); ctx.rect(m.x - m.rx * 3, m.y - m.maxH * 2 - 40, m.rx * 6, m.maxH * 2 + 40); ctx.ellipse(m.x, m.y, m.rx, m.ry, 0, 0, 7); ctx.clip('nonzero');
+  if (opts.ghostH) {   // dashed outline where it stood at its peak
+    ctx.setLineDash(EINK ? [3, 3] : [4, 4]); ctx.strokeStyle = EINK ? '#000' : (m.g === 'A' ? 'rgba(239,225,191,.45)' : 'rgba(214,233,238,.45)'); ctx.lineWidth = 1;
+    bodyPath(m, opts.ghostH, wB); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (h > 0.5) {
+    bodyPath(m, h, wB);
+    if (EINK) { ctx.fillStyle = C.body; ctx.fill(); }
+    else { const g = ctx.createLinearGradient(m.x - wB / 2, 0, m.x + wB / 2, 0); g.addColorStop(0, C.shade); g.addColorStop(.35, C.body); g.addColorStop(1, C.shade); ctx.fillStyle = g; ctx.fill(); }
+    ctx.strokeStyle = C.edge; ctx.lineWidth = EINK ? 1.2 : 1; ctx.stroke();
+    // the word, top to bottom: a low mole shows only its first letters (web only)
+    if (!EINK) { ctx.save(); bodyPath(m, h, wB); ctx.clip();
+    const fs = clamp(wB * 0.66, 7, 22);
+    ctx.translate(m.x, m.y - h + wB * 0.18); ctx.rotate(Math.PI / 2);
+    ctx.fillStyle = C.ink; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.font = m.g === 'A' ? `italic ${fs}px ${SERIF}` : `600 ${fs * 0.95}px ${SANS}`;
+    ctx.fillText(m.w, 0, 0);
+    ctx.restore(); }
+    else if (h > wB * 0.4) { ctx.strokeStyle = '#000'; ctx.lineWidth = 0.8; const ny = m.y - h + wB * 0.55; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(m.x + sx * wB * 0.12, ny); ctx.lineTo(m.x + sx * wB * 0.42, ny - 1.5); ctx.moveTo(m.x + sx * wB * 0.12, ny + 2); ctx.lineTo(m.x + sx * wB * 0.42, ny + 3); ctx.stroke(); } ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(m.x, ny, Math.max(1.2, wB * 0.07), 0, 7); ctx.fill(); }
+    // two eyes, because it is a mole
+    if (h > wB * 0.55) {
+      ctx.fillStyle = EINK ? '#000' : C.ink;
+      const ey = m.y - h + wB * 0.32;
+      for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(m.x + sx * wB * 0.2 + (EINK ? 0 : wB * 0.06), ey, Math.max(1, wB * 0.045), 0, 7); ctx.fill(); }
+    }
+  }
+  ctx.restore();
+}
+function drawPlate(m, f, fsz) {
+  const y = m.y + m.ry + fsz * 1.15;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `${fsz}px ${MONO}`;
+  const tw = ctx.measureText(m.w).width, room = L.cell * 0.96;
+  if (tw > room) ctx.font = `${fsz * room / tw}px ${MONO}`;
+  ctx.fillStyle = EINK ? '#000' : 'rgba(214,220,226,.62)';
+  ctx.fillText(m.w, m.x, y);
+  ctx.font = `${fsz * 0.92}px ${MONO}`;
+  ctx.fillStyle = EINK ? '#444' : (m.g === 'A' ? 'rgba(239,205,140,.85)' : 'rgba(150,215,230,.85)');
+  ctx.fillText(f < 0.095 ? f.toFixed(2) : f < 10 ? f.toFixed(1) : Math.round(f) + '', m.x, y + fsz * 1.05);
+}
+// antislop-sampler mallet: hangs over its own hole; head size by how hard the list pushes the word down
+function malletGeom(m, e) {
+  const sd = m.col === L.cols - 1 ? -1 : 1, px = m.x + sd * L.cell * 0.46, py = m.y - m.maxH * 1.0;
+  const tx = m.x, ty = m.y - Math.max(e, 0.12) * m.maxH;
+  const strike = Math.atan2(ty - py, tx - px), len = Math.hypot(tx - px, ty - py) * 0.92;
+  return { px, py, strike, len, sd };
+}
+function drawMallet(m, lift, alpha) {
+  const k = clamp(-Math.log2(m.m) / 5, 0.5, 1);
+  const G = malletGeom(m, m.e != null ? m.e : 0), ang = G.strike - lift * G.sd;
+  const hw = m.rx * 0.78 * k, hh = m.rx * 0.36 * k;   // head: half length across the handle, half thickness
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(G.px, G.py); ctx.rotate(ang);
+  ctx.strokeStyle = EINK ? '#000' : 'rgba(255,130,105,.9)'; ctx.lineWidth = EINK ? 1.6 : 1.8;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(G.len - hh, 0); ctx.stroke();
+  // head as a short cylinder lying across the handle
+  ctx.fillStyle = EINK ? '#000' : '#c9462f';
+  ctx.beginPath(); ctx.rect(G.len - hh * 2, -hw, hh * 2, hw * 2); ctx.fill();
+  ctx.fillStyle = EINK ? '#777' : '#ef7a5f';
+  ctx.beginPath(); ctx.ellipse(G.len - hh, -hw, hh, hh * 0.45, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = EINK ? '#000' : '#7a2617'; ctx.lineWidth = 0.8;
+  ctx.beginPath(); ctx.ellipse(G.len - hh, hw, hh, hh * 0.45, 0, 0, Math.PI); ctx.stroke();
+  ctx.restore();
+  const hx = G.px + Math.cos(ang) * G.len, hy = G.py + Math.sin(ang) * G.len;
+  ctx.font = `${EINK ? 9.5 : 10}px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = EINK ? '#000' : 'rgba(255,150,125,.95)';
+  ctx.textAlign = G.sd > 0 ? 'left' : 'right'; ctx.fillText('×' + m.m.toFixed(3), G.px + G.sd * 4, G.py + 8);
+}
+
+// ════════════════════════════ E-INK ════════════════════════════
+function drawEink() {
+  W = 1200; H = 760; cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  document.body.classList.add('eink');
+  layout();
+  const yr = Q.has('year') ? +Q.get('year') : 2027, ti = yearIdx(yr), yrN = Y[ti];
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  // header
+  ctx.fillStyle = '#000'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `700 34px ${SANS}`; ctx.fillText(Tz('打地鼠', "Whack the Word"), 26, 52);
+  ctx.font = `italic 22px ${SERIF}`; ctx.fillText(Tz('Whack the Word', '打地鼠'), Ez ? 318 : 150, 52);
+  ctx.font = `13px ${SANS}`; ctx.fillStyle = '#222';
+  ctx.fillText(Tz(`ICLR ${yrN} 投稿摘要。地鼠露出多高＝這個字每十萬字出現幾次；虛線＝它最高的那一屆。`, `ICLR ${yrN} submission abstracts. How far a mole sticks out = uses per 100,000 words; dashed line = its best year.`), 26, 78);
+  ctx.fillText(Tz('洞口大小＝這個字在一般英文多常見；槌子＝反濫詞表壓低它的倍數。', "Hole size = how common the word is in ordinary English; mallet = how hard an anti-slop list pushes it down."), 26, 96);
+  // board: perforated service panel
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5; ctx.strokeRect(L.bx, L.by, L.bw, L.bh);
+  ctx.fillStyle = '#000';
+  for (let x = L.bx + 4; x < L.bx + L.bw - 2; x += 6) for (const y of [L.by + 4, L.by + 9, L.by + L.bh - 9, L.by + L.bh - 4]) ctx.fillRect(x, y, 1, 1);
+  for (let y = L.by + 4; y < L.by + L.bh - 2; y += 6) for (const x of [L.bx + 4, L.bx + 9, L.bx + L.bw - 9, L.bx + L.bw - 4]) ctx.fillRect(x, y, 1, 1);
+  // coordinate ticks
+  ctx.font = `9px ${MONO}`; ctx.fillStyle = '#000'; ctx.textAlign = 'center';
+  for (let c = 0; c < L.cols; c++) ctx.fillText('C' + (c + 1), L.cells[c].x, L.by - 4);
+  ctx.textAlign = 'right';
+  for (let r = 0; r < L.rows; r++) ctx.fillText('R' + (r + 1), L.bx - 3, L.cells[r * L.cols].y + 3);
+  // cells: clear a white pad under each hole so the perforation doesn't fight the type
+  // sparkline per hole (11 editions), under the plate
+  const order = MOLES.slice().sort((a, b) => a.y - b.y);
+  for (const m of order) {
+    drawHoleBack(m);
+    const f = m.f[ti];
+    drawMole(m, emerge(f), { ghostH: m.peak < ti ? emerge(m.f[m.peak]) * m.maxH : 0 });
+    drawHoleRim(m);
+    drawPlate(m, f, 10);
+    // sparkline
+    const sx = m.x - L.cell * 0.36, sw = L.cell * 0.72, sy = m.y + m.ry + 25, sh = 8;
+    for (let i = 0; i < NY; i++) {
+      const v = emerge(m.f[i]), bw2 = sw / NY;
+      ctx.fillStyle = i === ti ? '#000' : '#888';
+      ctx.fillRect(sx + i * bw2 + 0.5, sy + sh - Math.max(0.6, v * sh), bw2 - 1, Math.max(0.6, v * sh));
+    }
+    m.e = emerge(f);
+  }
+  for (const m of order) if (m.m) drawMallet(m, 0.55, 1);
+  // side column: service card
+  const S = L.side; let y = S.y;
+  ctx.textAlign = 'left'; ctx.fillStyle = '#000';
+  ctx.font = `10px ${MONO}`; ctx.fillText(Tz('SERVICE CARD · 投幣計數', "SERVICE CARD · COINS"), S.x, y + 10); y += 18;
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 1.2; ctx.strokeRect(S.x, y, S.w, 64);
+  ctx.font = `11px ${SANS}`; ctx.fillText(Tz(`ICLR ${yrN} 投稿`, `ICLR ${yrN} submissions`), S.x + 8, y + 16);
+  seg7(S.x + 10, y + 24, 30, String(T[ti].N).padStart(5, ' '), '#000', '#e4e4e4', 3.2);
+  ctx.font = `10px ${MONO}`; ctx.textAlign = 'right'; ctx.fillText(`CREDIT`, S.x + S.w - 8, y + 16);
+  ctx.fillText(Tz(`1 枚 = ${COIN} 篇`, `1 coin = ${COIN} papers`), S.x + S.w - 8, y + 58); ctx.textAlign = 'left';
+  y += 78;
+  // table per edition
+  ctx.font = `10px ${MONO}`; ctx.fillStyle = '#000';
+  ctx.fillText(Tz('屆     投稿   舊名單  新名單', "year   papers old list new list"), S.x, y); y += 4;
+  ctx.fillRect(S.x, y, S.w, 0.8); y += 12;
+  for (let i = 0; i < NY; i++) {
+    const t = T[i];
+    if (i === ti) { ctx.fillStyle = '#000'; ctx.fillRect(S.x - 2, y - 10, S.w + 4, 13); ctx.fillStyle = '#fff'; } else ctx.fillStyle = '#000';
+    const a = D.detA[i].toFixed(1).padStart(5), b = D.detB[i].toFixed(1).padStart(5);
+    ctx.fillText(`${Y[i]}  ${String(t.N).padStart(6)}   ${a}%  ${b}%`, S.x, y);
+    // coin bar: one tick per 1,000 submissions
+    y += 14;
+  }
+  ctx.fillStyle = '#000'; y += 2;
+  ctx.font = `10.5px ${SANS}`;
+  const para = (txt, lh, fnt) => { ctx.font = fnt || ctx.font; for (const line of wrapCJK(txt, S.w)) { ctx.fillText(line, S.x, y); y += lh; } };
+  para(Tz(`「舊名單」＝24 個 2024 那批的字，「新名單」＝30 個 2027 這批的字；摘要裡有一個就算抓到。`, "“Old list” = 24 words of the 2024 crop, “new list” = 30 words of the 2027 crop; one of them in an abstract counts as a catch."), 14, `10.5px ${SANS}`);
+  y += 4;
+  para(Tz(`拿新名單去抓 2017 年的摘要（ChatGPT 之前），也抓到 ${D.detB[0].toFixed(1)}%。`, `Run on 2017 abstracts (before ChatGPT), the new list still catches ${D.detB[0].toFixed(1)}%.`), 14, `700 11px ${SANS}`);
+  y += 8;
+  // key
+  ctx.font = `10.5px ${SANS}`;
+  const key = (draw, txt) => { draw(S.x + 8, y - 4); ctx.fillStyle = '#000'; ctx.font = `10.5px ${SANS}`; ctx.fillText(txt, S.x + 24, y); y += 16; };
+  key((x, yy) => { ctx.strokeStyle = '#000'; ctx.fillStyle = '#fff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.rect(x - 5, yy - 6, 10, 12); ctx.fill(); ctx.stroke(); }, Tz('白身斜體：2024 那批（24 個）', "white, italic: the 2024 crop (24)"));
+  key((x, yy) => { ctx.strokeStyle = '#000'; ctx.fillStyle = '#c8c8c8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.rect(x - 5, yy - 6, 10, 12); ctx.fill(); ctx.stroke(); }, Tz('灰身正體：2027 這批（30 個）', "grey, upright: the 2027 crop (30)"));
+  key((x, yy) => { ctx.fillStyle = '#000'; ctx.fillRect(x - 6, yy - 3, 12, 6); }, Tz(`槌子：在反濫詞表上（${D.aslA} 個舊字、${D.aslB} 個新字）`, `mallet: on the anti-slop list (${D.aslA} old, ${D.aslB} new)`));
+  y += 2;
+  { // chart
+    const cx = S.x + 2, cw = S.w - 4, ch = 84, cy = y + 4;
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 0.8; ctx.strokeRect(cx, cy, cw, ch);
+    const lx = i => cx + 10 + i * (cw - 20) / (NY - 1);
+    const lmax = Math.log10(T[NY - 1].N), lmin = Math.log10(300);
+    for (let i = 0; i < NY; i++) { const v = (Math.log10(T[i].N) - lmin) / (lmax - lmin); ctx.fillStyle = '#b0b0b0'; ctx.fillRect(lx(i) - 6, cy + ch - v * (ch - 14), 12, v * (ch - 14)); }
+    const line = (arr, dash) => { ctx.setLineDash(dash); ctx.strokeStyle = '#000'; ctx.lineWidth = 1.6; ctx.beginPath(); arr.forEach((v, i) => { const yy = cy + ch - 2 - v / 70 * (ch - 12); i ? ctx.lineTo(lx(i), yy) : ctx.moveTo(lx(i), yy); }); ctx.stroke(); ctx.setLineDash([]); };
+    line(D.detA, []); line(D.detB, [4, 2]);
+    ctx.fillStyle = '#000'; ctx.font = `8.5px ${MONO}`; ctx.textAlign = 'left';
+    ctx.fillText(Tz('灰柱＝投稿（對數） 實線＝舊名單 虛線＝新名單', "bars = papers (log)  solid = old  dashed = new"), cx + 4, cy + 10);
+    ctx.fillText('2017', cx + 3, cy + ch + 10); ctx.textAlign = 'right'; ctx.fillText('2027', cx + cw, cy + ch + 10); ctx.textAlign = 'left';
+    y = cy + ch + 26;
+  }
+  para(Tz(`新字在一般英文裡平均常見 ${Math.round(Math.pow(10, D.zmedB - D.zmedA))} 倍（every、never、wrong），很難列進禁用表。`, `The new words are on average ${Math.round(Math.pow(10, D.zmedB - D.zmedA))} times commoner in ordinary English (every, never, wrong), hard to put on a ban list.`), 14, `10.5px ${SANS}`);
+  y += 8;
+  ctx.fillRect(S.x, y - 8, S.w, 0.8); y += 6;
+  para(Tz('字被點名之後就不見了；投稿沒有少。', "Named words disappear. Submissions did not drop."), 16, `700 13px ${SANS}`);
+  y += 2;
+  para(Tz('原因不在資料裡：可能是模型換了寫法、作者自己改、怕被抓，或只是流行過去。這不是「幾篇是 AI 寫的」的估計。', "The reason is not in the data: models may have changed, authors may have edited, feared being caught, or a fashion passed. This is not an estimate of how many papers AI wrote."), 13, `10px ${SANS}`);
+  // sources, bottom of side column
+  y = H - 64; ctx.font = `8.5px ${MONO}`; ctx.fillStyle = '#000';
+  for (const s of [Tz('資料：Paper Copilot paperlists ICLR 2017–2027（無授權檔，', "Data: Paper Copilot paperlists, ICLR 2017–2027"), Tz('只用自己算的年度彙總；2027 審稿中）· antislop-sampler', "(no licence file; own totals only; 2027 in review)"), Tz('（Apache-2.0）· wordfreq 3.1.1（CC BY-SA 4.0，凍結 2021）', "antislop-sampler (Apache-2.0) · wordfreq (CC BY-SA)"), Tz(`取得 ${D.got} · 打下去是示意，資料不會變`, `retrieved ${D.got}`)]) { ctx.fillText(s, S.x, y); y += 11; }
+  // bottom of board: caption
+  ctx.font = `10px ${MONO}`; ctx.fillStyle = '#000'; ctx.textAlign = 'left';
+  ctx.fillText(Tz(`${MOLES.length} 洞 · 每十萬字 0.4 次以下看不見 · 小長條＝2017→2027 · 黑條＝${yrN}`, `${MOLES.length} holes · below 0.4 per 100,000 a mole stays hidden · small bars = 2017→2027 · black bar = ${yrN}`), L.bx, L.by + L.bh + 18);
+  ctx.textAlign = 'right'; ctx.fillText(Tz(`E-INK 1200×760 · 16 階 · ?year=${yrN}`, `E-INK 1200×760 · 16 GREYS · ?year=${yrN}`), L.bx + L.bw, L.by + L.bh + 18);
+  quantize16();
+}
+function wrapCJK(t, w) {
+  const out = []; let line = '';
+  const toks = Cz(t, t.match(/[A-Za-z0-9.,%×'’\-–]+|\s|./g) || []);
+  for (const tk of toks) { const test = line + tk; if (ctx.measureText(test).width > w && line) { out.push(line.trimEnd()); line = tk.trimStart(); } else line = test; }
+  if (line) out.push(line);
+  return out;
+}
+function quantize16() {
+  const img = ctx.getImageData(0, 0, W, H), p = img.data;
+  const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4;
+    const l = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+    const v = l / 255 * 15 + (B4[(y & 3) * 4 + (x & 3)] / 16 - 0.47);
+    const q = Math.round(clamp(v, 0, 15)) * 17;
+    p[i] = p[i + 1] = p[i + 2] = q; p[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+// ════════════════════════════ WEB ════════════════════════════
+let t = 6.15, playing = true, hold = 0, last = 0, dragging = false, resumeAt = 0;
+let autoM = null, whacks = 0, lastWhackMsg = 0, hover = null, mouse = { x: -99, y: -99, down: 0 };
+const rings = [];
+const coins = [];       // falling coins (settled ones are drawn from the count)
+let settled = 0;
+const SPE = 3.4;        // seconds per edition
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth; H = window.innerHeight;
+  layout();
+  if (L.phone) H = Math.round(L.side.y + 600);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  coinBox();
+}
+let CB = null;
+function coinBox() {
+  const S = L.side;
+  const y0 = L.phone ? S.y + 236 : S.y + 268, hh = L.phone ? 110 : clamp(H * 0.16, 90, 150);
+  CB = { x: S.x, y: y0, w: S.w, h: hh };
+  const per = Math.ceil(cumN[NY - 1] / COIN);
+  CB.cols = Math.max(20, Math.floor(CB.w / 4.2));
+  CB.dy = Math.min(3, (CB.h - 8) / Math.ceil(per / CB.cols));
+}
+function coinPos(k) {
+  const c = k % CB.cols, r = Math.floor(k / CB.cols);
+  const j = ((k * 2654435761) >>> 0) / 4294967296;
+  return { x: CB.x + 3 + c * (CB.w - 6) / CB.cols + (r & 1) * 1.6 + j * 1.2, y: CB.y + CB.h - 4 - r * CB.dy - j * 0.8 };
+}
+function wantedCoins(tt) {
+  // editions up to floor(t) are paid in full; the next edition pours in as t moves on
+  const i = clamp(Math.floor(tt), 0, NY - 1);
+  const paid = cumN[i], next = i + 1 < NY ? T[i + 1].N * clamp(tt - i, 0, 1) : 0;
+  return Math.floor((paid + next) / COIN);
+}
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+  if (playing && !dragging) {
+    if (t >= NY - 1) { hold += dt; if (hold > 7) { t = 0; hold = 0; settled = 0; coins.length = 0; } }
+    else t = Math.min(NY - 1, t + dt / SPE);
+  } else if (!dragging && now > resumeAt) playing = true;
+  draw(now / 1000, dt);
+}
+function captionFor(tt) {
+  const i = Math.round(tt), y = Y[i];
+  if (tt < 6.5) return Tz(`ICLR ${y}：${fmt(T[i].N)} 篇投稿。地洞大多安靜，只有一些平常字探頭。`, `ICLR ${y}: ${fmt(T[i].N)} submissions. Most holes are quiet; only a few ordinary words look out.`);
+  if (tt < 8.5) return Tz(`ICLR ${y}：2024 那批字一起冒出來，${D.detA[i].toFixed(1)}% 的摘要至少踩到一個。`, `ICLR ${y}: the 2024 crop comes up together. ${D.detA[i].toFixed(1)}% of abstracts step on at least one.`);
+  if (tt < 9.5) return Tz(`ICLR 2026：2024 那批開始縮回洞裡。投稿 ${fmt(T[9].N)} 篇，又翻了一倍。`, `ICLR 2026: the 2024 crop starts to go back down. ${fmt(T[9].N)} submissions, doubled again.`);
+  return Tz(`ICLR 2027：那批字幾乎都不見了，冒出來的是 every、held、matched、never、wrong。投稿 ${fmt(T[10].N)} 篇，是 2024 年的 ${(T[10].N / T[7].N).toFixed(1)} 倍。`, `ICLR 2027: almost all of them are gone. Up come every, held, matched, never, wrong. ${fmt(T[10].N)} submissions, ${(T[10].N / T[7].N).toFixed(1)} times 2024.`);
+}
+function draw(sec, dt) {
+  ctx.fillStyle = '#0b0d10'; ctx.fillRect(0, 0, W, H);
+  // header
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ece6d8';
+  ctx.font = `700 ${L.phone ? 30 : 38}px ${SANS}`; ctx.fillText(Tz('打地鼠', "Whack the Word"), 28, L.phone ? 46 : 58);
+  ctx.font = `italic ${L.phone ? 18 : 22}px ${SERIF}`; ctx.fillStyle = '#cbbf9f'; ctx.fillText(Tz('Whack the Word', '打地鼠'), Ez ? (L.phone ? 280 : 352) : L.phone ? 130 : 160, L.phone ? 46 : 58);
+  ctx.font = `12.5px ${SANS}`; ctx.fillStyle = 'rgba(220,222,226,.72)';
+  const sub = L.phone ? [Tz('ICLR 2017–2027 投稿摘要。露出多高＝每十萬字出現幾次。', "ICLR 2017–2027. Height = uses per 100,000 words."), Tz('洞口＝一般英文多常見；槌子＝反濫詞表。點地鼠可以打。', "Hole = how common; mallet = anti-slop list. Tap one.")] : [Tz('ICLR 2017–2027 投稿摘要裡的字。地鼠露出多高＝這個字每十萬字出現幾次（對數），虛線＝它最高的那一屆。', "Words in ICLR 2017–2027 submission abstracts. How far a mole sticks out = uses per 100,000 words (log); dashed line = its best year."), Tz('洞口大小＝這個字在一般英文多常見（wordfreq）；紅槌＝反濫詞表（antislop-sampler）壓低它的倍數。點地鼠可以打。', "Hole size = how common the word is in ordinary English (wordfreq); red mallet = how hard an anti-slop list (antislop-sampler) pushes it down. Click a mole to whack it.")];
+  sub.forEach((s, k) => ctx.fillText(s, 28, (L.phone ? 72 : 84) + k * 17));
+  if (false) {}
+  drawBoard(sec, dt);
+  drawSide(sec, dt);
+  drawTimeline();
+  drawCursor();
+}
+function drawBoard(sec, dt) {
+  const { bx, by, bw, bh } = L;
+  // board plane: trapezoid with fine perspective grid
+  const top = by + bh * 0.02, bot = by + bh * 1.0, inT = bw * 0.06;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(bx + inT, top); ctx.lineTo(bx + bw - inT, top); ctx.lineTo(bx + bw, bot); ctx.lineTo(bx, bot); ctx.closePath();
+  const g = ctx.createLinearGradient(0, top, 0, bot); g.addColorStop(0, '#12161b'); g.addColorStop(1, '#1b2128'); ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = 'rgba(160,180,195,.25)'; ctx.lineWidth = 1; ctx.stroke(); ctx.clip();
+  ctx.strokeStyle = 'rgba(140,160,175,.07)';
+  for (let k = 0; k <= 36; k++) { const u = k / 36; ctx.beginPath(); ctx.moveTo(lerp(bx + inT, bx + bw - inT, u), top); ctx.lineTo(lerp(bx, bx + bw, u), bot); ctx.stroke(); }
+  for (let k = 0; k <= 24; k++) { const v = Math.pow(k / 24, 1.15); const yy = lerp(top, bot, v); ctx.beginPath(); ctx.moveTo(bx, yy); ctx.lineTo(bx + bw, yy); ctx.stroke(); }
+  ctx.restore();
+  // coordinates
+  ctx.font = `9px ${MONO}`; ctx.fillStyle = 'rgba(170,185,195,.5)'; ctx.textAlign = 'center';
+  for (let c = 0; c < L.cols; c++) ctx.fillText('C' + String(c + 1).padStart(2, '0'), L.cells[c].x, top - 5);
+  ctx.textAlign = 'right';
+  for (let r = 0; r < L.rows; r++) ctx.fillText('R' + String(r + 1).padStart(2, '0'), bx - 4, L.cells[r * L.cols].y + 3);
+  // squash decay
+  for (const m of MOLES) m.sq = Math.max(0, m.sq - dt * 2.2);
+  // auto strikes from the antislop mallets (illustrative), when their mole is up
+  const fs = clamp(L.cell * 0.12, 8.5, 11);
+  for (const m of MOLES) {
+    const f = fAt(m.f, t), e = emerge(f);
+    m.cur = f; m.e = e;
+    if (m.m) {
+      const cyc = (sec / 1.7 + m.ph) % 1;
+      m.lift = e > 0.2 ? (cyc < 0.82 ? lerp(0.45, 1.0, cyc / 0.82) : lerp(1.0, 0, (cyc - 0.82) / 0.18)) : 0.55;
+      const hit = e > 0.2 && cyc > 0.97;
+      if (hit && !m.hitLatch) { m.sq = 1; rings.push({ x: m.x, y: m.y - e * m.maxH * 0.4, r: 4, a: .9, c: '255,120,95' }); }
+      m.hitLatch = hit;
+    }
+  }
+  hover = null;
+  const order = MOLES.slice().sort((a, b) => a.y - b.y);
+  for (const m of order) {
+    drawHoleBack(m);
+    drawMole(m, m.e, { ghostH: m.peak < t - 0.5 ? emerge(m.f[m.peak]) * m.maxH : 0 });
+    drawHoleRim(m);
+    drawPlate(m, m.cur, fs);
+    if (Math.abs(mouse.x - m.x) < Math.max(m.rx, L.cell * 0.4) && mouse.y > m.y - Math.max(m.e * m.maxH, 14) - 6 && mouse.y < m.y + m.ry + fs * 2.4) hover = m;
+  }
+  for (const m of order) if (m.m) drawMallet(m, m.lift, 0.95);
+  // rings
+  for (let k = rings.length - 1; k >= 0; k--) { const R = rings[k]; R.r += dt * 90; R.a -= dt * 1.6; if (R.a <= 0) { rings.splice(k, 1); continue; } ctx.strokeStyle = `rgba(${R.c},${R.a})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.ellipse(R.x, R.y, R.r, R.r * 0.45, 0, 0, 7); ctx.stroke(); }
+  const hl = hover || autoM;
+  if (hl) { const hover = hl; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.ellipse(hover.x, hover.y, hover.rx + 7, hover.ry + 5, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+  // caption under the board
+  ctx.textAlign = 'left'; ctx.font = `${L.phone ? 13 : 15}px ${SANS}`; ctx.fillStyle = '#ece6d8';
+  const cap = captionFor(t), cy = by + bh + (L.phone ? 22 : 26);
+  const lines = wrapCJK(cap, bw - 10); lines.forEach((s, k) => ctx.fillText(s, bx + 4, cy + k * 19));
+  if (whacks) {
+    ctx.font = `12px ${SANS}`; ctx.fillStyle = 'rgba(255,170,150,.9)';
+    ctx.fillText(Tz(`你打了 ${whacks} 下。資料一個字也沒變。`, `You have whacked ${whacks} times. The data did not change.`), bx + 4, cy + lines.length * 19 + 2);
+  }
+}
+function drawSide(sec, dt) {
+  const S = L.side; let y = S.y;
+  const ti = clamp(Math.round(t), 0, NY - 1);
+  // marquee: dot-matrix lamps
+  ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(170,185,195,.55)'; ctx.font = `9.5px ${MONO}`;
+  ctx.fillText('CABINET 01 · ICLR · 1 COIN = ' + COIN + Tz(' 篇投稿', " PAPERS"), S.x, y + 10); y += 18;
+  const panel = (h) => { ctx.fillStyle = '#07090b'; ctx.fillRect(S.x, y, S.w, h); ctx.strokeStyle = 'rgba(160,180,195,.25)'; ctx.strokeRect(S.x + .5, y + .5, S.w - 1, h - 1); };
+  panel(66);
+  ctx.fillStyle = 'rgba(200,210,215,.6)'; ctx.font = `10px ${SANS}`; ctx.fillText(Tz('屆', "year"), S.x + 8, y + 15); ctx.fillText(Tz('CREDIT 投稿', "CREDIT papers"), S.x + S.w * 0.42, y + 15);
+  seg7(S.x + 10, y + 24, 30, String(Y[ti]), '#ffb347', 'rgba(255,179,71,.07)', 3.4);
+  seg7(S.x + S.w * 0.42, y + 24, 30, String(Math.round(linAt(T.map(o => o.N), t))).padStart(5, ' '), '#ffb347', 'rgba(255,179,71,.07)', 3.4);
+  y += 76;
+  panel(66);
+  ctx.fillStyle = 'rgba(200,210,215,.6)'; ctx.font = `10px ${SANS}`;
+  ctx.fillText(Tz('舊名單抓到', "old list catches"), S.x + 8, y + 15); ctx.fillText(Tz('新名單抓到', "new list catches"), S.x + S.w * 0.52, y + 15);
+  seg7(S.x + 10, y + 26, 26, linAt(D.detA, t).toFixed(1).padStart(4, ' ') + '%', '#efcd8c', 'rgba(239,205,140,.07)', 3);
+  seg7(S.x + S.w * 0.52, y + 26, 26, linAt(D.detB, t).toFixed(1).padStart(4, ' ') + '%', '#96d7e6', 'rgba(150,215,230,.07)', 3);
+  y += 74;
+  ctx.font = `11px ${SANS}`; ctx.fillStyle = 'rgba(220,222,226,.7)';
+  for (const s of wrapCJK(Tz(`摘要裡有名單上一個字就算抓到。舊名單＝24 個 2024 那批的字，新名單＝30 個 2027 這批的字。拿新名單去抓 2017 年（ChatGPT 之前），也抓到 ${D.detB[0].toFixed(1)}%。`, `One listed word in an abstract counts as a catch. Old list = 24 words of the 2024 crop, new list = 30 of the 2027 crop. Run on 2017 (before ChatGPT), the new list still catches ${D.detB[0].toFixed(1)}%.`), S.w)) { ctx.fillText(s, S.x, y + 4); y += 15; }
+  // coin box
+  ctx.fillStyle = 'rgba(170,185,195,.55)'; ctx.font = `9.5px ${MONO}`;
+  ctx.fillText(Tz(`投幣箱 · 2017 起累計 ${fmt(Math.min(cumN[NY - 1], wantedCoins(t) * COIN))} 篇`, `coin box · ${fmt(Math.min(cumN[NY - 1], wantedCoins(t) * COIN))} papers since 2017`), CB.x, CB.y - 8);
+  ctx.strokeStyle = 'rgba(160,180,195,.25)'; ctx.strokeRect(CB.x + .5, CB.y + .5, CB.w - 1, CB.h - 1);
+  const want = wantedCoins(t);
+  if (want < settled) { settled = want; coins.length = 0; }
+  while (settled + coins.length < want && coins.length < 120) { const k = settled + coins.length; const p = coinPos(k); coins.push({ k, x: CB.x + CB.w * (0.3 + 0.4 * ((k * 0.37) % 1)), y: CB.y - 4, tx: p.x, ty: p.y, v: 0 }); }
+  if (settled + coins.length < want) settled = want - coins.length;   // pour faster than we can animate: settle the rest
+  ctx.fillStyle = '#b8954f';
+  for (let k = 0; k < settled; k++) { const p = coinPos(k); ctx.fillRect(p.x, p.y, 2.6, 1.6); }
+  for (let k = coins.length - 1; k >= 0; k--) { const c = coins[k]; c.v += dt * 900; c.y += c.v * dt; c.x = lerp(c.x, c.tx, 0.15); if (c.y >= c.ty) { coins.splice(k, 1); settled = Math.max(settled, c.k + 1); continue; } ctx.fillStyle = '#f3d28e'; ctx.fillRect(c.x, c.y, 2.6, 1.8); }
+  // hover readout
+  y = CB.y + CB.h + 22;
+  const AUTO = MOLES.slice().sort((a, b) => (Math.abs(b.f[10] - b.f[7]) - Math.abs(a.f[10] - a.f[7])));
+  const auto = !hover, m = hover || AUTO[Math.floor(sec / 3.2) % 16];
+  autoM = auto ? m : null;
+  ctx.fillStyle = 'rgba(170,185,195,.55)'; ctx.font = `9.5px ${MONO}`; ctx.fillText('READOUT · ' + (m.g === 'A' ? Tz('2024 那批', "2024 crop") : Tz('2027 這批', "2027 crop")) + (auto ? Tz(' · 自動輪播（滑到一個洞上看那個字）', " · auto (hover a hole to read its word)") : ''), S.x, y); y += 8;
+  if (m) {
+    ctx.font = (m.g === 'A' ? `italic 22px ${SERIF}` : `600 21px ${SANS}`); ctx.fillStyle = m.g === 'A' ? '#efe1bf' : '#d6e9ee'; ctx.fillText(m.w, S.x, y + 22);
+    // 11-edition bars
+    const bxs = S.x, bw2 = (S.w - 4) / NY, bh2 = 38, by2 = y + 32;
+    for (let i = 0; i < NY; i++) { const v = emerge(m.f[i]); ctx.fillStyle = i === ti ? (m.g === 'A' ? '#efcd8c' : '#96d7e6') : 'rgba(200,210,215,.3)'; ctx.fillRect(bxs + i * bw2 + 1, by2 + bh2 - Math.max(1, v * bh2), bw2 - 2, Math.max(1, v * bh2)); }
+    ctx.font = `9px ${MONO}`; ctx.fillStyle = 'rgba(200,210,215,.5)'; ctx.textAlign = 'left'; ctx.fillText('2017', bxs, by2 + bh2 + 11); ctx.textAlign = 'right'; ctx.fillText('2027', bxs + S.w, by2 + bh2 + 11); ctx.textAlign = 'left';
+    ctx.font = `11px ${MONO}`; ctx.fillStyle = 'rgba(225,228,232,.85)';
+    const nf = v => v < 0.095 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v) + '';
+    const lines = [Tz(`每十萬字  ${Y[ti]}：${nf(m.f[ti])}　最高 ${Y[m.peak]}：${nf(m.f[m.peak])}`, `per 100,000  ${Y[ti]}: ${nf(m.f[ti])}  best ${Y[m.peak]}: ${nf(m.f[m.peak])}`), Tz(`${Y[ti]} 摘要裡有它：${m.s[ti]}%`, `in ${m.s[ti]}% of ${Y[ti]} abstracts`), Tz(`一般英文每百萬字約 ${perMillion(m.z).toFixed(perMillion(m.z) < 10 ? 1 : 0)} 次（wordfreq）`, `ordinary English: about ${perMillion(m.z).toFixed(perMillion(m.z) < 10 ? 1 : 0)} per million (wordfreq)`), m.m ? Tz(`反濫詞表：機率 ×${m.m}`, `anti-slop list: probability ×${m.m}`) : Tz('反濫詞表：不在表上', "anti-slop list: not on it")];
+    lines.forEach((s, k) => ctx.fillText(s, S.x, by2 + bh2 + 28 + k * 15));
+    y = by2 + bh2 + 28 + lines.length * 15 + 14;
+  }
+  // edition table, if there is room
+  const rowsNeed = 13 * 14;
+  if (H - 70 - y > rowsNeed) {
+    ctx.font = `10px ${MONO}`; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(170,185,195,.55)';
+    ctx.fillText(Tz('屆      投稿   舊名單  新名單', "year    papers old list new list"), S.x, y); y += 6;
+    ctx.fillStyle = 'rgba(160,180,195,.25)'; ctx.fillRect(S.x, y, S.w, 1); y += 13;
+    for (let i = 0; i < NY; i++) {
+      const on = i === ti;
+      if (on) { ctx.fillStyle = 'rgba(255,179,71,.14)'; ctx.fillRect(S.x - 2, y - 10, S.w + 4, 13); }
+      ctx.fillStyle = on ? '#ffb347' : 'rgba(210,216,222,.62)';
+      ctx.fillText(`${Y[i]}  ${String(T[i].N).padStart(6)}   ${D.detA[i].toFixed(1).padStart(5)}%  ${D.detB[i].toFixed(1).padStart(5)}%`, S.x, y);
+      y += 14;
+    }
+  }
+}
+let TL = null;
+function drawTimeline() {
+  const x0 = L.phone ? 30 : L.bx + 40, x1 = L.phone ? W - 24 : L.side.x - 30, y = L.phone ? L.side.y - 30 : H - 52;
+  TL = { x0, x1, y };
+  ctx.strokeStyle = 'rgba(200,210,215,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+  // tiny dual curve: detector hit rates
+  const hy = 30;
+  const curve = (arr, col) => { ctx.strokeStyle = col; ctx.lineWidth = 1.3; ctx.beginPath(); arr.forEach((v, i) => { const xx = lerp(x0, x1, i / (NY - 1)), yy = y - 6 - v / 70 * hy; i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }); ctx.stroke(); };
+  curve(D.detA, 'rgba(239,205,140,.75)'); curve(D.detB, 'rgba(150,215,230,.75)');
+  ctx.font = `9.5px ${MONO}`; ctx.textAlign = 'center';
+  for (let i = 0; i < NY; i++) {
+    const xx = lerp(x0, x1, i / (NY - 1));
+    ctx.fillStyle = 'rgba(200,210,215,.5)'; ctx.fillRect(xx, y - 3, 1, 6);
+    if (!L.phone || i % 2 === 0) ctx.fillText(String(Y[i]), xx, y + 16);
+  }
+  const cx = lerp(x0, x1, t / (NY - 1));
+  ctx.fillStyle = '#ffb347'; ctx.beginPath(); ctx.moveTo(cx, y - 2); ctx.lineTo(cx - 5, y - 11); ctx.lineTo(cx + 5, y - 11); ctx.fill();
+  ctx.fillRect(cx - 0.5, y - 40, 1, 38);
+  ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(200,210,215,.45)';
+  if (!L.phone) { ctx.textAlign = 'left'; ctx.fillText(Tz('拖這條換屆 · 空白鍵暫停 · 摘要通常在前一年秋天寫', "drag to change year · space pauses"), x0 + 190, y + 30); ctx.fillStyle = 'rgba(239,205,140,.8)'; ctx.fillText(Tz('— 舊名單抓到', "— old list"), x0, y + 30); ctx.fillStyle = 'rgba(150,215,230,.8)'; ctx.fillText(Tz('— 新名單抓到', "— new list"), x0 + 90, y + 30); }
+  if (!L.phone) {
+    ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(200,210,215,.42)'; ctx.fillText(Tz('資料：Paper Copilot paperlists（只用自己算的年度彙總）· antislop-sampler（Apache-2.0）· wordfreq 3.1.1（CC BY-SA 4.0）· 槌子和你打的都是示意 · 原因不在資料裡，這不是「幾篇是 AI 寫的」的估計', "Data: Paper Copilot paperlists · antislop-sampler (Apache-2.0) · wordfreq 3.1.1 (CC BY-SA 4.0) · whacks are illustrative · not an estimate of AI-written papers"), W - 24, H - 12);
+  }
+}
+function drawCursor() {
+  if (mouse.x < 0) return;
+  ctx.save(); ctx.translate(mouse.x, mouse.y); ctx.rotate(mouse.down > 0 ? 0.35 : -0.35);
+  ctx.strokeStyle = 'rgba(236,230,216,.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(22, -22); ctx.stroke();
+  ctx.fillStyle = '#ece6d8'; ctx.save(); ctx.translate(22, -22); ctx.rotate(Math.PI / 4); ctx.fillRect(-11, -6, 22, 12); ctx.restore();
+  ctx.restore();
+  mouse.down = Math.max(0, mouse.down - 0.08);
+}
+function pos(ev) { const r = cv.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
+function onTimeline(p) { return TL && p.y > TL.y - 50 && p.y < TL.y + 22 && p.x > TL.x0 - 20 && p.x < TL.x1 + 20; }
+function scrubTo(p) { t = clamp((p.x - TL.x0) / (TL.x1 - TL.x0) * (NY - 1), 0, NY - 1); hold = 0; }
+function startWeb() {
+  resize();
+  window.addEventListener('resize', resize);
+  cv.style.cursor = 'none';
+  cv.addEventListener('pointermove', ev => { const p = pos(ev); mouse.x = p.x; mouse.y = p.y; if (dragging) scrubTo(p); });
+  cv.addEventListener('pointerleave', () => { mouse.x = -99; });
+  cv.addEventListener('pointerdown', ev => {
+    const p = pos(ev); mouse.x = p.x; mouse.y = p.y; mouse.down = 1;
+    if (onTimeline(p)) { dragging = true; playing = false; scrubTo(p); return; }
+    // whack the hovered mole (illustrative: the data doesn't change)
+    let m = null, bd = 1e9; for (const q of MOLES) { const top = q.y - Math.max((q.e || 0) * q.maxH, 14) - 6; if (Math.abs(p.x - q.x) > L.cell * 0.5 || p.y < top || p.y > q.y + q.ry + 26) continue; const d = Math.abs(p.x - q.x) + Math.abs(p.y - (q.y - (q.e || 0) * q.maxH * 0.5)); if (d < bd) { bd = d; m = q; } }
+    if (m) { m.sq = 1; whacks++; rings.push({ x: m.x, y: m.y, r: 6, a: 1, c: '236,230,216' }); }
+  });
+  window.addEventListener('pointerup', () => { if (dragging) { dragging = false; resumeAt = performance.now() + 4000; } });
+  window.addEventListener('keydown', ev => { if (ev.key === ' ') { playing = !playing; resumeAt = Infinity; } if (ev.key === 'ArrowRight') { t = Math.min(NY - 1, Math.floor(t) + 1); playing = false; resumeAt = performance.now() + 4000; } if (ev.key === 'ArrowLeft') { t = Math.max(0, Math.ceil(t) - 1); playing = false; resumeAt = performance.now() + 4000; } });
+  if (Q.has('t')) { t = clamp(+Q.get('t'), 0, NY - 1); }
+  requestAnimationFrame(frame);
+}
+if (EINK) drawEink(); else startWeb();
+})();
+</script>
+
+</body>
+</html>

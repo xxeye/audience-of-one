@@ -1,0 +1,446 @@
+<!doctype html>
+<!--
+  The Tail · 尾巴 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Tail · 尾巴 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+  html,body{margin:0;height:100%;background:#050608;overflow:hidden}
+  body.eink{background:#fff;overflow:auto}
+  canvas{display:block}
+  body.eink canvas{margin:0}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+"use strict";
+console.log('%cThe Tail · 尾巴%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/', 'font:600 14px sans-serif;color:#e0a24a', 'color:#8aa');
+/* 尾巴 The Tail
+   資料：wordfreq 3.1.1 large_en（Robyn Speer，資料 CC BY-SA 4.0，2021 年凍結快照）
+        Kobak et al. 2025, results/yearly-counts.csv.gz（MIT）
+   模擬：每一代從前一代的詞頻抽 M 個字，再用抽到的次數當新詞頻（Shumailov et al. 2024 描述的有限取樣崩潰機制）。
+   這裡只放計算好的摘要：每個頻率桶的字數、取樣詞、8 個字的逐年比例（每百萬篇摘要）。 */
+const DATA = {"N":321180,"buckets":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,2,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0,1,1,0,2,0,0,1,0,1,0,0,1,0,0,1,1,2,0,0,1,0,0,3,0,0,0,0,0,1,0,0,2,2,2,1,1,0,1,2,1,1,0,1,0,1,1,1,2,2,1,2,2,3,0,1,2,1,1,2,2,2,1,0,0,0,2,2,1,0,1,1,2,1,2,4,3,0,3,2,1,0,4,3,0,2,6,2,1,3,5,3,1,3,3,4,1,3,2,2,4,0,2,0,2,5,3,2,6,2,3,6,4,1,4,4,2,3,6,4,6,0,1,3,3,7,6,6,3,8,6,7,11,8,7,9,8,10,6,7,9,9,9,13,4,14,15,15,8,12,10,13,11,12,11,11,11,15,15,10,9,11,15,20,14,13,19,22,18,14,26,19,14,22,18,21,20,22,31,28,19,21,24,25,27,28,36,13,19,23,24,32,28,21,30,36,31,25,33,30,29,42,34,40,34,32,28,28,34,35,29,43,34,42,52,48,31,41,40,51,49,37,49,53,46,49,36,58,37,51,56,60,46,57,53,51,60,62,47,57,70,76,58,57,79,54,71,69,62,61,64,76,61,77,71,78,63,79,77,68,78,85,86,96,91,96,85,103,98,89,99,84,99,100,79,90,91,92,117,109,109,109,110,100,125,112,103,114,107,108,119,125,113,126,110,120,151,125,127,115,134,127,120,148,150,131,141,143,150,168,162,161,161,163,172,183,175,168,144,185,175,171,181,181,186,176,187,194,175,199,202,209,201,202,222,197,218,222,245,185,207,223,227,232,209,226,220,245,226,251,233,240,274,266,259,253,236,276,255,273,277,303,307,282,275,289,289,314,288,283,299,335,293,282,325,297,384,341,328,356,374,312,358,394,342,362,352,379,368,401,371,379,381,425,419,405,438,400,427,441,408,408,428,428,389,433,461,484,473,447,473,496,435,436,451,506,485,535,507,476,546,558,596,584,526,600,560,597,545,593,581,590,590,609,599,617,619,619,616,625,675,680,635,640,651,673,687,764,643,698,715,751,755,714,799,773,768,794,807,829,818,827,803,871,919,858,897,921,868,947,905,935,922,950,946,983,1012,1035,1016,1036,1035,1044,1090,1106,1075,1124,1166,1064,1050,1182,1141,1183,1158,1178,1255,1297,1256,1305,1306,1316,1338,1339,1390,1347,1343,1385,1453,1425,1480,1471,1529,1603,1495,1552,1606,1536,1673,1670,1680,1700,1706,1720,1686,1730,1814,1851,1861,1870,1824,1946,1983,2021,2028,2047,2036,2085,2060,2042,2193,2079,2236,2327,2278,2402,2408,2374,2312,2502,2573,2540,2575,2578,2600,2642,2732,2758,2670,2796,2825,2882,2918,2968,3060,3064,3100,3062,3096,3206,3185,3343,3351,3396,3422,3508,3543,3480,3592,3600,3781,3797,3652,3895,3962,3987,3909,4013],"spec":[[1,"the"],[3,"and"],[10,"that"],[16,"this"],[21,"have"],[24,"not"],[28,"from"],[34,"all"],[40,"one"],[47,"out"],[54,"were"],[62,"time"],[72,"some"],[84,"first"],[99,"want"],[114,"here"],[133,"got"],[155,"something"],[180,"does"],[210,"might"],[245,"group"],[285,"seen"],[332,"following"],[388,"become"],[451,"human"],[526,"quite"],[613,"beautiful"],[713,"alone"],[832,"amazing"],[967,"schools"],[1127,"beyond"],[1313,"details"],[1530,"animals"],[1782,"onto"],[2076,"behavior"],[2419,"serving"],[2819,"print"],[3284,"transition"],[3826,"exhibition"],[4457,"crucial"],[5193,"tourist"],[6050,"array"],[7048,"hats"],[8212,"nickname"],[9568,"roommate"],[11144,"richer"],[12987,"cockpit"],[15130,"tallest"],[17628,"chatter"],[20536,"parsley"],[23925,"entice"],[27874,"bulging"],[32476,"damping"],[37835,"scratchy"],[41251,"delves"],[44080,"sawn"],[51357,"gooseberry"],[59833,"outsized"],[69708,"semicircle"],[81207,"softwares"],[94621,"spacebar"],[110236,"transoceanic"],[128431,"schoolbag"],[149623,"multiagent"],[174327,"conidiophores"],[203100,"middleaged"],[236620,"skeletally"],[275689,"vallisneria"],[321155,"zwitterion"]],"kob":[{"w":"delves","rank":41251,"p":[12,17,15,5,20,19,20,16,26,38,42,49,75,745,3572],"r":28.2},{"w":"underscores","rank":32354,"p":[899,857,840,982,963,912,928,954,984,983,947,1045,1044,2920,14389],"r":13.8},{"w":"showcasing","rank":18763,"p":[12,26,15,19,30,39,55,57,72,86,125,142,166,519,2291],"r":10.7},{"w":"meticulously","rank":26273,"p":[92,87,94,93,99,98,115,138,136,139,142,165,159,502,1665],"r":10.5},{"w":"intricate","rank":13987,"p":[881,945,1008,927,1032,1090,1169,1166,1179,1132,1281,1375,1342,3261,9925],"r":7.4},{"w":"realm","rank":6539,"p":[419,355,409,407,390,438,478,436,506,461,483,476,455,928,2260],"r":5.0},{"w":"pivotal","rank":15084,"p":[4404,4450,4508,4473,4537,4705,4925,5065,5158,5229,5492,5667,5649,7080,17299],"r":3.1},{"w":"notably","rank":7066,"p":[5873,6263,6548,6962,7456,7853,8612,9444,9872,10375,10839,11635,12217,16472,35254],"r":2.6}],"years":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"abstracts":[643749,693004,757287,803490,847066,881477,907390,929718,981467,1036673,1178128,1335358,1365489,1301213,1442378]};
+
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get("mode") === "eink";
+const SEED0 = parseInt(Q.get("seed") || "2021", 10);
+const M = parseInt(Q.get("m") || "1000000", 10);       // 每代讀幾個字
+const G = 12;                                          // 抄幾代
+const MONO = '"Consolas","SFMono-Regular","Menlo","Noto Sans Mono",monospace';
+const SANS = '"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif';
+const ZH = '"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif';
+
+/* ---------- 共用：資料展開 ---------- */
+const N = DATA.N;
+const F0 = new Float64Array(N);         // 第 0 代：凍結辭典的頻率（依排名）
+{
+  let i = 0, s = 0;
+  DATA.buckets.forEach((n, j) => { const f = Math.pow(10, -j / 100); for (let k = 0; k < n; k++) { F0[i++] = f; s += f; } });
+  for (let k = 0; k < N; k++) F0[k] /= s;
+}
+const LN = Math.log(N);
+const U = new Float32Array(N);          // 0..1：log 排名位置
+for (let i = 0; i < N; i++) U[i] = Math.log(i + 1) / LN;
+const uOf = r => Math.log(r) / LN;
+
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeSim(seed) {
+  const rnd = mulberry32(seed);
+  let spare = null;
+  const gauss = () => { if (spare !== null) { const v = spare; spare = null; return v; } let u = 0, v = 0; while (u === 0) u = rnd(); v = rnd(); const m = Math.sqrt(-2 * Math.log(u)); spare = m * Math.sin(2 * Math.PI * v); return m * Math.cos(2 * Math.PI * v); };
+  const pois = l => { if (l <= 0) return 0; if (l < 12) { const L = Math.exp(-l); let k = 0, p = rnd(); while (p > L) { k++; p *= rnd(); } return k; } const x = Math.round(l + Math.sqrt(l) * gauss()); return x < 0 ? 0 : x; };
+  const sim = { gen: 0, p: Float64Array.from(F0), alive: N, history: [N] };
+  sim.step = function (mix) {               // mix：這一代混進多少原始人類資料（0..1）
+    const p = sim.p; let tot = 0, alive = 0;
+    for (let i = 0; i < N; i++) {
+      const q = mix > 0 ? (1 - mix) * p[i] + mix * F0[i] : p[i];
+      const c = q > 0 ? pois(M * q) : 0;
+      p[i] = c; tot += c; if (c > 0) alive++;
+    }
+    for (let i = 0; i < N; i++) p[i] /= tot;
+    sim.gen++; sim.alive = alive; sim.history.push(alive);
+  };
+  return sim;
+}
+// 依欄聚合：每欄存活比例與平均 log10 頻率
+function bins(p, nb) {
+  const tot = new Float32Array(nb), al = new Float32Array(nb), lg = new Float32Array(nb);
+  for (let i = 0; i < N; i++) {
+    const b = Math.min(nb - 1, (U[i] * nb) | 0);
+    tot[b]++;
+    if (p[i] > 0) { al[b]++; lg[b] += Math.log10(p[i]); }
+  }
+  const a = new Float32Array(nb), h = new Float32Array(nb);
+  for (let b = 0; b < nb; b++) {
+    a[b] = tot[b] ? al[b] / tot[b] : -1;                    // -1：這一欄沒有任何字
+    h[b] = al[b] ? Math.max(0, Math.min(1, (lg[b] / al[b] + 8.1) / 6.9)) : 0;
+  }
+  return { a, h };
+}
+const SPEC = DATA.spec.map(([r, w]) => ({ r, w, u: uOf(r), death: -1 }));
+const KOB = DATA.kob;
+const fmt = n => n.toLocaleString("en-US");
+
+/* ---------- 電子書版：1200×760，決定性 ---------- */
+function drawEink() {
+  const W = 1200, H = 760;
+  const cv = document.getElementById("c");
+  cv.width = W; cv.height = H; cv.style.width = W + "px"; cv.style.height = H + "px";
+  document.body.className = "eink";
+  const ctx = cv.getContext("2d");
+  const X0 = 150, FW = 990, BY = 238, BH = 27;           // 田野：x 150–1140，13 帶
+  const sim = makeSim(SEED0);
+  const gens = [bins(sim.p, FW)];
+  const specAlive = g => SPEC.forEach(s => { if (s.death < 0 && !(sim.p[s.r - 1] > 0)) s.death = g; });
+  for (let g = 1; g <= G; g++) { sim.step(0); gens.push(bins(sim.p, FW)); specAlive(g); }
+
+  // 灰階層（0 白 .. 1 黑），之後用 Atkinson 抖色：它只傳 3/4 誤差，極淡的地方會被吃掉
+  const gray = new Float32Array(W * H);
+  const put = (x, y, v) => { if (x >= 0 && x < W && y >= 0 && y < H) gray[y * W + x] = Math.max(gray[y * W + x], v); };
+  // 每一帶：高度＝這一欄還活著的比例；深淺＝這些字的平均頻率（頭部黑、尾巴淡）
+  for (let g = 0; g <= G; g++) {
+    const { a, h } = gens[g], base = BY + g * BH + BH - 3;
+    for (let x = 0; x < FW; x++) {
+      if (a[x] <= 0) continue;
+      const hh = Math.max(1, Math.round(a[x] * (BH - 5)));
+      const v = 0.12 + 0.88 * Math.pow(h[x], 1.15);
+      for (let y = base - hh; y <= base; y++) put(X0 + x, y, v);
+    }
+    // 第 0 代的頂線殘影（點線）：原本每一欄都是滿的
+    if (g > 0) for (let x = 0; x < FW; x += 4) if (gens[0].a[x] > 0) put(X0 + x, base - (BH - 5) - 1, 0.6);
+  }
+  // 現實：PubMed 小圖的柱子（抖色灰）
+  const CY = 620, CW = FW / 8;
+  KOB.forEach((k, i) => {
+    const cx = X0 + i * CW + 6, mx = Math.max(...k.p);
+    k.p.forEach((v, yI) => {
+      const bh = Math.max(1, Math.round(44 * v / mx)), x = cx + yI * 6;
+      const tone = yI >= 13 ? 1 : 0.42;                      // 2023–24 實心
+      for (let xx = x; xx < x + 5; xx++) for (let y = CY + 64 - bh; y <= CY + 64; y++) put(xx, y, tone);
+    });
+  });
+  // Atkinson
+  const img = ctx.createImageData(W, H), d = img.data, e = Float32Array.from(gray, v => 1 - v);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, o = e[i] < 0.5 ? 0 : 1, err = (e[i] - o) / 8;
+    d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = o * 255; d[i * 4 + 3] = 255;
+    const add = (dx, dy) => { const xx = x + dx, yy = y + dy; if (xx >= 0 && xx < W && yy < H) e[yy * W + xx] += err; };
+    add(1, 0); add(2, 0); add(-1, 1); add(0, 1); add(1, 1); add(0, 2);
+  }
+  ctx.putImageData(img, 0, 0);
+
+  // ---- 線與字（實黑，不抖色）----
+  ctx.fillStyle = "#000"; ctx.strokeStyle = "#000"; ctx.textBaseline = "alphabetic";
+  // 標題
+  ctx.textAlign = "left"; if (Ez) { ctx.font = `700 42px ${ZH}`; ctx.fillText("The", 18, 48); ctx.fillText("Tail", 18, 88); } else { ctx.font = `700 56px ${ZH}`; ctx.fillText(Tz("尾巴", "The Tail"), 20, 70); }
+  ctx.font = `600 12px ${MONO}`; ctx.fillText((Ez ? "尾巴" : "THE TAIL") + " · 12 GENERATIONS OF COPYING A FROZEN DICTIONARY", 140, 40);
+  ctx.font = `14px ${ZH}`;
+  ctx.fillText(Tz("一本 2021 年就停止更新的英文詞頻辭典，交給一個只讀自己抄本的模型，抄十二代。", "An English word-frequency dictionary, frozen in 2021, is given to a model that reads only its own copies, for twelve generations."), 140, 62);
+  ctx.fillText(Tz("理論上，尾巴會先消失。現實裡，尾巴深處有幾個字被挑出來，養胖了。", "In theory the tail goes first. In reality a few words deep in the tail were picked out and got fat."), 140, 82);
+  // 主數字
+  ctx.textAlign = "right"; ctx.font = `600 64px ${SANS}`;
+  const dv = KOB[0];
+  ctx.fillText("×" + dv.r.toFixed(1), 1180, 72);
+  ctx.font = `11px ${ZH}`;
+  ctx.fillText(Tz("delves｜2024 年 PubMed 摘要出現率 ÷ 照 2021–22 走勢的預期", "delves | share of PubMed abstracts in 2024 ÷ what the 2021–22 trend predicted"), 1180, 92);
+  ctx.font = `10px ${MONO}`;
+  ctx.fillText(Tz(`ALIVE ${fmt(N)} → ${fmt(sim.alive)}  (模擬 SIM · M=${fmt(M)}/gen · seed ${SEED0})`, `ALIVE ${fmt(N)} → ${fmt(sim.alive)}  (SIMULATED · M=${fmt(M)}/gen · seed ${SEED0})`), 1180, 106);
+
+  // 標本詞：垂直小字，細線往下一直到它死掉的那一代
+  ctx.font = `9px ${MONO}`; ctx.textAlign = "left";
+  const combBase = 228;
+  SPEC.forEach(s => {
+    const x = Math.round(X0 + s.u * (FW - 1)) + 0.5;
+    const dead = s.death < 0 ? G + 1 : s.death;
+    const yEnd = dead > G ? BY + (G + 1) * BH - 2 : BY + dead * BH + BH / 2;
+    const isD = s.w === "delves";
+    ctx.save(); ctx.translate(x + 3, combBase); ctx.rotate(-Math.PI / 2);
+    if (isD) { ctx.fillRect(-3, -9, ctx.measureText(s.w).width + 6, 12); ctx.fillStyle = "#fff"; }
+    ctx.fillText(s.w, 0, 0); ctx.restore(); ctx.fillStyle = "#000";
+    ctx.lineWidth = 1;
+    if (dead > G) { ctx.fillRect(x - 1.5, combBase + 4, 3, 3); }
+    else {
+      ctx.beginPath(); ctx.moveTo(x, combBase + 3); ctx.lineTo(x, yEnd); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 2.5, yEnd - 2.5); ctx.lineTo(x + 2.5, yEnd + 2.5); ctx.moveTo(x + 2.5, yEnd - 2.5); ctx.lineTo(x - 2.5, yEnd + 2.5); ctx.stroke();
+    }
+  });
+  // 排名刻度（在最後一帶下面）
+  ctx.font = `9px ${MONO}`; ctx.textAlign = "center";
+  const TY = BY + (G + 1) * BH;
+  [1, 10, 100, 1000, 10000, 100000].forEach(r => {
+    const x = Math.round(X0 + uOf(r) * (FW - 1)) + 0.5;
+    ctx.fillRect(x - 0.5, TY - 1, 1, 4);
+    ctx.fillText(r >= 1000 ? (r / 1000) + "k" : String(r), x, TY + 11);
+  });
+  ctx.textAlign = "left"; ctx.fillText(Tz("2021 辭典排名（對數）→", "rank in 2021 (log) →"), 20, TY + 11);
+  ctx.textAlign = "right"; ctx.fillText(fmt(N), X0 + FW, TY + 11);
+  // 帶標籤與存活數
+  for (let g = 0; g <= G; g++) {
+    const y = BY + g * BH + BH - 3;
+    ctx.fillRect(X0, y + 1, FW, 0.6);
+    ctx.textAlign = "left"; ctx.font = `600 11px ${MONO}`;
+    ctx.fillText("G" + String(g).padStart(2, "0"), 20, y - 6);
+    ctx.font = `11px ${ZH}`;
+    if (g === 0) ctx.fillText(Tz("人類，到 2021", "humans, up to 2021"), 52, y - 6);
+    if (g === 1) ctx.fillText(Tz("模擬開始", "simulation starts"), 52, y - 6);
+    if (g === G) ctx.fillText(Tz("只剩常說的字", "only common words"), 52, y - 6);
+    ctx.textAlign = "right"; ctx.font = `9px ${MONO}`;
+    ctx.fillText(fmt(sim.history[g]), 1196, y - 6);
+  }
+  // delves 的對照註記
+  {
+    const s = SPEC.find(t => t.w === "delves"), x = Math.round(X0 + s.u * (FW - 1)) + 0.5;
+    ctx.textAlign = "left"; ctx.font = `11px ${ZH}`;
+    const t1 = Tz("delves：辭典第 41,251 名", "delves: no. 41,251 in the dictionary"), t2 = Tz(`模擬第 ${s.death} 代就沒了；現實中 ×${dv.r.toFixed(1)}`, `gone by simulated generation ${s.death}; in reality ×${dv.r.toFixed(1)}`);
+    const tw = Math.max(ctx.measureText(t1).width, ctx.measureText(t2).width) + 12;
+    // 註記框放在標本詞上方的空白處，用細線接到 delves 的標籤
+    const bx = Math.round(x - 40 - tw), by = 122;
+    ctx.fillStyle = "#fff"; ctx.fillRect(bx, by, tw, 32); ctx.fillStyle = "#000";
+    ctx.lineWidth = 1; ctx.strokeRect(bx + .5, by + .5, tw, 32);
+    ctx.beginPath(); ctx.moveTo(bx + tw, by + 16.5); ctx.lineTo(x - 6, by + 16.5); ctx.lineTo(x - 6, 178); ctx.stroke();
+    ctx.fillText(t1, bx + 6, by + 13); ctx.fillText(t2, bx + 6, by + 27);
+    const y = BY + Math.max(1, s.death) * BH + BH / 2;
+    ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, y + 4); ctx.lineTo(x, TY + 16); ctx.lineTo(X0 + 40, TY + 16); ctx.lineTo(X0 + 40, CY - 4); ctx.stroke(); ctx.setLineDash([]);
+  }
+  // 現實區
+  ctx.textAlign = "left"; ctx.font = `700 20px ${ZH}`; ctx.fillText(Tz("現實", "Reality"), 20, 640);
+  ctx.font = `10px ${ZH}`;
+  ctx.fillText(Tz("PubMed 摘要裡含這個字", "share of PubMed abstracts"), 20, 658);
+  ctx.fillText(Tz("的比例，2010→2024", "with the word, 2010→2024"), 20, 672);
+  ctx.fillText(Tz("不是模擬，也不是同一份", "not simulated, not the same"), 20, 694);
+  ctx.fillText(Tz("語料：只是並排看", "corpus: only side by side"), 20, 708);
+  KOB.forEach((k, i) => {
+    const cx = X0 + i * CW + 6;
+    ctx.textAlign = "left"; ctx.font = `600 12px ${MONO}`; ctx.fillText(k.w, cx, CY + 8);
+    ctx.fillRect(cx, CY + 65, 90, 0.8);
+    ctx.font = `600 22px ${SANS}`; ctx.fillText("×" + k.r.toFixed(1), cx, CY + 92);
+    ctx.font = `9px ${MONO}`;
+    ctx.fillText(`2021 #${fmt(k.rank)}`, cx, CY + 106);
+    ctx.fillText(`${(k.p[14] / 10000).toFixed(2)}% in 2024`, cx, CY + 118);
+  });
+  // 來源
+  ctx.font = `9px ${MONO}`; ctx.textAlign = "left";
+  ctx.fillText("DATA wordfreq 3.1.1 large_en (R. Speer, CC BY-SA 4.0, snapshot to 2021) · Kobak et al. 2025 Sci. Adv. yearly-counts (MIT) · SIM: each gen resamples M words from the last, after Shumailov et al. 2024 · ×r = 2024 / (2022 + 2·max(0, 2022−2021))", 20, 752, Ez ? 1160 : undefined);
+}
+
+/* ---------- 網頁版：全畫面、深色、一直在動 ---------- */
+function runWeb() {
+  const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, DPR = 1;
+  const NB = 420;                                  // 欄數（與螢幕寬無關）
+  let seed = SEED0, sim, cur, prev, history, deaths, mixHeld = 0, genT = 0, cycleT = 0, pauseT = 0;
+  const GEN_MS = 2600, HOLD_MS = 7000;
+  const parts = [];                                // 粒子：活著的字
+  const ash = [];                                  // 灰燼：死掉的字往下掉
+  let mouse = { x: -1, y: -1 };
+  const L = () => ({ x0: W * 0.10, x1: W * 0.95, top: H * 0.33, base: H * 0.74, comb: H * 0.30 });
+
+  function resize() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = "#050608"; ctx.fillRect(0, 0, W, H);
+  }
+  function reset() {
+    sim = makeSim(seed); cur = bins(sim.p, NB); prev = cur; history = [cur];
+    SPEC.forEach(s => { s.death = -1; s.fade = 0; });
+    parts.length = 0; ash.length = 0; genT = 0; pauseT = 0;
+    spawn(true);
+  }
+  // 依每欄的存活比例與高度補齊或移除粒子
+  function spawn(init) {
+    const per = 46;
+    const want = new Int32Array(NB);
+    for (let b = 0; b < NB; b++) want[b] = cur.a[b] > 0 ? Math.max(1, Math.round(per * Math.pow(cur.a[b], 0.8) * (0.25 + cur.h[b]))) : 0;
+    const have = new Int32Array(NB);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      if (have[p.b] >= want[p.b]) { ash.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * .3, vy: -.2 - Math.random() * .4, life: 1, hue: p.hue }); parts.splice(i, 1); }
+      else have[p.b]++;
+    }
+    for (let b = 0; b < NB; b++) for (let k = have[b]; k < want[b]; k++)
+      parts.push({ b, t: Math.random(), x: -1, y: -1, ph: Math.random() * 6.283, hue: 185 + 80 * (b / NB) + (Math.random() - .5) * 20, born: init ? 1 : 0 });
+  }
+  function advance() {
+    const mix = mixHeld ? 0.25 : 0;
+    sim.step(mix); prev = cur; cur = bins(sim.p, NB); history.push(cur);
+    SPEC.forEach(s => { if (s.death < 0 && !(sim.p[s.r - 1] > 0)) s.death = sim.gen; if (s.death >= 0 && sim.p[s.r - 1] > 0) s.death = -1; });
+    spawn(false);
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(64, now - last); last = now;
+    const l = L();
+    // 不清乾淨：留殘影（電子紙的鬼影，換成螢光）
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgba(5,6,8,0.22)"; ctx.fillRect(0, 0, W, H);
+    // 文字區每一幀清乾淨，數字才不會糊在一起；殘影只留給字的粒子
+    ctx.fillStyle = "#050608"; ctx.fillRect(0, 0, W, Math.max(0, l.comb - 84)); ctx.fillRect(W * 0.45, H - 30, W * 0.55, 30);
+
+    // 時間：每 GEN_MS 抄一代；到 G12 停一下再從頭
+    if (sim.gen < G) { genT += dt; if (genT > GEN_MS) { genT = 0; advance(); } }
+    else { pauseT += dt; if (pauseT > HOLD_MS) { seed++; reset(); } }
+    const yrs = Math.min(14, Math.floor((sim.gen + genT / GEN_MS) / G * 14.999));
+
+    // 背景刻度
+    ctx.strokeStyle = "rgba(120,160,190,0.025)"; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let k = 0; k <= 6; k++) { const y = l.top + (l.base - l.top) * k / 6; ctx.moveTo(l.x0, y); ctx.lineTo(l.x1, y); }
+    ctx.stroke();
+    ctx.font = `10px ${MONO}`; ctx.fillStyle = "rgba(150,190,210,0.55)"; ctx.textAlign = "center";
+    [1, 10, 100, 1000, 10000, 100000].forEach(r => { const x = l.x0 + uOf(r) * (l.x1 - l.x0); ctx.fillRect(x, l.base + 4, 1, 5); ctx.fillText(r >= 1000 ? r / 1000 + "k" : r, x, l.base + 20); });
+
+    // 第 0 代輪廓（不會更新的那本辭典）
+    const g0 = history[0];
+    ctx.fillStyle = "rgba(200,220,235,0.10)";
+    for (let b = 0; b < NB; b += 2) if (g0.a[b] > 0) ctx.fillRect(l.x0 + (b / NB) * (l.x1 - l.x0), l.base - g0.h[b] * (l.base - l.top) - 1, 1, 1);
+
+    // 地層：過去每一代縮小疊在下面
+    const sH = Math.min(12, (H - l.base - 76) / (G + 1));
+    history.forEach((hg, g) => {
+      const y0 = l.base + 34 + g * sH;
+      for (let b = 0; b < NB; b++) if (hg.a[b] > 0) {      // 高度＝存活比例，亮度＝頻率
+        const v = hg.h[b], hh = Math.max(1, hg.a[b] * (sH - 2));
+        ctx.fillStyle = `hsla(${190 + 60 * b / NB},75%,${22 + 50 * v}%,${0.25 + 0.6 * v})`;
+        ctx.fillRect(l.x0 + (b / NB) * (l.x1 - l.x0), y0 + sH - 1 - hh, Math.max(1, (l.x1 - l.x0) / NB), hh);
+      }
+      ctx.fillStyle = "rgba(170,210,225,0.5)"; ctx.font = `9px ${MONO}`; ctx.textAlign = "right";
+      ctx.fillText("G" + String(g).padStart(2, "0"), l.x0 - 8, y0 + sH - 2);
+    });
+
+    // 活著的字
+    ctx.globalCompositeOperation = "lighter";
+    const t = now / 1000;
+    for (const p of parts) {
+      const bx = l.x0 + ((p.b + .5) / NB) * (l.x1 - l.x0);
+      const hh = cur.h[p.b] * (l.base - l.top);
+      const tx = bx + Math.sin(t * 0.7 + p.ph) * 1.6;
+      const ty = l.base - p.t * hh + Math.sin(t * 1.3 + p.ph * 2) * 2.5;
+      if (p.x < 0) { p.x = tx; p.y = ty; }
+      if (p.born < 1) { p.born = Math.min(1, p.born + dt / 900); p.x = tx; p.y = l.base + 30 * (1 - p.born); }
+      p.x += (tx - p.x) * 0.08; p.y += (ty - p.y) * 0.08;
+      const a = 0.35 + 0.5 * p.born;
+      ctx.fillStyle = `hsla(${p.hue},85%,${55 + 25 * (1 - p.t)}%,${a})`;
+      ctx.fillRect(p.x, p.y, 1.8, 1.8);
+    }
+    // 灰燼
+    for (let i = ash.length - 1; i >= 0; i--) {
+      const a = ash[i]; a.vy += 0.025; a.x += a.vx; a.y += a.vy; a.life -= dt / 2200;
+      if (a.life <= 0 || a.y > H) { ash.splice(i, 1); continue; }
+      ctx.fillStyle = `hsla(${a.hue},30%,60%,${a.life * 0.6})`; ctx.fillRect(a.x, a.y, 1.2, 1.2);
+    }
+
+    // 現實：八個被養胖的字，從它們在 2021 辭典的位置升起（琥珀色，不是模擬）
+    const yI = yrs;
+    let lastLX = -1e9;
+    KOB.slice().sort((a, b) => a.rank - b.rank).forEach(k => {
+      const x = l.x0 + uOf(k.rank) * (l.x1 - l.x0);
+      const v = k.p[yI] / k.p[11];                      // 對 2021
+      const hgt = Math.max(3, Math.min(l.base - l.top + 30, 34 * Math.log2(1 + v)));
+      const gr = ctx.createLinearGradient(0, l.base, 0, l.base - hgt);
+      gr.addColorStop(0, "rgba(255,170,60,0.0)"); gr.addColorStop(1, "rgba(255,190,90,0.9)");
+      ctx.fillStyle = gr; ctx.fillRect(x - 1, l.base - hgt, 2.4, hgt);
+      const lx = Math.max(x, lastLX + 14); lastLX = lx;
+      const ly = l.base - hgt - 6;
+      ctx.strokeStyle = "rgba(255,190,90,0.10)"; ctx.beginPath(); ctx.moveTo(x, l.base - hgt); ctx.lineTo(lx, ly); ctx.stroke();
+      ctx.fillStyle = "rgba(255,200,110,0.95)"; ctx.font = `11px ${MONO}`; ctx.textAlign = "left";
+      ctx.save(); ctx.translate(lx + 4, ly); ctx.rotate(-Math.PI / 2);
+      ctx.fillText(`${k.w} ${v >= 10 ? v.toFixed(0) : v.toFixed(1)}×`, 0, 0); ctx.restore();
+    });
+
+    // 標本詞（頂端垂掛）
+    ctx.globalCompositeOperation = "source-over";
+    ctx.font = `10px ${MONO}`;
+    SPEC.forEach(s => {
+      const x = l.x0 + s.u * (l.x1 - l.x0);
+      const dead = s.death >= 0;
+      s.fade = dead ? Math.min(1, (s.fade || 0) + dt / 1500) : Math.max(0, (s.fade || 0) - dt / 600);
+      let w = s.w;
+      if (s.fade > 0) { const r = mulberry32(s.r + (now / 120 | 0)); w = [...w].map(ch => r() < s.fade * 0.9 ? "·" : ch).join(""); }
+      const isD = s.w === "delves";
+      ctx.fillStyle = isD ? `rgba(255,190,90,${1 - s.fade * 0.6})` : `rgba(225,238,245,${0.85 - s.fade * 0.65})`;
+      ctx.save(); ctx.translate(x + 3, l.comb); ctx.rotate(-Math.PI / 2); ctx.textAlign = "left"; ctx.fillText(w, 0, 0); ctx.restore();
+      if (!dead) { ctx.strokeStyle = "rgba(200,225,240,0.035)"; ctx.beginPath(); ctx.moveTo(x, l.comb + 4); ctx.lineTo(x, l.base); ctx.stroke(); }
+    });
+
+    // HUD
+    ctx.textAlign = "left"; ctx.fillStyle = "#e9e7e2";
+    ctx.font = `700 ${Math.round(Math.min(64, W * 0.045))}px ${ZH}`; ctx.fillText(Tz("尾巴", "The Tail"), W * 0.03, H * 0.09); if (Ez) { const tw = ctx.measureText("The Tail").width; ctx.font = `${Math.round(Math.min(64, W * 0.045) * .42)}px ${ZH}`; ctx.fillText("尾巴", W * 0.03 + tw + 12, H * 0.09); }
+    ctx.font = `12px ${ZH}`; ctx.fillStyle = "rgba(233,231,226,0.75)";
+    if (!Ez || W > 700) ctx.fillText(Tz("一本 2021 年就停止更新的英文詞頻辭典，交給一個只讀自己抄本的模型，一代一代抄下去。", "An English word-frequency dictionary, frozen in 2021, given to a model that reads only its own copies, generation after generation."), W * 0.03, H * 0.09 + 24);
+    if (!Ez || W > 700) ctx.fillText(Tz("理論上尾巴會先消失；琥珀色的是現實：PubMed 摘要裡被養胖的幾個字（不是模擬）。", "In theory the tail goes first. Amber is reality: a few words that PubMed abstracts have been fattening (not simulated)."), W * 0.03, H * 0.09 + 42);
+    ctx.font = `11px ${MONO}`; ctx.fillStyle = "rgba(170,210,225,0.85)";
+    const hud = [
+      `GEN ${String(sim.gen).padStart(2, "0")}/${G}   ALIVE ${fmt(sim.alive)} / ${fmt(N)}   SIM · M=${fmt(M)} tokens/gen · seed ${seed}`,
+      Tz(`琥珀柱＝PubMed ${DATA.years[yI]} 對 2021 的倍數   ${mixHeld ? "▲ 人類資料 25% 混入中" : "按住滑鼠或空白鍵：把 25% 原始人類資料滴回去"}   R：重來`, `amber bars = PubMed ${DATA.years[yI]}, times the 2021 level   ${mixHeld ? Tz("▲ 人類資料 25% 混入中", "▲ mixing in 25% human data") : Tz("按住滑鼠或空白鍵：把 25% 原始人類資料滴回去", "hold the mouse or space: drip 25% of the original human data back in")}   R: start again`)
+    ];
+    if (sim.gen >= G) hud.push(Tz(`抄完了：剩 ${fmt(sim.alive)} 個字，是原本的 ${(sim.alive / N * 100).toFixed(1)}%。幾秒後換一顆種子重抄。`, `Copying done: ${fmt(sim.alive)} words left, ${(sim.alive / N * 100).toFixed(1)}% of the original. A new seed starts in a few seconds.`));
+    hud.forEach((s, i) => { ctx.fillStyle = i === 2 ? "#ffbe6a" : "rgba(170,210,225,0.85)"; if (Ez && W < 700 && i === 1) return; ctx.fillText(s, W * 0.03, H * 0.09 + 66 + i * 16, Ez ? W * 0.94 : undefined); });
+    ctx.textAlign = "right"; ctx.font = `600 ${Math.round(Math.min(88, W * 0.06))}px ${SANS}`; ctx.fillStyle = "#ffbe6a";
+    const dv = KOB[0];
+    ctx.fillText("×" + dv.r.toFixed(1), W * 0.97, H * 0.10);
+    ctx.font = `11px ${ZH}`; ctx.fillStyle = "rgba(255,200,130,0.85)";
+    ctx.fillText(Tz("delves｜2024 年 PubMed 摘要出現率 ÷ 照 2021–22 走勢的預期（現實）", "delves in 2024, ×trend (reality)"), W * 0.97, H * 0.10 + 20);
+    ctx.font = `11px ${MONO}`;
+    ctx.fillText(`PUBMED ${DATA.years[yI]} · delves in ${(dv.p[yI] / 10000).toFixed(3)}% of abstracts`, W * 0.97, H * 0.10 + 38);
+    ctx.font = `10px ${MONO}`; ctx.fillStyle = "rgba(150,170,180,0.6)";
+    ctx.fillText("DATA wordfreq 3.1.1 (Speer, CC BY-SA 4.0, frozen 2021) · Kobak et al. 2025 (MIT) · SIM after Shumailov et al. 2024", W * 0.97, H - 14);
+
+    // 滑過：最近的標本詞
+    if (mouse.x >= l.x0 && mouse.x <= l.x1 && mouse.y > l.comb - 120 && mouse.y < l.base) {
+      let best = null, bd = 1e9;
+      SPEC.forEach(s => { const d = Math.abs(l.x0 + s.u * (l.x1 - l.x0) - mouse.x); if (d < bd) { bd = d; best = s; } });
+      if (best && bd < 12) {
+        const x = l.x0 + best.u * (l.x1 - l.x0);
+        const txt = `${best.w} · 2021 #${fmt(best.r)} · ${best.death >= 0 ? Tz(`G${best.death} 消失`, `gone at G${best.death}`) : Tz("還活著", "still alive")}`;
+        ctx.font = `12px ${MONO}`; ctx.textAlign = "left";
+        const tw = ctx.measureText(txt).width + 14;
+        const bx = Math.min(W - tw - 8, x + 10);
+        ctx.fillStyle = "rgba(5,6,8,0.9)"; ctx.fillRect(bx, mouse.y - 14, tw, 22);
+        ctx.strokeStyle = "rgba(200,225,240,0.5)"; ctx.strokeRect(bx + .5, mouse.y - 13.5, tw, 22);
+        ctx.fillStyle = "#e9e7e2"; ctx.fillText(txt, bx + 7, mouse.y + 2);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize", resize);
+  window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener("mousedown", () => mixHeld = 1);
+  window.addEventListener("mouseup", () => mixHeld = 0);
+  window.addEventListener("keydown", e => { if (e.code === "Space") { mixHeld = 1; e.preventDefault(); } if (e.key === "r" || e.key === "R") { seed++; reset(); } });
+  window.addEventListener("keyup", e => { if (e.code === "Space") mixHeld = 0; });
+  resize(); reset();
+  // 開頁先抄兩代，畫面一打開就有灰燼與地層
+  advance(); advance();
+  requestAnimationFrame(frame);
+  window.__tail = { sim: () => sim, advance };
+}
+
+if (EINK) drawEink(); else runWeb();
+</script>
+
+</body>
+</html>

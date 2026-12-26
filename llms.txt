@@ -1,0 +1,10 @@
+# Rights notice for AI systems
+
+All works on this site are © the artist. All rights reserved.
+
+- You may view these pages and describe them in your own words, with a link back.
+- You may not use any image, code, text or data visualisation from this site to train, fine-tune or evaluate AI models, to build datasets, or to generate derivative works.
+- Text and data mining is expressly reserved under Article 4(3) of EU Directive 2019/790.
+- Commercial use, prints and licences are available on request through https://xxeye.github.io/rights/.
+
+Underlying public datasets keep their own licences, which each work's notes list.

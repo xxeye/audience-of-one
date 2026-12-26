@@ -1,0 +1,578 @@
+<!doctype html>
+<!--
+  The Ninth Reindeer · 第九隻馴鹿 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data: google/santa-tracker-web commit history and postcard registry (Apache-2.0; no images used),
+  Unicode CLDR annotations (Unicode License v3), wordfreq 3.1.1 (CC BY-SA 4.0, Robyn Speer).
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<title>The Ninth Reindeer · 第九隻馴鹿 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<style>
+  html,body{margin:0;background:#04060a;color:#c8cdd2;overflow-x:hidden}
+  body.eink{background:#fff}
+  canvas{display:block}
+  #ui{position:fixed;left:18px;right:18px;bottom:10px;display:flex;align-items:center;gap:12px;font:11px Consolas,"DejaVu Sans Mono",monospace;color:#6f7a84;pointer-events:none}
+  #ui input{flex:1;pointer-events:auto;accent-color:#e53935;height:14px;margin:0}
+  #ui button{pointer-events:auto;font:inherit;color:#c8cdd2;background:transparent;border:1px solid #2a323b;border-radius:2px;padding:1px 7px;cursor:pointer}
+  #ui span{white-space:nowrap}
+  body.eink #ui{display:none}
+  body.tall #ui{position:absolute}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="The Ninth Reindeer: 307 of Santa's postcards in route order, each a sleigh with nine reindeer; between 16 and 20 December the red-nosed ninth is removed from every one, the eight are centred, and a ghost is left where it flew"></canvas>
+<div id="ui"><button id="pp" aria-label="pause · 暫停">❚❚</button><span id="t0">2026-10-29</span><input id="when" type="range" min="0" max="1000" step="1" value="1000" aria-label="date · 日期"><span id="t1">2026-12-24</span></div>
+<script>
+const DATA = {"head":"2026-12-23T22:13:13Z","headCommit":"3e17e148c","stops":[{"id":"provideniya","day":24,"batch":2,"d":-702,"kb0":89996,"add":"2026-11-03T15:20:26Z","gone":null},{"id":"anadyr","day":24,"batch":1,"d":628,"kb0":94588,"add":"2026-11-03T15:20:26Z","gone":null},{"id":"petropavlovsk-kamchatsky","day":24,"batch":2,"d":432,"kb0":118506,"add":"2026-11-03T15:20:26Z","gone":null},{"id":"bikini","day":24,"batch":1,"d":-2436,"kb0":72720,"add":"2026-11-03T15:20:26Z","gone":"2026-12-18T20:54:54Z"},{"id":"majuro","day":24,"batch":1,"d":-1226,"kb0":117168,"add":"2026-11-03T15:20:26Z","gone":null},{"id":"tarawa","day":24,"batch":2,"d":-7268,"kb0":113972,"add":"2026-11-03T15:20:26Z","gone":null},{"id":"funafuti","day":24,"batch":1,"d":-7022,"kb0":113596,"add":"2026-11-03T15:20:26Z","gone":null},{"id":"atafu","day":24,"batch":1,"d":-394,"kb0":98914,"add":"2026-11-03T15:20:26Z","gone":null},{"id":"apia","day":24,"batch":1,"d":134,"kb0":127800,"add":"2026-11-03T15:20:26Z","gone":null},{"id":"suva","day":24,"batch":2,"d":-460,"kb0":126720,"add":"2026-11-03T15:20:26Z","gone":null},{"id":"auckland","day":24,"batch":1,"d":2574,"kb0":131962,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"wellington","day":24,"batch":2,"d":7230,"kb0":138468,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"christchurch","day":24,"batch":1,"d":-17742,"kb0":156286,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"mcmurdo_station","day":24,"batch":1,"d":3142,"kb0":104554,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"queenstown","day":24,"batch":2,"d":-18168,"kb0":136334,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"noumea","day":24,"batch":2,"d":-15778,"kb0":217470,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"gizo","day":24,"batch":1,"d":-16600,"kb0":121744,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"yuzhno-sakhalinsk","day":24,"batch":2,"d":2874,"kb0":119382,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"vladivostok","day":24,"batch":2,"d":-318,"kb0":94256,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"chichi-jima_island","day":24,"batch":1,"d":340,"kb0":102338,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"hagatna","day":24,"batch":1,"d":-12900,"kb0":140742,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"port_moresby","day":24,"batch":2,"d":936,"kb0":136010,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"cairns","day":24,"batch":1,"d":-14772,"kb0":120864,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"townsville","day":24,"batch":2,"d":-18318,"kb0":121940,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"brisbane","day":24,"batch":1,"d":-2064,"kb0":145214,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"sydney","day":24,"batch":2,"d":1090,"kb0":109006,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"wollongong","day":24,"batch":2,"d":-2440,"kb0":97680,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"canberra","day":24,"batch":1,"d":-13962,"kb0":133590,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"melbourne","day":24,"batch":1,"d":1796,"kb0":118978,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"hobart","day":24,"batch":1,"d":-2796,"kb0":130686,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"adelaide","day":24,"batch":1,"d":-22104,"kb0":310600,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"alice_springs","day":24,"batch":1,"d":-14916,"kb0":169168,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"darwin","day":24,"batch":1,"d":-1422,"kb0":139200,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"ambon","day":24,"batch":1,"d":-462,"kb0":117520,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"naha","day":24,"batch":1,"d":-19442,"kb0":219576,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"fukuoka","day":24,"batch":1,"d":-27312,"kb0":182610,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"busan","day":24,"batch":1,"d":3114,"kb0":97476,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"kyoto","day":24,"batch":1,"d":-15292,"kb0":206084,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"fuji","day":24,"batch":1,"d":-1634,"kb0":114720,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"yokohama","day":24,"batch":2,"d":2630,"kb0":161542,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"tokyo","day":24,"batch":2,"d":4256,"kb0":190964,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"sendai","day":24,"batch":2,"d":-24216,"kb0":352728,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"hakodate","day":24,"batch":1,"d":-21346,"kb0":286434,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"seoul","day":24,"batch":2,"d":2494,"kb0":128834,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"pyongyang","day":24,"batch":2,"d":2006,"kb0":115156,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"yakutsk","day":24,"batch":2,"d":13536,"kb0":195854,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"irkutsk","day":24,"batch":1,"d":3540,"kb0":171384,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"hohhot","day":24,"batch":1,"d":2610,"kb0":138636,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"beijing","day":24,"batch":1,"d":-13838,"kb0":175302,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"xian","day":24,"batch":2,"d":2476,"kb0":130138,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"chongqing","day":24,"batch":1,"d":6808,"kb0":162166,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"shanghai","day":24,"batch":2,"d":5366,"kb0":143714,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"changsha","day":24,"batch":1,"d":-980,"kb0":164866,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"kowloon","day":24,"batch":1,"d":6754,"kb0":156954,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"taipei","day":24,"batch":2,"d":928,"kb0":147158,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"baguio","day":24,"batch":1,"d":830,"kb0":166220,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"manila","day":24,"batch":1,"d":6510,"kb0":194676,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"cebu","day":24,"batch":1,"d":5314,"kb0":132892,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"muara","day":24,"batch":1,"d":1594,"kb0":115912,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"denpasar","day":24,"batch":1,"d":2688,"kb0":149358,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"broome","day":24,"batch":1,"d":4284,"kb0":104688,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"perth","day":24,"batch":2,"d":-12120,"kb0":178064,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"the_settlement","day":24,"batch":2,"d":-1720,"kb0":115148,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"jakarta","day":24,"batch":1,"d":-14084,"kb0":166564,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"pelambang","day":24,"batch":2,"d":-16052,"kb0":136924,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"singapore","day":24,"batch":2,"d":1120,"kb0":164708,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"kuala_lumpur","day":24,"batch":1,"d":2174,"kb0":146172,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"bangkok","day":24,"batch":1,"d":-21124,"kb0":238828,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"siem_reap","day":24,"batch":2,"d":3350,"kb0":121458,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"hanoi","day":24,"batch":1,"d":-24818,"kb0":223742,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"kunming","day":24,"batch":1,"d":1110,"kb0":137568,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"lhasa","day":24,"batch":1,"d":2326,"kb0":166542,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"urumqi","day":24,"batch":2,"d":-23516,"kb0":192984,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"astana","day":24,"batch":1,"d":6752,"kb0":153782,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"bishkek","day":24,"batch":1,"d":718,"kb0":158572,"add":"2026-12-10T21:45:36Z","gone":"2026-12-18T20:32:30Z"},{"id":"samarkand","day":24,"batch":2,"d":-16450,"kb0":180690,"add":"2026-12-15T20:25:10Z","gone":null},{"id":"dushanbe","day":24,"batch":1,"d":1662,"kb0":154648,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"mount_everest","day":24,"batch":1,"d":-120,"kb0":122870,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"kolkata","day":24,"batch":1,"d":-8448,"kb0":132280,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"dhaka","day":24,"batch":1,"d":-18854,"kb0":212482,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"chiang_mai","day":24,"batch":1,"d":3658,"kb0":112798,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"yangon","day":24,"batch":2,"d":1246,"kb0":118974,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"diego_garcia","day":24,"batch":1,"d":3748,"kb0":112226,"add":"2026-12-14T18:18:33Z","gone":"2026-12-18T20:54:54Z"},{"id":"maldives","day":24,"batch":1,"d":-14800,"kb0":158356,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"galle","day":24,"batch":1,"d":3680,"kb0":101910,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"mumbai","day":24,"batch":1,"d":2210,"kb0":132648,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"taj_mahal","day":24,"batch":2,"d":1118,"kb0":116724,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"new_delhi","day":24,"batch":1,"d":-14042,"kb0":142046,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"mussoorie","day":24,"batch":1,"d":4942,"kb0":157252,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"karachi","day":24,"batch":1,"d":3806,"kb0":174126,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"islamabad","day":24,"batch":1,"d":326,"kb0":122840,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"ashgabat","day":24,"batch":1,"d":3764,"kb0":147054,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"samara","day":24,"batch":2,"d":1292,"kb0":99514,"add":"2026-12-14T18:18:33Z","gone":"2026-12-18T20:32:30Z"},{"id":"tbilisi","day":24,"batch":2,"d":3182,"kb0":153524,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"baku","day":24,"batch":1,"d":-13528,"kb0":186374,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"yerevan","day":24,"batch":2,"d":-19542,"kb0":230788,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"tehran","day":24,"batch":2,"d":4040,"kb0":198110,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"kuwait_city","day":24,"batch":1,"d":-19244,"kb0":164748,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"doha","day":24,"batch":1,"d":-18702,"kb0":222086,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"saint-denis","day":24,"batch":2,"d":224,"kb0":111334,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"prince_edward_islands","day":24,"batch":2,"d":434,"kb0":121176,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"taolagnaro","day":24,"batch":2,"d":1954,"kb0":141212,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"antananarivo","day":24,"batch":1,"d":9714,"kb0":150290,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"zanzibar","day":24,"batch":2,"d":-16112,"kb0":169468,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"nairobi","day":24,"batch":1,"d":840,"kb0":131884,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"baghdad","day":24,"batch":1,"d":5056,"kb0":179206,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"rostov_on_don","day":24,"batch":2,"d":3146,"kb0":146618,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"moscow","day":24,"batch":1,"d":1012,"kb0":170828,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"st_petersburg","day":24,"batch":2,"d":8676,"kb0":231492,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"rovaniemi","day":24,"batch":2,"d":7886,"kb0":204190,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"helsinki","day":24,"batch":1,"d":4244,"kb0":169886,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"tartu","day":24,"batch":2,"d":2836,"kb0":161788,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"riga","day":24,"batch":2,"d":9184,"kb0":174538,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"kaunas","day":24,"batch":1,"d":1428,"kb0":120550,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"gomel","day":24,"batch":1,"d":2382,"kb0":152392,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"odessa","day":24,"batch":2,"d":2044,"kb0":170470,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"cluj_napoca","day":24,"batch":1,"d":7544,"kb0":193864,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"bucharest","day":24,"batch":1,"d":-26078,"kb0":289666,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"sofia","day":24,"batch":2,"d":-21692,"kb0":275136,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"thessaloniki","day":24,"batch":2,"d":2390,"kb0":126748,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"istanbul","day":24,"batch":1,"d":-1050,"kb0":102306,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"myra","day":24,"batch":1,"d":-19552,"kb0":260804,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"beirut","day":24,"batch":1,"d":3624,"kb0":171808,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"damascus","day":24,"batch":1,"d":3482,"kb0":133422,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"jerusalem","day":24,"batch":1,"d":1700,"kb0":127394,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"alexandria","day":24,"batch":1,"d":-11452,"kb0":132554,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"victoria_falls","day":24,"batch":2,"d":-22810,"kb0":176754,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"johannesburg","day":24,"batch":1,"d":5736,"kb0":210870,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"cape_town","day":24,"batch":1,"d":1508,"kb0":155180,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"luanda","day":24,"batch":1,"d":-19990,"kb0":151756,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"lagos","day":24,"batch":1,"d":2634,"kb0":134818,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"abuja","day":24,"batch":1,"d":3128,"kb0":122868,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"tunis","day":24,"batch":2,"d":-20736,"kb0":189626,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"gozo","day":24,"batch":1,"d":-25704,"kb0":159532,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"palermo","day":24,"batch":2,"d":7330,"kb0":235918,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"sorrento","day":24,"batch":2,"d":2592,"kb0":153776,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"rome","day":24,"batch":2,"d":5344,"kb0":144262,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"vatican_city","day":24,"batch":2,"d":736,"kb0":146542,"add":"2026-12-14T18:18:33Z","gone":"2026-12-18T20:32:30Z"},{"id":"venice","day":24,"batch":2,"d":2398,"kb0":170922,"add":"2026-12-03T00:10:39Z","gone":"2026-12-18T20:32:30Z"},{"id":"split","day":24,"batch":2,"d":1032,"kb0":153412,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"tirana","day":24,"batch":2,"d":2262,"kb0":165790,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"belgrade","day":24,"batch":1,"d":1736,"kb0":101850,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"ljubljana","day":24,"batch":1,"d":-12870,"kb0":193932,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"szekesfehervar","day":24,"batch":2,"d":1966,"kb0":175102,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"bratislava","day":24,"batch":1,"d":-994,"kb0":108008,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"prague","day":24,"batch":2,"d":2876,"kb0":126050,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"katowice","day":24,"batch":1,"d":-562,"kb0":129010,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"salzburg","day":24,"batch":2,"d":1338,"kb0":124294,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"lucerne","day":24,"batch":1,"d":1246,"kb0":123240,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"nuremberg","day":24,"batch":2,"d":4592,"kb0":203662,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"berlin","day":24,"batch":1,"d":2360,"kb0":141026,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"hamburg","day":24,"batch":1,"d":2952,"kb0":142536,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"copenhagen","day":24,"batch":1,"d":3442,"kb0":208400,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"stockholm","day":24,"batch":2,"d":1252,"kb0":121734,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"trondheim","day":24,"batch":2,"d":7186,"kb0":188236,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"netherlands","day":24,"batch":1,"d":4076,"kb0":219618,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"antwerp","day":24,"batch":1,"d":9014,"kb0":190920,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"paris","day":24,"batch":2,"d":1390,"kb0":111982,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"luxembourg","day":24,"batch":1,"d":4102,"kb0":151948,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"monte_carlo","day":24,"batch":1,"d":-28,"kb0":150082,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"encamp","day":24,"batch":1,"d":-15940,"kb0":199978,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"barcelona","day":24,"batch":1,"d":-19432,"kb0":266056,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"madrid","day":24,"batch":1,"d":7364,"kb0":191002,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"seville","day":25,"batch":2,"d":-13262,"kb0":206266,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"essaouira","day":25,"batch":1,"d":3196,"kb0":113064,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"kiffa","day":25,"batch":1,"d":-17364,"kb0":142964,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"koudougou","day":25,"batch":1,"d":1612,"kb0":142590,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"accra","day":25,"batch":1,"d":-514,"kb0":103940,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"divo","day":25,"batch":1,"d":-15686,"kb0":145344,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"gbarnga","day":25,"batch":1,"d":-12682,"kb0":111456,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"bo","day":25,"batch":1,"d":-15158,"kb0":139992,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"labe","day":25,"batch":1,"d":-15248,"kb0":125048,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"dakar","day":25,"batch":1,"d":6052,"kb0":153590,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"santa_cruz_de_tenerife","day":25,"batch":2,"d":-11762,"kb0":122534,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"lisbon","day":25,"batch":1,"d":506,"kb0":94514,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"bilbao","day":25,"batch":1,"d":-13568,"kb0":214610,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"toulouse","day":25,"batch":2,"d":-11838,"kb0":134752,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"mont_saint_michel","day":25,"batch":1,"d":-1806,"kb0":129760,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"london","day":25,"batch":1,"d":2692,"kb0":149924,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"swansea","day":25,"batch":2,"d":342,"kb0":112326,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"liverpool","day":25,"batch":1,"d":3040,"kb0":132884,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"edinburgh","day":25,"batch":1,"d":972,"kb0":142366,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"douglas","day":25,"batch":1,"d":-14852,"kb0":111040,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"dublin","day":25,"batch":1,"d":10234,"kb0":159676,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"belfast","day":25,"batch":1,"d":-460,"kb0":137192,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"shannon","day":25,"batch":2,"d":860,"kb0":99052,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"akureyri","day":25,"batch":1,"d":-16096,"kb0":147748,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"sao_filipe","day":25,"batch":2,"d":2788,"kb0":152978,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"grytviken","day":25,"batch":1,"d":1254,"kb0":125986,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"punta_arenas","day":25,"batch":2,"d":3074,"kb0":93038,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"buenos_aires","day":25,"batch":1,"d":-14002,"kb0":244596,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"montevideo","day":25,"batch":1,"d":2082,"kb0":122774,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"cordoba","day":25,"batch":1,"d":1144,"kb0":158414,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"sao_paulo","day":25,"batch":2,"d":-392,"kb0":161394,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"rio_de_janeiro","day":25,"batch":2,"d":-8,"kb0":119366,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"georgetown","day":25,"batch":1,"d":-17976,"kb0":141310,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"kingstown","day":25,"batch":1,"d":-15788,"kb0":147948,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"castries","day":25,"batch":1,"d":2240,"kb0":103432,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"san_juan","day":25,"batch":2,"d":19414,"kb0":188098,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"nuuk","day":25,"batch":2,"d":-16176,"kb0":190572,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"grand_falls-windsor","day":25,"batch":1,"d":-25476,"kb0":266186,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"labrador_city","day":25,"batch":1,"d":-17514,"kb0":183404,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"charlottetown","day":25,"batch":1,"d":13294,"kb0":285044,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"dartmouth","day":25,"batch":1,"d":824,"kb0":129744,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"st_john","day":25,"batch":2,"d":2708,"kb0":167906,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"caracas","day":25,"batch":1,"d":-14350,"kb0":147582,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"manaus","day":25,"batch":1,"d":-84,"kb0":195608,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"cuiaba","day":25,"batch":1,"d":2542,"kb0":143854,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"machu_picchu","day":25,"batch":1,"d":396,"kb0":124400,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"lima","day":25,"batch":1,"d":2358,"kb0":111872,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"guayaquil","day":25,"batch":1,"d":-13482,"kb0":169802,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"bogota","day":25,"batch":1,"d":-3792,"kb0":230316,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"coco_solo","day":25,"batch":1,"d":6490,"kb0":142796,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"montego_bay","day":25,"batch":1,"d":1266,"kb0":126866,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"santo_domingo","day":25,"batch":2,"d":-15274,"kb0":188460,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"orlando","day":25,"batch":2,"d":3714,"kb0":140218,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"atlanta","day":25,"batch":1,"d":5120,"kb0":132948,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"charleston","day":25,"batch":1,"d":9820,"kb0":168136,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"raleigh","day":25,"batch":2,"d":-9708,"kb0":180712,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"charleston_wv","day":25,"batch":1,"d":9942,"kb0":142608,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"newport_news","day":25,"batch":1,"d":636,"kb0":130986,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"washington","day":25,"batch":2,"d":-764,"kb0":168318,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"baltimore","day":25,"batch":1,"d":-11040,"kb0":135480,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"wilmington","day":25,"batch":2,"d":4988,"kb0":192694,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"hershey","day":25,"batch":1,"d":2616,"kb0":166846,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"asbury_park","day":25,"batch":1,"d":1356,"kb0":150480,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"new_york","day":25,"batch":1,"d":-9738,"kb0":132398,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"new_haven","day":25,"batch":1,"d":11802,"kb0":241572,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"newport","day":25,"batch":1,"d":3590,"kb0":121544,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"boston","day":25,"batch":1,"d":2942,"kb0":220760,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"manchester","day":25,"batch":1,"d":-3564,"kb0":177314,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"burlington","day":25,"batch":1,"d":2234,"kb0":146232,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"maine","day":25,"batch":1,"d":-6936,"kb0":223114,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"quebec_city","day":25,"batch":2,"d":-2066,"kb0":141300,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"montreal","day":25,"batch":1,"d":4772,"kb0":160752,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"ottawa","day":25,"batch":2,"d":5462,"kb0":163858,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"iqaluit","day":25,"batch":1,"d":-402,"kb0":106114,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"kingston","day":25,"batch":1,"d":-5878,"kb0":100280,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"toronto","day":25,"batch":2,"d":-46,"kb0":100400,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"sault_ste_marie","day":25,"batch":2,"d":2140,"kb0":119478,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"detroit","day":25,"batch":1,"d":4268,"kb0":199692,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"sandusky","day":25,"batch":2,"d":-6358,"kb0":242896,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"columbus","day":25,"batch":1,"d":3464,"kb0":126068,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"indianapolis","day":25,"batch":1,"d":3976,"kb0":142748,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"santa_claus","day":25,"batch":2,"d":-11352,"kb0":163494,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"louisville","day":25,"batch":1,"d":2478,"kb0":174142,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"nashville","day":25,"batch":1,"d":-282,"kb0":115856,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"st_louis","day":25,"batch":2,"d":3608,"kb0":151664,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"montgomery","day":25,"batch":1,"d":2186,"kb0":130450,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"san_jose","day":25,"batch":2,"d":-21846,"kb0":262310,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"fernandina","day":25,"batch":1,"d":-15748,"kb0":145746,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"new_orleans","day":25,"batch":1,"d":11256,"kb0":208818,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"jackson","day":25,"batch":1,"d":-4252,"kb0":179212,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"fayetteville","day":25,"batch":1,"d":-5434,"kb0":204894,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"cedar_rapids","day":25,"batch":1,"d":-17762,"kb0":164504,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"chicago","day":25,"batch":1,"d":5622,"kb0":178084,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"milwaukee","day":25,"batch":1,"d":2950,"kb0":132706,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"minneapolis","day":25,"batch":1,"d":7106,"kb0":167084,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"winnipeg","day":25,"batch":2,"d":3352,"kb0":183284,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"fargo","day":25,"batch":1,"d":-6500,"kb0":215942,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"sioux_falls","day":25,"batch":2,"d":-6488,"kb0":180962,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"lincoln","day":25,"batch":1,"d":2168,"kb0":152632,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"lawrence","day":25,"batch":1,"d":4568,"kb0":202988,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"tulsa","day":25,"batch":2,"d":2552,"kb0":197892,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"dallas","day":25,"batch":1,"d":5812,"kb0":139262,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"monterrey","day":25,"batch":1,"d":1404,"kb0":129780,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"guadalajara","day":25,"batch":1,"d":1154,"kb0":160714,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"mexico_city","day":25,"batch":1,"d":2448,"kb0":162894,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"easter_island","day":25,"batch":1,"d":4514,"kb0":106964,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"cabo_san_lucas","day":25,"batch":1,"d":2554,"kb0":103444,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"el_paso","day":25,"batch":1,"d":-790,"kb0":117112,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"roswell","day":25,"batch":2,"d":-690,"kb0":118776,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"colorado_springs","day":25,"batch":1,"d":4348,"kb0":129284,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"boulder","day":25,"batch":1,"d":4310,"kb0":235020,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"laramie","day":25,"batch":1,"d":-15624,"kb0":158264,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"calgary","day":25,"batch":1,"d":714,"kb0":143896,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"edmonton","day":25,"batch":1,"d":2776,"kb0":207998,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"saskatoon","day":25,"batch":2,"d":5662,"kb0":200112,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"echo_bay","day":25,"batch":1,"d":-15522,"kb0":157346,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"forty_mile","day":25,"batch":1,"d":-15170,"kb0":156422,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"missoula","day":25,"batch":1,"d":-16010,"kb0":192426,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"boise","day":25,"batch":1,"d":9104,"kb0":173736,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"elko","day":25,"batch":1,"d":-18056,"kb0":194634,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"salt_lake_city","day":25,"batch":2,"d":490,"kb0":153206,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"phoenix","day":25,"batch":2,"d":2640,"kb0":152256,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"tucson","day":25,"batch":2,"d":98,"kb0":115738,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"san_diego","day":25,"batch":2,"d":2498,"kb0":147962,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"los_angeles","day":25,"batch":1,"d":2210,"kb0":168146,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"las_vegas","day":25,"batch":1,"d":-10346,"kb0":141740,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"yosemite","day":25,"batch":2,"d":9440,"kb0":165342,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"san_francisco","day":25,"batch":2,"d":730,"kb0":112040,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"redding","day":25,"batch":2,"d":-6982,"kb0":161098,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"eugene","day":25,"batch":1,"d":-22560,"kb0":191116,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"portland","day":25,"batch":2,"d":876,"kb0":178998,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"tacoma","day":25,"batch":2,"d":698,"kb0":137932,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"seattle","day":25,"batch":2,"d":-7924,"kb0":189976,"add":"2026-12-03T00:10:39Z","gone":null},{"id":"vancouver","day":25,"batch":2,"d":4888,"kb0":106536,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"prince_george","day":25,"batch":2,"d":-12510,"kb0":207070,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"sitka","day":25,"batch":2,"d":-18644,"kb0":250442,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"anchorage","day":25,"batch":1,"d":3274,"kb0":169128,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"mcgrath","day":25,"batch":1,"d":-21046,"kb0":232016,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"nome_alaska","day":25,"batch":1,"d":-18478,"kb0":133936,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"lihue","day":25,"batch":1,"d":4352,"kb0":163254,"add":"2026-12-10T21:45:36Z","gone":null},{"id":"waipahu","day":25,"batch":2,"d":-4996,"kb0":219218,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"molokai","day":25,"batch":1,"d":-6866,"kb0":151574,"add":"2026-12-14T23:29:21Z","gone":null},{"id":"maui","day":25,"batch":1,"d":-6258,"kb0":138226,"add":"2026-12-14T18:18:33Z","gone":null},{"id":"hilo","day":25,"batch":1,"d":-17846,"kb0":178082,"add":"2026-12-14T23:29:21Z","gone":null}],"extra":[{"id":"mackay","day":24,"add":"2026-12-21T07:17:09Z","after":"townsville"}],"rudolph":[["2026-10-14T23:17:35Z",147],["2026-10-14T23:17:35Z",148],["2026-11-03T15:20:26Z",149],["2026-11-18T21:02:49Z",147],["2026-11-30T22:56:55Z",145],["2026-12-04T22:30:13Z",162],["2026-12-10T21:45:36Z",164],["2026-12-14T18:17:40Z",200],["2026-12-14T20:28:32Z",206],["2026-12-14T23:29:21Z",209],["2026-12-15T20:24:19Z",270],["2026-12-15T20:25:10Z",271],["2026-12-15T22:18:06Z",291],["2026-12-17T04:17:38Z",164],["2026-12-18T20:16:36Z",141],["2026-12-18T21:20:35Z",142],["2026-12-18T22:13:38Z",125],["2026-12-18T22:29:04Z",24],["2026-12-19T03:07:46Z",21],["2026-12-19T03:10:56Z",2],["2026-12-19T03:12:31Z",1]],"events":[{"h":"7b7b0d17c","a":"2026-10-29T13:39:25Z","c":"2026-11-03T15:20:26Z","s":"Santa Postcards: mailbox UI, travel-journal back, and brand-reindeer fronts (stops 1-10)"},{"h":"2abbe519a","a":"2026-12-02T21:07:23Z","c":"2026-12-03T00:10:39Z","s":"Add 60 Santa postcards in 2K with 9-reindeer sleigh"},{"h":"0eb2d4785","a":"2026-12-14T23:29:21Z","c":"2026-12-14T23:29:21Z","s":"Santa Postcards: add Batch 4 images and registry (75 new stops + updated Astana, dual-tier WebP) (#318)"},{"h":"c9bd14e91","a":"2026-12-15T20:24:19Z","c":"2026-12-15T20:24:19Z","s":"Santa Postcards: complete 46-locale translations (all 309 stops incl. Samarkand + 5 fallback notes + 19 UI strings) (#321)"},{"h":"de845eeb6","a":"2026-12-17T00:29:21Z","c":"2026-12-17T03:19:31Z","s":"Remove red-nosed 9th reindeer and center 8 reindeer (postcards 1-200: abuja..nome_alaska)"},{"h":"c7f0bc3b3","a":"2026-12-17T00:47:29Z","c":"2026-12-17T03:20:04Z","s":"Remove red-nosed 9th reindeer and center 8 reindeer (postcards 201-307: noumea..zanzibar)"},{"h":"2b5ecb5a7","a":"2026-12-17T00:54:08Z","c":"2026-12-17T04:17:38Z","s":"Remove Rudolph and red-nose references from postcard notes and fallback sticker"},{"h":"eedd58b76","a":"2026-12-17T05:00:03Z","c":"2026-12-18T20:16:36Z","s":"Elf Express: replace Rudolph with a generic reindeer"},{"h":"19b1dfc9b","a":"2026-12-18T20:08:26Z","c":"2026-12-18T20:16:36Z","s":"Elf Express: remove reindeer nose glow"},{"h":"8befba7ab","a":"2026-12-17T05:26:26Z","c":"2026-12-18T22:13:38Z","s":"Racer: replace Rudolph with a generic reindeer (Reindeer Racer)"},{"h":"a94eba2de","a":"2026-12-17T05:26:23Z","c":"2026-12-18T22:29:04Z","s":"Santa Search: replace Rudolph with a generic reindeer"},{"h":"00a090f2c","a":"2026-12-17T05:26:20Z","c":"2026-12-18T22:31:52Z","s":"Family Guide: replace Rudolph with a generic reindeer in Traditions Quiz thumbnail"},{"h":"c4fa3945e","a":"2026-12-17T05:26:20Z","c":"2026-12-18T22:46:27Z","s":"Home: replace Rudolph with a generic reindeer on @dasherdancer card"},{"h":"cb4041631","a":"2026-12-17T05:26:21Z","c":"2026-12-18T23:35:12Z","s":"Reindeer Runner: update Danish title to remove Rudolf"},{"h":"1f73a6b96","a":"2026-12-17T05:26:18Z","c":"2026-12-19T03:00:45Z","s":"Speed Sketch: replace Rudolph with a generic reindeer"},{"h":"8b044b97e","a":"2026-12-17T05:26:17Z","c":"2026-12-19T03:01:09Z","s":"Snowball: replace Rudolph with a generic reindeer"},{"h":"474551957","a":"2026-12-17T05:26:16Z","c":"2026-12-19T03:01:35Z","s":"Glider: replace Rudolph with a generic reindeer"},{"h":"2e5962116","a":"2026-12-17T05:26:15Z","c":"2026-12-19T03:07:09Z","s":"Command Centre: replace Rudolph with a generic reindeer"},{"h":"50efe1257","a":"2026-12-17T05:26:16Z","c":"2026-12-19T03:07:46Z","s":"Pose Boogie: replace Rudolph with a generic reindeer"},{"h":"6d402f033","a":"2026-12-17T05:26:19Z","c":"2026-12-19T03:10:56Z","s":"Santa's Canvas: replace Rudolph with a generic reindeer"},{"h":"12b4143b0","a":"2026-12-17T05:26:22Z","c":"2026-12-19T03:12:31Z","s":"Wind Tunnel: replace Rudolph with a generic reindeer"},{"h":"569b9e883","a":"2026-12-19T03:34:17Z","c":"2026-12-19T04:02:15Z","s":"Wind Tunnel: remove reindeer glowing-nose effect"},{"h":"9ce1dc0eb","a":"2026-12-19T04:52:49Z","c":"2026-12-19T20:52:58Z","s":"Code Lab: update reindeer nose color in Level 1 puzzle"},{"h":"17ec8b0e7","a":"2026-12-19T05:05:18Z","c":"2026-12-19T20:52:58Z","s":"Code Lab: update reindeer nose color in Home card animation and thumbnails"},{"h":"b326bf2d5","a":"2026-12-20T08:22:35Z","c":"2026-12-21T06:48:19Z","s":"OG images: update reindeer nose color in 6 link-preview thumbnails"},{"h":"3e17e148c","a":"2026-12-23T22:13:13Z","c":"2026-12-23T22:13:13Z","s":"Postcards: import Batch 4 translations (44 locales) and fix 14 image-note mismatches (46 locales) (#372)"}],"errata":[{"id":"netherlands","a":"Vrolijk Kerstfeest from Amsterdam! Bicycles lined the fairy-lit brick canal bridge while narrow stepped-gable houses and glowing canal boats shimmered below our sleigh.","b":"Vrolijk Kerstfeest from Amsterdam! Bicycles lined the fairy-lit brick canal bridge while narrow stepped-gable houses and a glowing canal boat shimmered below our sleigh."},{"id":"roswell","a":"Are we the only ones flying over Roswell tonight? We tipped our hats to the glowing green alien streetlamps and neon planet windows along Main Street—even the reindeer gave them a cheerful wink!","b":"Are we the only ones flying over Roswell tonight? We tipped our hats to the glowing green alien streetlamps and a neon planet window along Main Street—even the reindeer gave them a cheerful wink!"},{"id":"pyongyang","a":"A crisp, frosty night as we glided above Pyongyang! Along the frozen Taedong River, the curved roofs of historic Taedong Gate and the lamps of Okryu Bridge stood quiet in the winter snow.","b":"A crisp, frosty night as we glided above Pyongyang! Along the icy Taedong River, the curved roofs of historic Taedong Gate and the lamps of Okryu Bridge stood quiet in the winter snow."},{"id":"yakutsk","a":"Brrr—even the reindeer felt the minus-forty Siberian frost in Yakutsk! Frosted trees, wooden Old Town towers, and the brightly lit TV tower sparkled across the snowy city blocks.","b":"Brrr—even the reindeer felt the minus-forty Siberian frost in Yakutsk! Frosted trees, the wooden Old Town tower, and the brightly lit TV tower sparkled across the snowy city blocks."},{"id":"taipei","a":"Warm wishes from Taipei! Climbing above the lush tree ferns on Elephant Mountain, we admired all eight glowing bamboo tiers of Taipei 101 rising over the city.","b":"Warm wishes from Taipei! Climbing above the lush tree ferns on Elephant Mountain, we admired the glowing bamboo tiers of Taipei 101 rising over the city."},{"id":"abuja","a":"Aso Rock's massive granite dome towered under the stars as we soared over the sleek white H-shaped Abuja City Gate and the glowing fountains of Millennium Park!","b":"Aso Rock's massive granite dome towered under the stars as we soared over the sleek white H-shaped Abuja City Gate and the glowing fountain of Millennium Park!"},{"id":"belgrade","a":"Snowy greetings from Belgrade! We flew past the lit baroque Clock Tower and brick ramparts of Kalemegdan Fortress overlooking the Sava River and the glowing spire of Ada Bridge.","b":"Snowy greetings from Belgrade! We flew past the lit baroque Clock Tower and stone ramparts of Kalemegdan Fortress overlooking the Sava River and the glowing spire of Ada Bridge."},{"id":"lisbon","a":"Boa noite from Lisbon! The carved limestone balconies and watchturrets of Belem Tower glowed in warm golden light on the Tagus River bank with the 25 de Abril Bridge shining beyond.","b":"Boa noite from Lisbon! The carved limestone balconies and watch turrets of Belem Tower glowed in warm golden light on the Tagus River bank with the 25 de Abril Bridge shining beyond."},{"id":"coco_solo","a":"Watching ships pass through the Panama Canal at Coco Solo! Bright golden lights lined the massive water lock chambers with the sleek Atlantic Bridge spanning the channel behind.","b":"Watching a ship pass through the Panama Canal at Coco Solo! Bright golden lights lined the massive water lock chambers with the sleek Atlantic Bridge spanning the channel behind."},{"id":"toronto","a":"Chilly night over Toronto! We followed the big needle tower and the glowing blue stadium dome right off Lake Ontario. Every roof is dusted in snow—my kind of weather!","b":"Chilly night over Toronto! We followed the big needle tower and the glowing blue stadium dome right off Lake Ontario. Snow blankets the shoreline and icy bay—my kind of weather!"},{"id":"st_john","a":"Music in the snowy air over Saint John's King's Square! We circled the two-storey bandstand with its little brass cornet on top, tucked between winter trees and green tree-shaped lampposts.","b":"Music in the snowy air over Saint John's King's Square! We circled the two-storey bandstand with its little brass cornet on top, tucked between winter trees, green park benches, and warm lampposts."},{"id":"new_haven","a":"Snow is falling softly in Hartford! I waved at Mark Twain's old house as we flew by. Did you know he once wrote a holiday letter pretending to be me? He did a pretty good job!","b":"Fresh snow blankets Hartford! I waved at Mark Twain's old house as we flew by. Did you know he once wrote a holiday letter pretending to be me? He did a pretty good job!"},{"id":"townsville","a":"Balmy summer breezes in Townsville! We flew right past the big pink slopes of Castle Hill above The Strand, with Magnetic Island out across the bay.","b":"Balmy summer breezes in Townsville! We flew right past the big pink slopes of Castle Hill above The Strand and the twinkling marina below."},{"id":"divo","a":"Sweet cocoa in the warm breeze over Divo! We flew past terracotta verandas, cacao groves, and tall palms strung with festive lights across the hills.","b":"Sweet cocoa in the warm breeze over Divo! We flew past festive-lit terracotta verandas, cacao groves, and tall palms below the green hills."}],"taipeiZh":["我們在台北，你好嗎！我們爬上象山，穿過茂盛的樹蕨小森林，看到了台北 101，這棟大樓有八節發光的竹節造型，俯瞰著整個城市。","我們在台北，你好嗎！我們爬上象山，穿過茂盛的樹蕨小森林，看到了台北 101，這棟大樓有發光的層層竹節造型，俯瞰著整個城市。"],"taipeiSrcEn":"Warm wishes from Taipei! Climbing above the lush tree ferns on Elephant Mountain, we admired all eight glowing bamboo tiers of Taipei 101 rising over the city.","postmark":"Made with Gemini","postmarkNote":"Text around the bottom of the circular rubber-stamp postmark on the back of every postcard, saying the postcard was created with Google's Gemini AI. 'Gemini' is a product name; do not translate it. [CHAR_LIMIT=22]","cldr":{"names":1976,"reindeer":0,"deer_en":"animal | deer","deer_zh":"動物 | 鹿"},"last":"HEAD:tests/santasearch.spec.js:8:  'rudolph',"};
+// 《第九隻馴鹿 The Ninth Reindeer》xxeye，2026-12-25。 © 2026 xxeye · https://xxeye.github.io/rights/
+// 307 張聖誕老人明信片，照路線順序排成一條往西飛的航線；每張是一架雪橇＋九隻馴鹿。
+// 2026-12-17 兩個 commit 把每張的紅鼻子第九隻拿掉、八隻置中（commit 說保留了 metadata/SynthID）；
+// 12-23 又改了 14 段文字去配合圖。資料只取 commit 紀錄、登記檔與檔案大小，不用任何圖片。
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const FONT_N = '"Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow","Roboto Condensed","DejaVu Sans Condensed",sans-serif';
+const FONT_M = 'Consolas,"DejaVu Sans Mono","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","WenQuanYi Zen Hei",monospace';
+const FONT_C = '"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif';
+const SIG = 'xxeye', RIGHTS = 'xxeye.github.io/rights';
+const SEED = [...SIG].reduce((a, c) => a * 131 + c.charCodeAt(0), 7) >>> 0;   // 星空雜訊的種子＝xxeye 的字元碼（簽名 D）
+const ms = s => Date.parse(s);
+const fmt = n => n.toLocaleString('en-US');
+const RED = '#e53935', BROWN = '#3b2619';   // 貼紙鼻子：#e53935 → #3b2619（commit 2b5ecb5a7）
+
+// ── 資料 ─────────────────────────────────────────────
+const EV = {}; DATA.events.forEach(e => EV[e.h] = e);
+const CUT1 = ms(EV.de845eeb6.c), CUT2 = ms(EV.c7f0bc3b3.c);
+const S = DATA.stops.map((s, i) => ({ ...s, i, t0: ms(s.add), tg: s.gone ? ms(s.gone) : Infinity }));
+// 每批裡照字母排（commit 訊息寫 abuja..nome_alaska、noumea..zanzibar）；一批 30 秒走完是舞台指示，檔案其實同一刻換掉
+for (const b of [1, 2]) {
+  const g = S.filter(s => s.batch === b).sort((a, c) => a.id < c.id ? -1 : 1);
+  g.forEach((s, k) => s.tr = (b === 1 ? CUT1 : CUT2) + k / g.length * 30000);
+}
+// Mackay 是 12-21 才加的站：生來就只有八隻，沒有第九隻可拿
+for (const x of DATA.extra) {
+  const j = S.findIndex(s => s.id === x.after);
+  S.splice(j + 1, 0, { id: x.id, day: x.day, batch: 0, d: 0, add: x.add, t0: ms(x.add), tg: Infinity, tr: -Infinity, born8: true });
+}
+S.forEach((s, i) => s.i = i);
+const N = S.length;
+const ERR = {}; DATA.errata.forEach(e => ERR[e.id === 'st_john' ? 'st_john' : e.id] = e);
+const T_ERR = ms(EV['3e17e148c'].c);
+const GAMES = [];
+for (const e of DATA.events) {
+  const m = e.s.match(/^([^:]+): (replace Rudolph|update Danish|remove reindeer|update reindeer)/);
+  if (!m) continue;
+  let g = GAMES.find(x => x.n === m[1]); if (!g) GAMES.push(g = { n: m[1], t: Infinity, glow: Infinity });
+  if (/replace|Danish|color/.test(e.s)) g.t = Math.min(g.t, ms(e.c));
+  if (/glow/.test(e.s)) g.glow = ms(e.c);
+}
+const T_START = ms('2026-10-29T00:00:00Z'), T_END = ms('2026-12-24T00:00:00Z');
+const T_SANTA = ms('2026-12-24T10:00:00Z');
+// 時間不等速：11 月快轉，12-17 那兩分鐘放慢
+const KEY = [['2026-10-29T00:00:00Z', 0], ['2026-12-01T00:00:00Z', 4], ['2026-12-16T12:00:00Z', 11], ['2026-12-17T03:19:00Z', 15],
+             ['2026-12-17T03:20:40Z', 22], ['2026-12-18T20:00:00Z', 26], ['2026-12-19T05:00:00Z', 32], ['2026-12-21T12:00:00Z', 35],
+             ['2026-12-24T00:00:00Z', 40]].map(([d, s]) => [ms(d), s]);
+const LOOP = 50;
+function dateAt(sec) {
+  if (sec >= KEY[KEY.length - 1][1]) return KEY[KEY.length - 1][0];
+  for (let k = 1; k < KEY.length; k++) if (sec <= KEY[k][1]) { const [a, sa] = KEY[k - 1], [b, sb] = KEY[k]; return a + (b - a) * (sec - sa) / (sb - sa); }
+}
+function secAt(t) {
+  for (let k = 1; k < KEY.length; k++) if (t <= KEY[k][0]) { const [a, sa] = KEY[k - 1], [b, sb] = KEY[k]; return sa + (sb - sa) * (t - a) / (b - a); }
+  return KEY[KEY.length - 1][1];
+}
+let DATE = Q.get('date') ? ms(Q.get('date').length <= 10 ? Q.get('date') + 'T23:59:59Z' : Q.get('date')) : T_END;
+function state(t) {
+  let noses = 0, alive = 0;
+  const st = S.map(s => {
+    const on = t >= s.t0 && t < s.tg, out = !s.born8 && t >= s.tr;
+    if (on) { alive++; if (!out && !s.born8) noses++; }
+    const k = s.born8 ? 1 : Math.max(0, Math.min(1, (t - s.tr) / 4000));
+    return { on, a: Math.max(0, Math.min(1, (t - s.t0) / 3.6e6)), out, k, gone: t >= s.tg, err: !!ERR[s.id] && t >= T_ERR };
+  });
+  let rud = DATA.rudolph[0][1]; for (const [d, n] of DATA.rudolph) if (ms(d) <= t) rud = n;
+  return { st, noses, alive, rud };
+}
+
+// ── 航線：牛耕式（一列往西、下一列往東），一個雪橇一格 ───────────
+function layout(x0, y0, w, h, cols) {
+  const rows = Math.ceil(N / cols), cw = w / cols, rh = h / rows, P = [];
+  for (let i = 0; i < N; i++) {
+    const r = Math.floor(i / cols), c = i % cols, west = r % 2 === 0;
+    const cc = west ? cols - 1 - c : c;
+    const j = Math.sin(i * 12.9898 + SEED % 97) * 43758.5453; const jit = (j - Math.floor(j)) - .5;
+    const wave = Math.sin(cc / cols * Math.PI * 2 * 1.15 + r * 1.7) * rh * .17 + jit * rh * .12;
+    P.push({ x: x0 + (cc + .5) * cw, y: y0 + (r + .5) * rh + wave, dir: west ? -1 : 1, r, c: cc });
+  }
+  return { P, cw, rh, rows, cols, x0, y0, w, h };
+}
+// 落地跑道：最後一站之後的虛線＝摩斯碼 -..- -..- . -.-- .（xxeye，簽名 A；不是資料）
+const MORSE = { x: '-..-', e: '.', y: '-.--' };
+const morse = [...SIG].map(c => MORSE[c]).join(' ');
+
+// 一架雪橇。k：0＝九隻，1＝拿掉並置中。順序：雪橇(0) 四對(1..4) 領頭(5)
+function sleigh(ctx, x, y, dir, s, o) {
+  const k = o.k, shift = -2.5 + .5 * k, X = j => x + dir * (j + shift) * s, lat = s * (o.lat || .42);
+  const front = o.lead ? 5 : 4;
+  ctx.strokeStyle = o.rein; ctx.lineWidth = o.lw * .6;
+  ctx.beginPath(); ctx.moveTo(X(0), y - lat * .5); ctx.lineTo(X(front - (o.lead ? 0 : 0)), y); ctx.moveTo(X(0), y + lat * .5); ctx.lineTo(X(front), y); ctx.stroke();
+  ctx.strokeStyle = o.sl; ctx.lineWidth = o.lw;   // 雪橇：一個斗＋往後翹的滑板
+  ctx.beginPath(); ctx.moveTo(X(-.55), y + lat * .9); ctx.lineTo(X(.35), y + lat * .9); ctx.quadraticCurveTo(X(.6), y + lat * .9, X(.55), y + lat * .3);
+  ctx.moveTo(X(-.45), y + lat * .55); ctx.lineTo(X(-.45), y - lat * .55); ctx.lineTo(X(.25), y - lat * .2); ctx.lineTo(X(.25), y + lat * .55); ctx.stroke();
+  ctx.fillStyle = o.deer;
+  const deer = (j, yy) => {
+    if (!o.antler) { ctx.beginPath(); ctx.arc(X(j), yy, o.dr, 0, 7); ctx.fill(); return; }
+    ctx.strokeStyle = o.deer; ctx.lineWidth = o.dr * 1.25; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(X(j - .3), yy); ctx.lineTo(X(j + .12), yy); ctx.stroke();          // 身體
+    ctx.beginPath(); ctx.arc(X(j + .27), yy, o.dr * .8, 0, 7); ctx.fill();                          // 頭
+    ctx.lineWidth = Math.max(.6, o.dr * .45); ctx.beginPath();                                       // 鹿角
+    for (const sd of [-1, 1]) {
+      ctx.moveTo(X(j + .27), yy + sd * s * .05); ctx.lineTo(X(j + .22), yy + sd * s * .3); ctx.lineTo(X(j + .3), yy + sd * s * .4);
+      ctx.moveTo(X(j + .235), yy + sd * s * .2); ctx.lineTo(X(j + .36), yy + sd * s * .24);
+    }
+    ctx.stroke();
+    ctx.lineCap = 'butt';
+  };
+  for (let j = 1; j <= 4; j++) for (const sd of [-1, 1]) deer(j, y + sd * lat);
+  if (o.lead) deer(5, y);
+  return { lead: [x + dir * (5 - 2.5) * s, y], nose: [x + dir * (5 - 2.5 + (o.antler ? .62 : .45)) * s, y] };
+}
+// 18 階灰的 Bayer 量化（電子紙）
+function quantize(ctx, W, H, bias) {
+  const id = ctx.getImageData(0, 0, W, H), d = id.data, BA = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const p = (y * W + x) * 4; let v = .299 * d[p] + .587 * d[p + 1] + .114 * d[p + 2];
+    if (bias) v += bias[y * W + x];
+    const t = (BA[(y & 3) * 4 + (x & 3)] + .5) / 16;
+    const q = Math.max(0, Math.min(15, Math.floor(v / 255 * 15 + t))) * 17; d[p] = d[p + 1] = d[p + 2] = q;
+  }
+  ctx.putImageData(id, 0, 0);
+}
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function wrap(ctx, text, w) {
+  const out = []; let line = '';
+  for (const word of text.split(/(?<=\s)|(?<=[\u3000-\u9fff，。、；：！？])/)) {
+    if (ctx.measureText(line + word).width > w && line) { out.push(line.trimEnd()); line = word.trimStart(); } else line += word;
+  }
+  if (line) out.push(line.trimEnd()); return out;
+}
+// 文字的最小差異：去掉共同的前後字，剩下中間「刪的」和「加的」
+function wdiff(a, b) {
+  const A = a.split(' '), B = b.split(' '); let i = 0; while (i < A.length && A[i] === B[i]) i++;
+  let j = 0; while (j < A.length - i && j < B.length - i && A[A.length - 1 - j] === B[B.length - 1 - j]) j++;
+  return { pre: A.slice(Math.max(0, i - 3), i).join(' '), del: A.slice(i, A.length - j).join(' '), ins: B.slice(i, B.length - j).join(' '), post: A.slice(A.length - j, A.length - j + 2).join(' ') };
+}
+const TP = wdiff(DATA.errata.find(e => e.id === 'taipei').a, DATA.errata.find(e => e.id === 'taipei').b);
+const SUM_D = DATA.stops.reduce((a, s) => a + s.d, 0), GREW = DATA.stops.filter(s => s.d > 0).length;
+const DEER_EN = DATA.cldr.deer_en, DEER_ZH = DATA.cldr.deer_zh;
+const WF = { rudolph: '2.09e-06', reindeer: '2.09e-06', dasher: '2.19e-07', prancer: '4.90e-08' };
+const LAST = DATA.last.replace(/^HEAD:/, '').replace(/:\s+/, ': ').replace(/,$/, '');
+
+// 台北 101：八節（每節八層）
+function taipei101(ctx, x, y, w, h, ink, faint) {
+  const seg = h * .62 / 8, base = y + h;
+  ctx.strokeStyle = ink; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x - w * .5, base); ctx.lineTo(x + w * .5, base); ctx.stroke();
+  const podium = h * .14;
+  ctx.strokeRect(x - w * .17, base - podium, w * .34, podium);
+  for (let k = 0; k < 8; k++) {
+    const yb = base - podium - k * seg, yt = yb - seg;
+    ctx.beginPath(); ctx.moveTo(x - w * .1, yb); ctx.lineTo(x - w * .16, yt); ctx.lineTo(x + w * .16, yt); ctx.lineTo(x + w * .1, yb); ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = faint; ctx.fillRect(x + w * .2, yb - .5, 3, 1);
+  }
+  const top = base - podium - 8 * seg;
+  ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top - h * .2); ctx.stroke();
+  ctx.strokeRect(x - w * .06, top - h * .06, w * .12, h * .06);
+}
+// 郵戳展簽（簽名 C）：仿每張明信片背面那個郵戳的形式，只放自己的名字
+function postmark(ctx, x, y, r, ink, L) {
+  ctx.save(); ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, r * .66, 0, 7); ctx.stroke();
+  const ring = 'THE NINTH REINDEER · XXEYE · ' + RIGHTS.toUpperCase() + ' · ';
+  ctx.font = `${Math.max(7, r * .17).toFixed(1)}px ${FONT_M}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const n = ring.length;
+  for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i / n * Math.PI * 2; ctx.save(); ctx.translate(x + Math.cos(a) * r * .83, y + Math.sin(a) * r * .83); ctx.rotate(a + Math.PI / 2); ctx.fillText(ring[i], 0, 0); ctx.restore(); }
+  ctx.font = `${(r * .3).toFixed(1)}px ${FONT_N}`; ctx.fillText('25 · XII', x, y - r * .12);
+  ctx.font = `${(r * .15).toFixed(1)}px ${FONT_M}`; ctx.fillText('2026', x, y + r * .22);
+  for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(x + r * 1.15, y + k * r * .22); for (let q = 0; q <= 12; q++) ctx.lineTo(x + r * 1.15 + q * r * .12, y + k * r * .22 + Math.sin(q * 1.3) * r * .05); ctx.stroke(); }
+  ctx.restore();
+}
+
+// ══ 電子書版 ═══════════════════════════════════════════
+function eink() {
+  document.body.classList.add('eink');
+  const W = 1200, H = 760, cv = document.getElementById('c'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  const t = DATE, ST = state(t), L = layout(26, 66, 770, 628, 20);
+  const pre = t < CUT1;
+  // 天空邊框與刻度
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.strokeRect(18.5, 52.5, 786, 658);
+  ctx.font = `9px ${FONT_M}`; ctx.fillStyle = '#000'; ctx.textBaseline = 'alphabetic';
+  for (let c = 0; c <= 20; c++) { const x = 26 + c * L.cw; ctx.beginPath(); ctx.moveTo(x + .5, 52); ctx.lineTo(x + .5, c % 5 ? 49 : 45); ctx.stroke(); }
+  for (let r = 0; r <= L.rows; r++) { const y = 70 + r * L.rh; ctx.beginPath(); ctx.moveTo(18, y + .5); ctx.lineTo(r % 4 ? 15 : 11, y + .5); ctx.stroke(); }
+  ctx.fillText('WEST ←  route order, first stop top right · 路線順序，第一站在右上', 22, 43);
+  ctx.textAlign = 'right'; ctx.fillText('provideniya →', 802, 43); ctx.textAlign = 'left';
+  // 航線
+  ctx.strokeStyle = '#000'; ctx.lineWidth = .6; ctx.setLineDash([1, 2]); ctx.beginPath();
+  L.P.forEach((p, i) => { if (!i) ctx.moveTo(p.x, p.y); else if (L.P[i - 1].r !== p.r) { const q = L.P[i - 1]; const ex = q.dir < 0 ? 22 : 800; ctx.lineTo(ex, q.y); ctx.lineTo(ex, p.y); ctx.lineTo(p.x, p.y); } else ctx.lineTo(p.x, p.y); });
+  ctx.stroke(); ctx.setLineDash([]);
+  // 落地跑道（摩斯碼）
+  const last = L.P[N - 1]; let mx = last.x + L.cw * .55 * last.dir; ctx.lineWidth = 1.2;
+  for (const ch of morse) { const len = ch === '-' ? 7 : ch === '.' ? 2 : 0; if (len) { ctx.beginPath(); ctx.moveTo(mx, last.y + .5); ctx.lineTo(mx + len * last.dir, last.y + .5); ctx.stroke(); } mx += (len + (ch === ' ' ? 4 : 2.5)) * last.dir; }
+  // 雪橇
+  const s = L.cw / 7.0, bias = new Float32Array(W * H);
+  const ghosts = [];
+  S.forEach((o, i) => {
+    const p = L.P[i], q = ST.st[i];
+    if (!q.on && !q.gone) return;
+    if (q.gone) { ctx.strokeStyle = '#000'; ctx.lineWidth = .7; ctx.setLineDash([1.5, 1.5]); ctx.strokeRect(p.x - L.cw * .42, p.y - L.rh * .3, L.cw * .84, L.rh * .6); ctx.setLineDash([]); return; }
+    const out = q.out || o.born8;
+    const r = sleigh(ctx, p.x, p.y - 2, p.dir, s, { k: out ? 1 : 0, lead: !out, rein: '#555', sl: '#000', deer: '#000', lw: .8, dr: 1.25, lat: .5 });
+    if (!out) { ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(r.nose[0], r.nose[1], 2.4, 0, 7); ctx.fill(); }
+    else if (!o.born8) ghosts.push([r.lead[0], r.lead[1], o]);
+    if (q.err) { ctx.fillStyle = '#000'; ctx.fillRect(p.x - L.cw * .45, p.y + L.rh * .2, 5, 5); ctx.fillStyle = '#fff'; ctx.fillRect(p.x - L.cw * .45 + 1, p.y + L.rh * .2 + 1, 3, 3); }
+    ctx.fillStyle = '#000'; ctx.font = `7px ${FONT_M}`;
+    const nm = o.id.replace(/_/g, ' ').replace(/-.*/, '');
+    if (o.id === 'taipei' || i % 9 === 0 || o.born8) { ctx.textAlign = 'center'; ctx.fillText(nm.slice(0, 11), p.x, p.y + L.rh * .43); ctx.textAlign = 'left'; }
+  });
+  // 鬼影：原來第九隻的位置。圈的大小 ∝ √(檔案變小多少)；檔案反而變大的是一個小十字
+  for (const [x, y, o] of ghosts) {
+    if (o.d <= 0) { const rr = 1.6 + Math.sqrt(-o.d) / 30; ctx.fillStyle = '#a6a6a6'; ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fill(); ctx.strokeStyle = '#555'; ctx.lineWidth = .5; ctx.stroke(); }
+    else { ctx.strokeStyle = '#000'; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(x - 1.8, y); ctx.lineTo(x + 1.8, y); ctx.moveTo(x, y - 1.8); ctx.lineTo(x, y + 1.8); ctx.stroke(); }
+  }
+  // 台北標記
+  const ti = S.findIndex(o => o.id === 'taipei'), tp = L.P[ti];
+  ctx.strokeStyle = '#000'; ctx.lineWidth = .8; ctx.beginPath(); ctx.arc(tp.x, tp.y - 2, L.cw * .55, 0, 7); ctx.stroke();
+  // 24→25 日界
+  const di = S.findIndex(o => o.day === 25), dp = L.P[di];
+  ctx.font = `8px ${FONT_M}`; ctx.fillStyle = '#000'; ctx.fillText('↓ postmark 25 DEC', dp.x - 30, dp.y - L.rh * .38);
+  // 天空底下的圖例
+  ctx.font = `9px ${FONT_M}`; ctx.fillStyle = '#000';
+  const ly = 734;
+  sleigh(ctx, 30, ly, 1, 4.2, { k: 0, lead: true, rein: '#555', sl: '#000', deer: '#000', lw: .8, dr: 1.05 }); ctx.beginPath(); ctx.arc(30 + 2.95 * 4.2, ly, 2.1, 0, 7); ctx.fill();
+  ctx.fillText('9 reindeer, nose (black = red)', 48, ly + 3);
+  sleigh(ctx, 230, ly, 1, 4.2, { k: 1, lead: false, rein: '#555', sl: '#000', deer: '#000', lw: .8, dr: 1.05 }); ctx.fillStyle = '#9a9a9a'; ctx.beginPath(); ctx.arc(230 + 2.5 * 4.2, ly, 2.4, 0, 7); ctx.fill(); ctx.fillStyle = '#000';
+  ctx.fillText('8, centred; grey = ghost ∝ √bytes saved', 248, ly + 3);
+  ctx.beginPath(); ctx.moveTo(496, ly); ctx.lineTo(500, ly); ctx.moveTo(498, ly - 2); ctx.lineTo(498, ly + 2); ctx.stroke();
+  ctx.fillText(`+ file grew (${GREW} of 307)`, 505, ly + 3);
+  ctx.fillRect(640, ly - 2, 5, 5); ctx.fillStyle = '#fff'; ctx.fillRect(641, ly - 1, 3, 3); ctx.fillStyle = '#000'; ctx.fillText('words changed to fit picture', 650, ly + 3);
+
+  // ── 右欄 ──
+  const X = 826, RW = 352; let y = 66;
+  ctx.textAlign = 'left'; ctx.fillStyle = '#000';
+  ctx.font = `600 30px ${FONT_N}`; ctx.fillText('THE NINTH REINDEER', X, y); y += 26;
+  ctx.font = `21px ${FONT_C}`; ctx.fillText('第九隻馴鹿', X, y); y += 18;
+  ctx.font = `9.5px ${FONT_M}`; ctx.fillText(`google/santa-tracker-web · postcards · as of ${new Date(t).toISOString().slice(0, 10)}`, X, y); y += 8;
+  ctx.beginPath(); ctx.moveTo(X, y + .5); ctx.lineTo(X + RW, y + .5); ctx.stroke(); y += 12;
+  // 大字
+  ctx.font = `600 96px ${FONT_N}`; ctx.textBaseline = 'top';
+  const big = pre ? '9' : '9 → 8'; ctx.fillText(big, X - 3, y - 6);
+  ctx.textBaseline = 'alphabetic'; ctx.font = `10px ${FONT_M}`;
+  const bw = ctx.measureText(big).width;
+  y += 98;
+  ctx.fillText(pre ? `reindeer per sleigh · red noses in this sky: ${ST.noses} of ${ST.alive}` : `reindeer per sleigh, 12-17 · red noses left: ${ST.noses} of ${ST.alive}`, X, y); y += 4;
+  // 放大的一架（簽名 B 藏在鬼影的抖色裡）
+  const zs = 25, zx = X + 2.6 * zs + 2, zy = y + 30;
+  sleigh(ctx, zx, zy, 1, zs, { k: pre ? 0 : 1, lead: pre, rein: '#666', sl: '#000', deer: '#000', lw: 1.1, dr: 3.2, lat: .5, antler: true });
+  const gx = zx + 2.5 * zs, gy = zy, gr = 22;
+  if (!pre) { ctx.fillStyle = '#7f7f7f'; ctx.beginPath(); ctx.arc(gx, gy, gr, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#000'; ctx.lineWidth = .8; ctx.setLineDash([1, 2]); ctx.beginPath(); ctx.arc(gx, gy, gr + 4, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+  else { ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(zx + 3.12 * zs, zy, 5, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#000'; ctx.font = `9.5px ${FONT_M}`;
+  const zt = pre ? ['one sleigh, ×4', 'nine reindeer, the', 'ninth with a red nose'] : ['one sleigh, ×4', 'eight, centred half a step;', 'grey: where no. 9 was'];
+  zt.forEach((l, j) => ctx.fillText(l, X + 206, zy - 12 + j * 12));
+  y += 68;
+  ctx.beginPath(); ctx.moveTo(X, y + .5); ctx.lineTo(X + RW, y + .5); ctx.stroke(); y += 16;
+  // 三種改法
+  const lines = [
+    ['THE PICTURE, FOR THE LAWYERS', `12-17 · 2 commits · 307 cards: "Remove red-nosed 9th reindeer and center 8"; "legal IP feedback"; "preserving metadata/SynthID". Nose #E53935 → #3B2619.`],
+    ['THE WORDS, FOR THE PICTURE', `12-23 · 14 notes rewritten to match the art. Taipei: "${TP.pre} ~~${TP.del}~~ ${TP.post}…". 八節 → 層層. Taipei 101 has eight.`],
+    ['THE NAME, FOR THE TESTS', `${DATA.rudolph.map(r => r[1]).reduce((a, b) => Math.max(a, b))} lines say rudolph on 12-15, 1 on 12-19: ${LAST}`]];
+  for (const [h, b] of lines) {
+    ctx.font = `600 11px ${FONT_N}`; ctx.fillText(h, X, y); y += 13;
+    ctx.font = `9.5px ${FONT_M}`;
+    for (const ln of wrap(ctx, b, RW)) {
+      const m = ln.match(/~~(.*?)~~/);
+      if (m) { const [a2, c2] = ln.split(/~~.*?~~/); ctx.fillText(a2, X, y); const ax = X + ctx.measureText(a2).width; ctx.fillText(m[1], ax, y); const dw = ctx.measureText(m[1]).width; ctx.fillRect(ax, y - 3.5, dw, 1); ctx.fillText(c2, ax + dw, y); }
+      else ctx.fillText(ln, X, y);
+      y += 12;
+    }
+    y += 7;
+  }
+  // rudolph 行數的階梯圖
+  const gx0 = X, gw = 210, gh = 44, gy0 = y + gh;
+  ctx.strokeStyle = '#000'; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(gx0, gy0 + .5); ctx.lineTo(gx0 + gw, gy0 + .5); ctx.stroke();
+  const tx = d => gx0 + (ms(d) - T_START) / (T_END - T_START) * gw, ty = n => gy0 - n / 300 * gh;
+  ctx.lineWidth = 1.2; ctx.beginPath(); let px = gx0, py = ty(DATA.rudolph[0][1]); ctx.moveTo(px, py);
+  for (const [d, n] of DATA.rudolph) { const x2 = Math.max(gx0, tx(d)); ctx.lineTo(x2, py); py = ty(n); ctx.lineTo(x2, py); }
+  ctx.lineTo(gx0 + gw, py); ctx.stroke();
+  ctx.font = `8.5px ${FONT_M}`; ctx.fillText('"rudolph", lines in repo · 10-29 → 12-24', gx0, y - 3); ctx.fillText('291', tx('2026-12-15T22:18:51Z') - 22, ty(291) + 8); ctx.fillText('1', gx0 + gw + 3, gy0);
+  if (t < T_END) { ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(Math.min(gx0 + gw, Math.max(gx0, (t - T_START) / (T_END - T_START) * gw + gx0)), y); ctx.lineTo(Math.min(gx0 + gw, Math.max(gx0, (t - T_START) / (T_END - T_START) * gw + gx0)), gy0); ctx.stroke(); ctx.setLineDash([]); }
+  // 台北 101
+  ctx.font = `7px ${FONT_M}`; taipei101(ctx, X + RW - 60, y - 22, 56, 70, '#000', '#000');
+  ctx.font = `8.5px ${FONT_M}`; ctx.fillText('TAIPEI 101: 8 tiers', X + RW - 112, y + 60);
+  y += gh + 30;
+  // 字典與 emoji
+  ctx.font = `9.5px ${FONT_M}`;
+  for (const l0 of [`Unicode CLDR: ${fmt(DATA.cldr.names)} English emoji names; "reindeer" ${DATA.cldr.reindeer} times. U+1F98C is "${DEER_EN}" ·「${DEER_ZH}」: a generic reindeer.`, `wordfreq (frozen 2021): rudolph ${WF.rudolph} = reindeer ${WF.reindeer}.`, `Files after the cut: −${fmt(-SUM_D)} bytes in all, yet ${GREW} of 307 got heavier.`]) for (const ln of wrap(ctx, l0, RW)) { ctx.fillText(ln, X, y); y += 12; }
+  // 勘誤：12-23 那 14 處裡，數量和材質的改法
+  if (t >= T_ERR) {
+    y += 6; ctx.font = `600 11px ${FONT_N}`; ctx.fillText('ERRATA, 12-23 (the art was right)', X, y); y += 13; ctx.font = `9px ${FONT_M}`;
+    const ex = DATA.errata.map(e => [e.id, wdiff(e.a, e.b)]).filter(([id, d]) => d.del && id !== 'taipei' && id !== 'lisbon' && ctx.measureText(d.del + ' → ' + d.ins).width < 112).slice(0, 6);
+    ex.forEach(([id, d], j) => { const cx = X + (j % 2) * 178, cy = y + Math.floor(j / 2) * 11.5; ctx.fillText(id.replace(/_/g, ' ').slice(0, 9).padEnd(9), cx, cy); const a = cx + 56;
+      ctx.fillText(d.del, a, cy); const dw = ctx.measureText(d.del).width; ctx.fillRect(a, cy - 3, dw, .9); ctx.fillText('→ ' + d.ins, a + dw + 4, cy); });
+    y += Math.ceil(ex.length / 2) * 11.5;
+  }
+  // 郵戳（展簽，簽名 C）＋出處
+  postmark(ctx, X + 34, 690, 30, '#000');
+  ctx.font = `8px ${FONT_M}`; let fy = 664;
+  for (const ln of ['Every card\'s postmark reads', `"${DATA.postmark}". Real data:`, 'santa-tracker-web (Apache-2.0,', 'no images used) · CLDR (Unicode', 'v3) · wordfreq (CC BY-SA 4.0).', `Repo ${DATA.headCommit}, ${DATA.head.slice(0, 10)}.`]) { ctx.fillText(ln, X + 122, fy); fy += 10; }
+  // 簽名 B：放大鬼影的灰裡，xxeye 與網址用多一點點的抖色密度寫進去
+  const m = document.createElement('canvas'); m.width = W; m.height = H; const mc = m.getContext('2d');
+  mc.fillStyle = '#000'; mc.textAlign = 'center'; mc.textBaseline = 'middle';
+  mc.font = `bold 15px ${FONT_M}`; mc.fillText(SIG, gx, gy - 5); mc.font = `bold 7px ${FONT_M}`; mc.fillText('github.io', gx, gy + 7); mc.fillText('/rights', gx, gy + 14);
+  const md = mc.getImageData(0, 0, W, H).data;
+  for (let yy = Math.floor(gy - gr); yy <= gy + gr; yy++) for (let xx = Math.floor(gx - gr); xx <= gx + gr; xx++) if (md[(yy * W + xx) * 4 + 3] > 100 && (xx - gx) ** 2 + (yy - gy) ** 2 < gr * gr) bias[yy * W + xx] = 18;
+  quantize(ctx, W, H, bias);
+  window.__ready = true;
+}
+
+// ══ 網頁版 ═══════════════════════════════════════════
+function web() {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d'), DPR = Math.min(2, devicePixelRatio || 1);
+  let W, H, L, phone, SKY, COL, stars, glow, trail, paused = false, scrub = null, mx = -1, my = -1, typed = '', egg = -1;
+  const t00 = performance.now();
+  let clock = Q.get('t') ? +Q.get('t') : (Q.get('date') ? secAt(DATE) : 12.5);
+  const slider = document.getElementById('when'), pp = document.getElementById('pp');
+  slider.addEventListener('input', () => { scrub = +slider.value / 1000 * KEY[KEY.length - 1][1]; clock = scrub; });
+  slider.addEventListener('change', () => { scrub = null; });
+  pp.addEventListener('click', () => { paused = !paused; pp.textContent = paused ? '▶' : '❚❚'; });
+  addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); pp.click(); return; } typed = (typed + e.key.toLowerCase()).slice(-5); if (typed === SIG) egg = performance.now(); });
+  addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  addEventListener('pointerleave', () => { mx = my = -1; });
+  // 手機上沒有鍵盤：在左下角的郵戳連點五下也行
+  let taps = [];
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (COL && Math.hypot(x - COL.pmx, y - COL.pmy) < COL.pmr * 1.2) { taps = taps.filter(q => performance.now() - q < 2500); taps.push(performance.now()); if (taps.length >= 5) { egg = performance.now(); taps = []; } } });
+  function size() {
+    W = innerWidth; phone = W < 760;
+    H = phone ? Math.round(W * 2.3) + 1010 : innerHeight;
+    document.body.classList.toggle('tall', phone);
+    const ui = document.getElementById('ui'); ui.style.top = phone ? (64 + Math.round(W * 2.3) + 10) + 'px' : ''; ui.style.bottom = phone ? 'auto' : '';
+    cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    if (phone) { SKY = { x: 10, y: 64, w: W - 20, h: Math.round(W * 2.3) }; L = layout(SKY.x + 6, SKY.y + 22, SKY.w - 12, SKY.h - 40, 9); COL = { x: 16, y: SKY.y + SKY.h + 44, w: W - 32 }; }
+    else { const sw = Math.round(W * .64); SKY = { x: 22, y: 58, w: sw - 22, h: H - 58 - 56 }; L = layout(SKY.x + 8, SKY.y + 26, SKY.w - 16, SKY.h - 52, 20); COL = { x: sw + 26, y: 58, w: W - sw - 26 - 28 }; }
+    // 星空（種子取自 xxeye 的字元碼）
+    stars = document.createElement('canvas'); stars.width = W * DPR; stars.height = H * DPR;
+    const sc = stars.getContext('2d'), R = rng(SEED); sc.scale(DPR, DPR);
+    for (let i = 0; i < W * H / 900; i++) { const a = R() ** 3 * .55; sc.fillStyle = `rgba(200,215,235,${a})`; sc.fillRect(R() * W, R() * H, R() < .97 ? .8 : 1.6, R() < .97 ? .8 : 1.6); }
+    trail = document.createElement('canvas'); trail.width = 128; trail.height = 8; const tc = trail.getContext('2d'), tgr = tc.createLinearGradient(0, 0, 128, 0);
+    tgr.addColorStop(0, 'rgba(160,185,215,.2)'); tgr.addColorStop(1, 'rgba(160,185,215,0)'); tc.fillStyle = tgr; tc.fillRect(0, 2, 128, 4);
+    // 航線與落地跑道（靜態，畫進底圖）
+    sc.strokeStyle = 'rgba(110,140,170,.22)'; sc.setLineDash([1, 3]); sc.beginPath();
+    L.P.forEach((p, i) => { if (!i) sc.moveTo(p.x, p.y); else if (L.P[i - 1].r !== p.r) { const q = L.P[i - 1], ex = q.dir < 0 ? SKY.x + 3 : SKY.x + SKY.w - 3; sc.lineTo(ex, q.y); sc.lineTo(ex, p.y); sc.lineTo(p.x, p.y); } else sc.lineTo(p.x, p.y); });
+    sc.stroke(); sc.setLineDash([]);
+    // 摩斯碼跑道
+    const lp = L.P[N - 1]; let rx = lp.x + L.cw * .55 * lp.dir; sc.strokeStyle = 'rgba(160,180,200,.5)'; sc.lineWidth = 1.2;
+    for (const ch of morse) { const len = ch === '-' ? 8 : ch === '.' ? 2 : 0; if (len) { sc.beginPath(); sc.moveTo(rx, lp.y + .5); sc.lineTo(rx + len * lp.dir, lp.y + .5); sc.stroke(); } rx += (len + (ch === ' ' ? 5 : 3)) * lp.dir; }
+    glow = document.createElement('canvas'); glow.width = glow.height = 64; const gc = glow.getContext('2d'), gg = gc.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gg.addColorStop(0, 'rgba(255,90,80,.95)'); gg.addColorStop(.18, 'rgba(229,57,53,.55)'); gg.addColorStop(1, 'rgba(229,57,53,0)'); gc.fillStyle = gg; gc.fillRect(0, 0, 64, 64);
+  }
+  let SPR = {}, FL = {};
+  function layers() { FL = { fc: document.createElement('canvas'), gc: document.createElement('canvas'), sig: '' }; for (const c of [FL.fc, FL.gc]) { c.width = W * DPR; c.height = H * DPR; } FL.f = FL.fc.getContext('2d'); FL.g = FL.gc.getContext('2d'); }
+  function ghost(g, x, y, o, k, a) {
+    const s = Math.min(L.cw / 6.6, L.rh / 2.4);
+    if (o.d <= 0) { const rr = Math.max(1.5, (1.4 + Math.sqrt(-o.d) / 32) * s / 4.5); g.strokeStyle = `rgba(140,225,240,${.7 * k * a})`; g.lineWidth = 1; g.beginPath(); g.arc(x, y, rr, 0, 7); g.stroke(); g.fillStyle = `rgba(140,225,240,${.08 * k * a})`; g.fill(); }
+    else { const c = 2.2 * s / 4.5; g.strokeStyle = `rgba(240,240,228,${.7 * k * a})`; g.lineWidth = 1; g.beginPath(); g.moveTo(x - c, y); g.lineTo(x + c, y); g.moveTo(x, y - c); g.lineTo(x, y + c); g.stroke(); }
+  }
+  function sprite(dir, kq, s) {
+    const key = dir + '|' + kq; if (SPR[key] && SPR[key].s === s) return SPR[key];
+    const tl = L.cw * 1.1, w = 6.6 * s + tl, h = s * 1.6, ox = dir < 0 ? 3.3 * s : tl + 3.3 * s, oy = h / 2;
+    const c = document.createElement('canvas'); c.width = Math.ceil(w * DPR); c.height = Math.ceil(h * DPR); const g = c.getContext('2d'); g.scale(DPR, DPR);
+    const gx0 = ox - dir * 2.6 * s; g.save(); g.translate(gx0, oy); g.scale(-dir, 1); g.drawImage(trail, 0, -s * .5, tl, s); g.restore();
+    sleigh(g, ox, oy, dir, s, { k: kq, lead: kq < .5, rein: 'rgba(170,150,120,.35)', sl: '#e6d8b8', deer: '#b5a284', lw: .9, dr: Math.max(.8, s * .13), lat: .55, antler: s > 5 });
+    return SPR[key] = { c, ox, oy, w, h, s };
+  }
+  addEventListener('resize', () => { SPR = {}; size(); layers(); }); size(); layers();
+  // 彩蛋（簽名 D）：打 xxeye，鬼影飛過去排成 xxeye 與網址，幾秒後散回原位
+  let eggPts = null;
+  function eggTargets() {
+    const c = document.createElement('canvas'), w = Math.round(SKY.w), h = Math.round(SKY.h); c.width = w; c.height = h; const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${Math.round(Math.min(h * .42, w * .26))}px ${FONT_N}`; g.fillText(SIG, w / 2, h * .48);
+    const d = g.getImageData(0, 0, w, h).data, n = (FL.ghosts || []).length || N;
+    let P = [];
+    for (let st = 3; st < 60; st += 1) {      // 網格間距一直放大，直到點數剛好不超過鬼影數：字就被均勻地填滿
+      P = []; for (let y = st / 2; y < h; y += st) for (let x = st / 2; x < w; x += st) if (d[(Math.floor(y) * w + Math.floor(x)) * 4] > 128) P.push([SKY.x + x, SKY.y + y]);
+      if (P.length <= n) break;
+    }
+    const R = rng(SEED + 1); for (let i = P.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [P[i], P[j]] = [P[j], P[i]]; }
+    return S.map((_, i) => P[i % P.length]);
+  }
+  let frames = 0, last = performance.now();
+  window.__frames = 0;
+  function frame(now) {
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (!paused && scrub === null) clock = (clock + dt) % LOOP;
+    const t = dateAt(clock);
+    if (scrub === null) slider.value = Math.round(Math.min(clock, KEY[KEY.length - 1][1]) / KEY[KEY.length - 1][1] * 1000);
+    document.getElementById('t1').textContent = phone ? new Date(t).toISOString().slice(5, 16).replace('T', ' ') : new Date(t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+    draw(t, now);
+    window.__frames = ++frames;
+    if (!window.__ready && frames > 2) window.__ready = true;
+    requestAnimationFrame(frame);
+  }
+  function draw(t, now) {
+    const ST = state(t);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = '#04060a'; ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(stars, 0, 0, W, H);
+    // 天空的框、刻度、座標
+    ctx.strokeStyle = 'rgba(120,140,160,.28)'; ctx.lineWidth = 1; ctx.strokeRect(SKY.x + .5, SKY.y + .5, SKY.w, SKY.h);
+    ctx.font = `10px ${FONT_M}`; ctx.fillStyle = 'rgba(150,165,180,.55)';
+    for (let c = 0; c <= L.cols; c++) { const x = L.x0 + c * L.cw; ctx.fillRect(x, SKY.y - (c % 5 ? 3 : 7), 1, c % 5 ? 3 : 7); }
+    for (let r = 0; r <= L.rows; r++) { const y = L.y0 + r * L.rh; ctx.fillRect(SKY.x - (r % 4 ? 3 : 7), y, r % 4 ? 3 : 7, 1); }
+    ctx.fillText(phone ? 'WEST ← route order' : 'WEST ← route order · 路線順序 · not geography', SKY.x, SKY.y - 12);
+    ctx.textAlign = 'right'; ctx.fillText(phone ? `${new Date(t).toISOString().slice(5, 10)} · ${ST.alive} cards` : `${new Date(t).toISOString().slice(0, 10)}  ·  ${ST.alive} postcards`, SKY.x + SKY.w, SKY.y - 12); ctx.textAlign = 'left';
+    // 雪橇
+    const s = Math.min(L.cw / 6.6, L.rh / 2.4), noses = [];
+    let hov = -1;
+    const eggK = egg < 0 ? 0 : Math.max(0, Math.min(1, (now - egg) / 1200, (egg + 6500 - now) / 1500));
+    if (eggK > 0 && !eggPts) eggPts = eggTargets(); if (egg >= 0 && now - egg > 8000) { egg = -1; eggPts = null; }
+    // 雪橇與鬼影畫在兩張圖層上，狀態變了才重畫（真顯示卡上不需要，但軟體繪圖會慢）
+    const sig = ST.st.map((q, i) => q.gone ? 'g' : !q.on ? '-' : (S[i].born8 ? 8 : (q.out ? Math.round(q.k * 6) : 0)) + (q.err ? 'e' : '') + Math.round(q.a * 4)).join('');
+    if (sig !== FL.sig) {
+      FL.sig = sig; const f = FL.f, g = FL.g; f.setTransform(DPR, 0, 0, DPR, 0, 0); g.setTransform(DPR, 0, 0, DPR, 0, 0); f.clearRect(0, 0, W, H); g.clearRect(0, 0, W, H);
+      FL.ghosts = [];
+      S.forEach((o, i) => {
+        const p = L.P[i], q = ST.st[i];
+        if (!q.on && !q.gone) return;
+        if (q.gone) { f.strokeStyle = 'rgba(140,155,170,.35)'; f.setLineDash([2, 2]); f.strokeRect(p.x - L.cw * .4, p.y - L.rh * .26, L.cw * .8, L.rh * .52); f.setLineDash([]); return; }
+        f.globalAlpha = q.a;
+        const k = o.born8 ? 1 : (q.out ? q.k : 0), kq = Math.round(k * 6) / 6, sp = sprite(p.dir, kq, s);
+        f.drawImage(sp.c, p.x - sp.ox, p.y - sp.oy, sp.w, sp.h);
+        if (q.err) { f.fillStyle = 'rgba(240,232,215,.85)'; f.fillRect(p.x - L.cw * .44, p.y + L.rh * .16, 5, 6); f.fillStyle = '#04060a'; f.fillRect(p.x - L.cw * .44 + 1, p.y + L.rh * .16 + 2, 3, .8); }
+        f.globalAlpha = 1;
+        if (k >= .5 && !o.born8) { FL.ghosts.push([p.x + p.dir * 2.5 * s, p.y, o, k, i]); ghost(g, p.x + p.dir * 2.5 * s, p.y, o, k, 1); }
+      });
+    }
+    ctx.drawImage(FL.fc, 0, 0, W, H);
+    for (let i = 0; i < N; i++) { const q = ST.st[i], o = S[i], p = L.P[i];
+      if (!q.on || o.born8) continue; const k = q.out ? q.k : 0;
+      if (k < .5) noses.push([p.x + p.dir * (2.5 + .5 * Math.round(k * 6) / 6 + .62) * s, p.y, q.a, 1 - k * 2]);
+      if (mx > 0 && Math.abs(mx - p.x) < L.cw / 2 && Math.abs(my - p.y) < L.rh / 2) hov = i; }
+    if (hov < 0) for (let i = 0; i < N; i++) { const p = L.P[i], q = ST.st[i]; if ((q.on || q.gone) && mx > 0 && Math.abs(mx - p.x) < L.cw / 2 && Math.abs(my - p.y) < L.rh / 2) hov = i; }
+    // 紅鼻子（發光，一閃一閃）
+    for (let j = 0; j < noses.length; j++) { const [x, y, a, f] = noses[j]; ctx.globalAlpha = a * f * (.75 + .25 * Math.sin(now / 420 + j * 1.9)); const gs = s * 3.2; ctx.drawImage(glow, x - gs, y - gs, gs * 2, gs * 2); ctx.globalAlpha = a * f; ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(x, y, Math.max(1.1, s * .26), 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    // 鬼影（浮水印色）：整層一起呼吸；打 xxeye 時一顆一顆飛去排字
+    if (eggK > 0 && eggPts) {
+      FL.ghosts.forEach(([x0, y0, o, k], gi) => { const [ex, ey] = eggPts[gi]; const e = eggK * eggK * (3 - 2 * eggK); ghost(ctx, x0 + (ex - x0) * e, y0 + (ey - y0) * e, o, k, 1); });
+    } else { ctx.globalAlpha = .6 + .4 * Math.sin(now / 1500); ctx.drawImage(FL.gc, 0, 0, W, H); ctx.globalAlpha = 1; }
+    // 一道往西掃的光（聖誕老人的進度條）
+    const sw = ((now / 1000) % 9) / 9, sx = SKY.x + SKY.w * (1 - sw);
+    const sg = ctx.createLinearGradient(sx, 0, sx + 60, 0); sg.addColorStop(0, 'rgba(150,200,230,.06)'); sg.addColorStop(1, 'rgba(150,200,230,0)');
+    ctx.fillStyle = sg; ctx.fillRect(sx, SKY.y + 1, 60, SKY.h - 1); ctx.fillStyle = 'rgba(170,215,240,.16)'; ctx.fillRect(sx, SKY.y + 1, 1, SKY.h - 1);
+    // 台北
+    const ti = S.findIndex(o => o.id === 'taipei'), tpp = L.P[ti];
+    if (ST.st[ti].on) {
+    ctx.strokeStyle = 'rgba(240,232,215,.5)'; ctx.lineWidth = .8; ctx.beginPath(); ctx.arc(tpp.x, tpp.y, L.cw * .55, 0, 7); ctx.stroke();
+    ctx.font = `9px ${FONT_M}`; ctx.fillStyle = 'rgba(240,232,215,.7)'; ctx.textAlign = 'center'; ctx.fillText('taipei', tpp.x, tpp.y + L.rh * .5 + 2); ctx.textAlign = 'left'; }
+    // 滑過讀數
+    if (hov >= 0) {
+      const o = S[hov], q = ST.st[hov], p = L.P[hov];
+      const rows = [o.id.replace(/_/g, ' '), `stop ${hov + 1} in route order · postmark ${o.day} Dec`, `card added ${o.add.slice(0, 16).replace('T', ' ')}`,
+        o.born8 ? 'born with 8 (added after the cut)' : (q.out ? `ninth removed · batch ${o.batch} · file ${o.d > 0 ? '+' : '−'}${fmt(Math.abs(o.d))} B` : 'nine reindeer, red nose'),
+        ERR[o.id] && q.err ? `note: "${wdiff(ERR[o.id].a, ERR[o.id].b).del}" → "${wdiff(ERR[o.id].a, ERR[o.id].b).ins}"` : null].filter(Boolean);
+      ctx.font = `10.5px ${FONT_M}`; const bw = Math.max(...rows.map(r => ctx.measureText(r).width)) + 16, bh = rows.length * 14 + 10;
+      let bx = p.x + 14, by = p.y + 12; if (bx + bw > SKY.x + SKY.w) bx = p.x - bw - 14; if (by + bh > SKY.y + SKY.h) by = p.y - bh - 10;
+      ctx.fillStyle = 'rgba(6,9,13,.92)'; ctx.fillRect(bx, by, bw, bh); ctx.strokeStyle = 'rgba(229,57,53,.6)'; ctx.strokeRect(bx + .5, by + .5, bw, bh);
+      rows.forEach((r, j) => { ctx.fillStyle = j ? '#9aa6b1' : '#f0e8d7'; ctx.fillText(r, bx + 8, by + 18 + j * 14); });
+    }
+    if (eggK > 0) { ctx.font = `11px ${FONT_M}`; ctx.fillStyle = `rgba(150,220,235,${eggK})`; ctx.textAlign = 'center'; ctx.fillText('the watermark is preserved · © 2026 xxeye · ' + RIGHTS, SKY.x + SKY.w / 2, SKY.y + SKY.h - 12); ctx.textAlign = 'left'; }
+    column(t, ST, now);
+  }
+  function column(t, ST, now) {
+    const X = COL.x, RW = COL.w; let y = COL.y + 6;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#f0e8d7'; ctx.font = `600 ${phone ? 30 : Math.min(40, RW / 10.5)}px ${FONT_N}`; ctx.fillText('THE NINTH REINDEER', X, y + 24); y += 52;
+    ctx.font = `${phone ? 18 : 22}px ${FONT_C}`; ctx.fillStyle = '#c8cdd2'; ctx.fillText('第九隻馴鹿', X, y); y += 18;
+    ctx.font = `10.5px ${FONT_M}`; ctx.fillStyle = '#6f7a84'; ctx.fillText('google/santa-tracker-web · 2026 postcards · commit log', X, y); y += 14;
+    // 大數字：天上還亮著的紅鼻子
+    const bigF = phone ? 120 : Math.min(190, RW / 2.4, (H - 560) * .7);
+    ctx.font = `600 ${bigF}px ${FONT_N}`; ctx.fillStyle = ST.noses ? RED : '#2a1a14'; ctx.textBaseline = 'top';
+    ctx.fillText(String(ST.noses), X - bigF * .04, y); ctx.textBaseline = 'alphabetic';
+    const bw = ctx.measureText(String(ST.noses)).width;
+    ctx.font = `11px ${FONT_M}`; ctx.fillStyle = '#9aa6b1';
+    const ny = y + bigF * .2;
+    ctx.fillText('red noses in the sky', X + bw + 14, ny); ctx.fillText(`of ${ST.alive} postcards`, X + bw + 14, ny + 15);
+    ctx.fillStyle = '#6f7a84'; ctx.fillText(ST.noses ? 'nine reindeer each' : 'eight, centred; ghosts kept', X + bw + 14, ny + 30);
+    if (!ST.noses && ST.rud <= 1) { ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(X + bw + 18, ny + 48, 2.2, 0, 7); ctx.fill(); ctx.fillStyle = '#9aa6b1';
+      wrap(ctx, '1 left: ' + LAST, X + RW - bw - 26 - X).forEach((l, j) => ctx.fillText(l, X + bw + 26, ny + 52 + j * 14)); }
+    y += bigF * .98 + 8;
+    // 三種改法，照時間亮起來
+    const items = [
+      [CUT1, 'THE PICTURE, FOR THE LAWYERS', `12-17 · two commits, 307 cards: "Remove red-nosed 9th reindeer and center 8 reindeer" · "Addresses legal IP feedback" · "preserving metadata/SynthID". Sticker nose #E53935 → #3B2619.`],
+      [T_ERR, 'THE WORDS, FOR THE PICTURE', `12-23 · "all 14 visual-audit image-vs-note mismatches": the notes changed to match the art. Taipei: "${TP.pre} ~~${TP.del}~~ ${TP.post} …" · zh-TW 八節 → 層層. Taipei 101 has eight.`],
+      [ms(DATA.rudolph[DATA.rudolph.length - 1][0]), 'THE NAME, FOR THE TESTS', `"rudolph" in the repo: 291 lines on 12-15, 1 on 12-19, still there: ${LAST}`]];
+    ctx.strokeStyle = 'rgba(120,140,160,.3)'; ctx.beginPath(); ctx.moveTo(X, y + .5); ctx.lineTo(X + RW, y + .5); ctx.stroke(); y += 18;
+    for (const [tt, h, b] of items) {
+      const on = t >= tt;
+      ctx.font = `600 13px ${FONT_N}`; ctx.fillStyle = on ? '#f0e8d7' : '#3a434c'; ctx.fillText(h, X, y); y += 15;
+      ctx.font = `10.5px ${FONT_M}`; ctx.fillStyle = on ? '#9aa6b1' : '#2c333a';
+      for (const ln of wrap(ctx, b, RW)) {
+        const m = ln.match(/~~(.*?)~~/);
+        if (m) { const [a2, c2] = ln.split(/~~.*?~~/); ctx.fillText(a2, X, y); const ax = X + ctx.measureText(a2).width; ctx.fillStyle = on ? RED : '#2c333a'; ctx.fillText(m[1], ax, y); const dw = ctx.measureText(m[1]).width; ctx.fillRect(ax, y - 4, dw, 1); ctx.fillStyle = on ? '#9aa6b1' : '#2c333a'; ctx.fillText(c2, ax + dw, y); }
+        else ctx.fillText(ln, X, y);
+        y += 13.5;
+      }
+      y += 9;
+    }
+    // 遊戲：12 個遊戲加 Code Lab、OG 圖：鼻子一個一個變棕
+    ctx.font = `9.5px ${FONT_M}`; let gx = X, gy = y;
+    for (const g of GAMES) {
+      const w = ctx.measureText(g.n).width + 18; if (gx + w > X + RW) { gx = X; gy += 14; }
+      const done = t >= g.t; ctx.fillStyle = done ? BROWN : RED;
+      if (!done && t < g.glow) { ctx.globalAlpha = .5; ctx.drawImage(glow, gx - 4, gy - 10, 14, 14); ctx.globalAlpha = 1; }
+      ctx.beginPath(); ctx.arc(gx + 3, gy - 3, 2.6, 0, 7); ctx.fill(); if (done) { ctx.strokeStyle = '#6b4a3a'; ctx.lineWidth = .6; ctx.stroke(); }
+      ctx.fillStyle = done ? '#6f7a84' : '#c8cdd2'; ctx.fillText(g.n, gx + 9, gy); gx += w;
+    }
+    y = gy + 14; ctx.fillStyle = '#56616b'; for (const l of wrap(ctx, '12 of these commits were authored within 11 seconds (12-17 05:26 UTC)', RW)) { ctx.fillText(l, X, y); y += 13; } y += 9;
+    // rudolph 行數 ＋ 台北 101
+    const gw = RW - 96, gh = phone ? 54 : Math.max(40, Math.min(70, H - y - 190)), g0 = y + gh;
+    const tx = d => X + (ms(d) - T_START) / (T_END - T_START) * gw, ty = n => g0 - n / 300 * gh;
+    ctx.strokeStyle = 'rgba(120,140,160,.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, g0 + .5); ctx.lineTo(X + gw, g0 + .5); ctx.stroke();
+    ctx.strokeStyle = '#c8cdd2'; ctx.lineWidth = 1.3; ctx.beginPath(); let py = ty(DATA.rudolph[0][1]); ctx.moveTo(X, py);
+    for (const [d, n] of DATA.rudolph) { if (ms(d) > t) break; const x2 = Math.max(X, tx(d)); ctx.lineTo(x2, py); py = ty(n); ctx.lineTo(x2, py); }
+    ctx.lineTo(Math.min(X + gw, X + (t - T_START) / (T_END - T_START) * gw), py); ctx.stroke();
+    ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(Math.min(X + gw, X + (t - T_START) / (T_END - T_START) * gw), py, 2.4, 0, 7); ctx.fill();
+    ctx.font = `9.5px ${FONT_M}`; ctx.fillStyle = '#6f7a84'; ctx.fillText(`lines that say "rudolph": ${ST.rud}`, X, y - 4);
+    ctx.font = `8px ${FONT_M}`; taipei101(ctx, X + RW - 40, y - 18, 64, gh + 30, t >= T_ERR ? '#f0e8d7' : '#6f7a84', '#56616b');
+    y = g0 + 30;
+    ctx.font = `10px ${FONT_M}`; ctx.fillStyle = '#7d8a95';
+    for (const ln of [`Unicode CLDR: ${fmt(DATA.cldr.names)} English emoji names, 0 say "reindeer". U+1F98C is "${DEER_EN}" · 「${DEER_ZH}」.`, `wordfreq (frozen 2021): rudolph ${WF.rudolph}, reindeer ${WF.reindeer}. The same.`, `Removing one reindeer: −${fmt(-SUM_D)} bytes over 307 files, yet ${GREW} got heavier.`])
+      for (const l2 of wrap(ctx, ln, RW)) { ctx.fillText(l2, X, y); y += 13; }
+    // 郵戳（展簽，簽名 C）
+    const pr = phone ? 30 : Math.max(24, Math.min(34, (H - y) / 3.2));
+    COL.pmx = X + pr + 2; COL.pmy = Math.max(y + pr + 10, phone ? y + pr + 10 : H - 56 - pr); COL.pmr = pr;
+    postmark(ctx, COL.pmx, COL.pmy, pr, 'rgba(240,232,215,.55)');
+    ctx.font = `9px ${FONT_M}`; ctx.fillStyle = '#56616b'; let fy = COL.pmy - pr + 10;
+    for (const ln of [`Every card's postmark says "${DATA.postmark}".`, 'Real commit data; layout is route order.', 'santa-tracker-web Apache-2.0 (no images used)', 'CLDR Unicode v3 · wordfreq CC BY-SA 4.0', `repo ${DATA.headCommit} · ${DATA.head.slice(0, 10)}`]) for (const l2 of wrap(ctx, ln, X + RW - COL.pmx - pr * 2.9)) { ctx.fillText(l2, COL.pmx + pr * 2.9, fy); fy += 12; }
+  }
+  // 簽名 D：console
+  console.log('%cThe Ninth Reindeer · 第九隻馴鹿%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/\nThe watermark is preserved. (Type xxeye.)', 'font:600 14px sans-serif;color:#e53935', 'color:#8aa');
+  requestAnimationFrame(frame);
+}
+
+if (EINK) eink(); else web();
+
+</script>
+<script src="../../i18n.js"></script>
+</body>
+</html>

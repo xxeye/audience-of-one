@@ -1,0 +1,538 @@
+<!doctype html>
+<!--
+  Page 1 of … · 第 1 頁 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data sources and licences: see notes.md beside this file.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<title>Page 1 of … · 第 1 頁 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+  html,body{margin:0;height:100%;background:#040507;overflow:hidden}
+  body.eink{background:#fff;overflow:auto}
+  canvas{display:block}
+  #gl,#hud{position:fixed;inset:0;width:100vw;height:100vh}
+  #hud{pointer-events:none}
+  body.eink #gl,body.eink #hud{display:none}
+  #paper{display:none}
+  body.eink #paper{display:block;width:1200px;height:760px}
+  #err{position:fixed;left:16px;bottom:16px;color:#c88;font:12px monospace}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="hud"></canvas><canvas id="paper" width="1200" height="760"></canvas>
+<script>
+// 簽名 D（2026-12-25 補）：console 簽名
+console.log('%cPage 1 of … · 第 1 頁%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/', 'font:600 14px sans-serif;color:#7fd3b5', 'color:#8aa');
+"use strict";
+// ───────────────────────── 資料（真的；見 notes.md） ─────────────────────────
+// PDB：RCSB PDB Search API，CC0 1.0，每年首次釋出的實驗結構數，至 2026-11-18。
+// AlphaFold DB：EMBL-EBI 與 Google DeepMind 的更新紀錄，CC BY 4.0。
+// 兩者經 DataHub datasets/protein-structures 快照（2026-11-22），2026-12-21 取得。
+const DATA = {"pdb":[{"y":1976,"n":13,"cum":13,"m":[13,0,0,0]},{"y":1977,"n":23,"cum":36,"m":[23,0,0,0]},{"y":1978,"n":6,"cum":42,"m":[6,0,0,0]},{"y":1979,"n":11,"cum":53,"m":[11,0,0,0]},{"y":1980,"n":16,"cum":69,"m":[16,0,0,0]},{"y":1981,"n":16,"cum":85,"m":[16,0,0,0]},{"y":1982,"n":32,"cum":117,"m":[32,0,0,0]},{"y":1983,"n":36,"cum":153,"m":[36,0,0,0]},{"y":1984,"n":22,"cum":175,"m":[21,0,0,1]},{"y":1985,"n":20,"cum":195,"m":[19,0,0,1]},{"y":1986,"n":18,"cum":213,"m":[17,0,0,1]},{"y":1987,"n":25,"cum":238,"m":[25,0,0,0]},{"y":1988,"n":53,"cum":291,"m":[52,0,0,1]},{"y":1989,"n":74,"cum":365,"m":[71,0,2,1]},{"y":1990,"n":142,"cum":507,"m":[135,0,7,0]},{"y":1991,"n":187,"cum":694,"m":[162,1,23,1]},{"y":1992,"n":192,"cum":886,"m":[181,0,11,0]},{"y":1993,"n":696,"cum":1582,"m":[622,0,74,0]},{"y":1994,"n":1289,"cum":2871,"m":[1067,0,222,0]},{"y":1995,"n":941,"cum":3812,"m":[750,0,190,1]},{"y":1996,"n":1172,"cum":4984,"m":[983,1,187,1]},{"y":1997,"n":1564,"cum":6548,"m":[1234,1,329,0]},{"y":1998,"n":2055,"cum":8603,"m":[1722,2,331,0]},{"y":1999,"n":2356,"cum":10959,"m":[1960,2,389,5]},{"y":2000,"n":2624,"cum":13583,"m":[2236,14,370,4]},{"y":2001,"n":2810,"cum":16393,"m":[2382,13,413,2]},{"y":2002,"n":2994,"cum":19387,"m":[2525,25,441,3]},{"y":2003,"n":4143,"cum":23530,"m":[3582,29,529,3]},{"y":2004,"n":5149,"cum":28679,"m":[4399,15,727,8]},{"y":2005,"n":5334,"cum":34013,"m":[4428,24,874,8]},{"y":2006,"n":6405,"cum":40418,"m":[5509,29,860,7]},{"y":2007,"n":7134,"cum":47552,"m":[6139,20,965,10]},{"y":2008,"n":6902,"cum":54454,"m":[6196,43,652,11]},{"y":2009,"n":7288,"cum":61742,"m":[6663,44,563,18]},{"y":2010,"n":7742,"cum":69484,"m":[7156,57,512,17]},{"y":2011,"n":7924,"cum":77408,"m":[7338,52,516,18]},{"y":2012,"n":8750,"cum":86158,"m":[8140,67,536,7]},{"y":2013,"n":9338,"cum":95496,"m":[8705,119,496,18]},{"y":2014,"n":9551,"cum":105047,"m":[8797,192,549,13]},{"y":2015,"n":9242,"cum":114289,"m":[8576,216,431,19]},{"y":2016,"n":10803,"cum":125092,"m":[9920,412,449,22]},{"y":2017,"n":11061,"cum":136153,"m":[10067,563,412,19]},{"y":2018,"n":11169,"cum":147322,"m":[9853,882,392,42]},{"y":2019,"n":11479,"cum":158801,"m":[9618,1451,380,30]},{"y":2020,"n":14000,"cum":172801,"m":[11189,2385,381,45]},{"y":2021,"n":12584,"cum":185385,"m":[9236,2951,360,37]},{"y":2022,"n":14284,"cum":199669,"m":[9818,4104,301,61]},{"y":2023,"n":14498,"cum":214167,"m":[9582,4575,272,69]},{"y":2024,"n":15454,"cum":229621,"m":[9191,5786,284,193]},{"y":2025,"n":17599,"cum":247220,"m":[10063,7233,234,69]},{"y":2026,"n":16347,"cum":263567,"m":[8996,7093,220,38]}],"af":[{"d":"2021-07-22","n":365198,"c":"Initial release of 21 model organisms"},{"d":"2021-12-09","n":804872,"c":"Added Swiss-Prot"},{"d":"2022-01-27","n":995411,"c":"Added Global Health Organisms"},{"d":"2022-07-28","n":214687406,"c":"Added UniProt 2021_04"},{"d":"2022-11-01","n":214686924,"c":"Improved prediction accuracy of about 4.4% of predictions"},{"d":"2025-09-15","n":241070489,"c":"Updated to UniProt 2025_03"}],"pdbTo":"2026-11-18","snapshot":"2026-11-22","fetched":"2026-12-21"};
+const Q = new URLSearchParams(location.search);
+const MODE = Q.get("mode") === "eink" ? "eink" : "web";
+const SEED = (parseInt(Q.get("seed") || "1976", 10) >>> 0) || 1976;
+const YEAR_Q = Q.get("year") ? Math.max(1976, Math.min(2026, parseInt(Q.get("year"), 10))) : 2026;
+
+const PDB = DATA.pdb;                         // [{y,n,cum,m:[x,em,nmr,o]}]
+const Y0 = PDB[0].y, YN = PDB[PDB.length - 1].y;
+const TOTAL_M = PDB[PDB.length - 1].cum;      // 263,567
+const AF = DATA.af.map(r => ({...r, t: dateToYear(r.d)}));
+const END_T = dateToYear(DATA.pdbTo);         // 2026-11-18 → 2026.88
+
+function dateToYear(s) {
+  const [y, m, d] = s.split("-").map(Number);
+  const a = Date.UTC(y, 0, 1), b = Date.UTC(y + 1, 0, 1), c = Date.UTC(y, m - 1, d);
+  return y + (c - a) / (b - a);
+}
+// 某個時間點（小數年）時已釋出的實驗結構數；年內按比例（最後一年到 11-18 為止）
+function measuredAt(t) {
+  if (t < Y0) return 0;
+  let prev = 0;
+  for (const r of PDB) {
+    const start = r.y, end = r.y === YN ? END_T : r.y + 1;
+    if (t < end) { const f = (t - start) / (end - start); return f > 0.99999 ? r.cum : prev + Math.floor(r.n * Math.max(0, f)); }
+    prev = r.cum;
+  }
+  return TOTAL_M;
+}
+function predictedAt(t) { let n = 0; for (const r of AF) if (r.t <= t) n = r.n; return n; }
+const fmt = n => Math.round(n).toLocaleString("en-US");
+
+// ───────────────────────── 決定性亂數與雜訊 ─────────────────────────
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hash2(ix, iy, s) { let h = Math.imul(ix, 374761393) ^ Math.imul(iy, 668265263) ^ Math.imul(s, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function vnoise(x, y, s) {
+  const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+  const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+  const a = hash2(ix, iy, s), b = hash2(ix + 1, iy, s), c = hash2(ix, iy + 1, s), d = hash2(ix + 1, iy + 1, s);
+  return (a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy) * 2 - 1;
+}
+function fbm(x, y, s) { let v = 0, a = 0.5, f = 1; for (let o = 0; o < 4; o++) { v += a * vnoise(x * f, y * f, s + o * 101); f *= 2.03; a *= 0.5; } return v; }
+
+// ───────────────────────── 晶體：一個像素＝一筆 ─────────────────────────
+// 每個像素有一個「抵達時間」t：六角距離（晶面）×低頻雜訊（不規則的生長）＋顆粒。
+// 依 t 排序後，第 k 個像素＝第 k 筆：先是 PDB 的實驗結構（照釋出年份一年一圈），
+// 接著是 AlphaFold DB 的預測，填到頁面滿了為止。
+function buildField(W, H, cx, cy, seed) {
+  const N = W * H, key = new Float64Array(N);
+  const rnd = mulberry32(seed);
+  const S = 2 ** 21; // N < 2^21 by construction (cap web size)
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy);
+    const u1 = Math.abs(dx), u2 = Math.abs(0.5 * dx + 0.866 * dy), u3 = Math.abs(-0.5 * dx + 0.866 * dy);
+    const hex = Math.max(u1, u2, u3) / 0.93;
+    const th = Math.atan2(dy, dx);
+    const n = fbm(x / 150, y / 150, seed);
+    const arm = Math.pow(Math.abs(Math.cos(3 * th + 1.7 * n)), 10);   // 六條順著雜訊彎的枝
+    let d = (0.4 * r + 0.6 * hex) * (1 + 0.24 * n) * (1 - 0.13 * arm * Math.min(1, r / 120));
+    d += 5.5 * rnd() * Math.min(1, r / 40);                            // 邊緣顆粒
+    const q = Math.min(Math.floor(d * 2048), S * 2 - 1);
+    key[y * W + x] = q * S + (y * W + x);
+  }
+  key.sort();
+  const order = new Uint32Array(N);
+  for (let k = 0; k < N; k++) order[k] = key[k] % S;
+  return order;
+}
+// 每一年在晶體裡占的位置，與年內各方法（X 光／電顯／NMR／其他）的分配。
+// 方法依「隨機＋低頻雜訊」排序後照真實比例切，讓同方法略成團而總數不變。
+function assignMeasured(order, W, seed) {
+  const yearOf = new Uint8Array(TOTAL_M), meth = new Uint8Array(TOTAL_M), rnk = new Uint8Array(TOTAL_M);
+  const rnd = mulberry32(seed ^ 0x9e3779b9);
+  let k = 0;
+  PDB.forEach((r, yi) => {
+    const idx = [];
+    for (let j = 0; j < r.n; j++, k++) { yearOf[k] = yi; rnk[k] = Math.floor(rnd() * 256); idx.push(k); }
+    const score = new Map();
+    for (const i of idx) { const p = order[i], x = p % W, y = (p / W) | 0; score.set(i, 0.75 * rnd() + 0.25 * (vnoise(x / 18, y / 18, seed + 7) * 0.5 + 0.5)); }
+    idx.sort((a, b) => score.get(a) - score.get(b));
+    let c = 0;
+    r.m.forEach((cnt, mi) => { for (let j = 0; j < cnt; j++) meth[idx[c++]] = mi; });
+  });
+  return { yearOf, meth, rnk };
+}
+
+// ───────────────────────── 電子書版 1200×760 ─────────────────────────
+const SANS = '"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow","Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK SC",sans-serif';
+const MONO = '"Consolas","SFMono-Regular","Menlo","Noto Sans Mono","Noto Sans Mono CJK SC",monospace';
+const ZH = '"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK SC",sans-serif';
+
+function renderEink() {
+  document.body.classList.add("eink");
+  const cv = document.getElementById("paper"), g = cv.getContext("2d");
+  const PW = 1200, PH = 760, FY = 64, FW = 1200, FH = 612, F = FW * FH;
+  const CX = 400, CY = 300;
+  const order = buildField(FW, FH, CX, CY, SEED);
+  const { yearOf, meth } = assignMeasured(order, FW, SEED);
+  const tY = YEAR_Q >= YN ? END_T : YEAR_Q + 0.99999999;   // ?year=2020 → 2020 年底的狀態
+  const M = measuredAt(tY), P = predictedAt(tY);
+  const fogN = Math.min(P, F - M), pages = Math.max(1, Math.ceil((M + P) / F));
+  // 16 階灰：X 光 0、電顯 5、NMR 9、其他 3；霧 14，霧的等值線 11
+  const LV = [0, 7, 10, 3];
+  const img = g.createImageData(PW, PH), px = img.data;
+  px.fill(255);
+  const rank = new Int32Array(F).fill(-1);
+  for (let k = 0; k < F; k++) rank[order[k]] = k;
+  for (let p = 0; p < F; p++) {
+    const k = rank[p], x = p % FW, y = (p / FW) | 0;
+    let lv = 15;
+    if (k < M) lv = LV[meth[k]];
+    else if (k < M + fogN) {
+      // 霧：每個像素是一個預測；花紋只是裝飾（等值線＝雜訊場，像電子密度圖）
+      const f = fbm(x / 90 + 3, y / 90 - 5, SEED + 3) * 3.2 + k / F * 9;
+      const fr = f - Math.floor(f);
+      lv = fr < 0.07 ? 11 : 14;
+    }
+    const v = lv * 17, o = ((y + FY) * PW + x) * 4;
+    px[o] = px[o + 1] = px[o + 2] = v;
+  }
+  // 每十年一條白細線（裝飾；被蓋住的點仍算在數字裡）：相鄰像素跨十年就畫白
+  const dec = k => (k < M ? Math.floor((PDB[yearOf[k]].y - 1970) / 10) : -1);
+  for (let y = 1; y < FH - 1; y++) for (let x = 1; x < FW - 1; x++) {
+    const p = y * FW + x, k = rank[p]; if (k >= M) continue;
+    const d0 = dec(k), kr = rank[p + 1], kd = rank[p + FW];
+    if ((kr < M && dec(kr) !== d0) || (kd < M && dec(kd) !== d0)) { const o = ((y + FY) * PW + x) * 4; px[o] = px[o + 1] = px[o + 2] = 255; }
+  }
+  g.putImageData(img, 0, 0);
+
+  // 年輪標籤：沿射線找某年的外緣
+  const RAD = 292;
+  function edgeAt(yi, th) {
+    let last = 0;
+    for (let r = 0; r < RAD * 1.6; r++) {
+      const x = Math.round(CX + r * Math.cos(th)), y = Math.round(CY + r * Math.sin(th));
+      if (x < 0 || y < 0 || x >= FW || y >= FH) break;
+      const k = rank[y * FW + x];
+      if (k < M && yearOf[k] <= yi) last = r;
+    }
+    return last;
+  }
+  // 年輪標籤：左側一欄，引線大致水平接到該年的外緣（白底黑線，壓在晶體上也看得見）
+  const rings = [[1990, "1990", ""], [2000, "2000", ""], [2010, "2010", ""], [2020, "2020", ""], [2021, "2021", Tz("AlphaFold DB 開放", "AlphaFold DB opens")], [2025, "2025", Tz("最多的一年", "busiest year yet")]];
+  let slot = 0;
+  for (const [yr, big, note] of rings) {
+    const yi = yr - Y0, i = slot++; if (yr > YEAR_Q) continue;
+    const ly = FY + 92 + i * 80;
+    const th = Math.atan2(ly - FY - CY, -260);
+    const r = edgeAt(yi, th); if (!r) continue;
+    const ex = CX + r * Math.cos(th), ey = CY + r * Math.sin(th) + FY;
+    const row = PDB[yi];
+    const sub = Tz(`累計 ${fmt(row.cum)}`, `total ${fmt(row.cum)}`), sub2 = yr === 2025 ? Tz(`當年 ${fmt(row.n)}`, `this year ${fmt(row.n)}`) : note;
+    g.font = `600 18px ${SANS}`; const w1 = g.measureText(big).width;
+    g.font = `11px ${MONO}`; const tw = Math.max(w1, g.measureText(sub).width, sub2 ? g.measureText(sub2).width : 0);
+    const ax = 24;
+    g.fillStyle = "rgba(255,255,255,.95)"; g.fillRect(ax - 4, ly - 18, tw + 8, sub2 ? 46 : 33);
+    g.strokeStyle = "#fff"; g.lineWidth = 4; g.beginPath(); g.moveTo(ax + tw + 6, ly - 6); g.lineTo(ex, ey); g.stroke();
+    g.strokeStyle = "#000"; g.lineWidth = 1; g.beginPath(); g.moveTo(ax + tw + 6, ly - 6); g.lineTo(ex, ey); g.stroke();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(ex, ey, 3.5, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = "#000"; g.font = `600 18px ${SANS}`; g.fillText(big, ax, ly);
+    g.font = `11px ${MONO}`; g.fillStyle = "#222"; g.fillText(sub, ax, ly + 13);
+    if (sub2) g.fillText(sub2, ax, ly + 26);
+  }
+
+  // 標頭
+  g.fillStyle = "#000";
+  g.font = `11px ${MONO}`;
+  g.fillText(Tz("MEASURED / PREDICTED · 1 PIXEL = 1 STRUCTURE · 資料區 1200×612 = 734,400 像素", "MEASURED / PREDICTED · 1 PIXEL = 1 STRUCTURE · DATA AREA 1200×612 = 734,400 PIXELS"), 24, 20);
+  g.font = `600 30px ${SANS}`;
+  g.fillText(Tz(`第 1 頁，共 ${fmt(pages)} 頁`, `Page 1 of ${fmt(pages)}`), 24, 52);
+  g.font = `600 30px ${SANS}`;
+  const pg = Ez ? `第 1 頁，共 ${fmt(pages)} 頁` : `PAGE 1 OF ${fmt(pages)}`; g.textAlign = "right"; g.fillText(pg, PW - 24, 52);
+  g.font = `11px ${MONO}`; g.fillText(YEAR_Q >= YN ? Tz(`狀態：PDB 至 ${DATA.pdbTo} · AlphaFold DB 至 2025-09-15`, `as of: PDB ${DATA.pdbTo} · AlphaFold DB 2025-09-15`) : Tz(`狀態：${YEAR_Q} 年底`, `as of the end of ${YEAR_Q}`), PW - 24, 20);
+  g.textAlign = "left";
+  g.fillRect(0, FY - 1, PW, 1); g.fillRect(0, FY + FH, PW, 1);
+
+  // 右側主數字（壓在霧上，白底）
+  const bx = 770, by = 120;
+  g.fillStyle = "rgba(255,255,255,.94)"; g.fillRect(bx - 14, by - 14, 420, 330);
+  g.strokeStyle = "#000"; g.strokeRect(bx - 14.5, by - 14.5, 421, 331);
+  g.fillStyle = "#000"; g.font = `12px ${MONO}`;
+  g.fillText(Tz(`量過的 MEASURED · PDB ${Y0}–${YEAR_Q >= YN ? DATA.pdbTo : YEAR_Q}`, `MEASURED 量過的 · PDB ${Y0}–${YEAR_Q >= YN ? DATA.pdbTo : YEAR_Q}`), bx, by + 6);
+  g.font = `600 92px ${SANS}`; g.fillText(fmt(M), bx - 4, by + 92);
+  g.font = `15px ${ZH}`;
+  g.fillText(Tz("晶體裡每個點是一筆實驗測得的結構，一年長一圈；", "Each dot is a structure measured by experiment."), bx, by + 124);
+  g.fillText(Tz("外圈發灰，是冷凍電顯量的越來越多。", "One ring a year; grey outer rings are cryo-EM taking over."), bx, by + 146);
+  g.font = `12px ${MONO}`; g.fillStyle = "#000";
+  g.fillText(Tz(`預測的 PREDICTED · AlphaFold DB`, "PREDICTED 預測的 · AlphaFold DB"), bx, by + 186);
+  g.font = `600 34px ${SANS}`; g.fillText(fmt(P), bx - 2, by + 222);
+  g.font = `13px ${ZH}`; g.fillStyle = "#222";
+  if (P > 0) {
+    g.fillText(Tz(`這一頁只放得下 ${fmt(fogN)} 個（淡灰的霧），`, `This page has room for ${fmt(fogN)} (the pale fog).`), bx, by + 248);
+    g.fillText(pages > 1 ? Tz(`其餘 ${fmt(P - fogN)} 個排在後面 ${fmt(pages - 1)} 頁。`, `The other ${fmt(P - fogN)} are on the next ${fmt(pages - 1)} pages.`) : Tz(`全部都在這一頁。`, "They all fit on this page."), bx, by + 268);
+    g.fillText(Tz(`預測 ÷ 量過 = ${fmt(P / M)} 倍`, `predicted ÷ measured = ${fmt(P / M)}`), bx, by + 292);
+  } else {
+    g.fillText(Tz("這一年還沒有 AlphaFold DB；", "No AlphaFold DB yet in this year."), bx, by + 248);
+    g.fillText(Tz("全部的結構一頁就放得下，還剩一大片白。", "Every structure fits on one page, with a lot of white left."), bx, by + 268);
+  }
+  // 圖例
+  let LGYo = 0; const lg = [[Tz("X 光晶體", "X-ray"), LV[0]], [Tz("冷凍電顯", "cryo-EM"), LV[1]], ["NMR", LV[2]], [Tz("預測（霧）", "predicted (fog)"), 14], [Tz("白細線＝每十年", "white hairline = 10 years"), 15]];
+  let lx0 = bx; g.font = `12px ${ZH}`; const LGY = by + 350;
+  for (const [t, lv] of lg) {
+    const tw2 = g.measureText(t).width;
+    if (lx0 + tw2 + 20 > bx + 410) { lx0 = bx; LGYo += 22; }
+    g.fillStyle = "#fff"; g.fillRect(lx0 - 4, LGY + LGYo - 4, tw2 + 26, 20); g.fillStyle = `rgb(${lv * 17},${lv * 17},${lv * 17})`; g.fillRect(lx0, LGY + LGYo, 12, 12);
+    g.strokeStyle = "#000"; g.lineWidth = 1; g.strokeRect(lx0 + .5, LGY + LGYo + .5, 11, 11);
+    g.fillStyle = "#000"; g.fillText(t, lx0 + 18, LGY + LGYo + 10); lx0 += tw2 + 34;
+  }
+
+  // 頁尾：一整本書（每格一頁），第一格是這一頁
+  const SY = FY + FH + 8;
+  g.font = `11px ${MONO}`; g.fillStyle = "#000";
+  g.fillText(Tz(`全部 ${fmt(M + P)} 筆 ÷ 每頁 ${fmt(F)} 像素 = ${fmt(pages)} 頁　　每格一頁，黑格是這一頁`, `All ${fmt(M + P)} ÷ ${fmt(F)} pixels = ${fmt(pages)} pages. One cell = one page; black = this one.`), 24, SY + 12);
+  g.textAlign = "right"; g.fillStyle = "#333";
+  g.fillText(Tz("預測是算出來的模型，不是量測；PDB 一筆＝一次存放的結構，不等於一種蛋白質", "Predictions are models, not measurements. One PDB entry ≠ one kind of protein."), PW - 24, SY + 12);
+  g.textAlign = "left";
+  const n = Math.min(pages, 400), cw = Math.min(18, (PW - 48) / n), bw = Math.max(1, cw - 1.2);
+  for (let i = 0; i < n; i++) {
+    const x = 24 + i * cw;
+    g.fillStyle = i === 0 ? "#000" : (i % 50 === 49 ? "#444" : "#aaa");
+    g.fillRect(x, SY + 20, bw, i === 0 ? 22 : (i % 50 === 49 ? 18 : 14));
+  }
+  g.fillStyle = "#000"; g.font = `10px ${MONO}`;
+  for (let i = 49; i < n; i += 50) g.fillText(String(i + 1), 24 + i * cw + bw + 2, SY + 38);
+  g.font = `10px ${MONO}`; g.fillStyle = "#333";
+  g.fillText(Tz(`PDB：RCSB PDB，CC0，每年首次釋出的實驗結構，至 ${DATA.pdbTo}｜AlphaFold DB：EMBL-EBI & Google DeepMind 更新紀錄，CC BY 4.0｜經 DataHub datasets/protein-structures 快照 ${DATA.snapshot}，取得 ${DATA.fetched}`, `PDB: RCSB PDB, CC0, to ${DATA.pdbTo} | AlphaFold DB: EMBL-EBI & Google DeepMind, CC BY 4.0 | via DataHub datasets/protein-structures, snapshot ${DATA.snapshot}, retrieved ${DATA.fetched}`), 24, PH - 8);
+  window.__ready = true;
+}
+
+if (MODE === "eink") renderEink();
+else startWeb();
+
+// ───────────────────────── 網頁版 ─────────────────────────
+function startWeb() {
+  const gl0 = document.getElementById("gl");
+  const gl = gl0.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
+  if (!gl) { document.body.insertAdjacentHTML("beforeend", Tz('<div id="err">這個瀏覽器沒有 WebGL2，請改看 <a href="?mode=eink" style="color:#fff">電子書版</a>。</div>', "<div id=\"err\">This browser has no WebGL2. Please see the <a href=\"?mode=eink\" style=\"color:#fff\">e-ink version</a> instead.</div>")); return; }
+  const hud = document.getElementById("hud"), h = hud.getContext("2d");
+  let decEdge = [], W, H, DPR, F, order, meas, rankTex, texA, texB, prog, uni, built = false;
+  const t0 = performance.now();
+  // 時間軸：開頁先停在「現在」（滿畫面），倒帶，再從 1976 一路長回來
+  const HOLD = 6, REW = 2.2, PLAY = 46, LOOP = HOLD + REW + PLAY;
+  let scrub = null, scrubUntil = 0, paused = false, mouse = null, lastFlood = -1, floodAt = -9;
+
+  const VS = `#version 300 es
+  in vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+  const FS = `#version 300 es
+  precision highp float; precision highp usampler2D;
+  uniform sampler2D A; uniform sampler2D B;
+  uniform vec2 res; uniform float dpr, cur, frac, Mn, Fn, Ftot, time, flood, floodR; uniform vec2 ctr; uniform vec2 mouse;
+  out vec4 o;
+  uint pcg(uint v){ uint st=v*747796405u+2891336453u; uint w=((st>>((st>>28u)+4u))^st)*277803737u; return (w>>22u)^w; }
+  float h21(vec2 p){ uvec2 q=uvec2(ivec2(floor(p))+ivec2(40000)); return float(pcg(q.x*1973u + pcg(q.y)))/4294967295.; }
+  float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+    return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
+  float fb(vec2 p){ float v=0.,a=.5; for(int i=0;i<4;i++){ v+=a*vn(p); p*=2.03; a*=.5; } return v; }
+  void main(){
+    vec2 css = floor(vec2(gl_FragCoord.x, res.y*dpr - gl_FragCoord.y) / dpr);
+    ivec2 ip = ivec2(css);
+    vec4 a = texelFetch(A, ip, 0);
+    vec4 b = texelFetch(B, ip, 0);
+    float yr = a.r*255., rn = a.g, me = a.b*255.;
+    float rk = (b.r*255.*65536. + b.g*255.*256. + b.b*255.) ;   // 這個像素是第幾筆
+    vec3 col = vec3(0.012,0.016,0.024);
+    float d = length(css-ctr);
+    // 霧：預測。只有排在量過的之後、且數量內的像素才亮
+    if (yr > 250. && rk >= Mn && rk < Mn + Fn) {
+      vec2 q = css/140.;
+      float w = fb(q + vec2(time*.03, -time*.02));
+      float f = fb(q*1.3 + 2.*w + time*.015)*6. + rk/Ftot*14.;
+      float line = smoothstep(.10,.0,abs(fract(f)-.5)-.38);
+      float grain = h21(css + floor(time*14.)*vec2(17.,31.));
+      vec3 fogc = vec3(.30,.38,.80);
+      col += fogc*(.045 + .17*line) * (.35+.65*grain);
+      col += vec3(.6,.7,1.)*.30*line*step(.93,grain);
+    }
+    // 晶體：量過的
+    if (yr < 250.) {
+      vec3 mc = me < .5 ? vec3(1.,.74,.38) : me < 1.5 ? vec3(.62,1.,.86) : me < 2.5 ? vec3(1.,.42,.38) : vec3(.95);
+      bool on = yr < cur || (yr == cur && rn < frac);
+      if (on) {
+        float age = cur - yr + (yr==cur ? (frac-rn) : 0.);
+        float glow = 1. + 1.6*exp(-age*3.5);
+        float tw = .82 + .18*h21(css + floor(time*9.));
+        float era = .30 + .70*pow(yr/50., 1.3);              // 越新越亮：年輪靠明暗讀出來
+        col = mc * (.70*tw*era) * glow;
+        // 每十年一條暗線：相鄰像素跨十年
+        float dc = floor((yr+6.)/10.);
+        float r1 = texelFetch(A, ip+ivec2(1,0), 0).r*255., r2 = texelFetch(A, ip+ivec2(0,1), 0).r*255.;
+        if ((r1 < 250. && floor((r1+6.)/10.) != dc) || (r2 < 250. && floor((r2+6.)/10.) != dc)) col *= .25;
+        if (age < .35) col += vec3(1.)*.35*(1.-age/.35);
+      } else {
+        col += vec3(.10,.11,.13) * (.5+.5*h21(css));
+      }
+    }
+    // 洪水那一刻的波
+    if (flood > 0.) { float r = abs(d - floodR); col += vec3(.45,.55,1.) * flood * exp(-r*r/900.) ; }
+    // 游標準星
+    float md = length(css - mouse);
+    if (mouse.x > 0. && (abs(css.x-mouse.x)<.5 || abs(css.y-mouse.y)<.5) && md > 10. && md < 34.) col = mix(col, vec3(1.), .7);
+    o = vec4(col,1.);
+  }`;
+  function sh(t, s) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
+  prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  uni = {}; for (const n of ["A", "B", "res", "dpr", "cur", "frac", "Mn", "Fn", "Ftot", "time", "flood", "floodR", "ctr", "mouse"]) uni[n] = gl.getUniformLocation(prog, n);
+  gl.uniform1i(uni.A, 0); gl.uniform1i(uni.B, 1);
+
+  function mkTex(unit, data) {
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, data); return t;
+  }
+  let CX, CY;
+  function build() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = Math.min(2560, window.innerWidth); H = Math.min(1440, window.innerHeight);
+    if (W * H >= 2 ** 21) { H = Math.floor((2 ** 21 - 1) / W); }
+    F = W * H;
+    CX = Math.round(W * (W > 900 ? 0.36 : 0.5)); CY = Math.round(H * 0.47);
+    gl0.width = Math.round(window.innerWidth * DPR); gl0.height = Math.round(window.innerHeight * DPR);
+    hud.width = gl0.width; hud.height = gl0.height;
+    order = buildField(W, H, CX, CY, SEED);
+    meas = assignMeasured(order, W, SEED);
+    const a = new Uint8Array(F * 4), b = new Uint8Array(F * 4);
+    for (let k = 0; k < F; k++) {
+      const p = order[k], o = p * 4;
+      if (k < TOTAL_M) { a[o] = meas.yearOf[k]; a[o + 1] = meas.rnk[k]; a[o + 2] = meas.meth[k]; }
+      else { a[o] = 255; }
+      a[o + 3] = 255;
+      b[o] = (k >> 16) & 255; b[o + 1] = (k >> 8) & 255; b[o + 2] = k & 255; b[o + 3] = 255;
+    }
+    if (texA) { gl.deleteTexture(texA); gl.deleteTexture(texB); }
+    texA = mkTex(0, a); texB = mkTex(1, b);
+    rankTex = { a, b };
+    // 每十年外緣在一條斜射線上的位置（給 HUD 的刻度）
+    decEdge = [];
+    const th = 0.62;
+    for (const yr of [1989, 1999, 2009, 2019]) {
+      const yi = yr - Y0; let last = 0;
+      for (let r = 0; r < 900; r++) { const x = Math.round(CX + r * Math.cos(th)), y = Math.round(CY + r * Math.sin(th)); if (x >= W || y >= H) break; const o = (y * W + x) * 4; if (a[o] < 250 && a[o] <= yi) last = r; }
+      decEdge.push([yr, last, th]);
+    }
+    built = true;
+  }
+  build();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 300); });
+  addEventListener("pointermove", e => { if (!e.clientX && !e.clientY) return; mouse = [e.clientX, e.clientY]; if (e.buttons & 1) scrubTo(e.clientX); });
+  addEventListener("pointerdown", e => scrubTo(e.clientX));
+  addEventListener("pointerleave", () => { mouse = null; });
+  addEventListener("keydown", e => {
+    if (e.key === " ") { paused = !paused; e.preventDefault(); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const c = scrub ?? curT; scrubTo(null, c + (e.key === "ArrowLeft" ? -1 : 1)); }
+    if (e.key === "e") location.search = "?mode=eink";
+  });
+  const TL = () => ({ x0: 32, x1: window.innerWidth - 32, y: window.innerHeight - 54 });
+  function scrubTo(clientX, tv) {
+    if (tv == null) { const tl = TL(); tv = Y0 + (clientX - tl.x0) / (tl.x1 - tl.x0) * (END_T - Y0); }
+    scrub = Math.max(Y0, Math.min(END_T, tv)); scrubUntil = performance.now() + 5000;
+  }
+  const Ftime = () => (performance.now() - t0) / 1000;
+  let curT = END_T;
+  function timeline(s) {
+    const u = s % LOOP;
+    if (u < HOLD) return END_T;
+    if (u < HOLD + REW) { const v = (u - HOLD) / REW; return END_T - (END_T - Y0) * (v * v * (3 - 2 * v)); }
+    return Y0 + (END_T - Y0) * Math.min(1, (u - HOLD - REW) / PLAY);
+  }
+  if (Q.get("t")) { scrub = parseFloat(Q.get("t")); scrubUntil = Infinity; }
+  let fixedT = Q.get("at") ? parseFloat(Q.get("at")) : null;   // 截圖用：固定動畫時鐘
+
+  function frame() {
+    const s = fixedT ?? Ftime();
+    const now = performance.now();
+    if (!paused) curT = (scrub != null && now < scrubUntil) ? scrub : timeline(s);
+    if (scrub != null && now >= scrubUntil) scrub = null;
+    // 目前年份與年內進度
+    let yi = 0, fr = 1;
+    for (let i = 0; i < PDB.length; i++) { const st = PDB[i].y, en = PDB[i].y === YN ? END_T : PDB[i].y + 1; if (curT >= st) { yi = i; fr = Math.min(1, (curT - st) / (en - st)); } }
+    const M = measuredAt(curT), P = predictedAt(curT), fog = Math.min(P, F - TOTAL_M > 0 ? F - M : 0);
+    // 2022-07-28：一次多出 2.1 億
+    const big = AF.find(r => r.n > 1e8);
+    if (curT >= big.t && lastFlood < big.t && curT - big.t < 0.6) floodAt = s;
+    lastFlood = curT;
+    const fl = Math.max(0, 1 - (s - floodAt) / 2.4);
+    gl.viewport(0, 0, gl0.width, gl0.height);
+    gl.uniform2f(uni.res, window.innerWidth, window.innerHeight); gl.uniform1f(uni.dpr, DPR);
+    gl.uniform1f(uni.cur, yi); gl.uniform1f(uni.frac, fr);
+    gl.uniform1f(uni.Mn, M); gl.uniform1f(uni.Fn, Math.max(0, fog)); gl.uniform1f(uni.Ftot, F);
+    gl.uniform1f(uni.time, s); gl.uniform1f(uni.flood, fl); gl.uniform1f(uni.floodR, (s - floodAt) * 900);
+    gl.uniform2f(uni.ctr, CX, CY); gl.uniform2f(uni.mouse, mouse ? mouse[0] : -1, mouse ? mouse[1] : -1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    drawHud(s, M, P, fog, yi);
+    if (fixedT == null) requestAnimationFrame(frame); else window.__ready = true;
+  }
+  function drawHud(s, M, P, fog, yi) {
+    const w = window.innerWidth, hh = window.innerHeight;
+    h.setTransform(DPR, 0, 0, DPR, 0, 0); h.clearRect(0, 0, w, hh);
+    const pages = Math.max(1, Math.ceil((M + P) / F));
+    const yr = Math.floor(curT), mo = Math.min(12, 1 + Math.floor((curT - yr) * 12));
+    h.fillStyle = "rgba(4,5,7,.55)";
+    // 左上：標題與書頁
+    h.fillStyle = "#e9e7e2"; h.font = `11px ${MONO}`; h.globalAlpha = .7;
+    h.fillText("MEASURED / PREDICTED · 1 SCREEN PIXEL = 1 STRUCTURE", 32, 38);
+    h.globalAlpha = 1; h.font = `600 28px ${SANS}`;
+    h.fillText(Tz(`第 1 頁，共 ${fmt(pages)} 頁`, `Page 1 of ${fmt(pages)}`), 32, 72);
+    h.font = `11px ${MONO}`; h.globalAlpha = .6;
+    if (!Ez || W > 700) h.fillText(Tz(`你的畫面 ${W}×${H} = ${fmt(F)} 個像素`, `your screen, ${W}×${H} = ${fmt(F)} pixels`), 32, 92);
+    h.globalAlpha = 1;
+    // 右上：讀數
+    const rx = w - 32; h.textAlign = "right";
+    h.font = `600 ${Math.min(120, w / 12)}px ${SANS}`; h.fillStyle = "#fff";
+    h.fillText(`${yr}.${String(mo).padStart(2, "0")}`, rx, 40 + Math.min(100, w / 14));
+    let y = 70 + Math.min(110, w / 13);
+    h.font = `11px ${MONO}`; h.fillStyle = "rgba(255,200,120,.85)"; h.fillText(Tz("量過的 MEASURED · PDB", "MEASURED 量過的 · PDB"), rx, y);
+    h.font = `600 40px ${SANS}`; h.fillStyle = "#ffd59a"; h.fillText(fmt(M), rx, y + 40);
+    y += 70;
+    h.font = `11px ${MONO}`; h.fillStyle = "rgba(150,170,255,.85)"; h.fillText(Tz("預測的 PREDICTED · AlphaFold DB", "PREDICTED 預測的 · AlphaFold DB"), rx, y);
+    h.font = `600 40px ${SANS}`; h.fillStyle = P ? "#aab8ff" : "rgba(170,184,255,.3)"; h.fillText(P ? fmt(P) : "—", rx, y + 40);
+    y += 62;
+    h.font = `12px ${ZH}`; h.fillStyle = "rgba(233,231,226,.75)";
+    if (P) {
+      h.fillText(Tz(`這個畫面放得下 ${fmt(fog)} 個（藍霧）`, `this screen has room for ${fmt(fog)} (blue fog)`), rx, y);
+      if (pages > 1) h.fillText(Tz(`其餘 ${fmt(P - fog)} 個在後面 ${fmt(pages - 1)} 個畫面`, `the other ${fmt(P - fog)} are on the next ${fmt(pages - 1)} screens`), rx, y + 18);
+      h.fillText(Tz(`預測 ÷ 量過 ＝ ${fmt(P / Math.max(1, M))} 倍`, `predicted ÷ measured = ${fmt(P / Math.max(1, M))}`), rx, y + 36);
+    } else h.fillText(Tz("還沒有預測；一個畫面就放得下全部", "no predictions yet; one screen holds everything"), rx, y);
+    h.font = `12px ${ZH}`; h.fillStyle = "rgba(233,231,226,.5)";
+    if (!Ez || W > 700) h.fillText(Tz("每個亮點是一筆實驗量到的結構，一年長一圈，", "Each bright dot is a structure measured by experiment, one ring a year."), rx, y + 66);
+    if (!Ez || W > 700) h.fillText(Tz("外圈轉綠是冷凍電顯變多。藍霧是預測，每個像素一個。", "Greener outer rings: cryo-EM. Blue fog: predictions, one per pixel."), rx, y + 84);
+    h.textAlign = "left";
+    // 十年刻度
+    h.font = `10px ${MONO}`;
+    decEdge.forEach(([yv, r, th], i) => {
+      if (!r || yv > curT) return;
+      const x = CX + r * Math.cos(th), y2 = CY + r * Math.sin(th);
+      const ex2 = CX + 380 + i * 18, ey2 = Math.min(window.innerHeight - 150 - (3 - i) * 26, CY + 250 + i * 26);
+      h.strokeStyle = "rgba(233,231,226,.4)"; h.lineWidth = 1; h.beginPath(); h.moveTo(x, y2); h.lineTo(ex2, ey2); h.lineTo(ex2 + 8, ey2); h.stroke();
+      h.fillStyle = "rgba(233,231,226,.8)"; h.fillRect(x - 1.5, y2 - 1.5, 3, 3);
+      h.fillText(Tz(`到 ${yv} 年底  累計 ${fmt(PDB[yv - Y0].cum)}`, `end of ${yv}: total ${fmt(PDB[yv - Y0].cum)}`), ex2 + 12, ey2 + 3);
+    });
+    // 洪水字樣
+    const big = AF.find(r => r.n > 1e8), prevN = AF[AF.indexOf(big) - 1].n;
+    const fl = Math.max(0, 1 - (s - floodAt) / 3.5);
+    if (fl > 0) { h.globalAlpha = fl; h.font = `600 ${Math.min(64, w / 20)}px ${SANS}`; h.fillStyle = "#c9d2ff"; h.fillText(`+${fmt(big.n - prevN)}`, CX + 40, CY - 40); h.font = `12px ${MONO}`; h.fillText(Tz(`${big.d} · AlphaFold DB 一次加入 UniProt`, `${big.d} · AlphaFold DB adds UniProt in one go`), CX + 44, CY - 18); h.globalAlpha = 1; }
+    // 下方時間軸：每年 PDB 數（堆疊：X 光／電顯／NMR／其他），AlphaFold 釋出刻度
+    const tl = TL(), span = END_T - Y0, X = t => tl.x0 + (t - Y0) / span * (tl.x1 - tl.x0);
+    const maxN = Math.max(...PDB.map(r => r.n)), BH = 46;
+    const cols = ["rgba(255,189,97,.9)", "rgba(158,255,220,.9)", "rgba(255,107,97,.9)", "rgba(240,240,240,.9)"];
+    for (const r of PDB) {
+      const x0 = X(r.y), x1 = X(r.y === YN ? END_T : r.y + 1) - 1; let yy = tl.y;
+      const on = r.y <= curT;
+      r.m.forEach((c, mi) => { const hgt = c / maxN * BH; h.fillStyle = cols[mi]; h.globalAlpha = on ? 1 : .18; h.fillRect(x0, yy - hgt, Math.max(1, x1 - x0), hgt); yy -= hgt; });
+    }
+    h.globalAlpha = 1; h.fillStyle = "rgba(233,231,226,.35)"; h.fillRect(tl.x0, tl.y + 1, tl.x1 - tl.x0, 1);
+    h.font = `10px ${MONO}`; h.fillStyle = "rgba(233,231,226,.6)";
+    for (let yv = 1980; yv <= 2025; yv += 5) { const x = X(yv); h.fillRect(x, tl.y + 1, 1, 4); h.fillText(String(yv), x - 12, tl.y + 16); }
+    let lab = 0; h.textAlign = "right";
+    AF.forEach((r, i) => { const x = X(r.t); h.fillStyle = "rgba(170,184,255,.8)"; h.fillRect(x, tl.y - BH - 14 - (r.n > 1e8 && i < AF.length - 1 ? 14 : 0), 1, BH + 14); });
+    [[AF[0], 28], [AF.find(r => r.n > 1e8), 14], [AF[AF.length - 1], 0]].forEach(([r, dy]) => { h.fillStyle = "rgba(170,184,255,.9)"; h.fillText(`AlphaFold DB ${r.d} · ${fmt(r.n)}`, X(r.t) - 4, tl.y - BH - 4 - dy); });
+    h.textAlign = "left";
+    const cx = X(curT); h.fillStyle = "#fff"; h.fillRect(cx, tl.y - BH - 16, 1.5, BH + 22);
+    h.fillStyle = "rgba(233,231,226,.55)"; h.font = `10px ${MONO}`;
+    if (!Ez || W > 700) h.fillText(Tz("■ X 光  ■ 冷凍電顯  ■ NMR  ■ 其他 · 拖曳時間軸重看 · 空白鍵暫停 · E 電子書版", "■ X-ray  ■ cryo-EM  ■ NMR  ■ other · drag the axis · space pauses · E: e-ink"), tl.x0, tl.y + 34);
+    h.textAlign = "right";
+    if (!Ez || W > 700) h.fillText(Tz(`PDB（RCSB，CC0）至 ${DATA.pdbTo} · AlphaFold DB（EMBL-EBI & Google DeepMind，CC BY 4.0）· DataHub 快照 ${DATA.snapshot}`, `PDB (RCSB, CC0) to ${DATA.pdbTo} · AlphaFold DB (EMBL-EBI & Google DeepMind, CC BY 4.0) · DataHub snapshot ${DATA.snapshot}`), tl.x1, tl.y + 34);
+    h.textAlign = "left";
+    // 游標讀數
+    if (mouse) {
+      const ix = Math.floor(mouse[0]), iy = Math.floor(mouse[1]);
+      if (ix >= 0 && iy >= 0 && ix < W && iy < H) {
+        const o = (iy * W + ix) * 4, a = rankTex.a, b = rankTex.b, k = (b[o] << 16) | (b[o + 1] << 8) | b[o + 2];
+        let t1, t2;
+        if (a[o] < 250) { const r = PDB[a[o]]; t1 = Tz(`#${fmt(k + 1)} · 量過的 · ${r.y}`, `#${fmt(k + 1)} · measured · ${r.y}`); t2 = [Tz("X 光晶體", "X-ray"), Tz("冷凍電顯", "cryo-EM"), "NMR", Tz("其他方法", "other method")][a[o + 2]] + (a[o] > yi ? Tz(" · （還沒量）", " · (not measured yet)") : ""); }
+        else if (k < M + fog) { t1 = Tz(`#${fmt(k + 1)} · 預測的`, `#${fmt(k + 1)} · predicted`); t2 = Tz("算出來的模型", "a computed model"); }
+        else { t1 = `#${fmt(k + 1)}`; t2 = P ? Tz("（第 2 個畫面以後）", "(from the 2nd screen on)") : Tz("空", "empty"); }
+        h.font = `11px ${MONO}`; h.fillStyle = "rgba(4,5,7,.75)"; const tw = Math.max(h.measureText(t1).width, h.measureText(t2).width);
+        const bx2 = ix + tw + 40 > w ? ix - tw - 26 : ix + 14, by2 = iy + 60 > hh ? iy - 48 : iy + 12;
+        h.fillRect(bx2, by2, tw + 12, 36); h.fillStyle = "#fff"; h.fillText(t1, bx2 + 6, by2 + 15); h.fillStyle = "rgba(233,231,226,.7)"; h.fillText(t2, bx2 + 6, by2 + 30);
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+
+</body>
+</html>

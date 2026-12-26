@@ -1,0 +1,446 @@
+<!doctype html>
+<!--
+  Out of Question Marks · 問號用完了 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data: Stack Overflow monthly questions (CC BY-SA 4.0, via DataHub), arXiv monthly submissions (facts; DataHub PDDL 1.0),
+  GitHub issue search counts for "AI slop" (totals only). Personal viewing is free.
+  Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Out of Question Marks · 問號用完了 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+  :root{ --bg:#07090b; --q:#9fd6ff; --d:#ffcf8a; --s:#ff5d4f; --ink:#d9dde0; --dim:#6b7378; }
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:Bahnschrift,"DIN Alternate","Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK SC",sans-serif}
+  canvas{display:block}
+  #c{position:fixed;inset:0;cursor:crosshair}
+  .mono{font-family:Consolas,"Cascadia Mono","Noto Sans Mono CJK SC",monospace}
+  #panel{position:fixed;top:0;bottom:0;right:0;width:38vw;max-width:560px;padding:5.5vh 3.2vw 4vh 0;box-sizing:border-box;
+    display:flex;flex-direction:column;gap:1.6vh;pointer-events:none}
+  #panel .kick{font-size:11px;letter-spacing:.32em;color:var(--dim)}
+  #panel h1{margin:0;font-size:clamp(34px,4.4vw,64px);font-weight:700;letter-spacing:.04em;line-height:1.05}
+  #panel h1 small{display:block;font-size:.32em;font-weight:400;letter-spacing:.2em;color:var(--dim);margin-top:.6em}
+  #panel p{margin:0;font-size:14px;line-height:1.65;color:#b8bec2}
+  .legend{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;font-size:13px;color:#b8bec2;align-items:baseline}
+  .legend b{font-family:Consolas,"Noto Sans Mono CJK SC",monospace;font-size:18px;text-align:center}
+  .big{display:flex;align-items:baseline;gap:14px}
+  .big .n{font-size:clamp(64px,8.5vw,132px);font-weight:300;line-height:.9;letter-spacing:-.02em;font-stretch:condensed;color:var(--q);
+    font-variant-numeric:tabular-nums}
+  .big .cap{font-size:13px;line-height:1.5;color:#b8bec2}
+  .fine{font-size:11px;line-height:1.6;color:var(--dim)}
+  #you{font-size:12px;color:var(--q);min-height:1.2em}
+  #hud{position:fixed;left:18px;bottom:14px;font-size:12px;color:var(--dim);letter-spacing:.06em;pointer-events:none;white-space:pre}
+  #tip{position:fixed;pointer-events:none;font-size:11px;color:var(--ink);background:rgba(7,9,11,.86);border:1px solid #2a3136;
+    padding:5px 8px;white-space:pre;display:none}
+  a{color:inherit}
+  #back{position:fixed;left:18px;top:14px;font-size:11px;color:var(--dim);letter-spacing:.12em;text-decoration:none}
+  @media (max-height:820px) and (min-width:821px){
+    #panel{gap:1.1vh;padding-top:4vh}
+    #panel h1{font-size:44px}
+    .big .n{font-size:92px}
+    #panel p{font-size:13px;line-height:1.55}
+  }
+  @media (max-width:820px){
+    #panel{top:auto;width:100%;max-width:none;padding:2vh 5vw 3vh;background:linear-gradient(transparent,rgba(7,9,11,.92) 18%);gap:1vh}
+    #panel .fine,#panel .legend,#panel .kick,#cross span{display:none}
+  }
+  /* 電子書版 */
+  body.eink{background:#fff;color:#000;overflow:auto;display:flex;align-items:center;justify-content:center}
+  body.eink #panel,body.eink #hud,body.eink #tip,body.eink #back{display:none}
+  body.eink #c{position:static;cursor:default;image-rendering:pixelated}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<a id="back" class="mono" href="../../index.html">← 刷新室</a>
+<div id="panel">
+  <div class="kick mono">OUT OF QUESTION MARKS · 真實資料 2008-08 → 2026-10</div>
+  <h1>問號用完了<small>OUT OF QUESTION MARKS</small></h1>
+  <p>把人在兩個公開地方留下的字，當成同一段文字的標點，從 2008 年 8 月一路寫到 2026 年 10 月，排成一個問號。</p>
+  <div class="legend" id="legend"></div>
+  <div class="big"><span class="n" id="bign">836</span><span class="cap" id="bigcap"></span></div>
+  <p id="cross"></p>
+  <p class="fine" id="honest"></p>
+  <div id="you"></div>
+  <p class="fine mono" id="src"></p>
+</div>
+<div id="hud" class="mono"></div>
+<div id="tip" class="mono"></div>
+<script>
+console.log("%cOut of Question Marks · 問號用完了%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/", "font:600 14px sans-serif;color:#9fd6ff", "color:#8aa");
+"use strict";
+const D = {"rows":[["2008-08",3744,4160,0],["2008-09",14021,5287,0],["2008-10",14572,5773,0],["2008-11",12709,4774,0],["2008-12",12076,5116,0],["2009-01",15823,4975,0],["2009-02",17572,4903,0],["2009-03",20477,5547,0],["2009-04",21331,4930,0],["2009-05",25807,4955,0],["2009-06",28316,5614,0],["2009-07",32462,5606,0],["2009-08",32760,4597,0],["2009-09",33040,5696,0],["2009-10",36316,5957,0],["2009-11",38496,5730,0],["2009-12",37777,5537,0],["2010-01",44923,5471,0],["2010-02",44799,5048,0],["2010-03",52220,6133,0],["2010-04",50068,5602,0],["2010-05",51983,5737,0],["2010-06",55736,5963,0],["2010-07",60834,5521,0],["2010-08",63626,5399,0],["2010-09",61203,6232,0],["2010-10",63754,6304,0],["2010-11",69674,6676,0],["2010-12",69536,6045,0],["2011-01",79877,6081,0],["2011-02",82912,5774,0],["2011-03",100932,6286,0],["2011-04",95529,5711,0],["2011-05",100198,6374,0],["2011-06",98992,6357,0],["2011-07",100419,6046,0],["2011-08",106883,6331,0],["2011-09",101694,6937,0],["2011-10",101001,6930,0],["2011-11",108425,7319,0],["2011-12",103142,6432,0],["2012-01",115405,6687,0],["2012-02",123245,6685,0],["2012-03",132936,6903,0],["2012-04",128002,6739,0],["2012-05",133470,7092,0],["2012-06",130237,7121,0],["2012-07",141810,7358,0],["2012-08",141356,6592,0],["2012-09",132085,6630,0],["2012-10",149906,8452,0],["2012-11",148097,7370,0],["2012-12",135258,6974,0],["2013-01",157659,7750,0],["2013-02",153275,7317,0],["2013-03",173599,7476,0],["2013-04",171327,8135,0],["2013-05",166219,7516,0],["2013-06",158125,6944,0],["2013-07",176386,8447,0],["2013-08",169992,6833,0],["2013-09",165098,7995,0],["2013-10",183850,8658,0],["2013-11",175710,7692,0],["2013-12",164902,7878,0],["2014-01",188504,8294,0],["2014-02",187417,7374,0],["2014-03",207169,8154,0],["2014-04",193698,7855,0],["2014-05",175530,7975,0],["2014-06",161879,7874,0],["2014-07",176576,8549,0],["2014-08",163021,7119,0],["2014-09",165509,8676,0],["2014-10",172631,8871,0],["2014-11",166383,8006,0],["2014-12",155102,8770,0],["2015-01",165721,7912,0],["2015-02",168245,8054,0],["2015-03",189459,9191,0],["2015-04",189550,8367,0],["2015-05",185510,8172,0],["2015-06",187328,9217,0],["2015-07",195124,8995,0],["2015-08",181085,7983,0],["2015-09",177570,9318,0],["2015-10",186030,9223,0],["2015-11",177824,9472,0],["2015-12",172147,9376,0],["2016-01",180910,8251,0],["2016-02",188227,9142,0],["2016-03",201381,9746,0],["2016-04",196523,8948,0],["2016-05",189327,9792,0],["2016-06",184246,9644,0],["2016-07",176576,8911,0],["2016-08",181607,9016,0],["2016-09",171411,9869,0],["2016-10",175228,10100,0],["2016-11",175182,10362,0],["2016-12",162115,9599,0],["2017-01",176854,9186,0],["2017-02",175161,8910,0],["2017-03",201330,11008,0],["2017-04",178394,9029,0],["2017-05",186342,11194,0],["2017-06",178060,10297,0],["2017-07",179741,9980,0],["2017-08",177642,9854,0],["2017-09",162257,10517,0],["2017-10",169631,11627,0],["2017-11",168660,11589,0],["2017-12",145228,10332,0],["2018-01",160412,10609,0],["2018-02",153044,10593,0],["2018-03",172821,11560,0],["2018-04",162368,11352,0],["2018-05",167399,12595,0],["2018-06",154521,11568,0],["2018-07",159987,11938,0],["2018-08",158389,10870,0],["2018-09",144454,11171,0],["2018-10",160368,13446,0],["2018-11",149658,12941,0],["2018-12",132164,11973,0],["2019-01",149519,11537,3],["2019-02",146307,11302,1],["2019-03",161039,12654,0],["2019-04",153463,13396,3],["2019-05",151282,13750,1],["2019-06",135819,12350,0],["2019-07",150964,13634,1],["2019-08",137070,11868,1],["2019-09",136841,13881,4],["2019-10",152585,14675,4],["2019-11",148196,13302,2],["2019-12",132483,13517,3],["2020-01",146581,12010,4],["2020-02",145010,12932,1],["2020-03",155863,14415,4],["2020-04",182819,15025,6],["2020-05",186374,14719,3],["2020-06",171821,17000,2],["2020-07",165971,16208,2],["2020-08",148248,13781,2],["2020-09",141726,14827,3],["2020-10",141743,16418,5],["2020-11",134889,15130,2],["2020-12",133853,15864,5],["2021-01",139810,12747,2],["2021-02",131615,13656,1],["2021-03",148694,17273,3],["2021-04",135812,15141,3],["2021-05",133729,15205,5],["2021-06",128912,16248,2],["2021-07",123919,14803,4],["2021-08",122025,14006,3],["2021-09",119728,15322,4],["2021-10",118763,15960,3],["2021-11",119016,15673,4],["2021-12",112070,15596,1],["2022-01",119165,13452,2],["2022-02",113637,14038,5],["2022-03",123257,17276,2],["2022-04",113929,14274,2],["2022-05",115906,16008,2],["2022-06",111157,15478,2],["2022-07",110574,14814,2],["2022-08",112521,15003,3],["2022-09",103413,15640,5],["2022-10",105743,17551,6],["2022-11",109119,17271,3],["2022-12",96160,14887,1],["2023-01",96619,13870,5],["2023-02",85569,14863,3],["2023-03",87123,18249,9],["2023-04",68351,15010,11],["2023-05",66340,20092,11],["2023-06",63488,17848,8],["2023-07",62554,16897,6],["2023-08",59937,16912,13],["2023-09",52684,17453,5],["2023-10",52331,20710,6],["2023-11",50271,18841,6],["2023-12",42280,17748,7],["2024-01",47570,18085,11],["2024-02",45920,19481,13],["2024-03",44704,20332,12],["2024-04",42359,19761,17],["2024-05",40019,21076,15],["2024-06",31927,20099,10],["2024-07",31433,21794,17],["2024-08",27776,17451,22],["2024-09",24725,20569,8],["2024-10",23161,24226,21],["2024-11",20805,19951,20],["2024-12",17913,21206,43],["2025-01",18182,19407,44],["2025-02",15494,21321,53],["2025-03",15074,24391,63],["2025-04",11384,21857,75],["2025-05",9644,24878,74],["2025-06",7748,24129,83],["2025-07",6621,23787,148],["2025-08",5020,21825,130],["2025-09",5069,26646,119],["2025-10",5259,27692,226],["2025-11",5283,23478,258],["2025-12",4114,25075,315],["2026-01",3586,23286,515],["2026-02",3040,24290,665],["2026-03",2979,30045,948],["2026-04",2314,28197,928],["2026-05",1981,31604,1419],["2026-06",1690,32040,1098],["2026-07",1174,29652,1541],["2026-08",1009,31173,1756],["2026-09",938,40363,1503],["2026-10",836,42152,1942]],"cross":"2024-12","slopCross":"2026-07","got":"2026-12-21","src":{"so":"Stack Overflow 新問題（仍在站上的，2026-11-28 計），Stack Exchange API → DataHub datasets/stack-overflow-questions，CC BY-SA 4.0","ax":"arXiv 每月新投稿（arxiv.org/stats），DataHub datasets/arxiv-submissions，整理版 PDDL 1.0，數字是事實","sl":"GitHub 搜尋 API：提到 \"AI slop\" 的 issue 數，2026-12-21 抓；詞組比對很鬆，只看數量級"}};
+const P = new URLSearchParams(location.search);
+const EINK = P.get("mode") === "eink";
+const ROWS = D.rows;                                  // [月, SO 問題, arXiv 投稿, AI slop issue]
+const CROSS = ROWS.findIndex(r => r[0] === D.cross);  // 句號開始每月多過問號的那個月
+const UNTIL = (() => { const u = P.get("until"); if (!u) return ROWS.length - 1;
+  let i = ROWS.findIndex(r => r[0] > u); return i < 0 ? ROWS.length - 1 : Math.max(0, i - 1); })();
+const fmt = n => n.toLocaleString("en-US");
+const ym = m => Ez ? ["January","February","March","April","May","June","July","August","September","October","November","December"][m.slice(5) - 1] + " " + m.slice(0, 4) : m.slice(0,4) + " 年 " + (+m.slice(5)) + " 月";
+
+// ── 5×7 點陣字：只有三個標點 ───────────────────────────────
+const BM = {
+  q: [".###.","#...#","....#","...#.","..#..",".....","..#.."],
+  d: [".....",".....",".....",".....",".....",".##..",".##.."],
+  s: ["..#..","..#..","..#..","..#..","..#..",".....","..#.."],
+};
+const CH = { q:"?", d:".", s:"!" };
+
+// ── 問號的形狀（設計座標 600×760）─────────────────────────────
+const G = { W:600, H:760, cx:300, cy:250, R:235, r:125, a0:160, a1:450, half:55, gap:46 };
+const MID = (G.R + G.r) / 2, ARC = (G.a1 - G.a0) / 180 * Math.PI * MID;
+function angOf(dx, dy){ let a = Math.atan2(dy, dx) * 180 / Math.PI; while (a < G.a0) a += 360; while (a >= G.a0 + 360) a -= 360; return a; }
+function hookT(x, y){ const dx = x - G.cx, dy = y - G.cy, d = Math.hypot(dx, dy);
+  if (d < G.r || d > G.R) return -1; const a = angOf(dx, dy); if (a > G.a1) return -1; return (a - G.a0) / 180 * Math.PI * MID; }
+function bodyT(x, y, stemEnd){ const t = hookT(x, y); if (t >= 0) return t;
+  if (Math.abs(x - G.cx) <= G.half && y >= G.cy + G.r && y <= stemEnd) return ARC + (y - G.cy - G.r); return -1; }
+
+// 一個月的標點交錯排（照比例均勻摻）
+function interleave(nq, nd, ns){ const n = nq + nd + ns, tg = [nq, nd, ns], pl = [0,0,0], out = [];
+  for (let j = 0; j < n; j++){ let best = 0, bv = -1e9;
+    for (let k = 0; k < 3; k++){ if (pl[k] >= tg[k]) continue; const v = tg[k] * (j + 1) / n - pl[k]; if (v > bv + 1e-9){ bv = v; best = k; } }
+    pl[best]++; out.push("qds"[best]); }
+  return out; }
+
+// ── 排版：給定格子大小與比例，算出每個標點的位置 ─────────────────
+function layout(cw, ch, sc, ox, oy){
+  const cols = Math.floor(G.W * sc / cw), rows = Math.floor(G.H * sc / ch), cells = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++)
+    cells.push({ i, j, x: ((i + .5) * cw) / sc, y: ((j + .5) * ch) / sc });
+  const tot = r => r[1] + r[2] + r[3];
+  const Sbody = ROWS.slice(0, CROSS).reduce((s, r) => s + tot(r), 0);
+  const Spost = ROWS.slice(CROSS).reduce((s, r) => s + tot(r), 0);
+  let stemEnd = 600, body = [], k = 1, Np = 0, dotR = 30, dotCy = 700;
+  for (let it = 0; it < 12; it++){                     // 點的大小由資料決定 → 莖的長度跟著讓
+    body = cells.filter(c => (c.t = bodyT(c.x, c.y, stemEnd)) >= 0);
+    k = Sbody / body.length; Np = Math.round(Spost / k);
+    dotR = Math.sqrt(Np * cw * ch / (sc * sc) / Math.PI);
+    dotCy = G.H - 10 - dotR; const ne = dotCy - dotR - G.gap;
+    if (Math.abs(ne - stemEnd) < .3) break; stemEnd = ne; }
+  body = cells.filter(c => (c.t = bodyT(c.x, c.y, stemEnd)) >= 0)
+    .sort((a, b) => a.t - b.t || Math.hypot(b.x - G.cx, b.y - G.cy) - Math.hypot(a.x - G.cx, a.y - G.cy) || a.x - b.x);
+  // 每月各型標點數：累積後再取整，誤差往後帶
+  const cum = [0,0,0], per = [];
+  for (const r of ROWS){ const n = [];
+    for (let t = 0; t < 3; t++){ const before = Math.floor(cum[t] / k); cum[t] += r[t + 1]; n.push(Math.floor(cum[t] / k) - before); }
+    per.push(n); }
+  const glyphs = [], yearFirst = {};
+  let bi = 0;
+  const dotCells = cells.filter(c => bodyT(c.x, c.y, stemEnd) < 0)
+    .map(c => (c.d = Math.hypot(c.x - G.cx, c.y - dotCy), c.a = Math.atan2(c.y - dotCy, c.x - G.cx), c))
+    .sort((a, b) => a.d - b.d || a.a - b.a);
+  let di = 0;
+  for (let m = 0; m < ROWS.length; m++){
+    const seq = interleave(per[m][0], per[m][1], per[m][2]);
+    for (const ty of seq){
+      const c = m < CROSS ? body[bi++] : dotCells[di++];
+      if (!c) continue;
+      const g = { px: ox + c.i * cw, py: oy + c.j * ch, ty, m, c, dot: m >= CROSS };
+      glyphs.push(g);
+      const y = ROWS[m][0].slice(0, 4);
+      if (!yearFirst[y]) yearFirst[y] = g;
+    }
+  }
+  // 空著的點：沒資料的那段（until 截斷時）照樣量出位置
+  return { glyphs, k, stemEnd, dotCy, dotR, body, dotCells: dotCells.slice(0, di), yearFirst, per, sc, ox, oy, cw, ch,
+    toPx: (x, y) => [ox + x * sc, oy + y * sc] };
+}
+
+// 照最近 12 個月的跌法外推：每月不到 1 個問題是哪個月（玩笑，不是預測）
+function extrapolate(){
+  const L = ROWS.slice(-12), n = L.length; let sx = 0, sy = 0, sxx = 0, sxy = 0;
+  L.forEach((r, i) => { const y = Math.log(r[1]); sx += i; sy += y; sxx += i * i; sxy += i * y; });
+  const b = (n * sxy - sx * sy) / (n * sxx - sx * sx), a = (sy - b * sx) / n;
+  const steps = Math.ceil(-a / b) - (n - 1);           // 從最後一個月往後幾個月
+  const [Y, M] = ROWS[ROWS.length - 1][0].split("-").map(Number); const t = Y * 12 + M - 1 + steps;
+  return { month: Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0"), perYear: Math.exp(b * 12) };
+}
+const EX = extrapolate();
+
+function drawBitmap(ctx, ty, x, y, px, col, inv){
+  const b = BM[ty];
+  if (inv){ ctx.fillStyle = col; ctx.fillRect(x - px * .5, y - px * .5, 6 * px, 8 * px); ctx.fillStyle = inv; }
+  else ctx.fillStyle = col;
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) if (b[r][c] === "#") ctx.fillRect(x + c * px, y + r * px, px, px);
+}
+
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const last = ROWS[ROWS.length - 1], lastY = ROWS[UNTIL];
+const slopIdx = ROWS.findIndex(r => r[0] === D.slopCross);
+
+// ═════════════ 電子書版：1200×760，白底，決定性 ═════════════
+function eink(){
+  document.body.classList.add("eink");
+  const W = 1200, H = 760; cv.width = W; cv.height = H; cv.style.width = W + "px"; cv.style.height = H + "px";
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  const L = layout(6, 8, .95, 40, 24);
+  const SANS = 'Bahnschrift,"DIN Alternate","Noto Sans TC","Microsoft JhengHei","PingFang TC","Noto Sans CJK SC",sans-serif';
+  const MONO = 'Consolas,"Cascadia Mono","Noto Sans Mono CJK SC",monospace';
+  // 沒寫到的格子：極淡的點，讓還沒寫的部分也看得出形狀
+  const shown = new Set();
+  for (const g of L.glyphs) if (g.m <= UNTIL) shown.add(g);
+  ctx.fillStyle = "#c8c8c8";
+  for (const g of L.glyphs) if (g.m > UNTIL) ctx.fillRect(g.px + 2, g.py + 3, 1, 1);
+  for (const g of L.glyphs) if (g.m <= UNTIL){
+    if (g.ty === "s") drawBitmap(ctx, "s", g.px, g.py, 1, "#000", "#fff");
+    else drawBitmap(ctx, g.ty, g.px, g.py, 1, "#000"); }
+  if (UNTIL < CROSS){                                   // 點還沒點上：虛線圈
+    const [x, y] = L.toPx(G.cx, L.dotCy); ctx.strokeStyle = "#777"; ctx.setLineDash([2, 3]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(x, y, L.dotR, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = "11px " + MONO; ctx.fillStyle = "#333"; ctx.textAlign = "center"; ctx.fillText(Tz("（還沒點上）", "(not dotted yet)"), x, y + 4); ctx.textAlign = "left"; }
+  // 年份刻度
+  ticks(L, (x1, y1, x2, y2, lx, ly, txt, al) => {
+    ctx.strokeStyle = "#555"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(Math.round(x1) + .5, Math.round(y1) + .5); ctx.lineTo(Math.round(x2) + .5, Math.round(y2) + .5); ctx.stroke();
+    ctx.font = "10px " + MONO; ctx.fillStyle = "#222"; ctx.textAlign = al; ctx.textBaseline = "middle"; ctx.fillText(txt, lx, ly); ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; }, true);
+
+  // 右欄
+  const X = 700, R = 1168;
+  let y = 46;
+  ctx.fillStyle = "#000"; ctx.font = "11px " + MONO; ctx.fillText(Tz("OUT OF QUESTION MARKS · 真實資料 2008-08 → ", "問號用完了 · REAL DATA 2008-08 → ") + ROWS[UNTIL][0], X, y);
+  y += 54; ctx.font = `bold ${Ez ? 43 : 46}px ` + SANS; ctx.fillText(Tz("問號用完了", "Out of Question Marks"), X, y);
+  y += 30; ctx.font = "15px " + SANS; ctx.fillStyle = "#222";
+  y = wrap(Tz("把人在兩個公開地方留下的字，當成同一段文字的標點，從 2008 年 8 月寫到 ", "The words people left in two public places, treated as the punctuation of one text written from August 2008 to ") + ym(ROWS[UNTIL][0]) + Tz("，排成一個問號。", " and set as a single question mark."), X, y, R - X, 22);
+  y += 12;
+  const lg = [["q", Tz("每 ", "every ") + fmt(Math.round(L.k)) + Tz(" 個 Stack Overflow 新問題", " new Stack Overflow questions")], ["d", Tz("每 ", "every ") + fmt(Math.round(L.k)) + Tz(" 篇 arXiv 新投稿", " new arXiv papers")], ["s", Tz("每 ", "every ") + fmt(Math.round(L.k)) + Tz(" 個提到「AI slop」的 GitHub issue", " GitHub issues that mention “AI slop”")]];
+  for (const [t, s] of lg){
+    if (t === "s") drawBitmap(ctx, t, X + 2, y - 12, 2, "#000", "#fff"); else drawBitmap(ctx, t, X + 2, y - 12, 2, "#000");
+    ctx.fillStyle = "#000"; ctx.font = "14px " + SANS; ctx.fillText(s, X + 26, y); y += 24; }
+  y += 18;
+  const num = fmt(lastY[1]);
+  ctx.font = "300 120px " + SANS; ctx.fillStyle = "#000"; ctx.fillText(num, X - 4, y + 86);
+  const nw = ctx.measureText(num).width;
+  ctx.font = "13px " + SANS; ctx.fillStyle = "#222";
+  const capT = ym(lastY[0]) + Tz(" Stack Overflow 的新問題。同一個月 arXiv 收到 ", ": new questions on Stack Overflow. arXiv received ") + fmt(lastY[2]) + Tz(" 篇。", " papers that month.");
+  if (R - X - nw - 12 > 160){ wrap(capT, X + nw + 12, y + 46, R - X - nw - 12, 19); y += 122; }
+  else { y = wrap(capT, X, y + 134, R - X, 19) + 10; }   // 數字太寬：說明放下面
+  ctx.font = "14px " + SANS; ctx.fillStyle = "#000";
+  const lines = UNTIL >= CROSS
+    ? [Tz("從 ", "Since ") + ym(D.cross) + Tz(" 起，句號每個月都多過問號：這個問號的點，是用句號點上的。", " there have been more full stops than question marks every month: the dot of this question mark is made of full stops."),
+       ...(UNTIL >= slopIdx ? [Tz("從 ", "Since ") + ym(D.slopCross) + Tz(" 起，抱怨 AI slop 的 issue 也多過問號（驚嘆號都在點裡）。", " issues complaining about AI slop have outnumbered question marks too (the exclamation marks are all in the dot).")] : []),
+       Tz("照最近 12 個月的跌法外推，每月不到 1 個問題的月份是 ", "If the fall of the last 12 months went on, the first month with less than one question would be ") + EX.month + Tz("。（外推，不是預測）", ". (An extrapolation, not a forecast.)")]
+    : [Tz("到這個月為止，問號還多過句號，所以下面那個點還沒點上。", "Up to this month there are still more question marks than full stops, so the dot below is not there yet."), Tz("這一段一個字代表的數量，和整件作品相同。", "One mark stands for as many items here as in the finished piece.")];
+  for (const s of lines){ y = wrap(s, X, y, R - X, 21); y += 6; }
+  y += 4; ctx.font = "11px " + SANS; ctx.fillStyle = "#333";
+  y = wrap(Tz("兩件事發生在同一段時間，不是誰造成誰：Stack Overflow 的年度問題數 2016 年就到頂；只算到 2026-11-28 還在站上的問題；「AI slop」是詞組比對，很寬鬆，只看數量級。", "Same years, no claim that one caused the other. Yearly Stack Overflow questions peaked in 2016; only questions still up on 2026-11-28 are counted; “AI slop” is a loose phrase match, for the order of magnitude only."), X, y, R - X, 16);
+  y += 6; ctx.font = "10px " + MONO; ctx.fillStyle = "#444";
+  y = wrap(Tz("來源：Stack Overflow（Stack Exchange API，CC BY-SA 4.0）、arXiv 月投稿（arxiv.org/stats），皆經 DataHub；GitHub 搜尋 API。取得 ", "Sources: Stack Overflow (Stack Exchange API, CC BY-SA 4.0), arXiv monthly submissions (arxiv.org/stats), both via DataHub; GitHub search API. Retrieved ") + D.got + Tz("。", "."), X, y, R - X, 14);
+  ctx.font = "12px " + SANS; ctx.fillStyle = "#000"; ctx.textAlign = "right"; ctx.fillText(Tz("以下空白", "nothing below"), R, H - 20); ctx.textAlign = "left";
+  ctx.fillStyle = "#000"; ctx.fillRect(R - 66, H - 24, 1, 1);   // 一個很小的句號
+  window.__L = L; window.__ready = true;
+}
+function wrap(s, x, y, w, lh){                           // 中文逐字換行，數字與英文整段不拆
+  const toks = Cz(s, s.match(/[A-Za-z0-9.,%:\-–→（）()「」]+|./g) || []);
+  let line = "";
+  for (const t of toks){ const test = line + t;
+    if (ctx.measureText(test).width > w && line){ ctx.fillText(line, x, y); y += lh; line = t.trim() ? t : ""; } else line = test; }
+  if (line) { ctx.fillText(line, x, y); y += lh; }
+  return y; }
+
+// 年份刻度：每年第一個標點的位置，往形狀外拉一條短線
+function ticks(L, draw0, eink){
+  const used = [];                                     // 已經寫上的年份位置，太近就不寫
+  const draw = (x1, y1, x2, y2, lx, ly, txt, al) => {
+    if (used.some(([ux, uy]) => Math.abs(ux - lx) < 40 && Math.abs(uy - ly) < 13)) return;
+    used.push([lx, ly]); draw0(x1, y1, x2, y2, lx, ly, txt, al); };
+  let prevHook = -99, prevStem = -99, prevDot = -99;
+  if (UNTIL >= CROSS){                                 // 點的正中心＝句號開始多過問號的那個月
+    const [cx, cy] = L.toPx(G.cx, L.dotCy), ro = L.dotR * L.sc + 12;
+    draw(cx, cy, cx - ro, cy, cx - ro - 4, cy, D.cross + Tz(" 起：點", " on: the dot"), "right"); }
+  for (const y in L.yearFirst){
+    const g = L.yearFirst[y], c = g.c; if (g.m > UNTIL) continue;
+    const yy = (eink ? "" : "") + y;
+    if (g.dot){                                        // 點裡：一圈一圈，刻度拉到右邊
+      const [cx, cy] = L.toPx(G.cx, L.dotCy), r = c.d * L.sc;
+      if (y === D.cross.slice(0, 4)) continue;
+      const a = { 2025: -0.35, 2026: 0.5 }[y] ?? 0;        // 一年一圈，各拉一條往右
+      const x1 = cx + Math.cos(a) * r, y1 = cy + Math.sin(a) * r, ro = L.dotR * L.sc + 10;
+      const x2 = cx + Math.cos(a) * ro, y2 = cy + Math.sin(a) * ro;
+      draw(x1, y1, x2, y2, x2 + 4, y2, y, "left");
+      continue; }
+    const t = c.t;
+    if (t < ARC){                                      // 鉤：沿半徑往外
+      if (t - prevHook < 22) continue; prevHook = t;
+      const deg = G.a0 + t / (Math.PI * MID) * 180, ang = deg * Math.PI / 180;
+      if (deg > 405){                                  // 鉤的底部：往外拉會戳進莖，改成往右的橫線
+        const dy = c.y - 4 - G.cy, edge = Math.sqrt(Math.max(0, G.R * G.R - dy * dy));
+        const p1 = L.toPx(G.cx + edge + 4, c.y - 4), p2 = L.toPx(G.cx + edge + 14, c.y - 4);
+        draw(p1[0], p1[1], p2[0], p2[1], p2[0] + 4, p2[1], y, "left"); continue; }
+      const p1 = L.toPx(G.cx + Math.cos(ang) * (G.R + 4), G.cy + Math.sin(ang) * (G.R + 4));
+      const p2 = L.toPx(G.cx + Math.cos(ang) * (G.R + 14), G.cy + Math.sin(ang) * (G.R + 14));
+      const p3 = L.toPx(G.cx + Math.cos(ang) * (G.R + 20), G.cy + Math.sin(ang) * (G.R + 20));
+      draw(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1], y === "2008" ? "2008-08" : y, Math.cos(ang) < -.2 ? "right" : Math.cos(ang) > .2 ? "left" : "center");
+    } else {                                           // 莖：往右
+      const yy2 = c.y; if (yy2 - prevStem < 12) continue; prevStem = yy2;
+      if (yy2 - 4 < G.cy + G.R){                        // 莖頂和鉤底重疊的那段：標在左邊
+        const p1 = L.toPx(G.cx - G.half - 4, yy2 - 4), p2 = L.toPx(G.cx - G.half - 14, yy2 - 4);
+        draw(p1[0], p1[1], p2[0], p2[1], p2[0] - 4, p2[1], y, "right"); continue; }
+      const p1 = L.toPx(G.cx + G.half + 4, yy2 - 4), p2 = L.toPx(G.cx + G.half + 14, yy2 - 4);
+      draw(p1[0], p1[1], p2[0], p2[1], p2[0] + 4, p2[1], y, "left");
+    }
+  }
+}
+
+// ═════════════ 網頁版：全畫面、深色、一直在寫 ═════════════
+function web(){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || P.has("t");
+  let L, W, H, base, glow, you = [], youN = 0, t0 = performance.now(), mouse = null;
+  const MS_PER_MONTH = 330, HOLD = 7000, TOTAL = (UNTIL + 1) * MS_PER_MONTH + HOLD;
+  const col = { q: "#9fd6ff", d: "#ffcf8a", s: "#ff5d4f" }, lensBuf = document.createElement("canvas");
+
+  function build(){
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    const narrow = W < 820;
+    const sc = narrow ? Math.min((W * .9) / G.W, (H * .5) / G.H) : Math.min((H * .92) / G.H, (W * .56) / G.W);
+    const cw = 6, ch = 8;
+    const ox = narrow ? (W - G.W * sc) / 2 : Math.max(24, (W * .6 - G.W * sc) / 2), oy = narrow ? H * .03 : (H - G.H * sc) / 2;
+    L = layout(cw, ch, sc, Math.round(ox), Math.round(oy));
+    // 底圖：全部標點的灰影 + 刻度（開頁就是滿的）
+    base = document.createElement("canvas"); base.width = cv.width; base.height = cv.height;
+    const b = base.getContext("2d"); b.scale(dpr, dpr);
+    // 背景：細格線與座標
+    b.fillStyle = "#07090b"; b.fillRect(0, 0, W, H);
+    b.strokeStyle = "rgba(120,150,170,.06)"; b.lineWidth = 1;
+    for (let x = L.ox % 48; x < W; x += 48){ b.beginPath(); b.moveTo(x + .5, 0); b.lineTo(x + .5, H); b.stroke(); }
+    for (let y = L.oy % 48; y < H; y += 48){ b.beginPath(); b.moveTo(0, y + .5); b.lineTo(W, y + .5); b.stroke(); }
+    b.font = "9px Consolas,monospace"; b.fillStyle = "rgba(140,160,175,.22)";
+    for (let x = L.ox % 48, i = 0; x < W; x += 48, i++) if (i % 4 === 0) b.fillText(String(Math.round((x - L.ox) / L.sc)).padStart(4, "0"), x + 3, 11);
+    for (const g of L.glyphs){ if (g.m > UNTIL) continue; b.globalAlpha = g.ty === "d" ? .34 : .27; drawBitmap(b, g.ty, g.px, g.py, 1, g.ty === "s" ? col.s : "#8a96a0"); }
+    b.globalAlpha = 1;
+    ticks(L, (x1, y1, x2, y2, lx, ly, txt, al) => {
+      b.strokeStyle = "rgba(160,180,190,.45)"; b.beginPath(); b.moveTo(x1, y1); b.lineTo(x2, y2); b.stroke();
+      b.font = "10px Consolas,monospace"; b.fillStyle = "rgba(170,185,195,.6)"; b.textAlign = al; b.textBaseline = "middle"; b.fillText(txt, lx, ly);
+      b.textAlign = "left"; b.textBaseline = "alphabetic"; }, false);
+    // 寫過的標點層（亮）
+    glow = document.createElement("canvas"); glow.width = cv.width; glow.height = cv.height;
+    glow.getContext("2d").scale(dpr, dpr); glow._upto = -1;
+    you.forEach(y => { const c = L.dotCells[0]; y.c = null; });  // 版面變了，你的問號重新找位置
+    panel();
+  }
+  function paintUpTo(m){                                 // 增量畫到第 m 個月
+    const g2 = glow.getContext("2d");
+    if (m < glow._upto){ g2.clearRect(0, 0, W, H); glow._upto = -1; }
+    for (const g of L.glyphs){ if (g.m <= glow._upto || g.m > m) continue;
+      g2.globalAlpha = .92; drawBitmap(g2, g.ty, g.px, g.py, 1, col[g.ty]); }
+    glow._upto = m; }
+
+  function panel(){
+    const k = fmt(Math.round(L.k));
+    document.getElementById("legend").innerHTML =
+      Tz(`<b style="color:${col.q}">?</b><span>每 ${k} 個 Stack Overflow 新問題</span>`, `<b style="color:${col.q}">?</b><span>every ${k} new Stack Overflow questions</span>`) +
+      Tz(`<b style="color:${col.d}">.</b><span>每 ${k} 篇 arXiv 新投稿</span>`, `<b style="color:${col.d}">.</b><span>every ${k} new arXiv papers</span>`) +
+      Tz(`<b style="color:${col.s}">!</b><span>每 ${k} 個提到「AI slop」的 GitHub issue</span>`, `<b style="color:${col.s}">!</b><span>every ${k} GitHub issues that mention “AI slop”</span>`);
+    document.getElementById("bign").textContent = fmt(lastY[1]);
+    document.getElementById("bigcap").innerHTML = Tz(`${ym(lastY[0])}<br>Stack Overflow 的新問題。<br>同一個月 arXiv 收到 ${fmt(lastY[2])} 篇。`, `${ym(lastY[0])}:<br>new questions on Stack Overflow.<br>arXiv received ${fmt(lastY[2])} papers that month.`);
+    document.getElementById("cross").innerHTML = UNTIL >= CROSS
+      ? Tz(`從 ${ym(D.cross)} 起，句號每個月都多過問號：這個問號的點，是用句號點上的。從 ${ym(D.slopCross)} 起，抱怨 AI slop 的 issue 也多過問號。<br><span style="color:var(--dim)">照最近 12 個月的跌法外推，每月不到 1 個問題的月份是 ${EX.month}。（外推，不是預測）</span>`, `Since ${ym(D.cross)} there have been more full stops than question marks every month: the dot of this question mark is made of full stops. Since ${ym(D.slopCross)}, issues complaining about AI slop have outnumbered question marks too.<br><span style="color:var(--dim)">If the fall of the last 12 months went on, the first month with less than one question would be ${EX.month}. (An extrapolation, not a forecast.)</span>`)
+      : Tz(`到這個月為止，問號還多過句號，所以那個點還沒點上。`, "Up to this month there are still more question marks than full stops, so the dot is not there yet.");
+    document.getElementById("honest").textContent = Tz("兩件事發生在同一段時間，不是誰造成誰：Stack Overflow 的年度問題數 2016 年就到頂；只算到 2026-11-28 還在站上的問題；「AI slop」是詞組比對，很寬鬆，只看數量級。每個標點的位置照時間排，螢幕大小不同，一個標點代表的數量也不同。", "The two things happened over the same years; neither is shown to cause the other. Yearly questions on Stack Overflow peaked in 2016. Only questions still on the site on 2026-11-28 are counted. “AI slop” is a loose phrase match, good for the order of magnitude only. Marks are placed in time order, and how many items one mark stands for depends on your screen.");
+    document.getElementById("src").textContent = Tz("來源：Stack Overflow（Stack Exchange API，CC BY-SA 4.0）、arXiv 月投稿（arxiv.org/stats），皆經 DataHub；GitHub 搜尋 API。取得 ", "Sources: Stack Overflow (Stack Exchange API, CC BY-SA 4.0), arXiv monthly submissions (arxiv.org/stats), both via DataHub; GitHub search API. Retrieved ") + D.got + Tz("。點畫面或按 ? 可以問一個問題。", ". Click the picture or press ? to ask a question.");
+  }
+
+  function headAt(now){
+    if (P.has("t")) return Math.min(UNTIL, +P.get("t"));
+    if (still) return UNTIL;
+    const e = (now - t0) % TOTAL; return Math.min(UNTIL, Math.floor(e / MS_PER_MONTH)); }
+
+  function frame(now){
+    const m = Math.max(0, headAt(now)), hold = !still && ((now - t0) % TOTAL) > (UNTIL + 1) * MS_PER_MONTH;
+    paintUpTo(m);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.drawImage(base, 0, 0, W, H);
+    ctx.drawImage(glow, 0, 0, W, H);
+    // 正在寫的那個月：白光
+    let head = null;
+    for (const g of L.glyphs) if (g.m === m){ drawBitmap(ctx, g.ty, g.px, g.py, 1, "#ffffff"); head = g; }
+    // 你的問號
+    for (const y of you){
+      if (!y.c){ y.c = L.dotCells.length ? youCell(y.i) : null; }
+      const tt = Math.min(1, (now - y.t) / 900), e = 1 - Math.pow(1 - tt, 3);
+      const tx = y.c ? y.c[0] : y.x0, ty = y.c ? y.c[1] : y.y0;
+      const x = y.x0 + (tx - y.x0) * e, yy = y.y0 + (ty - y.y0) * e;
+      drawBitmap(ctx, "q", Math.round(x), Math.round(yy), tt < 1 ? 2 : 1, "#ffffff");
+      if (tt >= 1 && now - y.t < 4200){ ctx.font = "11px Consolas,monospace"; ctx.fillStyle = "rgba(200,215,225," + Math.max(0, 1 - (now - y.t - 2600) / 1600) + ")";
+        ctx.fillText(Tz("已送出 · 已讀", "sent · read"), tx + 10, ty + 7); }
+    }
+    // HUD
+    const r = ROWS[m];
+    let hud = `${r[0]}   ? ${fmt(r[1])}   . ${fmt(r[2])}   ! ${fmt(r[3])}`;
+    if (hold){ hud += Tz("   ▍以下空白", "   ▍nothing below"); }
+    document.getElementById("hud").textContent = hud;
+    if (head && !still){
+      ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.beginPath(); ctx.moveTo(head.px + 6, head.py + 4); ctx.lineTo(head.px + 30, head.py - 18); ctx.stroke();
+      ctx.font = "11px Consolas,monospace"; ctx.fillStyle = "#fff"; ctx.fillText(r[0], head.px + 33, head.py - 20); }
+    if (hold && (Math.floor(now / 500) % 2)){ const lg = L.glyphs[L.glyphs.length - 1]; ctx.fillStyle = "#fff"; ctx.fillRect(lg.px + 7, lg.py, 2, 8); }
+    lens(now);
+    if (!still || you.some(y => now - y.t < 4300)) requestAnimationFrame(frame);
+    window.__ready = true;
+  }
+  function youCell(i){                                   // 點外面一圈的下一個空格
+    const used = L.dotCells.length + i;
+    const cx = L.ox + G.cx * L.sc, cy = L.oy + L.dotCy * L.sc;
+    const r = Math.sqrt((used + 1) * L.cw * L.ch / Math.PI), a = i * 2.39996;
+    return [Math.round(cx + Math.cos(a) * r - 3), Math.round(cy + Math.sin(a) * r - 4)]; }
+  function lens(now){
+    const tip = document.getElementById("tip");
+    if (!mouse){ tip.style.display = "none"; return; }
+    const R = 72, Z = 3, sx = (mouse.x - R / Z) * dpr, sy = (mouse.y - R / Z) * dpr;
+    const sw = Math.ceil((2 * R / Z) * dpr); lensBuf.width = sw; lensBuf.height = sw;
+    lensBuf.getContext("2d").drawImage(cv, sx, sy, sw, sw, 0, 0, sw, sw);   // 先拷出來，再蓋黑底
+    ctx.save(); ctx.beginPath(); ctx.arc(mouse.x, mouse.y, R, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = "#07090b"; ctx.fillRect(mouse.x - R, mouse.y - R, R * 2, R * 2);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(lensBuf, 0, 0, sw, sw, mouse.x - R, mouse.y - R, 2 * R, 2 * R);
+    ctx.restore();
+    ctx.strokeStyle = "rgba(200,220,230,.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(mouse.x, mouse.y, R, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 24; i++){ const a = i / 24 * Math.PI * 2, l = i % 6 ? 4 : 9;
+      ctx.beginPath(); ctx.moveTo(mouse.x + Math.cos(a) * R, mouse.y + Math.sin(a) * R); ctx.lineTo(mouse.x + Math.cos(a) * (R + l), mouse.y + Math.sin(a) * (R + l)); ctx.stroke(); }
+    // 指到哪個月
+    let best = null, bd = 1e9;
+    for (const g of L.glyphs){ const d = Math.abs(g.px + 3 - mouse.x) + Math.abs(g.py + 4 - mouse.y); if (d < bd){ bd = d; best = g; } }
+    if (best && bd < 14 && best.m <= UNTIL){ const r = ROWS[best.m];
+      tip.textContent = Tz(`${r[0]}   這格是「${CH[best.ty]}」\n? Stack Overflow 新問題 ${fmt(r[1])}\n. arXiv 新投稿       ${fmt(r[2])}\n! 「AI slop」issue    ${fmt(r[3])}\nx ${String(Math.round((best.px - L.ox) / L.sc)).padStart(3, "0")}  y ${String(Math.round((best.py - L.oy) / L.sc)).padStart(3, "0")}`, `${r[0]}   this cell is “${CH[best.ty]}”
+? Stack Overflow questions ${fmt(r[1])}
+. arXiv papers            ${fmt(r[2])}
+! “AI slop” issues         ${fmt(r[3])}
+x ${String(Math.round((best.px - L.ox) / L.sc)).padStart(3, "0")}  y ${String(Math.round((best.py - L.oy) / L.sc)).padStart(3, "0")}`);
+      tip.style.display = "block"; const tx = mouse.x + R + 14, flip = tx + 240 > W;
+      tip.style.left = (flip ? mouse.x - R - 250 : tx) + "px"; tip.style.top = Math.min(H - 110, Math.max(8, mouse.y - 40)) + "px";
+    } else tip.style.display = "none";
+  }
+  function ask(x, y){
+    you.push({ x0: x - 3, y0: y - 4, t: performance.now(), i: you.length, c: null }); youN++;
+    document.getElementById("you").textContent = Tz(`你在這裡問了 ${youN} 個問題。已讀。（只存在這個分頁，不會送去任何地方）`, `Questions you have asked here: ${youN}. Read. (Kept in this tab only; nothing is sent anywhere.)`);
+    if (still) requestAnimationFrame(frame); }
+  addEventListener("resize", () => { build(); if (still) requestAnimationFrame(frame); });
+  cv.addEventListener("pointermove", e => { if (!e.clientX && !e.clientY) return; mouse = { x: e.clientX, y: e.clientY }; if (still) requestAnimationFrame(frame); });
+  cv.addEventListener("pointerleave", () => { mouse = null; if (still) requestAnimationFrame(frame); });
+  cv.addEventListener("click", e => ask(e.clientX, e.clientY));
+  addEventListener("keydown", e => { if (e.key === "?" || e.key === "/") ask(W * (W < 820 ? .5 : .3), H * .5); });
+  if (P.has("mx")) mouse = { x: +P.get("mx"), y: +P.get("my") };
+  build();
+  if (P.has("ask")) for (let i = 0; i < +P.get("ask"); i++){ ask(W * .3, H * .5); you[i].t -= 5000; }
+  requestAnimationFrame(frame);
+}
+EINK ? eink() : web();
+</script>
+
+</body>
+</html>

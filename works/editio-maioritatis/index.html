@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<!--
+  Editio Maioritatis · 多數決校勘 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data sources and licences: see notes.md beside this file.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editio Maioritatis · 多數決校勘 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<script>console.log("%cEditio Maioritatis · 多數決校勘%c\n© 2026 xxeye · all rights reserved · https://xxeye.github.io/rights/", "font:600 14px sans-serif;color:#ffb547", "color:#8aa");</script>
+<script src="../../i18n.js"></script>
+<script>const Tz = AOO.L, Ez = AOO.en, FITz = new Map();
+// Tf: English that must not be wider than the Chinese it stands in for; Wz: word-wrapped lines, returns the next y
+const Tf = (z, e) => { if (Ez) FITz.set(e, z); return Ez ? e : z; };
+if (Ez) { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s, x, y, m) { const z = FITz.get(s); if (z !== undefined && m === undefined) m = this.measureText(z).width; return m === undefined ? f.call(this, s, x, y) : f.call(this, s, x, y, m); }; }
+// Cz: how a line-breaker should cut the text; words in English, the piece's own rule in Chinese
+const Cz = (s, zh) => Ez ? (String(s).match(/\n|[^\s]+|[^\S\n]+/g) || []) : (zh === undefined ? s : zh);
+const Wz = (c, s, x, y, w, lh) => { let l = ''; for (const k of String(s).split(' ')) { const n = l ? l + ' ' + k : k; if (l && c.measureText(n).width > w) { c.fillText(l, x, y); y += lh; l = k; } else l = n; } if (l) { c.fillText(l, x, y); y += lh; } return y; };</script>
+<style>
+html,body{margin:0;background:#0a0b0f;color:#e9e1cf;overflow-x:hidden}
+body.eink{background:#fff;overflow:auto}
+canvas{display:block}
+.note{position:absolute;left:-9999px}
+</style></head><body>
+<canvas id="c"></canvas>
+<p class="note">電子書版：加上 ?mode=eink；照權威的版本：?mode=eink&amp;ed=auctoritas。資料與授權見同資料夾 notes.md。</p>
+<script>
+const D = {"work":{"notes":1828,"words":47241,"sigla":{"B":925,"E":938,"V":642,"A":413,"R":740,"N":707}},"cicero":[{"w":"Sed","sec":32,"st":"outside"},{"w":"ut","sec":32,"st":"outside"},{"w":"perspiciatis","sec":32,"p":",","st":"outside"},{"w":"unde","sec":32,"st":"outside"},{"w":"omnis","sec":32,"st":"outside"},{"w":"iste","sec":32,"st":"outside"},{"w":"natus","sec":32,"st":"outside"},{"w":"error","sec":32,"st":"outside"},{"w":"sit","sec":32,"note":0,"st":"outside"},{"w":"voluptatem","sec":32,"st":"outside"},{"w":"accusantium","sec":32,"st":"outside"},{"w":"doloremque","sec":32,"st":"outside"},{"w":"laudantium","sec":32,"p":",","st":"outside"},{"w":"totam","sec":32,"st":"outside"},{"w":"rem","sec":32,"st":"outside"},{"w":"aperiam","sec":32,"st":"outside"},{"w":"eaque","sec":32,"st":"outside"},{"w":"ipsa","sec":32,"p":",","st":"outside"},{"w":"quae","sec":32,"st":"outside"},{"w":"ab","sec":32,"st":"outside"},{"w":"illo","sec":32,"st":"outside"},{"w":"inventore","sec":32,"st":"outside"},{"w":"veritatis","sec":32,"st":"outside"},{"w":"et","sec":32,"st":"outside"},{"w":"quasi","sec":32,"st":"outside"},{"w":"architecto","sec":32,"st":"outside"},{"w":"beatae","sec":32,"st":"outside"},{"w":"vitae","sec":32,"st":"outside"},{"w":"dicta","sec":32,"st":"outside"},{"w":"sunt","sec":32,"p":",","st":"outside"},{"w":"explicabo","sec":32,"p":".","st":"outside"},{"w":"nemo","sec":32,"st":"outside"},{"w":"enim","sec":32,"st":"outside"},{"w":"ipsam","sec":32,"st":"outside"},{"w":"voluptatem","sec":32,"p":",","st":"outside"},{"w":"quia","sec":32,"st":"outside"},{"w":"voluptas","sec":32,"st":"outside"},{"w":"sit","sec":32,"p":",","note":1,"st":"outside"},{"w":"aspernatur","sec":32,"st":"outside"},{"w":"aut","sec":32,"st":"outside"},{"w":"odit","sec":32,"st":"outside"},{"w":"aut","sec":32,"st":"outside"},{"w":"fugit","sec":32,"p":",","st":"outside"},{"w":"sed","sec":32,"st":"outside"},{"w":"quia","sec":32,"st":"outside"},{"w":"consequuntur","sec":32,"note":2,"st":"outside"},{"w":"magni","sec":32,"st":"outside"},{"w":"dolores","sec":32,"st":"outside"},{"w":"eos","sec":32,"p":",","st":"outside"},{"w":"qui","sec":32,"st":"outside"},{"w":"ratione","sec":32,"st":"outside"},{"w":"voluptatem","sec":32,"st":"outside"},{"w":"sequi","sec":32,"st":"outside"},{"w":"nesciunt","sec":32,"p":",","st":"outside"},{"w":"neque","sec":32,"st":"outside"},{"w":"porro","sec":32,"st":"outside"},{"w":"quisquam","sec":32,"st":"outside"},{"w":"est","sec":32,"p":",","st":"outside"},{"w":"qui","sec":32,"st":"outside"},{"w":"dolorem","sec":32,"lorem":[0],"st":"corrupted"},{"w":"ipsum","sec":32,"p":",","lorem":[1],"st":"kept"},{"w":"quia","sec":32,"st":"skipped"},{"w":"dolor","sec":32,"lorem":[2],"st":"kept"},{"w":"sit","sec":32,"p":",","lorem":[3],"st":"kept"},{"w":"amet","sec":32,"p":",","lorem":[4],"st":"kept"},{"w":"consectetur","sec":32,"p":",","lorem":[5],"st":"kept"},{"w":"adipisci","sec":32,"lorem":[6],"st":"corrupted"},{"w":"velit","sec":32,"p":",","lorem":[7],"st":"corrupted"},{"w":"sed","sec":32,"lorem":[8],"st":"kept"},{"w":"quia","sec":32,"st":"skipped"},{"w":"non","sec":32,"st":"skipped"},{"w":"numquam","sec":32,"st":"skipped"},{"w":"eius","sec":32,"lorem":[10],"st":"corrupted"},{"w":"modi","sec":32,"lorem":[10],"st":"corrupted"},{"w":"tempora","sec":32,"lorem":[11],"st":"corrupted"},{"w":"incidunt","sec":32,"p":",","lorem":[12],"st":"corrupted"},{"w":"ut","sec":32,"lorem":[13],"st":"kept"},{"w":"labore","sec":32,"lorem":[14],"st":"kept"},{"w":"et","sec":32,"lorem":[15],"st":"kept"},{"w":"dolore","sec":32,"note":3,"lorem":[16],"st":"kept"},{"w":"magnam","sec":32,"lorem":[17],"st":"corrupted"},{"w":"aliquam","sec":32,"lorem":[18],"st":"corrupted"},{"w":"quaerat","sec":32,"st":"skipped"},{"w":"voluptatem","sec":32,"p":".","st":"skipped"},{"w":"Ut","sec":32,"lorem":[19],"st":"kept"},{"w":"enim","sec":32,"lorem":[20],"st":"kept"},{"w":"ad","sec":32,"lorem":[21],"st":"kept"},{"w":"minima","sec":32,"lorem":[22],"st":"corrupted"},{"w":"veniam","sec":32,"p":",","lorem":[23],"st":"kept"},{"w":"quis","sec":32,"lorem":[24],"st":"kept"},{"w":"nostrum","sec":32,"lorem":[25],"st":"corrupted"},{"w":"exercitationem","sec":32,"lorem":[26],"st":"corrupted"},{"w":"ullam","sec":32,"lorem":[27],"st":"corrupted"},{"w":"corporis","sec":32,"st":"skipped"},{"w":"suscipit","sec":32,"note":4,"st":"skipped"},{"w":"laboriosam","sec":32,"p":",","lorem":[28],"st":"corrupted"},{"w":"nisi","sec":32,"lorem":[29],"st":"kept"},{"w":"ut","sec":32,"lorem":[30],"st":"kept"},{"w":"aliquid","sec":32,"lorem":[31],"st":"corrupted"},{"w":"ex","sec":32,"lorem":[32],"st":"kept"},{"w":"ea","sec":32,"lorem":[33],"st":"kept"},{"w":"commodi","sec":32,"lorem":[34],"st":"corrupted"},{"w":"consequatur","sec":32,"p":"?","lorem":[35],"st":"corrupted"},{"w":"quis","sec":32,"lorem":[36],"st":"corrupted"},{"w":"autem","sec":32,"lorem":[37],"st":"corrupted"},{"w":"vel","sec":32,"st":"skipped"},{"w":"eum","sec":32,"st":"skipped"},{"w":"iure","sec":32,"lorem":[38],"st":"corrupted"},{"w":"reprehenderit","sec":32,"p":",","lorem":[41],"st":"kept"},{"w":"qui","sec":32,"st":"skipped"},{"w":"in","sec":32,"lorem":[42],"st":"kept"},{"w":"ea","sec":32,"st":"skipped"},{"w":"voluptate","sec":32,"lorem":[43],"st":"kept"},{"w":"velit","sec":32,"lorem":[44],"st":"kept"},{"w":"esse","sec":32,"p":",","lorem":[45],"st":"kept"},{"w":"quam","sec":32,"st":"skipped"},{"w":"nihil","sec":32,"st":"skipped"},{"w":"molestiae","sec":32,"st":"skipped"},{"w":"consequatur","sec":32,"p":",","st":"skipped"},{"w":"vel","sec":32,"st":"skipped"},{"w":"illum","sec":32,"p":",","lorem":[46],"st":"corrupted"},{"w":"qui","sec":32,"st":"skipped"},{"w":"dolorem","sec":32,"lorem":[47],"st":"corrupted"},{"w":"eum","sec":32,"lorem":[48],"st":"corrupted"},{"w":"fugiat","sec":32,"p":",","lorem":[49],"st":"kept"},{"w":"quo","sec":32,"st":"skipped"},{"w":"voluptas","sec":32,"st":"skipped"},{"w":"nulla","sec":32,"lorem":[50],"st":"kept"},{"w":"pariatur","sec":32,"p":"?","lorem":[51],"st":"kept"},{"w":"At","sec":33,"st":"skipped"},{"w":"vero","sec":33,"st":"skipped"},{"w":"eos","sec":33,"st":"skipped"},{"w":"et","sec":33,"st":"skipped"},{"w":"accusamus","sec":33,"st":"skipped"},{"w":"et","sec":33,"st":"skipped"},{"w":"iusto","sec":33,"st":"skipped"},{"w":"odio","sec":33,"st":"skipped"},{"w":"dignissimos","sec":33,"st":"skipped"},{"w":"ducimus","sec":33,"p":",","st":"skipped"},{"w":"qui","sec":33,"st":"skipped"},{"w":"blanditiis","sec":33,"st":"skipped"},{"w":"praesentium","sec":33,"st":"skipped"},{"w":"voluptatum","sec":33,"st":"skipped"},{"w":"deleniti","sec":33,"note":5,"st":"skipped"},{"w":"atque","sec":33,"st":"skipped"},{"w":"corrupti","sec":33,"p":",","st":"skipped"},{"w":"quos","sec":33,"st":"skipped"},{"w":"dolores","sec":33,"st":"skipped"},{"w":"et","sec":33,"st":"skipped"},{"w":"quas","sec":33,"st":"skipped"},{"w":"molestias","sec":33,"st":"skipped"},{"w":"excepturi","sec":33,"lorem":[52],"st":"corrupted"},{"w":"sint","sec":33,"p":",","lorem":[53],"st":"kept"},{"w":"obcaecati","sec":33,"note":6,"lorem":[54],"st":"corrupted"},{"w":"cupiditate","sec":33,"lorem":[55],"st":"corrupted"},{"w":"non","sec":33,"lorem":[56],"st":"kept"},{"w":"provident","sec":33,"p":",","lorem":[57],"st":"corrupted"},{"w":"similique","sec":33,"st":"skipped"},{"w":"sunt","sec":33,"lorem":[58],"st":"kept"},{"w":"in","sec":33,"lorem":[59],"st":"kept"},{"w":"culpa","sec":33,"p":",","lorem":[60],"st":"kept"},{"w":"qui","sec":33,"lorem":[61],"st":"kept"},{"w":"officia","sec":33,"lorem":[62],"st":"kept"},{"w":"deserunt","sec":33,"lorem":[63],"st":"kept"},{"w":"mollitia","sec":33,"lorem":[64],"st":"corrupted"},{"w":"animi","sec":33,"p":",","lorem":[65],"st":"corrupted"},{"w":"id","sec":33,"lorem":[66],"st":"kept"},{"w":"est","sec":33,"lorem":[67],"st":"kept"},{"w":"laborum","sec":33,"lorem":[68],"st":"kept"},{"w":"et","sec":33,"st":"outside"},{"w":"dolorum","sec":33,"st":"outside"},{"w":"fuga","sec":33,"p":".","st":"outside"},{"w":"et","sec":33,"st":"outside"},{"w":"harum","sec":33,"st":"outside"},{"w":"quidem","sec":33,"st":"outside"},{"w":"rerum","sec":33,"st":"outside"},{"w":"facilis","sec":33,"st":"outside"},{"w":"est","sec":33,"st":"outside"},{"w":"et","sec":33,"st":"outside"},{"w":"expedita","sec":33,"st":"outside"},{"w":"distinctio","sec":33,"p":".","st":"outside"},{"w":"nam","sec":33,"st":"outside"},{"w":"libero","sec":33,"st":"outside"},{"w":"tempore","sec":33,"p":",","st":"outside"},{"w":"cum","sec":33,"st":"outside"},{"w":"soluta","sec":33,"st":"outside"},{"w":"nobis","sec":33,"st":"outside"},{"w":"est","sec":33,"st":"outside"},{"w":"eligendi","sec":33,"st":"outside"},{"w":"optio","sec":33,"p":",","st":"outside"},{"w":"cumque","sec":33,"st":"outside"},{"w":"nihil","sec":33,"st":"outside"},{"w":"impedit","sec":33,"p":",","st":"outside"},{"w":"quo","sec":33,"st":"outside"},{"w":"minus","sec":33,"st":"outside"},{"w":"id","sec":33,"p":",","st":"outside"},{"w":"quod","sec":33,"st":"outside"},{"w":"maxime","sec":33,"st":"outside"},{"w":"placeat","sec":33,"p":",","note":7,"st":"outside"},{"w":"facere","sec":33,"st":"outside"},{"w":"possimus","sec":33,"p":",","st":"outside"},{"w":"omnis","sec":33,"st":"outside"},{"w":"voluptas","sec":33,"st":"outside"},{"w":"assumenda","sec":33,"st":"outside"},{"w":"est","sec":33,"p":",","st":"outside"},{"w":"omnis","sec":33,"st":"outside"},{"w":"dolor","sec":33,"st":"outside"},{"w":"repellendus","sec":33,"p":".","note":8,"st":"outside"},{"w":"temporibus","sec":33,"st":"outside"},{"w":"autem","sec":33,"st":"outside"},{"w":"quibusdam","sec":33,"st":"outside"},{"w":"et","sec":33,"st":"outside"},{"w":"aut","sec":33,"st":"outside"},{"w":"officiis","sec":33,"st":"outside"},{"w":"debitis","sec":33,"st":"outside"},{"w":"aut","sec":33,"st":"outside"},{"w":"rerum","sec":33,"st":"outside"},{"w":"necessitatibus","sec":33,"st":"outside"},{"w":"saepe","sec":33,"st":"outside"},{"w":"eveniet","sec":33,"p":",","st":"outside"},{"w":"ut","sec":33,"st":"outside"},{"w":"et","sec":33,"st":"outside"},{"w":"voluptates","sec":33,"st":"outside"},{"w":"repudiandae","sec":33,"st":"outside"},{"w":"sint","sec":33,"st":"outside"},{"w":"et","sec":33,"st":"outside"},{"w":"molestiae","sec":33,"st":"outside"},{"w":"non","sec":33,"st":"outside"},{"w":"recusandae","sec":33,"p":".","st":"outside"},{"w":"itaque","sec":33,"st":"outside"},{"w":"earum","sec":33,"st":"outside"},{"w":"rerum","sec":33,"st":"outside"},{"w":"hic","sec":33,"st":"outside"},{"w":"tenetur","sec":33,"st":"outside"},{"w":"a","sec":33,"st":"outside"},{"w":"sapiente","sec":33,"st":"outside"},{"w":"delectus","sec":33,"p":",","st":"outside"},{"w":"ut","sec":33,"st":"outside"},{"w":"aut","sec":33,"st":"outside"},{"w":"reiciendis","sec":33,"st":"outside"},{"w":"voluptatibus","sec":33,"st":"outside"},{"w":"maiores","sec":33,"note":9,"st":"outside"},{"w":"alias","sec":33,"st":"outside"},{"w":"consequatur","sec":33,"st":"outside"},{"w":"aut","sec":33,"st":"outside"},{"w":"perferendis","sec":33,"st":"outside"},{"w":"doloribus","sec":33,"st":"outside"},{"w":"asperiores","sec":33,"note":10,"st":"outside"},{"w":"repellat","sec":33,"p":".","st":"outside"}],"notes":["natus sit error BE error natus sit V","sit si BE","consecuntur A","dolore et labore BE","suscepit BER","deliniti BEV","obcecati AENV occec","placeat maxime BE","repellendus BE depellendus","maioris ABERN^1","asperioris ABE asperioribus R"],"lorem":[{"w":"Lorem","p":"","src":[59],"kind":"corrupted","g":0},{"w":"ipsum","p":"","src":[60],"kind":"kept","g":0},{"w":"dolor","p":"","src":[62],"kind":"kept","g":0},{"w":"sit","p":"","src":[63],"kind":"kept","g":0},{"w":"amet","p":",","src":[64],"kind":"kept","g":0},{"w":"consectetur","p":"","src":[65],"kind":"kept","g":1},{"w":"adipiscing","p":"","src":[66],"kind":"corrupted","g":1},{"w":"elit","p":",","src":[67],"kind":"corrupted","g":1},{"w":"sed","p":"","src":[68],"kind":"kept","g":2},{"w":"do","p":"","src":[],"kind":"invented","g":2},{"w":"eiusmod","p":"","src":[72,73],"kind":"corrupted","g":2},{"w":"tempor","p":"","src":[74],"kind":"corrupted","g":2},{"w":"incididunt","p":"","src":[75],"kind":"corrupted","g":2},{"w":"ut","p":"","src":[76],"kind":"kept","g":2},{"w":"labore","p":"","src":[77],"kind":"kept","g":2},{"w":"et","p":"","src":[78],"kind":"kept","g":2},{"w":"dolore","p":"","src":[79],"kind":"kept","g":3},{"w":"magna","p":"","src":[80],"kind":"corrupted","g":3},{"w":"aliqua","p":".","src":[81],"kind":"corrupted","g":3},{"w":"Ut","p":"","src":[84],"kind":"kept","g":4},{"w":"enim","p":"","src":[85],"kind":"kept","g":4},{"w":"ad","p":"","src":[86],"kind":"kept","g":4},{"w":"minim","p":"","src":[87],"kind":"corrupted","g":4},{"w":"veniam","p":",","src":[88],"kind":"kept","g":4},{"w":"quis","p":"","src":[89],"kind":"kept","g":5},{"w":"nostrud","p":"","src":[90],"kind":"corrupted","g":5},{"w":"exercitation","p":"","src":[91],"kind":"corrupted","g":5},{"w":"ullamco","p":"","src":[92],"kind":"corrupted","g":6},{"w":"laboris","p":"","src":[95],"kind":"corrupted","g":6},{"w":"nisi","p":"","src":[96],"kind":"kept","g":6},{"w":"ut","p":"","src":[97],"kind":"kept","g":6},{"w":"aliquip","p":"","src":[98],"kind":"corrupted","g":6},{"w":"ex","p":"","src":[99],"kind":"kept","g":7},{"w":"ea","p":"","src":[100],"kind":"kept","g":7},{"w":"commodo","p":"","src":[101],"kind":"corrupted","g":7},{"w":"consequat","p":".","src":[102],"kind":"corrupted","g":7},{"w":"Duis","p":"","src":[103],"kind":"corrupted","g":8},{"w":"aute","p":"","src":[104],"kind":"corrupted","g":8},{"w":"irure","p":"","src":[107],"kind":"corrupted","g":8},{"w":"dolor","p":"","src":[],"kind":"invented","g":8},{"w":"in","p":"","src":[],"kind":"invented","g":8},{"w":"reprehenderit","p":"","src":[108],"kind":"kept","g":9},{"w":"in","p":"","src":[110],"kind":"kept","g":9},{"w":"voluptate","p":"","src":[112],"kind":"kept","g":9},{"w":"velit","p":"","src":[113],"kind":"kept","g":9},{"w":"esse","p":"","src":[114],"kind":"kept","g":9},{"w":"cillum","p":"","src":[120],"kind":"corrupted","g":10},{"w":"dolore","p":"","src":[122],"kind":"corrupted","g":10},{"w":"eu","p":"","src":[123],"kind":"corrupted","g":10},{"w":"fugiat","p":"","src":[124],"kind":"kept","g":10},{"w":"nulla","p":"","src":[127],"kind":"kept","g":10},{"w":"pariatur","p":".","src":[128],"kind":"kept","g":10},{"w":"Excepteur","p":"","src":[151],"kind":"corrupted","g":11},{"w":"sint","p":"","src":[152],"kind":"kept","g":11},{"w":"occaecat","p":"","src":[153],"kind":"corrupted","g":11},{"w":"cupidatat","p":"","src":[154],"kind":"corrupted","g":11},{"w":"non","p":"","src":[155],"kind":"kept","g":11},{"w":"proident","p":",","src":[156],"kind":"corrupted","g":11},{"w":"sunt","p":"","src":[158],"kind":"kept","g":11},{"w":"in","p":"","src":[159],"kind":"kept","g":11},{"w":"culpa","p":"","src":[160],"kind":"kept","g":11},{"w":"qui","p":"","src":[161],"kind":"kept","g":11},{"w":"officia","p":"","src":[162],"kind":"kept","g":11},{"w":"deserunt","p":"","src":[163],"kind":"kept","g":11},{"w":"mollit","p":"","src":[164],"kind":"corrupted","g":12},{"w":"anim","p":"","src":[165],"kind":"corrupted","g":12},{"w":"id","p":"","src":[166],"kind":"kept","g":12},{"w":"est","p":"","src":[167],"kind":"kept","g":12},{"w":"laborum","p":".","src":[168],"kind":"kept","g":12}],"pairs":[{"lorem":"lorem ipsum dolor sit amet","nL":4448256,"cicero":"qui dolorem ipsum quia dolor sit amet","nC":73984,"nL2":4448256,"nC2":73984},{"lorem":"consectetur adipiscing elit","nL":1951744,"cicero":"consectetur adipisci velit","nC":3424,"nL2":1951744,"nC2":3424},{"lorem":"sed do eiusmod tempor","nL":648101,"cicero":"eius modi tempora incidunt","nC":68736,"nL2":648101,"nC2":68736},{"lorem":"dolore magna aliqua","nL":1128448,"cicero":"dolore magnam aliquam","nC":63488,"nL2":1128448,"nC2":63488},{"lorem":"ut enim ad minim veniam","nL":651264,"cicero":"ut enim ad minima veniam","nC":37376,"nL2":651264,"nC2":37376},{"lorem":"quis nostrud exercitation","nL":726016,"cicero":"quis nostrum exercitationem","nC":39616,"nL2":726016,"nC2":39616},{"lorem":"ullamco laboris nisi","nL":620701,"cicero":"ullam corporis suscipit laboriosam","nC":34048,"nL2":620701,"nC2":34048},{"lorem":"ex ea commodo consequat","nL":685056,"cicero":"ex ea commodi consequatur","nC":35648,"nL2":685056,"nC2":35648},{"lorem":"duis aute irure dolor","nL":605184,"cicero":"quis autem vel eum iure","nC":38080,"nL2":605184,"nC2":38080},{"lorem":"reprehenderit in voluptate","nL":578560,"cicero":"qui in ea voluptate velit esse","nC":33792,"nL2":578560,"nC2":33792},{"lorem":"cillum dolore eu fugiat","nL":564224,"cicero":"qui dolorem eum fugiat","nC":27584,"nL2":564224,"nC2":27584},{"lorem":"excepteur sint occaecat cupidatat","nL":462848,"cicero":"excepturi sint obcaecati cupiditate","nC":2,"nL2":462848,"nC2":2},{"lorem":"mollit anim id est laborum","nL":460800,"cicero":"mollitia animi id est laborum","nC":220,"nL2":460800,"nC2":220},{"lorem":"lorem ipsum","nL":6078464,"cicero":"neque porro quisquam est","nC":87680,"nL2":6193152,"nC2":88448}],"dict":{"n":360,"cicero_in":248,"cicero_n":249,"lorem_in":69},"gen":{"n":61,"in_cicero":34},"extra":[{"phrase":"sed ut perspiciatis unde omnis iste natus","total_count":"137984","fetched_utc":"2026-12-24T05:05:58+00:00"},{"phrase":"at vero eos et accusamus et iusto","total_count":"68224","fetched_utc":"2026-12-24T05:06:07+00:00"},{"phrase":"neque porro quisquam est qui dolorem ipsum","total_count":"16704","fetched_utc":"2026-12-24T05:06:15+00:00"},{"phrase":"de finibus bonorum et malorum","total_count":"31968","fetched_utc":"2026-12-24T05:06:25+00:00"},{"phrase":"lorem ipsum","total_count":"6193152","fetched_utc":"2026-12-24T05:06:42+00:00"},{"phrase":"dolorem ipsum","total_count":"102144","fetched_utc":"2026-12-24T05:06:50+00:00"},{"phrase":"excepturi sint occaecati cupiditate","total_count":"40640","fetched_utc":"2026-12-24T05:10:43+00:00"},{"phrase":"mollitia animi id est laborum et dolorum fuga","total_count":"133","fetched_utc":"2026-12-24T05:10:51+00:00"}]};
+// 《多數決校勘 Editio Maioritatis》 xxeye 2026-12-24
+// 網頁版：深色、動態；電子書版：?mode=eink，1200×760、16 階灰、決定性
+// 變體：?ed=auctoritas（照權威：西塞羅原文為正文）、?t=秒（網頁停在某一刻）
+"use strict";
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get("mode") === "eink";
+const AUCT = Q.get("ed") === "auctoritas";
+const SERIF = '"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Liberation Serif","DejaVu Serif",serif';
+const MONO = 'Consolas,"Liberation Mono","DejaVu Sans Mono",monospace';
+const CJK = '"Microsoft JhengHei","PingFang TC","Noto Sans TC","WenQuanYi Zen Hei","Heiti TC",sans-serif';
+const NARROW = 'Bahnschrift,"Arial Narrow","Liberation Sans Narrow","Liberation Sans",Arial,sans-serif';
+const C = D.cicero, LR = D.lorem, NG = 13, P = D.pairs.slice(0, NG), P_CORE = D.pairs[NG]; // 第 14 組（lorem ipsum 對 neque porro quisquam est）只放在題記
+const extraN = p => { const r = (D.extra || []).find(e => e.phrase === p); return r ? +r.total_count : null; };
+const fmt = n => n == null ? "—" : n.toLocaleString("en-US");
+const PER_LINE = 2000; // 一條線 ≈ 2,000 檔
+
+// ---------- 決定性亂數 ----------
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+// ---------- 把兩份文字排成同一串「格子」 ----------
+// 每格：cic（西塞羅讀法）、lor（多數讀法，空字串＝被多數刪掉）、kind、g（由哪一組投票決定）
+const boxes = [];
+(function buildBoxes() {
+  const first = {}, second = {}, invBefore = {};
+  let pend = [];
+  LR.forEach((x, k) => {
+    if (!x.src.length) { pend.push(k); return; }
+    first[x.src[0]] = k; if (x.src[1] != null) second[x.src[1]] = k;
+    if (pend.length) { invBefore[x.src[0]] = pend; pend = []; }
+  });
+  const nextLorem = i => { for (let k = 0; k < LR.length; k++) if (LR[k].src.length && LR[k].src[0] > i) return k; return LR.length - 1; };
+  for (let i = 0; i < C.length; i++) {
+    const c = C[i];
+    if (invBefore[i]) for (const k of invBefore[i]) boxes.push({ cic: "", lor: LR[k].w + LR[k].p, kind: "inv", g: LR[k].g, sec: c.sec, k });
+    if (second[i] != null) continue;
+    const b = { cic: c.w + (c.p || ""), sec: c.sec, i, note: c.note };
+    if (first[i] != null) {
+      const k = first[i], x = LR[k];
+      if (x.src.length === 2) { const c2 = C[x.src[1]]; b.cic = c.w + " " + c2.w + (c2.p || ""); if (c2.note != null) b.note = c2.note; }
+      b.lor = x.w + x.p; b.kind = x.kind; b.g = x.g; b.k = k;
+    } else if (c.st === "skipped") { b.lor = ""; b.kind = "skip"; b.g = LR[nextLorem(i)].g; }
+    else { b.lor = b.cic; b.kind = "out"; }
+    boxes.push(b);
+  }
+})();
+const groupFirst = []; boxes.forEach((b, j) => { if (b.g != null && b.kind !== "out" && groupFirst[b.g] == null) groupFirst[b.g] = j; });
+const groupText = g => LR.filter(x => x.g === g).map(x => x.w).join(" ");
+
+// ---------- 畫布 ----------
+const cv = document.getElementById("c"), ctx = cv.getContext("2d", EINK ? { willReadFrequently: true } : undefined);
+let W = 1200, H = 760, DPR = 1, L = null;
+function txt(s, x, y, font, col, al, bl) { ctx.font = font; ctx.fillStyle = col; ctx.textAlign = al || "left"; ctx.textBaseline = bl || "alphabetic"; ctx.fillText(s, x, y); }
+function tw(s, font) { ctx.font = font; return ctx.measureText(s).width; }
+
+// ---------- 排版 ----------
+function layoutText(x, y, w, fs) {
+  const font = fs + "px " + SERIF, fontB = "bold " + fs + "px " + SERIF, sp = tw(" ", font) * 1.05, LH = Math.round(fs * 1.72);
+  const items = boxes.map(b => ({ b, w: Math.max(tw(b.cic, font), tw(b.lor, b.kind === "out" ? font : fontB)) }));
+  const lines = []; let cur = [], cw = 0, indent = fs * 1.6, par = 32;
+  const flush = (last) => { lines.push({ items: cur, last, par }); cur = []; cw = 0; };
+  items.forEach(it => {
+    if (it.b.sec !== par) { flush(true); par = it.b.sec; }
+    const lim = w - (lines.length === 0 || (cur.length === 0 && lines[lines.length - 1].last) ? indent : 0);
+    if (cw + it.w > lim && cur.length) flush(false);
+    cur.push(it); cw += it.w + sp;
+  });
+  flush(true);
+  let yy = y + fs * 1.15;
+  lines.forEach((ln, li) => {
+    const startIndent = (li === 0 || lines[li - 1].last) ? indent : 0;
+    const tot = ln.items.reduce((s, it) => s + it.w, 0);
+    const gap = ln.last ? sp : (w - startIndent - tot) / Math.max(1, ln.items.length - 1);
+    let xx = x + startIndent;
+    ln.y = yy; ln.n = li + 1;
+    ln.items.forEach(it => { it.b.x = xx; it.b.y = yy; it.b.w = it.w; it.b.line = li + 1; xx += it.w + gap; });
+    yy += LH;
+  });
+  return { font, fontB, fs, LH, lines, bottom: yy - LH + fs * 0.5, sp };
+}
+function fitText(x, y, w, maxH) {
+  let lo = 9, hi = 30, best = null;
+  for (let it = 0; it < 14; it++) { const mid = (lo + hi) / 2, l = layoutText(x, y, w, mid); if (l.bottom - y <= maxH) { best = mid; lo = mid; } else hi = mid; }
+  return layoutText(x, y, w, Math.floor((best || 9) * 10) / 10);
+}
+
+// ---------- 狀態：每組 0＝權威，1＝多數 ----------
+const m = new Array(NG).fill(EINK ? (AUCT ? 0 : 1) : 0);
+const votedMajority = g => (P[g].nL || 0) > (P[g].nC || 0);
+
+// ---------- 正文 ----------
+function drawText(T, pal) {
+  const fs = T.fs, glossF = "italic " + Math.round(fs * 0.56 * 10) / 10 + "px " + SERIF;
+  // 行號
+  T.lines.forEach(ln => { if (ln.n % 5 === 0 || ln.n === 1) txt(String(ln.n), L.tx - fs * 0.9, ln.y, Math.round(fs * 0.62) + "px " + MONO, pal.dim, "right"); });
+  // 節號
+  let lastSec = 0;
+  boxes.forEach(b => {
+    if (b.sec !== lastSec) { lastSec = b.sec; txt(String(b.sec), L.tx - fs * 2.6, b.y, "bold " + Math.round(fs * 0.7) + "px " + SERIF, pal.dim, "right"); }
+    const v = b.g != null ? m[b.g] : 0;
+    const norm = s => s.toLowerCase().replace(/[.,?;:]/g, "");
+    if (b.kind === "out" || b.kind === "kept" && norm(b.cic) === norm(b.lor)) {
+      const hot = b.kind === "kept" && v > 0.5 && pal.kept;
+      txt(v > 0.5 && b.kind === "kept" ? b.lor : b.cic, b.x, b.y, T.font, hot ? pal.kept : pal.ink); return;
+    }
+    if (b.kind === "skip") {
+      const a = 1 - 0.72 * v;
+      ctx.globalAlpha = a; txt(b.cic, b.x, b.y, T.font, pal.ink); ctx.globalAlpha = 1;
+      if (v > 0.02) { ctx.strokeStyle = pal.strike; ctx.lineWidth = Math.max(0.7, fs * 0.06); ctx.beginPath(); const yy = b.y - fs * 0.3; ctx.moveTo(b.x, yy); ctx.lineTo(b.x + tw(b.cic, T.font) * Math.min(1, v * 1.4), yy); ctx.stroke(); }
+      return;
+    }
+    if (b.kind === "inv") {
+      if (v > 0.01) { ctx.globalAlpha = v; txt(b.lor, b.x, b.y, T.fontB, pal.lor); ctx.globalAlpha = 1; }
+      // 插入號
+      ctx.strokeStyle = v > 0.5 ? pal.lor : pal.dim; ctx.lineWidth = Math.max(0.6, fs * 0.05); ctx.beginPath();
+      const cx = b.x + b.w / 2, by = b.y + fs * 0.32; ctx.moveTo(cx - fs * 0.22, by + fs * 0.18); ctx.lineTo(cx, by); ctx.lineTo(cx + fs * 0.22, by + fs * 0.18); ctx.stroke();
+      return;
+    }
+    // corrupted（或大小寫不同的 kept）：交叉淡化＋行間小字
+    if (v < 1) { ctx.globalAlpha = 1 - v; txt(b.cic, b.x, b.y - v * fs * 0.25, T.font, pal.ink); }
+    if (v > 0) { ctx.globalAlpha = v; txt(b.lor, b.x, b.y + (1 - v) * fs * 0.25, T.fontB, pal.lor); }
+    ctx.globalAlpha = 1;
+    if (v > 0.5) { ctx.globalAlpha = (v - 0.5) * 2; txt(b.cic, b.x, b.y - fs * 0.86, glossF, pal.gloss); ctx.globalAlpha = 1; }
+  });
+}
+
+// ---------- 校勘記 ----------
+function apparatusEntries() {
+  const E = [];
+  boxes.forEach(b => { if (b.note != null) E.push({ line: b.line, ord: b.x, parts: [[(b.cic.replace(/[.,?;:]$/, "")) + "]", "lem"], [" " + D.notes[b.note], "var"]], g: null }); });
+  for (let g = 0; g < NG; g++) {
+    const b = boxes[groupFirst[g]], p = P[g], maj = m[g] >= 0.5;
+    const lem = maj ? [[p.lorem + " ", "lor"], ["GH " + fmt(p.nL) + "]", "numL"], [" " + p.cicero + " ", "var"], ["ω", "sig"], [" GH " + fmt(p.nC), "num"]]
+                    : [[p.cicero + " ", "lem"], ["ω GH " + fmt(p.nC) + "]", "num"], [" " + p.lorem + " ", "lorv"], ["λ GH " + fmt(p.nL), "numL"]];
+    if (g === 11 && extraN("excepturi sint occaecati cupiditate")) lem.push([" : excepturi sint occaecati cupiditate ", "var"], ["ω′", "sig"], [" GH " + fmt(extraN("excepturi sint occaecati cupiditate")), "num"]);
+    E.push({ line: b.line, ord: b.x + 0.5, parts: lem, g });
+  }
+  E.sort((a, b) => a.line - b.line || a.ord - b.ord);
+  return E;
+}
+function drawApparatus(x, y, w, h, fs, pal, dry) {
+  const E = apparatusEntries();
+  const fonts = { lem: fs + "px " + SERIF, var: "italic " + fs + "px " + SERIF, sig: "bold " + fs + "px " + SERIF, num: fs * 0.92 + "px " + MONO, numL: "bold " + fs * 0.92 + "px " + MONO, lor: "bold " + fs + "px " + SERIF, lorv: "bold italic " + fs + "px " + SERIF, ln: "bold " + fs * 0.92 + "px " + MONO };
+  const cols = { lem: pal.ink, var: pal.ink2, sig: pal.ink, num: pal.ink2, numL: pal.lor, lor: pal.lor, lorv: pal.lor, ln: pal.ink };
+  const LH = fs * 1.42; let xx = x, yy = y + fs, lastLine = -1;
+  const put = (s, k) => {
+    // 依字切開以便換行
+    const words = s.split(/(?<= )/);
+    for (const wd of words) { const ww = tw(wd, fonts[k]); if (xx + ww > x + w && xx > x) { xx = x; yy += LH; } if (yy > y + h) return; if (!dry) txt(wd, xx, yy, fonts[k], cols[k]); xx += ww; }
+  };
+  E.forEach(e => {
+    const hl = e.g != null && L.hover === e.g;
+    if (e.line !== lastLine) { if (lastLine !== -1) put("   ", "var"); put(e.line + " ", "ln"); lastLine = e.line; } else put("  ", "var");
+    if (hl) ctx.globalAlpha = 1;
+    e.parts.forEach(([s, k]) => put(s, k));
+  });
+  return yy;
+}
+
+// ---------- 譜系（stemma） ----------
+let hair = null; // 預先算好的髮絲
+function buildStemma(sx, sy, sw, sh) {
+  const R = rng(20261224);
+  const S = { sx, sy, sw, sh };
+  S.om = { x: sx + sw * 0.62, y: sy + 26 };
+  S.wit = "ABERNV".split("").map((s, i) => ({ s, n: D.work.sigla[s], x: sx + sw * (0.42 + i * 0.1), y: sy + sh * 0.15 }));
+  S.lam = { x: sx + sw * 0.16, y: sy + sh * 0.36 };
+  S.om2 = { x: sx + sw * 0.93, y: sy + sh * 0.40 }; // 網路上流傳的「原文」段落：從這裡分出 ω 那邊的檔
+  S.base = sy + sh - 6;
+  const totL = P.reduce((s, p) => s + p.nL, 0), totC = P.reduce((s, p) => s + p.nC, 0);
+  const minW = 2.2, gap = 3, avail = sw - gap * (NG - 1) - NG * minW;
+  let xx = sx; S.lanes = [];
+  P.forEach((p, g) => {
+    const wl = avail * p.nL / (totL + totC) , wc = Math.max(minW, avail * p.nC / (totL + totC));
+    S.lanes.push({ g, x0: xx, xl: xx + wl, x1: xx + wl + wc }); xx += wl + wc + gap;
+  });
+  const lines = [];
+  S.lanes.forEach(ln => {
+    const p = P[ln.g], nl = Math.round(p.nL / PER_LINE), nc = Math.max(1, Math.round(p.nC / PER_LINE));
+    for (let i = 0; i < nl; i++) {
+      const tx = ln.x0 + R() * (ln.xl - ln.x0), j = (R() - 0.5);
+      lines.push({ c: 0, g: ln.g, p: [S.lam.x, S.lam.y, S.lam.x + (tx - S.lam.x) * 0.15 + j * 40, S.lam.y + (S.base - S.lam.y) * (0.35 + R() * 0.2), tx + j * 26, S.base - (S.base - S.lam.y) * (0.22 + R() * 0.18), tx, S.base] });
+    }
+    for (let i = 0; i < nc; i++) {
+      const tx = ln.xl + 0.6 + R() * Math.max(0.2, ln.x1 - ln.xl - 1.2), j = (R() - 0.5);
+      lines.push({ c: 1, g: ln.g, p: [S.om2.x, S.om2.y, S.om2.x + (tx - S.om2.x) * 0.2 + j * 20, S.om2.y + (S.base - S.om2.y) * 0.4, tx + j * 8, S.base - (S.base - S.om2.y) * 0.3, tx, S.base] });
+    }
+  });
+  S.lines = lines; S.totL = totL; S.totC = totC;
+  return S;
+}
+function bez(p, t) { const u = 1 - t; return [u * u * u * p[0] + 3 * u * u * t * p[2] + 3 * u * t * t * p[4] + t * t * t * p[6], u * u * u * p[1] + 3 * u * u * t * p[3] + 3 * u * t * t * p[5] + t * t * t * p[7]]; }
+function strokeHair(c2, S, kind, col, alpha, lw) {
+  c2.strokeStyle = col; c2.globalAlpha = alpha; c2.lineWidth = lw; c2.beginPath();
+  for (const l of S.lines) if (l.c === kind) { const p = l.p; c2.moveTo(p[0], p[1]); c2.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]); }
+  c2.stroke(); c2.globalAlpha = 1;
+}
+function drawStemmaFrame(S, pal, fs) {
+  const f = fs + "px " + SERIF, fm = Math.round(fs * 0.86) + "px " + MONO, fb = "bold " + Math.round(fs * 1.25) + "px " + SERIF;
+  // ω 到六份抄本
+  ctx.strokeStyle = pal.ink; ctx.lineWidth = 0.9;
+  S.wit.forEach(w => { ctx.beginPath(); ctx.moveTo(S.om.x, S.om.y + 6); ctx.lineTo(w.x, w.y - fs * 1.1); ctx.stroke(); });
+  txt("ω", S.om.x, S.om.y, fb, pal.ink, "center");
+  txt("M. Tullius Cicero, 45 a.C.", S.om.x + fs * 1.0, S.om.y - 2, "italic " + f, pal.ink2, "left");
+  const maxS = Math.max(...S.wit.map(w => w.n));
+  S.wit.forEach(w => {
+    txt(w.s, w.x, w.y, "bold " + Math.round(fs * 1.1) + "px " + SERIF, pal.ink, "center");
+    const bh = (sTail(S) - w.y) * 0; // （保留）
+    const len = fs * 3.2 * w.n / maxS; ctx.fillStyle = pal.ink2; ctx.fillRect(w.x - 1, w.y + fs * 0.5, 2, len);
+    txt(fmt(w.n), w.x, w.y + fs * 0.5 + len + fs * 0.95, Math.round(fs * 0.72) + "px " + MONO, pal.ink2, "center");
+  });
+  txt(Tz("Schiche 1915 校本的六份抄本", "the six manuscripts of Schiche’s 1915 edition"), S.wit[0].x - fs * 0.6, S.wit[0].y + fs * 6.2, Math.round(fs * 0.8) + "px " + CJK, pal.ink2, "left");
+  txt(Tz("全書 ", "times each is named in the ") + fmt(D.work.notes) + Tz(" 條校勘記裡各被點名幾次", " notes of the whole book"), S.wit[0].x - fs * 0.6, S.wit[0].y + fs * 7.4, Math.round(fs * 0.8) + "px " + CJK, pal.ink2, "left");
+  // ω 到 λ：虛線（中間怎麼傳下來的，這輪沒查）
+  ctx.setLineDash([2, 3]); ctx.strokeStyle = pal.ink2; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(S.om.x - 4, S.om.y + 4);
+  ctx.bezierCurveTo(S.om.x - S.sw * 0.45, S.om.y - 4, S.lam.x - 10, S.lam.y - S.sh * 0.2, S.lam.x, S.lam.y - fs * 1.2); ctx.stroke(); ctx.setLineDash([]);
+  txt(Tz("? 中間怎麼傳下來，沒查", "? not traced"), S.lam.x + fs * 0.2, S.om.y + (S.lam.y - S.om.y) * 0.42, Math.round(fs * 0.8) + "px " + CJK, pal.ink2, "left");
+  ctx.setLineDash([2, 3]); ctx.strokeStyle = pal.ink2; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(S.om.x + 6, S.om.y + 2);
+  ctx.bezierCurveTo(S.om.x + S.sw * 0.45, S.om.y + 10, S.om2.x + 8, S.om2.y - S.sh * 0.25, S.om2.x, S.om2.y - fs * 1.2); ctx.stroke(); ctx.setLineDash([]);
+  txt("ω′", S.om2.x, S.om2.y, fb, pal.ink, "center");
+  txt(Tz("網上的「原文」段落", "the “original” passage online"), S.om2.x - fs * 1.0, S.om2.y - fs * 0.1, Math.round(fs * 0.8) + "px " + CJK, pal.ink2, "right");
+  txt("λ", S.lam.x, S.lam.y, fb, pal.lor, "center");
+  txt("lorem ipsum", S.lam.x - fs * 0.9, S.lam.y - 2, "italic " + f, pal.lor, "right");
+  // 底線與每組標籤
+  ctx.strokeStyle = pal.ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(S.sx, S.base + 0.5); ctx.lineTo(S.sx + S.sw, S.base + 0.5); ctx.stroke();
+  S.lanes.forEach(ln => {
+    const g = ln.g, p = P[g], hot = L.hover === g;
+    ctx.save(); ctx.translate((ln.x0 + ln.x1) / 2 + fs * 0.3, S.base + fs * 0.5); ctx.rotate(Math.PI / 2);
+    txt(p.lorem.split(" ")[0] + (p.lorem.split(" ")[0].length < 4 ? " " + p.lorem.split(" ")[1] : ""), 0, 0, (hot ? "bold " : "") + "italic " + Math.round(fs * 0.8) + "px " + SERIF, hot ? pal.lor : pal.ink, "left", "middle");
+    ctx.restore();
+  });
+}
+function sTail(S) { return S.base; }
+
+// ---------- 版面 ----------
+function layout() {
+  const narrow = !EINK && W < 820;
+  const M = EINK ? 34 : Math.max(18, W * 0.028);
+  L = { narrow, M };
+  if (!narrow) {
+    const textW = EINK ? 600 : W * 0.5;
+    L.tx = M + (EINK ? 52 : Math.max(44, W * 0.04)); L.tw = textW;
+    L.top = EINK ? 62 : Math.max(64, H * 0.085);
+    const textH = EINK ? 410 : H * 0.53;
+    L.T = fitText(L.tx, L.top, L.tw, textH);
+    L.appY = L.T.bottom + L.T.fs * 0.9; L.appFs = EINK ? 10 : Math.max(10, L.T.fs * 0.56);
+    L.appH = (EINK ? 650 : H * 0.84) - L.appY;
+    L.colY = EINK ? 672 : H * 0.865;
+    const sx = L.tx + L.tw + (EINK ? 58 : W * 0.05), sw = W - M - sx;
+    L.S = buildStemma(sx, L.top - 18, sw, (EINK ? 560 : H * 0.72) - (L.top - 18));
+    L.sfs = EINK ? 11 : Math.max(10.5, Math.min(14, W * 0.0085));
+  } else {
+    L.tx = M + 30; L.tw = W - L.tx - M; L.top = 80;
+    L.T = fitText(L.tx, L.top, L.tw, Math.max(520, W * 1.5));
+    L.appY = L.T.bottom + 14; L.appFs = 10.5; L.appH = 4000;
+    L.appH = drawApparatus(L.tx, L.appY, L.tw, 4000, L.appFs, PAL_W, true) - L.appY + 8;
+    const sy = L.appY + L.appH + 50;
+    L.S = buildStemma(M, sy, W - 2 * M, Math.max(360, W * 1.0));
+    L.sfs = 10.5; L.colY = sy + L.S.sh + 150;
+  }
+}
+
+// ---------- 調色 ----------
+const PAL_E = { bg: "#fff", ink: "#000", ink2: "#333", dim: "#555", lor: "#000", kept: null, gloss: "#333", strike: "#000" };
+const PAL_W = { bg: "#0a0b0f", ink: "#e9e1cf", ink2: "#a79f8e", dim: "#6f6a60", lor: "#ffb547", kept: "#f4d49a", gloss: "#8fb8d8", strike: "#ffb547" };
+
+// ---------- 題記 ----------
+function drawColophon(x, y, w, pal, fs) {
+  const big = "bold " + Math.round(fs * 1.55) + "px " + CJK;
+  txt(Tz("《多數決校勘》", "Editio Maioritatis"), x, y, big, pal.ink);
+  const tW = tw(Tz("《多數決校勘》", "Editio Maioritatis"), big);
+  txt(Tz("Editio Maioritatis", "多數決校勘"), x + tW + 8, y, "italic " + Math.round(fs * 1.3) + "px " + SERIF, pal.ink);
+  const s = Math.round(fs * 0.86) + "px " + CJK;
+  const lines = [
+    Tz("西塞羅《論至善與至惡》I 32–33（Schiche 1915 校本，Perseus）。每一句交給 GitHub 上的檔案投票：哪一種讀法被抄得多，正文就印哪一種。", "Cicero, De finibus bonorum et malorum I 32–33 (Schiche 1915, Perseus). Each phrase is put to a vote of files on GitHub: whichever reading is copied more is printed as the text."),
+    Tz("13 組全數由 lorem ipsum 勝出。原文那一句：neque porro quisquam est, qui dolorem ipsum… ＝「也沒有人因為痛苦就是痛苦，而愛它、追求它、想得到它。」（我譯）", "Lorem ipsum wins all 13. The original: neque porro quisquam est, qui dolorem ipsum… = “nor is there anyone who loves pain because it is pain, who seeks it and wants to have it.” (translated here)"),
+  ];
+  let yy = y + fs * 1.5;
+  lines.forEach(l => { yy = wrapCJK(l, x, yy, w, s, pal.ink2, fs * 1.32); });
+  return yy;
+}
+function wrapCJK(s, x, y, w, font, col, lh) {
+  ctx.font = font; let line = "";
+  const toks = Cz(s, s.match(/[A-Za-z0-9.,'’…?:–\-]+|\s|./g) || []);
+  for (const t of toks) { const test = line + t; if (ctx.measureText(test).width > w && line && !/^[）」。，、；：]/.test(t)) { txt(line, x, y, font, col); y += lh; line = t.trim() ? t : ""; } else line = test; }
+  if (line) { txt(line, x, y, font, col); y += lh; }
+  return y;
+}
+
+// ---------- 電子書 ----------
+function bayer4() { return [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16); }
+function renderEink() {
+  W = 1200; H = 760; cv.width = W; cv.height = H; cv.style.width = W + "px"; cv.style.height = H + "px";
+  layout(); const pal = PAL_E, S = L.S;
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  // 髮絲先畫在灰階層，抖成 16 階
+  const off = document.createElement("canvas"); off.width = W; off.height = H; const o = off.getContext("2d", { willReadFrequently: true });
+  o.fillStyle = "#fff"; o.fillRect(0, 0, W, H);
+  strokeHair(o, S, 0, "#000", 0.045, 0.6);
+  strokeHair(o, S, 1, "#000", 0.22, 0.45);
+  const id = o.getImageData(0, 0, W, H), a = id.data, B = bayer4();
+  for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) {
+    const i = (yy * W + xx) * 4, v = a[i] / 255;
+    if (v > 0.995) continue;
+    const t = B[(yy & 3) * 4 + (xx & 3)], lv = Math.min(15, Math.floor(v * 15 + t));
+    const q = Math.round(lv * 17); a[i] = a[i + 1] = a[i + 2] = q;
+  }
+  ctx.putImageData(id, 0, 0);
+  drawChrome(pal);
+  drawText(L.T, pal);
+  const ay = drawApparatus(L.tx, L.appY, L.tw, L.appH, L.appFs, pal);
+  drawStemmaFrame(S, pal, L.sfs);
+  drawColophon(L.tx - 52, L.colY, L.tw + 52, pal, 13);
+  drawSideNotes(pal);
+  quantize16();
+}
+function drawChrome(pal) {
+  const f = "11px " + MONO;
+  txt("M · TVLLI · CICERONIS   DE FINIBVS BONORVM ET MALORVM   LIBER I · 32–33", L.tx - 52, 30, "11.5px " + SERIF, pal.ink);
+  txt(AUCT ? Tz("EDITIO AVCTORITATIS · 照權威", "EDITIO AVCTORITATIS · BY AUTHORITY") : Tz("EDITIO MAIORITATIS · 照多數", "EDITIO MAIORITATIS · BY MAJORITY"), 1200 - L.M, 30, "bold 11px " + MONO, pal.ink, "right");
+  ctx.fillStyle = pal.ink; ctx.fillRect(L.tx - 52, 38, 1200 - 2 * L.M - (L.tx - 52 - L.M), 1);
+  // 正文與校勘記之間的線
+  ctx.fillRect(L.tx, L.appY - L.appFs * 0.4, 120, 0.8);
+}
+function drawSideNotes(pal) {
+  const S = L.S, x = S.sx, f = "10.5px " + CJK, fm = "10px " + MONO;
+  let y = S.base + 80;
+  const totL = S.totL, totC = S.totC;
+  txt(Tz("一條線 ≈ ", "one line ≈ ") + fmt(PER_LINE) + Tz(" 個檔（GitHub 程式碼搜尋的估計數，2026-12-24）", " files (GitHub code search estimates, 2026-12-24)"), x, y, f, pal.ink2); y += 15;
+  txt(Tz("λ 這邊 ", "λ side ") + fmt(totL) + Tz(" 檔　ω 這邊 ", " files  ω side ") + fmt(totC) + Tz(" 檔　約 ", " files  about ") + Math.round(totL / totC) + " : 1", x, y, f, pal.ink); y += 15;
+  txt(Tz("拼字檢查的拉丁假文字典（每週 2,645,322 次下載）兩邊都認：", "A spell-check dictionary of filler Latin (2,645,322 downloads a week) accepts both:"), x, y, f, pal.ink2); y += 15;
+  txt(Tz("原文 ", "original, ") + D.dict.cicero_n + Tz(" 字裡 ", " words, ") + D.dict.cicero_in + Tz(" 字、lorem 69 字裡 ", " known; lorem, 69 words, ") + D.dict.lorem_in + Tz(" 字", " known"), x, y, f, pal.ink2); y += 15;
+  txt(Tz("ω′ 那邊多半也是當假文字用的原文段落：以 Sed ut perspiciatis", "ω′ is mostly the original used as filler too: files starting"), x, y, f, pal.ink2); y += 15;
+  txt(Tz("開頭的 ", "Sed ut perspiciatis: ") + fmt(extraN("sed ut perspiciatis unde omnis iste natus")) + Tz(" 檔（推測，沒逐檔看）", " (inferred, not opened one by one)"), x, y, f, pal.ink2);
+}
+function quantize16() {
+  const id = ctx.getImageData(0, 0, W, H), a = id.data;
+  for (let i = 0; i < a.length; i += 4) { const v = Math.round((0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]) / 17) * 17; a[i] = a[i + 1] = a[i + 2] = v; a[i + 3] = 255; }
+  ctx.putImageData(id, 0, 0);
+}
+
+// ---------- 網頁 ----------
+let hairCanvas = null, T0 = performance.now(), paused = false, pauseAt = 0, peek = 0, peekTarget = 0;
+const LOOP = 52, VOTE0 = 3, STEP = 2.7;
+const restart = new Array(NG).fill(-1e9);
+let HOVER_FIX = null;
+function webSize() {
+  const keep = L ? L.hover : null;
+  DPR = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
+  layout();
+  L.hover = keep;
+  if (L.narrow) H = Math.ceil(L.colY + 170);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + "px"; cv.style.height = H + "px";
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  hairCanvas = document.createElement("canvas"); hairCanvas.width = cv.width; hairCanvas.height = cv.height;
+  const h = hairCanvas.getContext("2d"); h.setTransform(DPR, 0, 0, DPR, 0, 0); h.globalCompositeOperation = "lighter";
+  strokeHair(h, L.S, 0, "#ff9a2e", 0.11, 0.6);
+  strokeHair(h, L.S, 1, "#7fc8ff", 0.3, 0.5);
+}
+function groupSchedule(g, t) { // 回傳這一組在 t 秒時的 0..1
+  const s = VOTE0 + g * STEP, r = restart[g];
+  let base;
+  if (t < s + 2.2) base = 0; else if (t < s + 3.0) base = (t - s - 2.2) / 0.8; else base = 1;
+  if (t > LOOP - 5) base = Math.max(0, Math.min(base, (LOOP - 1.5 - t) / 3.5));
+  if (r > -1e8) { const u = clockNow() - r; if (u < 2.2) base = 0; else if (u < 3) base = Math.min(base, (u - 2.2) / 0.8); }
+  return votedMajority(g) ? base : 0;
+}
+let fixedT = Q.get("t") !== null ? parseFloat(Q.get("t")) : null;
+function clockNow() { return fixedT !== null ? fixedT : (paused ? pauseAt : (performance.now() - T0) / 1000 + 9); }
+function particlesFor(g, t, pal) {
+  const s = VOTE0 + g * STEP, r = restart[g];
+  let u = t - s; if (r > -1e8 && clockNow() - r < 3.4) u = clockNow() - r; else if (r > -1e8 && t - s > 3.4) u = -1;
+  if (u < 0 || u > 3.4) return;
+  const b = boxes[groupFirst[g]], ln = L.S.lanes[g], p = P[g];
+  const tx = b.x + b.w / 2, ty = b.y - L.T.fs * 0.35;
+  const R = rng(1000 + g);
+  const nl = Math.min(450, Math.round(p.nL / 10000)), nc = Math.max(1, Math.round(p.nC / 10000));
+  ctx.globalCompositeOperation = "lighter";
+  const one = (sx, col, k) => {
+    const st = R() * 1.6, d = 1.3 + R() * 0.4, q = (u - st) / d; if (q < 0 || q > 1) return;
+    const e = q * q * (3 - 2 * q), sy = L.S.base;
+    const cx = (sx + tx) / 2 + (R() - 0.5) * 120, cy = Math.min(sy, ty) - 40 - R() * 80;
+    const x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * cx + e * e * tx, y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * cy + e * e * ty;
+    ctx.fillStyle = col; ctx.globalAlpha = 0.9 * (1 - Math.abs(q - 0.5) * 0.6); ctx.fillRect(x - 1.3, y - 1.3, 2.6, 2.6);
+    ctx.globalAlpha *= 0.25; ctx.fillRect(x - 3, y - 3, 6, 6);
+  };
+  for (let i = 0; i < nl; i++) one(ln.x0 + R() * (ln.xl - ln.x0), pal.lor, i);
+  for (let i = 0; i < nc; i++) one(ln.xl + R() * (ln.x1 - ln.xl), "#9fd6ff", i);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  if (u > 0.4 && u < 3.4) { // 計票
+    const a = Math.min(1, (u - 0.4) * 2) * Math.min(1, (3.4 - u) * 2);
+    ctx.globalAlpha = a;
+    const tf = Math.round(L.T.fs * 0.55) + "px " + MONO, ts = fmt(p.nL) + " : " + fmt(p.nC), tww = tw(ts, tf);
+    ctx.fillStyle = "rgba(10,11,15,0.85)"; ctx.fillRect(tx - tww / 2 - 4, b.y + L.T.fs * 0.42, tww + 8, L.T.fs * 0.72);
+    txt(ts, tx, b.y + L.T.fs * 0.95, tf, pal.lor, "center");
+    ctx.globalAlpha = 1;
+  }
+}
+function pulses(t, pal) {
+  const S = L.S, R = rng(7);
+  ctx.globalCompositeOperation = "lighter";
+  const n = Math.min(900, S.lines.length);
+  for (let i = 0; i < n; i++) {
+    const l = S.lines[Math.floor(R() * S.lines.length)], sp = 0.05 + R() * 0.08, ph = R();
+    const q = (t * sp + ph) % 1, [x, y] = bez(l.p, q);
+    ctx.fillStyle = l.c ? "#bfe6ff" : "#ffc06a"; ctx.globalAlpha = 0.5 * Math.sin(q * Math.PI);
+    ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+}
+function frame() {
+  const pal = PAL_W, t = clockNow() % LOOP;
+  peek += (peekTarget - peek) * 0.15;
+  for (let g = 0; g < NG; g++) m[g] = groupSchedule(g, t) * (1 - peek);
+  ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+  // 微弱的紙張光
+  const gr = ctx.createRadialGradient(L.tx + L.tw * 0.45, L.top + 160, 10, L.tx + L.tw * 0.45, L.top + 160, Math.max(W, H) * 0.7);
+  gr.addColorStop(0, "rgba(60,48,30,0.35)"); gr.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(hairCanvas, 0, 0); ctx.restore();
+  pulses(t, pal);
+  // 標頭
+  const hf = Math.max(10, Math.min(13, W * 0.009));
+  txt(L.narrow ? "CICERO · DE FINIBVS I · 32–33" : "M · TVLLI · CICERONIS   DE FINIBVS BONORVM ET MALORVM   LIBER I · 32–33", L.tx - (L.narrow ? 30 : 52), L.top - 34, hf + "px " + SERIF, pal.ink2);
+  const done = m.filter(v => v > 0.5).length;
+  txt((peek > 0.5 ? Tz("EDITIO AVCTORITATIS · 掀開", "EDITIO AVCTORITATIS · lifted") : Tz("EDITIO MAIORITATIS · 多數決 ", "EDITIO MAIORITATIS · majority ") + done + " : 0") + (paused ? Tz(" · 暫停", " · paused") : ""), L.narrow ? L.tx - 30 : W - L.M, L.narrow ? L.top - 14 : L.top - 34, "bold " + hf + "px " + MONO, pal.lor, L.narrow ? "left" : "right");
+  ctx.fillStyle = "rgba(233,225,207,0.25)"; ctx.fillRect(L.tx - (L.narrow ? 30 : 52), L.top - (L.narrow ? 6 : 26), W - L.M - (L.tx - (L.narrow ? 30 : 52)), 0.7);
+  drawText(L.T, pal);
+  ctx.fillStyle = "rgba(233,225,207,0.4)"; ctx.fillRect(L.tx, L.appY - L.appFs * 0.4, 120, 0.7);
+  drawApparatus(L.tx, L.appY, L.tw, L.appH, L.appFs, pal);
+  drawStemmaFrame(L.S, pal, L.sfs);
+  for (let g = 0; g < NG; g++) particlesFor(g, t, pal);
+  drawColophon(L.tx - (L.narrow ? 30 : 52), L.colY, Math.min(W - 2 * L.M, L.narrow ? W : W * 0.62), pal, Math.max(11, Math.min(15, W * 0.0095)));
+  webSide(pal);
+  if (L.hover != null) hoverCard(pal);
+  if (fixedT === null) requestAnimationFrame(frame);
+}
+function webSide(pal) {
+  const S = L.S, f = Math.round(L.sfs * 0.95) + "px " + CJK;
+  let x = S.sx, y = S.base + (L.narrow ? 100 : Math.min(84, H - S.base - 52));
+  y = wrapCJK(Tz("一條線 ≈ 2,000 個檔　λ ", "one line ≈ 2,000 files  λ ") + fmt(S.totL) + Tz("　ω ", "  ω ") + fmt(S.totC) + Tz("（GitHub 程式碼搜尋估計數，2026-12-24）", " (GitHub code search estimates, 2026-12-24)"), x, y, S.sw, f, pal.ink2, L.sfs * 1.45);
+  wrapCJK(L.narrow ? Tz("點字看票數．點一下重投．按住空白處＝掀開回西塞羅", "tap a phrase for its votes · tap again to recount · hold a blank area = lift back to Cicero") : Tz("游標停在字上看票數．點一下重投．按住空白處＝掀開回西塞羅．空白鍵暫停", "hover a phrase for its votes · click to recount · hold a blank area = lift back to Cicero · space pauses"), x, y, S.sw, f, pal.dim, L.sfs * 1.45);
+}
+function hoverCard(pal) {
+  const g = L.hover, p = P[g], b = boxes[groupFirst[g]];
+  const lines = [Tz("第 ", "group ") + (g + 1) + Tz(" 組", ""), p.lorem + Tz("　GH ", "  GH ") + fmt(p.nL), p.cicero + Tz("　GH ", "  GH ") + fmt(p.nC), Tz("約 ", "about ") + (p.nC ? Math.round(p.nL / p.nC).toLocaleString("en-US") : "∞") + Tz(" : 1，印 lorem", " : 1, lorem printed")];
+  const f = Math.round(L.T.fs * 0.6) + "px " + MONO, fc = Math.round(L.T.fs * 0.6) + "px " + CJK;
+  const w = Math.max(...lines.map(s => tw(s, f))) + 24, h = lines.length * L.T.fs * 0.9 + 16;
+  let x = Math.min(W - w - 8, b.x), y = b.y + L.T.fs * 0.9;
+  ctx.fillStyle = "rgba(10,11,15,0.92)"; ctx.strokeStyle = pal.lor; ctx.lineWidth = 0.8; ctx.fillRect(x, y, w, h); ctx.strokeRect(x + 0.5, y + 0.5, w, h);
+  lines.forEach((s, i) => txt(s, x + 12, y + 8 + L.T.fs * 0.9 * (i + 0.8), i === 0 ? fc : f, i === 1 ? pal.lor : i === 2 ? "#9fd6ff" : pal.ink));
+}
+function hit(x, y) {
+  for (const b of boxes) if (b.g != null && b.kind !== "out" && x >= b.x - 2 && x <= b.x + b.w + 2 && y >= b.y - L.T.fs && y <= b.y + L.T.fs * 0.35) return b.g;
+  const S = L.S; if (y > S.base - 30 && y < S.base + 60) for (const ln of S.lanes) if (x >= ln.x0 && x <= ln.x1 + 2) return ln.g;
+  return null;
+}
+function initWeb() {
+  webSize();
+  window.addEventListener("resize", () => { webSize(); if (fixedT !== null) frame(); });
+  cv.addEventListener("mousemove", e => { const r = cv.getBoundingClientRect(); L.hover = hit(e.clientX - r.left, e.clientY - r.top) ?? HOVER_FIX; cv.style.cursor = L.hover != null ? "pointer" : "default"; if (fixedT !== null) frame(); });
+  cv.addEventListener("mouseleave", () => { L.hover = null; });
+  let downAt = 0, downG = null;
+  cv.addEventListener("pointerdown", e => { const r = cv.getBoundingClientRect(); downG = hit(e.clientX - r.left, e.clientY - r.top); downAt = performance.now(); if (downG == null) peekTarget = 1; });
+  window.addEventListener("pointerup", () => { peekTarget = 0; if (downG != null && performance.now() - downAt < 400) restart[downG] = clockNow(); downG = null; });
+  window.addEventListener("keydown", e => { if (e.code === "Space") { e.preventDefault(); if (!paused) { pauseAt = clockNow(); paused = true; } else { T0 = performance.now() - (pauseAt - 9) * 1000; paused = false; } } });
+  if (Q.get("hover") !== null) L.hover = HOVER_FIX = parseInt(Q.get("hover"), 10);
+  if (Q.get("peek") !== null) { peek = 1; peekTarget = 1; }
+  frame();
+}
+if (EINK) { document.body.classList.add("eink"); renderEink(); window.__ready = true; }
+else { initWeb(); window.__ready = true; }
+
+</script>
+</body></html>
