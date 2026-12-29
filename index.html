@@ -220,6 +220,13 @@
   .guide .keys button:hover,.guide .keys button:focus-visible{border-color:var(--acc)}
   .guide .keys button:active{background:#2c2f34}
   .guide .keys .play{color:var(--acc)}
+  .guide .keys .play.ready{background:var(--acc);border-color:var(--acc);color:#111;animation:gready 1.6s ease-in-out infinite}
+  .guide .keys .play.ready small{color:#111}
+  @keyframes gready{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px rgba(255,255,255,.18)}}
+  @media (prefers-reduced-motion:reduce){.guide .keys .play.ready{animation:none}}
+  .guide .lcd .hint{margin-top:3px;color:var(--acc);font-weight:600}
+  .guide .lcd .hint:empty{display:none}
+  .guide .lcd .hint.err{color:#ffb4a2;font-weight:400}
   .guide .row2{display:flex;justify-content:space-between;gap:6px;margin-top:10px}
   .guide .row2 button,.guide .row2 a{white-space:nowrap;background:none;border:1px solid var(--line);color:var(--dim);font:10px/1.3 var(--mono),var(--zh);padding:4px 7px;cursor:pointer;text-decoration:none;letter-spacing:.04em}
   .guide .row2 button:hover,.guide .row2 a:hover{color:var(--fg);border-color:var(--faint)}
@@ -300,7 +307,7 @@ const WORKS = [
   "en": "Free Since 1959",
   "bg": "#05070b",
   "acc": "#ffd27a",
-  "media": "網頁：深色夜空裡一張煙火施放計畫，12 發、一個月一發、一本有續展的書一顆星，定在觀眾自己時區的 2027 年 1 月 1 日零時；即時倒數，零時真的放一次，之後天上留著煙。發射架下，6,974 顆小火花從 1959 年的日曆升起、半空熄掉，一顆是一本找不到續展的書；游標從今天的日期重播 1959 年。滑過任何一顆可看書名。電子書：同一頁印成施放計畫，下面是細抖色的火花。",
+  "media": "網頁：深色夜空裡一張煙火施放計畫，12 發、一個月一發、一本有續展的書一顆星，定在觀眾自己時區的 2027 年 1 月 1 日零時；即時倒數，零時真的放一次，之後天上留著煙。發射架下，6,974 顆小火花從 1959 年的日曆升起、半空熄掉，一顆是一本找不到續展的書；游標從今天的日期重播 1959 年。滑過任何一顆可看書名。聲音預設關閉，打開後也是從同一批書算出來的（每本悄悄到期的書一聲細微的嘶響，每檢查一發響一聲鐘，零時放 12 發），手機靜音時不出聲。電子書：同一頁印成施放計畫，下面是細抖色的火花。",
   "size": "網頁依螢幕而變／電子書 1200×760",
   "blurb": "2027 年 1 月 1 日，1931 年的美國書進入公版，照例有倒數。登記簿裡標著 1931 年的書 9,541 本；有續展的 2,567 本，午夜放煙火給它們。另外 6,974 本找不到續展，第一期 28 年看來在 1959 年就一天一天悄悄到期，沒有派對。大部分客人 68 年前就走了。",
   "nut": {
@@ -1256,7 +1263,8 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
   // ── 機身 ──
   const lcdNo = h("b",{text:"--"}), lcdT = h("span",{text:"00:00"});
   const lcdTi = h("div",{class:"ti","aria-live":"polite"}), lcdTx = h("div",{class:"tx"}), barI = h("i"), lcdVo = h("div",{class:"vo"});
-  const lcd = h("div",{class:"lcd"}, h("div",{class:"l1"}, lcdNo, lcdT), lcdTi, lcdTx, h("div",{class:"bar"}, barI), lcdVo);
+  const lcdHi = h("div",{class:"hint",role:"status"});
+  const lcd = h("div",{class:"lcd"}, h("div",{class:"l1"}, lcdNo, lcdT), lcdTi, lcdHi, lcdTx, h("div",{class:"bar"}, barI), lcdVo);
   const keyBtn = (k, sub, cls) => h("button",{type:"button","data-k":k,class:cls||"","aria-label":
       k === "#" ? L("播放（#）","Play (#)") : k === "*" ? L("停止、清除（*）","Stop and clear (*)") : k}, k, sub ? h("small",{text:sub}) : null);
   const keys = h("div",{class:"keys",role:"group","aria-label":L("鍵盤","Keypad")},
@@ -1293,10 +1301,17 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
     else { lcdTx.textContent = L(`有效站號 1–${STOPS.length}、0（簡介）、1952（迴路）。`,`Valid stops: 1–${STOPS.length}, 0 (intro), 1952 (loop).`); lcdT.textContent = "--:--"; }
     barI.style.width = "0%";
   }
+  // after a stop is chosen, the # key lights up until it is pressed; problems are written on the screen, not skipped
+  function ready(on){ keys.querySelector(".play").classList.toggle("ready", on); hint(on ? L("▶ 按 # 播放這一站","▶ Press # to play this stop") : ""); }
+  function hint(s, err){ lcdHi.textContent = s; lcdHi.classList.toggle("err", !!err); }
+  const ERRS = { "not-allowed": ["瀏覽器不讓它說話","the browser didn’t let it speak"], "audio-busy": ["裝置的聲音正被別的東西用","the device’s sound is busy"],
+    "audio-hardware": ["裝置的聲音現在不能用","the device’s sound isn’t available"], "synthesis-unavailable": ["這台裝置現在沒有語音","no voice is available right now"],
+    "synthesis-failed": ["語音沒有念出來","the voice failed"], "language-unavailable": ["這台裝置沒有這個語言的聲音","this device has no voice for this language"],
+    "voice-unavailable": ["選到的聲音不能用","the chosen voice isn’t available"], "text-too-long": ["這段字太長","this part is too long"], "network": ["這個聲音要連網","this voice needs a connection"] };
   function halt(){ G++; playing = false; clearInterval(timer); timer = null; if (SS) SS.cancel(); queue = []; }
   function progress(frac){ barI.style.width = (100*Math.min(1,frac)).toFixed(1) + "%"; }
   function play(w, lang, startFrac){
-    halt(); disp(w, lang); if (!w) return;
+    halt(); disp(w, lang); ready(false); if (!w) return;
     const txt = textOf(w, lang), parts = split(txt), v = SS && pickVoice(lang);
     let skip = 0;
     if (startFrac) { let acc = 0; const L0 = txt.length; for (; skip < parts.length - 1; skip++) { if ((acc + parts[skip].length) / L0 > startFrac) break; acc += parts[skip].length; } }
@@ -1306,15 +1321,23 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
     timer = setInterval(() => { const el = (performance.now() - t0) / 1000; lcdT.textContent = mmss(Math.min(el, est)) + " / " + mmss(est);
       if (!v) { progress(el / est); scrollTo(el / est); if (el >= est) end(); } }, 250);
     if (!v) return;   // 文字模式：照估計語速捲動
+    let heard = false;
     const say = () => { if (gen !== G) return; if (!playing || qi >= queue.length) return end();
       const u = new SpeechSynthesisUtterance(queue[qi]); u.voice = v; u.lang = v.lang;
+      u.onstart = () => { if (gen !== G) return; heard = true; hint(""); };
       u.onend = () => { if (gen !== G) return; qi++; progress(before + (1 - before) * qi / queue.length); say(); };
-      u.onerror = () => { if (gen !== G) return; qi++; say(); };
+      u.onerror = e => { if (gen !== G) return; const c = e && e.error;
+        if (c === "interrupted" || c === "canceled") { qi++; return say(); }
+        const m = ERRS[c] || ["語音停了","the voice stopped"];
+        halt(); keys.querySelector(".play").classList.add("ready");
+        hint(L(`沒有聲音：${m[0]}${c ? `（${c}）` : ""}。按 # 再試一次，或直接讀上面的字。`,`No sound: ${m[1]}${c ? ` (${c})` : ""}. Press # to try again, or read the text above.`), true); };
       SS.speak(u); };
     say();
+    setTimeout(() => { if (gen === G && playing && !heard)
+      hint(L("還沒聽到聲音。手機開著靜音時導覽不出聲；關掉靜音再按 #，或直接讀上面的字。","No sound yet. A phone in silent mode keeps the guide quiet; turn silent mode off and press # again, or read the text above."), true); }, 4000);
   }
   function scrollTo(f){ const n = lcdTx.scrollHeight - lcdTx.clientHeight; if (n > 0 && !still) lcdTx.scrollTop = Math.min(n, Math.round(n * Math.min(1,f) / 16) * 16); }
-  function end(){ if (!playing) return; halt(); progress(1); lcdT.textContent = mmss(est) + " / " + mmss(est);
+  function end(){ if (!playing) return; halt(); hint(""); progress(1); lcdT.textContent = mmss(est) + " / " + mmss(est);
     if (mode === "loop") scheduleLoop(); }
 
   // 1952 迴路：依 UTC 每 SLOT 秒換一站；一圈念完換語言（英、中輪流，像 1952 年四種語言輪流）
@@ -1333,7 +1356,7 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
     if (on) joinLoop(); else { halt(); langNow = EN ? "en" : "zh"; paintVoice(); disp(stop && stop !== "sig" ? stop : "intro", langNow); } }
 
   function key(k){
-    if (k === "*") { halt(); if (mode === "loop") setLoop(false); buf = ""; disp(null, langNow); lcdNo.textContent = "--"; lcdTi.textContent = ""; lcdTx.textContent = ""; lcdT.textContent = "00:00"; return; }
+    if (k === "*") { halt(); ready(false); if (mode === "loop") setLoop(false); buf = ""; disp(null, langNow); lcdNo.textContent = "--"; lcdTi.textContent = ""; lcdTx.textContent = ""; lcdT.textContent = "00:00"; return; }
     if (k === "#") { const n = buf; buf = "";
       if (n === "1952") return setLoop(true);
       if (mode === "loop") setLoop(false);
@@ -1341,12 +1364,12 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
       if (n === "" ) return play(stop || "intro", langNow);
       if (+n === 0) return play("intro", langNow);
       return play(STOPS.find(w => +w.no === +n) || null, langNow); }
-    buf = (buf + k).slice(-5); halt(); lcdNo.textContent = buf; lcdT.textContent = "#"; lcdTi.textContent = L("按 # 播放","press # to play"); lcdTx.textContent = ""; barI.style.width = "0%";
+    buf = (buf + k).slice(-5); halt(); lcdNo.textContent = buf; lcdT.textContent = "#"; lcdTi.textContent = ""; ready(true); lcdTx.textContent = ""; barI.style.width = "0%";
   }
   keys.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) key(b.dataset.k); });
   dev.addEventListener("keydown", e => { if (/^[0-9*#]$/.test(e.key)) { e.preventDefault(); key(e.key); } else if (e.key === "Enter" && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") key("#"); else if (e.key === "Escape") closeG(); });
   loopB.addEventListener("click", () => setLoop(mode !== "loop"));
-  function openG(w){ root.classList.add("open"); if (w) { buf = ""; if (mode === "loop") setLoop(false); disp(w, langNow); } else if (!stop) disp("intro", langNow); keys.querySelector("button").focus({preventScroll:true}); }
+  function openG(w){ root.classList.add("open"); if (w) { buf = ""; if (mode === "loop") setLoop(false); disp(w, langNow); ready(true); } else if (!stop) { disp("intro", langNow); ready(true); } keys.querySelector("button").focus({preventScroll:true}); }
   function closeG(){ halt(); if (mode === "loop") setLoop(false); clearTimeout(loopTimer); root.classList.remove("open"); pill.focus({preventScroll:true}); }
   pill.addEventListener("click", () => openG());
   closeB.addEventListener("click", closeG);
