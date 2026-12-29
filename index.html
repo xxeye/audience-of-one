@@ -211,6 +211,7 @@
   .guide .lcd .l1 b{font:500 22px/1 var(--sans);color:#d8f5df;letter-spacing:.02em}
   .guide .lcd .ti{margin-top:4px;color:#d8f5df;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .guide .lcd .tx{margin-top:4px;height:48px;line-height:16px;overflow:hidden;color:#9cc9a8}
+  .guide .lcd .tx p{margin:0 0 4px;opacity:.6}.guide .lcd .tx p.now{opacity:1}
   .guide .lcd .bar{height:2px;background:#22302a;margin-top:6px}
   .guide .lcd .bar i{display:block;height:100%;width:0;background:#7fbf92}
   .guide .lcd .vo{margin-top:5px;color:#5f8a6c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -240,7 +241,7 @@
 <header class="top">
   <h1><small><span class="i-en">Data art · web and e-paper · Refresh Room</span><span class="i-zh">資料藝術 · 網頁與電子紙 · 刷新室</span></small><span class="i-en">Audience of One <em>觀眾一人</em></span><span class="i-zh">觀眾一人 <em>Audience of One</em></span></h1>
   <div class="clock" aria-live="off"><span id="langsw"></span><br><span class="i-en">Your local time</span><span class="i-zh">本機時間</span><b id="now">--:--:--</b><span id="next">--:--</span><button type="button" id="quiet" class="qbtn" aria-pressed="false">--</button></div>
-  <p class="lede"><span class="i-en">The front room shows one piece at a time, the newest by default. On the left, the web version is the piece itself, running. On the right, the e-ink version is a sheet of paper that <span class="mode">quietly refreshes</span> every 3 minutes by your clock; the faint ghost it leaves is the piece that hung here before. Every other piece is in open storage below: click one and it is brought to the front room. Further down, the same pieces hang on one salon wall, floor to ceiling. Bottom right is an audio guide: key in a bay number and your own device reads the label.</span><span class="i-zh">前廳一次只展一件，預設是最新的。左邊的網頁版是作品本人，正在跑；右邊的電子書版是一張紙，照你的時鐘每 3 分鐘<span class="mode">安靜刷新</span>一次，留下的淡影是前一件掛在這裡的作品。其他作品都在下面的開放庫房，點一格就調到前廳。再往下，同一批作品照沙龍掛法從地板掛到天花板。右下角是語音導覽機：輸入展位號，由你的裝置念展簽。</span></p>
+  <p class="lede"><span class="i-en">The front room shows one piece at a time, the newest by default. On the left, the web version is the piece itself, running. On the right, the e-ink version is a sheet of paper that <span class="mode">quietly refreshes</span> every 3 minutes by your clock; the faint ghost it leaves is the piece that hung here before. Every other piece is in open storage below: click one and it is brought to the front room. Further down, the same pieces hang on one salon wall, floor to ceiling. Bottom right is an audio guide: key in a bay number and press hash. No person reads it.</span><span class="i-zh">前廳一次只展一件，預設是最新的。左邊的網頁版是作品本人，正在跑；右邊的電子書版是一張紙，照你的時鐘每 3 分鐘<span class="mode">安靜刷新</span>一次，留下的淡影是前一件掛在這裡的作品。其他作品都在下面的開放庫房，點一格就調到前廳。再往下，同一批作品照沙龍掛法從地板掛到天花板。右下角是語音導覽機：輸入展位號，按井字鍵。沒有一站是人念的。</span></p>
 </header>
 <div class="board" id="board" aria-label="Board · 館務看板"></div>
 <main>
@@ -264,7 +265,7 @@
     <p id="salon-say"></p>
   </section>
 </main>
-<footer><span class="i-en">Anything marked SIM is computed; all other data comes with its source, licence and retrieval date under “sources and licences”. Reference works lend methods, not looks. How this gallery is hung: refreshing by the clock after Whitney artport’s hourly takeovers; the two versions side by side after Casey Reas’ Process Compendium; labels after the Dataset Nutrition Label and the Variable Media Questionnaire; one piece out and the rest in open storage after Depot Boijmans and the V&amp;A East Storehouse; sorting by ink after Cooper Hewitt’s colour search; dwell time against Smith &amp; Smith’s Met study and Beverly Serrell; the salon wall after the RA’s “line” and the 1887 Paris Salon; the audio guide handset after the Stedelijk’s 1952 broadcast loop and the numbered keypads of later random-access guides, with no recordings at all. Made with AI tools. The audience count is an estimate.</span><span class="i-zh">標示「模擬」的是算出來的，其餘資料的來源、授權與取得日都在「來源與授權」。參考作品只學手法，不抄外觀。展廳的展法：刷新依時鐘學 Whitney artport 的整點接管，並排學 Casey Reas《Process Compendium》，標籤學 Dataset Nutrition Label 與 Variable Media Questionnaire；前廳一件、其餘入庫學 Depot Boijmans 的開放庫房與 V&amp;A East Storehouse 的調件，墨量排序學 Cooper Hewitt 依顏色找；停留計時對照 Smith &amp; Smith 的 Met 觀看時間研究，勤勞觀眾學 Beverly Serrell；沙龍牆學皇家學院夏展的「線」與 skied 掛法、1887 巴黎沙龍照姓氏分區；語音導覽機學 1952 年 Stedelijk 的廣播迴路與後來按號碼點播的導覽機，但一段錄音也沒有。作品以 AI 工具製作。觀眾人數是估計。</span>
+<footer><span class="i-en">Anything marked SIM is computed; all other data comes with its source, licence and retrieval date under “sources and licences”. Reference works lend methods, not looks. How this gallery is hung: refreshing by the clock after Whitney artport’s hourly takeovers; the two versions side by side after Casey Reas’ Process Compendium; labels after the Dataset Nutrition Label and the Variable Media Questionnaire; one piece out and the rest in open storage after Depot Boijmans and the V&amp;A East Storehouse; sorting by ink after Cooper Hewitt’s colour search; dwell time against Smith &amp; Smith’s Met study and Beverly Serrell; the salon wall after the RA’s “line” and the 1887 Paris Salon; the audio guide handset after the Stedelijk’s 1952 broadcast loop and the numbered keypads of later random-access guides; no person reads it: recorded stops are a synthetic voice (Kokoro-82M, Apache-2.0), the rest are read by your device. Made with AI tools. The audience count is an estimate.</span><span class="i-zh">標示「模擬」的是算出來的，其餘資料的來源、授權與取得日都在「來源與授權」。參考作品只學手法，不抄外觀。展廳的展法：刷新依時鐘學 Whitney artport 的整點接管，並排學 Casey Reas《Process Compendium》，標籤學 Dataset Nutrition Label 與 Variable Media Questionnaire；前廳一件、其餘入庫學 Depot Boijmans 的開放庫房與 V&amp;A East Storehouse 的調件，墨量排序學 Cooper Hewitt 依顏色找；停留計時對照 Smith &amp; Smith 的 Met 觀看時間研究，勤勞觀眾學 Beverly Serrell；沙龍牆學皇家學院夏展的「線」與 skied 掛法、1887 巴黎沙龍照姓氏分區；語音導覽機學 1952 年 Stedelijk 的廣播迴路與後來按號碼點播的導覽機，沒有一站是人念的：錄好的站是合成聲音（Kokoro-82M，Apache-2.0），其餘由你的裝置念。作品以 AI 工具製作。觀眾人數是估計。</span>
 <p><span class="i-en">© the artist. All rights reserved. Free to view; commercial use, prints, licences or AI training require written permission. <a href="https://xxeye.github.io/rights/">Rights</a> · <a href="LICENSE.txt">Licence text</a></span><span class="i-zh">作品保留所有權利。個人欣賞免費；商用、印刷、授權或 AI 訓練使用，請先取得書面同意。<a href="https://xxeye.github.io/rights/">權利說明</a> · <a href="LICENSE.txt">授權條文</a></span></p></footer>
 <script>
 "use strict";
@@ -1239,14 +1240,19 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
   const SPK = { zh:250, en:160 };    // 念的速度：中文每分鐘字數、英文每分鐘詞數（我的估計，不是量的）
   const TYPICAL = 180;               // 一般導覽一站約 180 秒（Aoki 等 2003，Hutchinson & Eardley 2021 轉引）
   const SIG = "99393";
+  // 重寫的導覽稿（帶人看作品，不重念展簽）；有錄音的站播預錄的合成聲音，其餘照舊由裝置念。
+  const SCRIPT = {"one-and-three-chairs": {"en": "Stop twenty-six. One and Three Chairs, and 827.\n\nIn 1965, Joseph Kosuth showed three things side by side: a wooden chair, a photograph of it, and the dictionary entry for \"chair\". He didn't make any of them; he picked them out.\n\nThis room does the same, except that no real chair or photograph is shown. Nearly everything here comes from Google's Open Images annotations.\n\nOn the left, the frame holds no photograph. The blue line is one person's hand moving a mouse, at its real speed, in the moment they said the word \"chair\". The highlighted line on the card is the sentence they were saying.\n\nIn the middle, the chair is 827 boxes, drawn around chairs in 311 photos, each one left where it was drawn.\n\nOn the right, the card starts with five meanings from the WordNet dictionary. The labellers' sentences keep arriving, and the older ones slide off the card onto the floor.\n\nLook for the lines that open with \"In this image\" or \"In this picture\". That opening is now mocked as chatbot style; these labellers said it aloud while looking at the photos.\n\nReload the page, and a different sentence leads, with its own hand on the left.", "zh": "第 26 站，《一把和三把椅子，以及 827 把》。\n\n1965 年，美國藝術家科蘇斯把三樣東西並排：一把木椅、它的照片，和字典裡「椅子」的解釋。三樣都不是他親手做的，是他挑來擺在一起。\n\n這個展間也照著做，只是真的椅子和照片都沒有出現。框、手和句子來自 Google 的 Open Images 影像資料集，開頭五個意思來自 WordNet 字典。\n\n左邊的框裡沒有照片。那條藍線是一隻移動滑鼠的手，照當時的速度；手的主人那一刻正好說出「chair」。卡片上亮起的那句，就是那個人當時說的話。\n\n中間的椅子，是 827 個方框，有人在 311 張照片裡框出椅子，每個框都留在原位。\n\n右邊的卡片，一開始只有 WordNet 的五個意思。標註員的句子一直加進來，舊的被擠出卡片，掉到地上。\n\n找找看用「In this image」或「In this picture」開頭的句子，大約每四句就有三句。現在很多人笑這種開頭是 AI 腔；這裡的句子，是標註員看著照片說出來的。\n\n重新整理頁面，會換一句當主角，左邊也換成那句話的手。"}};
+  const AUD = { "one-and-three-chairs": { en: { src: "audio/one-and-three-chairs.en.mp3", dur: 74.7, cues: [[0.0, 3.99], [4.39, 16.21], [16.61, 25.53], [25.93, 39.28], [39.68, 48.17], [48.57, 58.53], [58.93, 69.47], [69.87, 74.25]] } } };
+  const VOICE = "Kokoro-82M";   // af_heart，Apache-2.0，預先合成
   let G = 0, voices = [], buf = "", stop = null, mode = "key", queue = [], qi = 0, t0 = 0, est = 0, timer = null, playing = false, loopTimer = null, langNow = EN ? "en" : "zh";
   const textOf = (w, lang) => {
     if (w === "intro") return lang === "en"
-      ? `Welcome to the audio guide of Audience of One. There are ${STOPS.length} stops, one for each bay. None of them was recorded. Each one is read aloud only when you press the hash key, by a voice your device already had. Enter a bay number and press hash. Press star to stop.`
-      : `歡迎使用《觀眾一人》語音導覽。全館 ${STOPS.length} 站，一個展位一站，沒有一站是錄好的：你按下井字鍵，才由你裝置裡本來就有的聲音念出來。輸入展位號，按井字鍵。按星號停止。`;
+      ? `Welcome to the audio guide of Audience of One. There are ${STOPS.length} stops, one for each bay. No person read any of them: where a stop was recorded, the voice is synthetic, and the rest are read by a voice your device already had. Enter a bay number and press hash. Press star to stop.`
+      : `歡迎使用《觀眾一人》語音導覽。全館 ${STOPS.length} 站，一個展位一站，沒有一站是人念的：錄好的站是合成的聲音，其餘由你裝置裡本來就有的聲音念。輸入展位號，按井字鍵。按星號停止。`;
     if (w === "sig") return lang === "en"
       ? "Stop nine nine three nine three is not on the floor plan. x x e y e. Rights: x x e y e dot github dot io, slash rights."
       : "九九三九三號不在平面圖上。x x e y e。權利說明：x x e y e 點 github 點 io 斜線 rights。";
+    const sc = SCRIPT[w.slug] && SCRIPT[w.slug][lang]; if (sc) return sc;
     return lang === "en" ? `Stop ${+w.no}. ${(AOO.WORKS_EN[w.slug] || {}).t || w.en}. ${(AOO.WORKS_EN[w.slug] || {}).b || ""}`
                          : `第 ${+w.no} 站。《${w.title}》。${w.blurb}`;
   };
@@ -1276,7 +1282,7 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
   const small = h("p",{class:"small"});
   const dev = h("div",{class:"dev",role:"dialog","aria-label":L("語音導覽機","Audio guide handset")}, h("div",{class:"grill","aria-hidden":"true"}), lcd, keys, h("div",{class:"row2"}, goBay, loopB, closeB), small);
   const pill = h("button",{type:"button",class:"pill","aria-label":L("拿起語音導覽機","Pick up the audio guide")},
-    h("b",{text:String(STOPS.length)}), h("span",{class:"long",text:L("站語音導覽 · 錄好的 0 站","audio stops · 0 recorded")}), h("span",{class:"short",text:L("站導覽","stops")}));
+    h("b",{text:String(STOPS.length)}), h("span",{class:"long",text:L("站語音導覽 · 沒有一站是人念的","audio stops · 0 read by a person")}), h("span",{class:"short",text:L("站導覽","stops")}));
   const root = h("aside",{class:"guide","aria-label":L("語音導覽","Audio guide")}, pill, dev);
   document.body.append(root);
 
@@ -1308,11 +1314,43 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
     "audio-hardware": ["裝置的聲音現在不能用","the device’s sound isn’t available"], "synthesis-unavailable": ["這台裝置現在沒有語音","no voice is available right now"],
     "synthesis-failed": ["語音沒有念出來","the voice failed"], "language-unavailable": ["這台裝置沒有這個語言的聲音","this device has no voice for this language"],
     "voice-unavailable": ["選到的聲音不能用","the chosen voice isn’t available"], "text-too-long": ["這段字太長","this part is too long"], "network": ["這個聲音要連網","this voice needs a connection"] };
-  function halt(){ G++; playing = false; clearInterval(timer); timer = null; if (SS) SS.cancel(); queue = []; }
+  // 錄好的站共用一個 <audio>：在按 # 的同一個動作裡就開始播，手機才肯出聲；迴路換站時沿用同一個元素。
+  const AE = typeof Audio === "function" ? new Audio() : null; if (AE) AE.preload = "none";
+  const audOf = (w, lang) => AE && w && w.slug && AUD[w.slug] && AUD[w.slug][lang];
+  function halt(){ G++; playing = false; clearInterval(timer); timer = null; if (SS) SS.cancel(); queue = []; if (AE) { AE.onplaying = AE.onended = AE.onerror = AE.onloadedmetadata = null; AE.pause(); } }
   function progress(frac){ barI.style.width = (100*Math.min(1,frac)).toFixed(1) + "%"; }
   function play(w, lang, startFrac){
     halt(); disp(w, lang); ready(false); if (!w) return;
-    const txt = textOf(w, lang), parts = split(txt), v = SS && pickVoice(lang);
+    const A = audOf(w, lang); if (A) return playRec(w, lang, A, startFrac);
+    playLive(w, lang, startFrac);
+  }
+  function playRec(w, lang, A, startFrac){
+    playing = true; const gen = G; let heard = false; est = A.dur;
+    lcdVo.textContent = L(`聲音：${VOICE} 合成，錄好的`,`voice: ${VOICE}, synthetic, recorded`);
+    lcdTx.textContent = ""; const pe = textOf(w, lang).split(/\n\s*\n/).map(t => lcdTx.appendChild(h("p",{text:t})));
+    const fail = c => { if (gen !== G) return; halt();
+      if (c === "load") return playLive(w, lang, startFrac);   // 音檔載不到：改由裝置念
+      keys.querySelector(".play").classList.add("ready");
+      hint(L(`沒有聲音：瀏覽器沒讓錄音播出來（${c}）。按 # 再試一次，或直接讀上面的字。`,`No sound: the browser didn’t let the recording play (${c}). Press # to try again, or read the text above.`), true); };
+    if (AE.dataset.src !== A.src) { AE.dataset.src = A.src; AE.src = A.src; }
+    const at = startFrac ? startFrac * A.dur : 0;
+    try { AE.currentTime = at; } catch (e) {}
+    AE.onloadedmetadata = () => { if (gen === G && at && Math.abs(AE.currentTime - at) > 1) AE.currentTime = at; };
+    AE.onplaying = () => { if (gen === G) { heard = true; hint(""); } };
+    AE.onended = () => { if (gen === G) end(); };
+    AE.onerror = () => fail("load");
+    const pr = AE.play(); if (pr && pr.catch) pr.catch(e => { if (gen !== G) return; const n = e && e.name;
+      if (n === "NotAllowedError") fail(n); else if (n !== "AbortError") fail("load"); });
+    timer = setInterval(() => { if (gen !== G) return; const t = AE.currentTime, d = AE.duration || A.dur;
+      lcdT.textContent = mmss(Math.min(t, d)) + " / " + mmss(d); progress(t / d);
+      const i = A.cues.findIndex(c => t >= c[0] && t < c[1] + .5); pe.forEach((e, j) => e.classList.toggle("now", j === i));
+      if (i >= 0 && !still) lcdTx.scrollTop = pe[i].offsetTop - pe[0].offsetTop; }, 150);
+    setTimeout(() => { if (gen === G && playing && (!heard || AE.currentTime < .2))
+      hint(L("還沒聽到聲音？檢查音量和靜音，或直接讀上面的字。","No sound yet? Check the volume and silent mode, or read the text above."), true); }, 4000);
+  }
+  function playLive(w, lang, startFrac){
+    paintVoice(); const txt = textOf(w, lang); lcdTx.textContent = txt; est = estSec(txt, lang);
+    const parts = split(txt), v = SS && pickVoice(lang);
     let skip = 0;
     if (startFrac) { let acc = 0; const L0 = txt.length; for (; skip < parts.length - 1; skip++) { if ((acc + parts[skip].length) / L0 > startFrac) break; acc += parts[skip].length; } }
     queue = parts.slice(skip); qi = 0; playing = true; const gen = ++G;
@@ -1345,7 +1383,7 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
     return { w: STOPS[slot % STOPS.length], lang: Math.floor(slot / STOPS.length) % 2 ? "zh" : "en", into: s - slot * SLOT, left: SLOT - (s - slot * SLOT) }; }
   const titleIn = (w, lang) => lang === "en" ? ((AOO.WORKS_EN[w.slug] || {}).t || w.en) : w.title;
   function joinLoop(){ const a = onAir(); langNow = a.lang; paintVoice();
-    const len = estSec(textOf(a.w, a.lang), a.lang);
+    const A = audOf(a.w, a.lang), len = A ? A.dur : estSec(textOf(a.w, a.lang), a.lang);
     if (a.into >= len - 2) { disp(a.w, a.lang); mode = "loop"; return scheduleLoop(); }   // 這站已經念完：等下一站
     play(a.w, a.lang, a.into / len);
     lcdTi.textContent = L(`播出中 · ${a.lang === "en" ? "英語" : "中文"} · 晚到 ${Math.round(a.into)} 秒`,`ON AIR · ${a.lang === "en" ? "English" : "Chinese"} · ${Math.round(a.into)} s late`) + " · " + titleIn(a.w, a.lang); }
@@ -1381,7 +1419,7 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
   if (gq) { const w = gq === "0" ? "intro" : gq === SIG ? "sig" : gq === "1952" ? null : STOPS.find(x => +x.no === +gq);
     openG(w || null); if (gq === SIG) disp("sig", langNow); if (gq === "1952") { const a = onAir(); langNow = a.lang; disp(a.w, a.lang); loopB.setAttribute("aria-pressed","true");
       lcdTi.textContent = L(`播出中 · 晚到 ${Math.round(a.into)} 秒`,`ON AIR · ${Math.round(a.into)} s late`) + " · " + titleIn(a.w, a.lang); } }
-  board.append(h("div",null,h("b",{text:"0"}),L(`錄好的語音導覽（站）· 現念 ${STOPS.length}`,`audio stops recorded · ${STOPS.length} read live`)));
+  board.append(h("div",null,h("b",{text:"0"}),L(`人念的語音導覽（站）· 合成 ${Object.keys(AUD).length}、裝置現念 ${STOPS.length - Object.keys(AUD).length}`,`audio stops read by a person · ${Object.keys(AUD).length} synthetic, ${STOPS.length - Object.keys(AUD).length} read live`)));
 })();
 </script>
 </body>
