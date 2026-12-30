@@ -235,13 +235,31 @@
   .guide .small{margin:9px 2px 0;color:var(--faint);font-size:10px;line-height:1.45}
   @media (max-width:560px){.guide .pill .long{display:none}.guide .pill .short{display:inline}.guide .pill{padding:7px 10px}.guide{right:10px;bottom:10px;left:auto}.guide .dev{width:min(268px,calc(100vw - 20px))}.guide .keys button{padding:7px 0 6px}.guide .lcd{min-height:112px}}
   @media print{.guide{display:none}}
+
+  /* 12-30 手機的第一分鐘：作品先到（first minute on a phone: the piece comes first）。要撤回，刪這段、header 裡的 .tothe/.ledemore/.rest/.narrow 與文末小 script */
+  .lede .narrow,.tothe,.ledemore{display:none}
+  @media (max-width:720px){
+    .lede .wide{display:none}.lede .narrow{display:inline}
+    .lede:not(.open) .rest{display:none}
+    .ledemore{display:inline;background:none;border:0;padding:0 0 0 .4em;color:var(--dim);font:12px var(--mono),var(--zh);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .lede.open .ledemore{display:none}
+    .tothe{display:block;grid-column:1/-1;justify-self:start;background:none;border:1px solid var(--acc);color:var(--acc);font:12px/1.5 var(--mono),var(--zh);padding:6px 10px;cursor:pointer;text-align:left;letter-spacing:.02em}
+    .board{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .board::-webkit-scrollbar{display:none}
+    .board::before{content:"BOARD · swipe →";flex:0 0 auto;align-self:center;font:10px/1.4 var(--mono);color:var(--faint);letter-spacing:.12em;padding-right:16px;white-space:nowrap}
+    html[data-lang="zh"] .board::before{content:"館務看板 · 往左滑 →";font-family:var(--mono),var(--zh)}
+    .board div{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;padding:10px 16px 10px 0;margin-right:16px}
+    .board b{font-size:19px}
+  }
+  @media (max-width:560px){.guide .small{display:none}.guide .keys{gap:5px;margin-top:9px}}
 </style>
 </head>
 <body>
 <header class="top">
   <h1><small><span class="i-en">Data art · web and e-paper · Refresh Room</span><span class="i-zh">資料藝術 · 網頁與電子紙 · 刷新室</span></small><span class="i-en">Audience of One <em>觀眾一人</em></span><span class="i-zh">觀眾一人 <em>Audience of One</em></span></h1>
   <div class="clock" aria-live="off"><span id="langsw"></span><br><span class="i-en">Your local time</span><span class="i-zh">本機時間</span><b id="now">--:--:--</b><span id="next">--:--</span><button type="button" id="quiet" class="qbtn" aria-pressed="false">--</button></div>
-  <p class="lede"><span class="i-en">The front room shows one piece at a time, the newest by default. On the left, the web version is the piece itself, running. On the right, the e-ink version is a sheet of paper that <span class="mode">quietly refreshes</span> every 3 minutes by your clock; the faint ghost it leaves is the piece that hung here before. Every other piece is in open storage below: click one and it is brought to the front room. Further down, the same pieces hang on one salon wall, floor to ceiling. Bottom right is an audio guide: key in a bay number and press hash. No person reads it.</span><span class="i-zh">前廳一次只展一件，預設是最新的。左邊的網頁版是作品本人，正在跑；右邊的電子書版是一張紙，照你的時鐘每 3 分鐘<span class="mode">安靜刷新</span>一次，留下的淡影是前一件掛在這裡的作品。其他作品都在下面的開放庫房，點一格就調到前廳。再往下，同一批作品照沙龍掛法從地板掛到天花板。右下角是語音導覽機：輸入展位號，按井字鍵。沒有一站是人念的。</span></p>
+  <p class="lede"><span class="i-en">The front room shows one piece at a time, the newest by default. <span class="rest"><span class="wide">On the left</span><span class="narrow">On top</span>, the web version is the piece itself, running. <span class="wide">On the right</span><span class="narrow">Below it</span>, the e-ink version is a sheet of paper that <span class="mode">quietly refreshes</span> every 3 minutes by your clock; the faint ghost it leaves is the piece that hung here before. Every other piece is in open storage below: click one and it is brought to the front room. Further down, the same pieces hang on one salon wall, floor to ceiling. Bottom right is an audio guide: key in a bay number and press hash. No person reads it.</span></span><span class="i-zh">前廳一次只展一件，預設是最新的。<span class="rest"><span class="wide">左邊</span><span class="narrow">上面</span>的網頁版是作品本人，正在跑；<span class="wide">右邊</span><span class="narrow">下面</span>的電子書版是一張紙，照你的時鐘每 3 分鐘<span class="mode">安靜刷新</span>一次，留下的淡影是前一件掛在這裡的作品。其他作品都在下面的開放庫房，點一格就調到前廳。再往下，同一批作品照沙龍掛法從地板掛到天花板。右下角是語音導覽機：輸入展位號，按井字鍵。沒有一站是人念的。</span></span><button type="button" class="ledemore" aria-expanded="false"><span class="i-en">how the rooms work +</span><span class="i-zh">展廳怎麼看 ＋</span></button></p>
+  <button type="button" class="tothe"><span class="i-en">↓ The piece on view is already running, just under the paperwork</span><span class="i-zh">↓ 正在展的那件已經在跑了，就在這疊館務文件下面</span></button>
 </header>
 <div class="board" id="board" aria-label="Board · 館務看板"></div>
 <main>
@@ -1457,6 +1475,13 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
       lcdTi.textContent = L(`播出中 · 晚到 ${Math.round(a.into)} 秒`,`ON AIR · ${Math.round(a.into)} s late`) + " · " + titleIn(a.w, a.lang); } }
   board.append(h("div",null,h("b",{text:"0"}),L(`人念的語音導覽（站）· 合成 ${Object.keys(AUD).length}、裝置現念 ${STOPS.length - Object.keys(AUD).length}`,`audio stops read by a person · ${Object.keys(AUD).length} synthetic, ${STOPS.length - Object.keys(AUD).length} read live`)));
 })();
+</script>
+<script>
+/* 12-30 手機的第一分鐘：展廳怎麼看（展開）、直接到前廳 */
+(() => { const lede = document.querySelector(".lede"), more = lede && lede.querySelector(".ledemore");
+  if (more) more.addEventListener("click", () => { lede.classList.add("open"); more.setAttribute("aria-expanded","true"); });
+  const t = document.querySelector(".tothe"), f = document.getElementById("front");
+  if (t && f) t.addEventListener("click", () => f.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"})); })();
 </script>
 </body>
 </html>
