@@ -662,8 +662,11 @@ function web() {
     for (const [c, en] of [['rgb(255,72,160)', 'footer line · 那行字'], ['rgb(96,255,190)', 'Dependabot'], ['rgb(255,236,190)', 'the rest · 其他']]) {
       ctx.fillStyle = c; ctx.beginPath(); ctx.arc(lx + 3 * L.u, ly - 3 * L.u, 2.6 * L.u, 0, 7); ctx.fill();
       ctx.fillStyle = 'rgba(244,232,212,.75)'; ctx.fillText(en, lx + 9 * L.u, ly); lx += ctx.measureText(en).width + 20 * L.u; }
+    let ly2 = ly;
+    if (!L.phone) { ly2 = ly + 14 * L.u; ctx.font = `${9 * L.u}px ${MONO}`; ctx.fillStyle = 'rgba(244,232,212,.55)';
+      ctx.fillText(`1 point = ${fmt(L.unit)} PRs · ${clockLine(T)}`, S.x, ly2); }
     // notice taped on the wall
-    const nx0 = S.x, ny = ly + 16 * L.u, nw = S.w, nl = noticeLines();
+    const nx0 = S.x, ny = ly2 + 16 * L.u, nw = S.w, nl = noticeLines();
     const nh = (L.phone ? S.y + S.h : L.bot) - ny;
     ctx.fillStyle = 'rgba(236,226,206,.93)'; ctx.translate(nx0 + nw / 2, ny + nh / 2); ctx.rotate(L.phone ? 0 : -0.012); ctx.translate(-(nx0 + nw / 2), -(ny + nh / 2));
     ctx.fillRect(nx0, ny, nw, nh);
@@ -689,7 +692,7 @@ function web() {
       ctx.fillText(`${SIG} · ${RIGHTS}`, L.m, L.H - 6 * L.u); }
     ctx.restore();
   }
-  function clockLine(T) { const d = new Date(T); return `NOW ${d.toISOString().slice(11, 16)} UTC ${d.getUTCDate()} ${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()]} · after 29/12: SIM`; }
+  function clockLine(T) { const d = new Date(T); return `NOW ${d.toISOString().slice(11, 16)} UTC ${d.getUTCDate()} ${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()]} · after 12/29 SIM`; }
   // type xxeye: the not-yet slats punch the name, then let it go (signature D)
   function drawEgg(t) {
     const a = t - egg.t; if (a > 7) { egg = null; return; }
