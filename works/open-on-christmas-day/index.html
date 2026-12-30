@@ -1,0 +1,705 @@
+<!doctype html>
+<!--
+  Open on Christmas Day · 聖誕節照常營業 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data: public pull requests per UTC day, counted with the GitHub search API (counts only; no pull request
+  text, title, author or repository is used or shown). The counts carry no data licence of their own.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<title>Open on Christmas Day · 聖誕節照常營業 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noai, noimageai">
+<meta name="robots" content="noindex, nofollow">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<style>
+  html,body{margin:0;background:#1c140e;color:#f1e6d2;overflow:hidden}
+  body.eink{background:#fff;overflow:auto}
+  canvas{display:block}
+  #tip{position:fixed;display:none;max-width:300px;font:12px/1.45 Consolas,"DejaVu Sans Mono",monospace;color:#f6ead6;background:rgba(24,18,13,.94);border:1px solid #6b5a44;padding:7px 10px;pointer-events:none;white-space:pre-line}
+  body.eink #tip{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Open on Christmas Day. Two shop fronts on one street at night, No. 2025 and No. 2026. Each roller shutter is a timesheet of sixteen slats, one for each day from 18 December to 2 January; every point of light in a slat is a batch of public pull requests opened on GitHub that day. In 2025 the shutter goes dark around Christmas Day, 0.54 of the same weekday a week before. In 2026 it is brighter on Christmas Day than the week before, 1.22. Pink points carry the default line Generated with Claude Code: 1.7% on Christmas 2025, 21.4% on Christmas 2026. The neon OPEN sign glows with that share. Green points are Dependabot, the night watchman, who clocks in on Mondays and around the first of the month. A notice on the wall says what the counts do not show."></canvas>
+<div id="tip"></div>
+<script>
+// 《聖誕節照常營業 Open on Christmas Day》 xxeye，2026-12-30。 © 2026 xxeye · https://xxeye.github.io/rights/
+//   shutter slat     = one UTC day, 18 Dec → 2 Jan, the two years aligned by calendar date
+//   point of light   = UNIT public pull requests opened that day (pink: description carries "Generated with Claude Code";
+//                      green: opened by Dependabot; warm white: the rest)
+//   neon OPEN        = brightness follows the footer share of the day the time clock is on
+//   watchman's clock = Dependabot's pull requests a day (Dec 2026 outer ring, 18 Dec 2025 – 2 Jan 2026 inner ring)
+//   rivets on the bottom rail = the ASCII bits of "xxeye" (signature A, not data)
+'use strict';
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const SIG = 'xxeye', RIGHTS = 'xxeye.github.io/rights';
+const SEED = [...SIG].reduce((a, c) => a * 131 + c.charCodeAt(0), 7) >>> 0;   // seed from the char codes of xxeye (signature D)
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const pct = (a, b) => (100 * a / b).toFixed(1) + '%';
+
+const DATA = {"rows":[["2025-12-18",271447,2883,21218],["2025-12-19",264339,2951,24228],["2025-12-20",172766,2344,6312],["2025-12-21",165752,2465,6884],["2025-12-22",288990,2644,74375],["2025-12-23",217646,2957,16883],["2025-12-24",179993,2409,12358],["2025-12-25",147631,2574,11848],["2025-12-26",164093,2850,10804],["2025-12-27",147521,3057,5390],["2025-12-28",151588,3557,5384],["2025-12-29",237782,4245,46043],["2025-12-30",214118,4437,19085],["2025-12-31",352343,4627,179207],["2026-01-01",286972,3939,140044],["2026-01-02",196171,4253,13568],["2026-12-01",1554952,254789,235843],["2026-12-02",1380237,249545,90264],["2026-12-03",1412237,257428,115535],["2026-12-04",1384636,256803,106393],["2026-12-05",1212420,229616,98901],["2026-12-06",1263017,234403,109559],["2026-12-07",1541101,258152,220945],["2026-12-08",1440635,263094,106587],["2026-12-09",1453411,269697,107198],["2026-12-10",1468849,272706,114669],["2026-12-11",1440551,253951,120117],["2026-12-12",1333393,218004,84962],["2026-12-13",1346911,215750,87572],["2026-12-14",1658182,248154,220574],["2026-12-15",1540743,247682,103970],["2026-12-16",1533385,251009,117506],["2026-12-17",1501868,243647,112015],["2026-12-18",1430875,230163,105175],["2026-12-19",1290843,205010,79999],["2026-12-20",1305291,205725,80583],["2026-12-21",1665977,248110,233638],["2026-12-22",1984229,407286,154422],["2026-12-23",2028454,425044,148161],["2026-12-24",1887798,410549,110203],["2026-12-25",1740197,371586,99988],["2026-12-26",1727319,321900,80660],["2026-12-27",1701597,308314,78963],["2026-12-28",1926794,322528,190462],["2026-12-29",1870392,322587,98964]],"r1":[271447,264357,172791,165764,289002,217650,179993,147634,164094,147532,151589,237787,214130,352353,286978,196172,1555240,1380506,1412420,1384746,1212437,1263116,1541424,1440966,1453633,1468802,1441054,1333583,1347553,1658620,1540754,1533469,1502074,1430925,1290983,1305529,1666337,1984530,2028763,1888532,1740398,1728006,1701675,1927396,1870956],"readAt1h":"30 Dec 2026 10:56","readAt2h":"14:54","readAt2":"2026-12-30T07:01:00Z","drift":{"y25":121,"y26":4264}};
+// DATA.rows: [utc date, all PRs, footer PRs, Dependabot PRs] (second read); DATA.r1: first read of "all" for the same days
+const ROW = {}; DATA.rows.forEach((r, i) => ROW[r[0]] = { d: r[0], all: r[1], fc: r[2], dep: r[3], all1: DATA.r1[i] });
+const WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+const WDZ = ['日', '一', '二', '三', '四', '五', '六'];
+const iso = t => new Date(t).toISOString().slice(0, 10);
+const DAY = 864e5;
+// the sixteen slats: 18 Dec → 2 Jan, for the 2025 shop and the 2026 shop
+const SLATS = [2025, 2026].map(y => Array.from({ length: 16 }, (_, k) => {
+  const t = Date.UTC(y, 11, 18) + k * DAY, d = iso(t), r = ROW[d];
+  const wk = ROW[iso(t - 7 * DAY)];
+  return { y, k, t, d, md: d.slice(5), wd: new Date(t).getUTCDay(), r, ratio: r && wk ? r.all / wk.all : null };
+}));
+const LAST = ROW['2026-12-29'];                       // the pace used for rows not counted yet (SIM)
+const NOW = () => Q.has('at') ? Date.parse(Q.get('at')) || Date.now() : Date.now();
+// how a 2026 slat stands at time t: real / sim (partly or wholly estimated) / future
+function slatState(s, t) {
+  if (s.r) return { kind: 'real', all: s.r.all, fc: s.r.fc, dep: s.r.dep };
+  const f = Math.max(0, Math.min(1, (t - s.t) / DAY));
+  if (f <= 0) return { kind: 'future', all: 0, fc: 0, dep: 0, f };
+  return { kind: 'sim', all: LAST.all * f, fc: LAST.fc * f, dep: 0, f };
+}
+const XMAS = [SLATS[0][7], SLATS[1][7]];
+const MAXALL = Math.max(...DATA.rows.map(r => r[1]));
+
+const NARROW = '"Bahnschrift SemiCondensed",Bahnschrift,"Arial Narrow","Roboto Condensed","Liberation Sans Narrow","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif';
+const SANS = '"Segoe UI","Helvetica Neue",Arial,"Liberation Sans","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei","WenQuanYi Zen Hei",sans-serif';
+const MONO = 'Consolas,"DejaVu Sans Mono",Menlo,"Noto Sans Mono CJK TC",monospace';
+
+// ── layout ───────────────────────────────────────────────
+function layout(W, H, eink) {
+  const L = { W, H, eink };
+  L.phone = !eink && W < 760 && H > W;
+  if (L.phone) {
+    L.u = Math.min(W / 390, H / 844);
+    L.m = 12 * L.u;
+    L.title = { x: L.m, y: 14 * L.u };
+    L.fasc = { y: 74 * L.u, h: 70 * L.u };
+    L.pillar = 46 * L.u; L.cnt = 0;
+    L.sw = (W - 2 * L.m - L.pillar) / 2;
+    L.sh = [L.m, L.m + L.sw + L.pillar];
+    L.top = L.fasc.y + L.fasc.h + 6 * L.u;
+    L.bot = Math.min(H * 0.66, L.top + 470 * L.u);
+    L.pave = L.bot + 12 * L.u;
+    L.side = { x: L.m, y: L.pave + 66 * L.u, w: W - 2 * L.m, h: H - (L.pave + 66 * L.u) - 8 * L.u };
+  } else {
+    L.u = Math.min(W / 1440, H / 900);
+    L.m = 34 * L.u;
+    L.side = { w: Math.max(250 * L.u, W * 0.2) };
+    L.cnt = 64 * L.u; L.pillar = 104 * L.u;
+    L.sw = (W - 2 * L.m - L.side.w - 2 * L.cnt - L.pillar - 24 * L.u) / 2;
+    L.sh = [L.m + L.cnt, L.m + L.cnt + L.sw + L.pillar];
+    L.side.x = L.sh[1] + L.sw + L.cnt + 24 * L.u;
+    L.title = { x: L.side.x, y: L.m };
+    L.fasc = { y: L.m, h: 112 * L.u };
+    L.top = L.fasc.y + L.fasc.h + 10 * L.u;
+    L.bot = H - Math.max(150 * L.u, H * 0.18);
+    L.pave = L.bot + 14 * L.u;
+    L.side.y = L.m + 120 * L.u; L.side.h = L.bot - L.side.y;
+  }
+  if (eink) {
+    L.u = 1; L.m = 22;
+    L.cnt = 56; L.pillar = 92;
+    L.side = { w: 290 };
+    L.sw = (W - 2 * L.m - L.side.w - 2 * L.cnt - L.pillar - 14) / 2;
+    L.sh = [L.m + L.cnt, L.m + L.cnt + L.sw + L.pillar];
+    L.side.x = L.sh[1] + L.sw + L.cnt + 14;
+    L.title = { x: L.side.x, y: L.m };
+    L.fasc = { y: 20, h: 92 };
+    L.top = L.fasc.y + L.fasc.h + 8; L.bot = 640; L.pave = 652;
+    L.side.y = 116; L.side.h = L.bot - L.side.y;
+  }
+  L.house = 20 * L.u;                         // roll box at the top of each shutter
+  L.rail = L.phone ? 5 * L.u : 9 * L.u;       // guide rails at the sides
+  L.lock = 14 * L.u;                          // bottom rail (rivets = signature A)
+  L.y0 = L.top + L.house; L.y1 = L.bot - L.lock;
+  L.rowH = (L.y1 - L.y0) / 16;
+  L.px = Math.max(1, Math.round((window.devicePixelRatio || 1)));
+  if (eink) L.px = 1;
+  // perforation grid inside a slat (device pixels): one cell per 2×2 device pixels
+  L.pitch = 2;
+  const fw = Math.floor((L.sw - 2 * L.rail) * L.px), fh = Math.floor(L.rowH * L.px * 0.74);
+  L.cols = Math.floor(fw / L.pitch); L.cells = Math.floor(fh / L.pitch);
+  L.cap = L.cols * L.cells;
+  const nice = [10, 20, 25, 50, 100, 125, 200, 250, 500, 1000, 1250, 2000, 2500, 5000, 10000];
+  L.unit = nice.find(n => MAXALL / n <= 0.86 * L.cap) || 10000;   // one point of light = UNIT pull requests
+  L.fx = s => L.sh[s] + L.rail; L.fwCss = L.cols * L.pitch / L.px; L.fhCss = L.cells * L.pitch / L.px;
+  L.rowY = k => L.y0 + k * L.rowH;
+  L.fy = k => L.rowY(k) + (L.rowH - L.fhCss) * 0.5;
+  return L;
+}
+
+// one shuffled order of cells per slat; holes are punched in that order (pink first, then green, then the rest)
+function order(L, y, k) {
+  const n = L.cap, a = new Uint32Array(n); for (let i = 0; i < n; i++) a[i] = i;
+  const r = rng(SEED ^ (y * 977 + k * 131));
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function counts(L, st) { const n = Math.min(L.cap, Math.round(st.all / L.unit)), nf = Math.min(n, Math.round(st.fc / L.unit)), nd = Math.min(n - nf, Math.round(st.dep / L.unit)); return { n, nf, nd }; }
+
+function rivetBits() { return [...SIG].map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(''); }   // 40 bits
+
+// ════════════════ e-ink ════════════════
+function eink() {
+  document.body.classList.add('eink');
+  const W = 1200, H = 760, cv = document.getElementById('c');
+  cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const ctx = cv.getContext('2d');
+  const L = layout(W, H, true);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#000'; ctx.fillStyle = '#000'; ctx.lineWidth = 1;
+  const T = Date.parse(DATA.readAt2);       // fixed: the moment of the second read, so the page is the same every time
+
+  // pavement: ordered-dither grey, "xxeye" hides in a slightly denser patch (signature B)
+  const pv = ctx.getImageData(0, L.pave, W, H - L.pave), pd = pv.data;
+  const msk = document.createElement('canvas'); msk.width = W; msk.height = H - L.pave;
+  const mc = msk.getContext('2d'); mc.font = `bold 30px ${SANS}`; mc.textBaseline = 'middle'; mc.fillText(SIG, 960, 62);
+  const mk = mc.getImageData(0, 0, W, H - L.pave).data;
+  const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < H - L.pave; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4, f = y / (H - L.pave);
+    let g = 0.07 + 0.10 * f + (mk[i + 3] > 100 ? 0.045 : 0);
+    if (x > L.side.x - 10) g *= 0.6;
+    const v = (B4[(y & 3) * 4 + (x & 3)] + 0.5) / 16 < g ? 0 : 255;
+    pd[i] = pd[i + 1] = pd[i + 2] = v; pd[i + 3] = 255;
+  }
+  ctx.putImageData(pv, 0, L.pave);
+  ctx.fillRect(0, L.pave, W, 1);
+
+  for (const s of [0, 1]) shopEink(ctx, L, s, T);
+  pillarEink(ctx, L);
+  sideEink(ctx, L);
+  // big numbers on the pavement
+  for (const s of [0, 1]) {
+    const x = L.sh[s] + L.sw / 2, r = XMAS[s].ratio;
+    ctx.fillStyle = '#fff'; ctx.fillRect(x - 86, L.pave + 8, 172, 76);
+    ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = `600 50px ${NARROW}`; ctx.fillText('×' + r.toFixed(2), x, L.pave + 56);
+    ctx.font = `10px ${MONO}`;
+    ctx.fillText(`25 Dec ${s ? 2026 : 2025} ÷ ${s ? 'Fri' : 'Thu'} 18 Dec`, x, L.pave + 70);
+    ctx.font = `10px ${SANS}`; ctx.fillText(`聖誕節 ÷ 前一週同一天`, x, L.pave + 82);
+  }
+}
+
+function shopEink(ctx, L, s, T) {
+  const x0 = L.sh[s], w = L.sw, F = L.fasc;
+  // fascia
+  ctx.lineWidth = 1.5; ctx.strokeRect(x0 - 6, F.y, w + 12, F.h);
+  ctx.lineWidth = 1; ctx.strokeRect(x0 - 2, F.y + 4, w + 4, F.h - 8);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `600 30px ${NARROW}`; ctx.fillText(`No. ${s ? 2026 : 2025}`, x0 + 10, F.y + 40);
+  ctx.font = `10px ${MONO}`; ctx.fillText(s ? '18 DEC 2026 – 2 JAN 2027' : '18 DEC 2025 – 2 JAN 2026', x0 + 11, F.y + 58);
+  ctx.font = `10px ${SANS}`; ctx.fillText(s ? '2026 年 12 月 18 日至 2027 年 1 月 2 日' : '2025 年 12 月 18 日至 2026 年 1 月 2 日', x0 + 11, F.y + 72);
+  // neon OPEN as a double-line tube; hatching density = footer share on Christmas Day
+  const share = XMAS[s].r.fc / XMAS[s].r.all;
+  neonPath(ctx, L, s);
+  const nb = L.neon;
+  ctx.save(); ctx.beginPath(); neonLetters(ctx, nb, true); ctx.clip();
+  const gap = Math.max(1.6, 1.6 / Math.max(0.02, share / 0.22));
+  for (let yy = nb.y - 4; yy < nb.y + nb.h + 4; yy += gap) { ctx.beginPath(); ctx.moveTo(nb.x - 4, yy); ctx.lineTo(nb.x + nb.w + 4, yy + 6); ctx.stroke(); }
+  ctx.restore();
+  ctx.lineWidth = 1; ctx.beginPath(); neonLetters(ctx, nb, false); ctx.stroke();
+  ctx.font = `9px ${MONO}`; ctx.textAlign = 'right';
+  ctx.fillText(`lit ${pct(XMAS[s].r.fc, XMAS[s].r.all)} · 25 DEC`, nb.x + nb.w, F.y + F.h - 8);
+  // shutter: roll box, guide rails, slats
+  ctx.lineWidth = 1.2; ctx.strokeRect(x0 - 4, L.top, w + 8, L.house);
+  for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x0, L.top + i * L.house / 4); ctx.lineTo(x0 + w, L.top + i * L.house / 4); ctx.lineWidth = 0.5; ctx.stroke(); }
+  ctx.lineWidth = 1; ctx.strokeRect(x0, L.y0, L.rail, L.y1 - L.y0); ctx.strokeRect(x0 + w - L.rail, L.y0, L.rail, L.y1 - L.y0);
+  const img = ctx.getImageData(Math.round(L.fx(s)), 0, L.cols * 2, L.H), d = img.data;
+  for (let k = 0; k < 16; k++) {
+    const sl = SLATS[s][k], st = s ? slatState(sl, T) : { kind: 'real', all: sl.r.all, fc: sl.r.fc, dep: sl.r.dep };
+    const { n, nf, nd } = counts(L, st), ord = order(L, sl.y, k), fy = Math.round(L.fy(k));
+    for (let i = 0; i < n; i++) {
+      const c = ord[i], cx = (c % L.cols) * 2, cy = fy + Math.floor(c / L.cols) * 2;
+      const set = (xx, yy) => { const j = (yy * L.cols * 2 + xx) * 4; d[j] = d[j + 1] = d[j + 2] = 0; d[j + 3] = 255; };
+      set(cx, cy);
+      if (i < nf) { set(cx + 1, cy); set(cx, cy + 1); set(cx + 1, cy + 1); }   // footer: full 2×2
+      else if (i < nf + nd) set(cx + 1, cy);                                   // Dependabot: 2×1
+    }
+  }
+  ctx.putImageData(img, Math.round(L.fx(s)), 0);
+  for (let k = 0; k <= 16; k++) { const y = Math.round(L.rowY(k)) + 0.5; ctx.lineWidth = k % 16 ? 0.6 : 1.2; ctx.beginPath(); ctx.moveTo(x0 + L.rail, y); ctx.lineTo(x0 + w - L.rail, y); ctx.stroke(); }
+  // rows not counted (2026, after the read): say so in the slat
+  if (s) for (let k = 12; k < 16; k++) {
+    const y = L.rowY(k) + L.rowH / 2;
+    ctx.fillStyle = '#fff'; ctx.fillRect(L.fx(s) + 8, y - 7, 210, 14); ctx.fillStyle = '#000';
+    ctx.font = `9px ${MONO}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(k === 12 ? 'not over when read · 讀的時候還沒過完' : 'not yet · 還沒到', L.fx(s) + 12, y);
+  }
+  // 22 Dec 2026: the jump nobody explained
+  if (s) { const y = L.rowY(4) + L.rowH / 2; ctx.font = `italic 10px ${SANS}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff'; ctx.fillRect(x0 + w - L.rail - 190, y - 8, 184, 16); ctx.fillStyle = '#000';
+    ctx.fillText('footer +64% overnight: why? · 原因不明', x0 + w - L.rail - 8, y); }
+  // bottom rail with 40 rivets: ASCII bits of xxeye (signature A)
+  ctx.strokeRect(x0, L.y1, w, L.lock);
+  const bits = rivetBits();
+  for (let i = 0; i < 40; i++) { const rx = x0 + 10 + (w - 20) * i / 39, ry = L.y1 + L.lock / 2; ctx.beginPath(); ctx.arc(rx, ry, bits[i] === '1' ? 2.4 : 1.2, 0, 7); bits[i] === '1' ? ctx.fill() : ctx.stroke(); }
+  // counts on the outer side
+  ctx.font = `9px ${MONO}`; ctx.textBaseline = 'middle';
+  for (let k = 0; k < 16; k++) {
+    const sl = SLATS[s][k], y = L.rowY(k) + L.rowH / 2, xx = s ? x0 + w + 6 : x0 - 6;
+    ctx.textAlign = s ? 'left' : 'right';
+    ctx.fillText(sl.r ? fmt(sl.r.all) : '—', xx, y - 5);
+    if (sl.r) ctx.fillText(pct(sl.r.fc, sl.r.all), xx, y + 6);
+  }
+  ctx.textAlign = s ? 'left' : 'right'; ctx.font = `8px ${MONO}`;
+  ctx.fillText('PRs · footer', s ? x0 + w + 6 : x0 - 6, L.top + L.house / 2);
+}
+
+function neonPath(ctx, L, s) {
+  const F = L.fasc, w = L.eink ? 150 : (L.phone ? L.sw * 0.62 : Math.min(230 * L.u, L.sw * 0.5)), h = w * 0.3;
+  L.neon = { x: L.sh[s] + L.sw - w - (L.phone ? 6 : 14) * L.u, y: F.y + (L.phone ? F.h * 0.38 : F.h * 0.2), w, h };
+}
+// four letters O P E N as tube strokes (a single path; when `fat`, as outlines for clipping)
+function neonLetters(ctx, b, fat) {
+  const lw = b.w / 4, gap = lw * 0.18, sw = lw - gap, h = b.h, t = fat ? Math.max(3, h * 0.13) : 0;
+  const seg = (pts) => { if (fat) { for (let i = 0; i < pts.length - 1; i++) capsule(ctx, pts[i], pts[i + 1], t); } else { ctx.moveTo(...pts[0]); for (const p of pts.slice(1)) ctx.lineTo(...p); } };
+  const X = i => b.x + i * lw;
+  // O
+  if (fat) { ctx.moveTo(X(0) + sw / 2 + sw / 2 + t / 2, b.y + h / 2); ctx.ellipse(X(0) + sw / 2, b.y + h / 2, sw / 2 + t / 2, h / 2 + t / 2, 0, 0, Math.PI * 2); ctx.moveTo(X(0) + sw / 2 + sw / 2 - t / 2, b.y + h / 2); ctx.ellipse(X(0) + sw / 2, b.y + h / 2, Math.max(1, sw / 2 - t / 2), Math.max(1, h / 2 - t / 2), 0, Math.PI * 2, 0, true); }
+  else { ctx.moveTo(X(0) + sw, b.y + h / 2); ctx.ellipse(X(0) + sw / 2, b.y + h / 2, sw / 2, h / 2, 0, 0, Math.PI * 2); }
+  // P
+  const px = X(1); seg([[px, b.y + h], [px, b.y], [px + sw * 0.62, b.y]]);
+  if (fat) { arcBand(ctx, px + sw * 0.62, b.y + h * 0.27, h * 0.27, -Math.PI / 2, Math.PI / 2, t); seg([[px + sw * 0.62, b.y + h * 0.54], [px, b.y + h * 0.54]]); }
+  else { ctx.moveTo(px + sw * 0.62, b.y); ctx.arc(px + sw * 0.62, b.y + h * 0.27, h * 0.27, -Math.PI / 2, Math.PI / 2); ctx.lineTo(px, b.y + h * 0.54); }
+  // E
+  const ex = X(2); seg([[ex + sw, b.y], [ex, b.y], [ex, b.y + h], [ex + sw, b.y + h]]); seg([[ex, b.y + h / 2], [ex + sw * 0.8, b.y + h / 2]]);
+  // N
+  const nx = X(3); seg([[nx, b.y + h], [nx, b.y], [nx + sw, b.y + h], [nx + sw, b.y]]);
+}
+function capsule(ctx, a, b, t) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * t / 2, ny = dx / l * t / 2;
+  ctx.moveTo(a[0] + nx, a[1] + ny); ctx.lineTo(b[0] + nx, b[1] + ny); ctx.arc(b[0], b[1], t / 2, Math.atan2(ny, nx), Math.atan2(-ny, -nx)); ctx.lineTo(a[0] - nx, a[1] - ny); ctx.arc(a[0], a[1], t / 2, Math.atan2(-ny, -nx), Math.atan2(ny, nx)); ctx.closePath();
+}
+function arcBand(ctx, cx, cy, r, a0, a1, t) { ctx.moveTo(cx + Math.cos(a0) * (r + t / 2), cy + Math.sin(a0) * (r + t / 2)); ctx.arc(cx, cy, r + t / 2, a0, a1); ctx.arc(cx, cy, Math.max(1, r - t / 2), a1, a0, true); ctx.closePath(); }
+
+function pillarEink(ctx, L) {
+  const x = L.sh[0] + L.sw, w = L.pillar, cx = x + w / 2;
+  ctx.lineWidth = 1; ctx.strokeRect(x + 4, L.fasc.y, w - 8, L.bot - L.fasc.y);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `8px ${MONO}`; ctx.fillText('2025  UTC  2026', cx, L.top + L.house / 2);
+  for (let k = 0; k < 16; k++) {
+    const a = SLATS[0][k], b = SLATS[1][k], y = L.rowY(k) + L.rowH / 2;
+    ctx.font = `${k === 7 ? 'bold ' : ''}11px ${MONO}`; ctx.fillText(a.md.replace('-', '/'), cx, y - 4);
+    ctx.font = `8px ${MONO}`; ctx.fillText(`${WD[a.wd]} · ${WD[b.wd]}`, cx, y + 7);
+  }
+  // Christmas marker
+  const y = L.rowY(7);
+  ctx.lineWidth = 1.5; ctx.strokeRect(x + 8, y + 1, w - 16, L.rowH - 2); ctx.lineWidth = 1;
+  ctx.font = `8px ${MONO}`; ctx.fillText('★', x + 14, y + L.rowH / 2 - 4); ctx.fillText('★', x + w - 14, y + L.rowH / 2 - 4);
+}
+
+// watchman's clock: a paper dial, one spoke per day, length = Dependabot PRs that day
+function dial(ctx, cx, cy, R, ink, T, hand) {
+  ctx.save();
+  const days = [];
+  for (let k = 0; k < 33; k++) { const t = Date.UTC(2026, 11, 1) + k * DAY, d = iso(t); days.push({ t, d, r: ROW[d], ring: 0 }); }
+  for (let k = 0; k < 16; k++) { const t = Date.UTC(2025, 11, 18) + k * DAY, d = iso(t); days.push({ t, d, r: ROW[d], ring: 1, k }); }
+  const maxDep = Math.max(...DATA.rows.map(r => r[3]));
+  ctx.strokeStyle = ink.line; ctx.fillStyle = ink.line; ctx.lineWidth = ink.w;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, R * 0.97, 0, 7); ctx.globalAlpha = 0.5; ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, R * 0.52, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, R * 0.2, 0, 7); ctx.stroke();
+  const ang = (i, n) => -Math.PI / 2 + i / n * Math.PI * 2;
+  for (const dd of days) {
+    const outer = dd.ring === 0, n = outer ? 33 : 16, i = outer ? (dd.t - Date.UTC(2026, 11, 1)) / DAY : dd.k;
+    const a = ang(i + 0.5, n), r0 = outer ? R * 0.54 : R * 0.22, r1 = outer ? R * 0.95 : R * 0.5;
+    const wd = new Date(dd.t).getUTCDay(), dom = new Date(dd.t).getUTCDate();
+    // day ticks
+    ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang(i, n)) * r0, cy + Math.sin(ang(i, n)) * r0); ctx.lineTo(cx + Math.cos(ang(i, n)) * (r0 + (r1 - r0) * 0.08), cy + Math.sin(ang(i, n)) * (r0 + (r1 - r0) * 0.08)); ctx.stroke(); ctx.globalAlpha = 1;
+    if (dd.r) {
+      const v = Math.sqrt(dd.r.dep / maxDep), rr = r0 + (r1 - r0) * v;
+      ctx.lineWidth = outer ? ink.bar : ink.bar * 0.8; ctx.strokeStyle = (wd === 1 || dom === 1 || dom === 31) ? ink.hot : ink.line;
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); ctx.stroke();
+      ctx.strokeStyle = ink.line; ctx.lineWidth = ink.w;
+    } else if (outer && dd.d === '2027-01-01') {
+      // forecast, not data: a dashed spoke where his monthly round is expected
+      ctx.setLineDash([2, 2]); ctx.strokeStyle = ink.hot; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke(); ctx.setLineDash([]); ctx.strokeStyle = ink.line;
+    }
+    if (outer && (dom === 1 || dom % 7 === 1 || dd.d === '2026-12-25')) {
+      ctx.font = `${Math.max(7, R * 0.075)}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const rl = R * 1.08; ctx.fillText(dom === 1 ? (dd.d.slice(5, 7) === '01' ? '1 JAN' : '1 DEC') : String(dom), cx + Math.cos(a) * rl, cy + Math.sin(a) * rl);
+    }
+  }
+  if (hand != null) { ctx.lineWidth = ink.w * 1.6; ctx.strokeStyle = ink.hand; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(hand) * R * 0.98, cy + Math.sin(hand) * R * 0.98); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.04, 0, 7); ctx.fillStyle = ink.hand; ctx.fill(); }
+  ctx.restore();
+}
+
+function noticeLines() {
+  const a = DATA.drift;
+  return [
+    ['NOTICE', '告示'],
+    ['Public pull requests only.', '只算公開的 PR。'],
+    ['Counted today, among those that still exist. Last year’s spam has had a year to be cleaned up; this year’s has not. Part of the growth is survivors.', '今天數的，只數還在的。去年的垃圾 PR 已經有一年可以清，今年的還沒；成長有一部分是倖存者。'],
+    [`Even four hours apart, the counts moved: between two reads, last year’s sixteen days lost ${fmt(a.y25)} and this year’s twelve lost ${fmt(a.y26)}.`, `隔四小時再數一次就不一樣：去年那 16 天少了 ${fmt(a.y25)} 個，今年這 12 天少了 ${fmt(a.y26)} 個。`],
+    ['The sign counts a line of text, not who did the work. People delete it; other tools write other lines.', '招牌算的是一行字，不是誰做的。這行字可以刪，別的工具寫別的字。'],
+    ['The jump on 22 December is not explained.', '12 月 22 日那一跳，原因不明。'],
+    ['Counts only: nobody’s pull request, name or repository is shown.', '只放數字，不放任何人的 PR、名字或倉庫。'],
+  ];
+}
+function wrap(ctx, text, w) { const out = []; let line = ''; const cjk = /[\u3000-\u9fff\uff00-\uffef]/.test(text);
+  const parts = cjk ? [...text] : text.split(' ');
+  for (const p of parts) { const t = line ? (cjk ? line + p : line + ' ' + p) : p; if (ctx.measureText(t).width > w && line) { out.push(line); line = p; } else line = t; }
+  if (line) out.push(line); return out; }
+
+function sideEink(ctx, L) {
+  const S = L.side, x = S.x, w = S.w;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000';
+  ctx.font = `600 31px ${NARROW}`; ctx.fillText('OPEN ON', x, L.m + 26); ctx.fillText('CHRISTMAS DAY', x, L.m + 56);
+  ctx.font = `17px ${SANS}`; ctx.fillText('聖誕節照常營業', x, L.m + 80);
+  // watchman's clock
+  const cx = x + 82, cy = S.y + 102, R = 70;
+  dial(ctx, cx, cy, R, { line: '#000', hot: '#000', hand: '#000', w: 0.8, bar: 2.2 }, 0, null);
+  ctx.font = `bold 11px ${MONO}`; ctx.fillText('NIGHT WATCH', x + 168, S.y + 44);
+  ctx.font = `11px ${SANS}`; ctx.fillText('夜巡', x + 168, S.y + 58);
+  ctx.font = `9.5px ${SANS}`;
+  let yy = S.y + 76;
+  for (const l of wrap(ctx, 'Dependabot, pull requests a day. He clocks in on Mondays and around the 1st. Outer ring Dec 2026, inner 18 Dec 2025 – 2 Jan 2026. Dashed: his next round, expected around 1 Jan (a forecast, not data).', w - 170)) { ctx.fillText(l, x + 168, yy); yy += 12; }
+  for (const l of wrap(ctx, '週一和每月 1 日前後上班。虛線是預測，不是資料。', w - 170)) { ctx.fillText(l, x + 168, yy); yy += 12; }
+  // the notice, taped to the wall
+  const ny = S.y + 196, nh = 268;
+  ctx.lineWidth = 1; ctx.strokeRect(x, ny, w, nh);
+  ctx.save(); ctx.translate(x + w / 2, ny); ctx.rotate(-0.04); ctx.strokeRect(-22, -6, 44, 12); ctx.restore();
+  let y = ny + 22;
+  const lines = noticeLines();
+  ctx.font = `bold 13px ${NARROW}`; ctx.fillText(lines[0][0] + ' · ' + lines[0][1], x + 10, y); y += 14;
+  for (const [en, zh] of lines.slice(1)) {
+    ctx.font = `9.5px ${SANS}`;
+    for (const l of wrap(ctx, en, w - 20)) { ctx.fillText(l, x + 10, y); y += 11.5; }
+    ctx.font = `9px ${SANS}`;
+    for (const l of wrap(ctx, zh, w - 20)) { ctx.fillText(l, x + 10, y); y += 11; }
+    y += 4;
+  }
+  // legend
+  const ly = ny + nh + 14;
+  const sw = (dx, kind, en, zh) => { for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { const px = x + dx + i * 2, py = ly + j * 2; ctx.fillRect(px, py, kind === 2 ? 2 : (kind === 1 ? 2 : 1), kind === 2 ? 2 : 1); }
+    ctx.font = `9px ${SANS}`; ctx.fillText(en, x + dx + 22, ly + 4); ctx.fillText(zh, x + dx + 22, ly + 15); };
+  sw(0, 0, `${fmt(L.unit)} PRs`, `${fmt(L.unit)} 個 PR`); sw(96, 2, 'with the footer', '帶那行字'); sw(196, 1, 'Dependabot', '依賴更新機器人');
+  ctx.font = `8.5px ${SANS}`;
+  ctx.fillText('Each dot is a batch of pull requests opened that UTC day.', x, ly + 32);
+  // museum label (signature C)
+  labelBlock(ctx, x, L.pave + 18, w, { ink: '#000', soft: '#000', eink: true });
+}
+
+function labelBlock(ctx, x, y, w, st) {
+  ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = st.ink;
+  if (st.eink) { ctx.fillStyle = '#fff'; ctx.fillRect(x - 6, y - 12, w + 6, 92); ctx.fillStyle = st.ink; ctx.strokeRect(x - 6, y - 12, w + 6, 92); }
+  ctx.font = `bold 11px ${SANS}`; ctx.fillText('Open on Christmas Day · 聖誕節照常營業', x, y + 2);
+  ctx.font = `9.5px ${SANS}`; ctx.fillStyle = st.soft;
+  const l = [
+    'xxeye, 2026. Web: perforated light, live. E-ink: a timesheet in dots.',
+    `Public pull requests per UTC day, GitHub search API, read ${DATA.readAt1h} and ${DATA.readAt2h} (Taipei).`,
+    'Counts only; the counts carry no data licence of their own.',
+    '資料：GitHub 搜尋 API 的公開 PR 每日數量，只用數字。',
+  ];
+  let yy = y + 16; for (const t of l) { for (const s of wrap(ctx, t, w - 4)) { ctx.fillText(s, x, yy); yy += 11.5; } }
+  ctx.font = `9px ${MONO}`; ctx.fillText(`${SIG} · ${RIGHTS}`, x, yy + 2);
+  ctx.restore();
+}
+
+// ════════════════ web ════════════════
+function web() {
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d'), tip = document.getElementById('tip');
+  let L, fields, bloom, bctx, wall, live = [], typed = '', egg = null, hover = null, lastBloom = 0;
+  const PAL = { other: [255, 236, 190], fc: [255, 72, 160], dep: [96, 255, 190] };
+  const SCAN = 1.55;                                  // seconds per slat for the time clock
+  function build() {
+    const W = innerWidth, H = innerHeight;
+    L = layout(W, H, false);
+    cv.width = W * L.px; cv.height = H * L.px; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(L.px, 0, 0, L.px, 0, 0);
+    neonPath(ctx, L, 0); L.neon0 = L.neon; neonPath(ctx, L, 1); L.neon1 = L.neon;
+    // static wall
+    wall = document.createElement('canvas'); wall.width = cv.width; wall.height = cv.height;
+    const w = wall.getContext('2d'); w.setTransform(L.px, 0, 0, L.px, 0, 0); drawWall(w);
+    // perforation fields, one canvas per shop, all 16 slats
+    fields = [0, 1].map(s => {
+      const c = document.createElement('canvas'); c.width = L.cols * L.pitch; c.height = Math.ceil((L.y1 - L.y0) * L.px) + 4;
+      const g = c.getContext('2d'), img = g.createImageData(c.width, c.height);
+      const rows = SLATS[s].map((sl, k) => ({ sl, k, ord: order(L, sl.y, k), done: 0, oy: Math.round((L.fy(k) - L.y0) * L.px) }));
+      return { c, g, img, rows };
+    });
+    for (const s of [0, 1]) for (const r of fields[s].rows) punch(s, r, NOW());
+    for (const s of [0, 1]) fields[s].g.putImageData(fields[s].img, 0, 0);
+    bloom = document.createElement('canvas'); bloom.width = Math.max(1, Math.ceil(L.W / 6)); bloom.height = Math.max(1, Math.ceil(L.H / 6)); bctx = bloom.getContext('2d');
+    makeBloom();
+  }
+  // punch holes into a slat up to the count for time t (the 2026 rows after 29 Dec grow live, SIM)
+  function punch(s, r, t) {
+    const st = s ? slatState(r.sl, t) : { kind: 'real', all: r.sl.r.all, fc: r.sl.r.fc, dep: r.sl.r.dep };
+    const { n, nf, nd } = counts(L, st), d = fields[s].img.data, W = fields[s].c.width;
+    r.kind = st.kind;
+    for (let i = r.done; i < n; i++) {
+      const c = r.ord[i], x = (c % L.cols) * L.pitch, y = r.oy + Math.floor(c / L.cols) * L.pitch;
+      const col = i < nf ? PAL.fc : i < nf + nd ? PAL.dep : PAL.other, j = (y * W + x) * 4;
+      const a = st.kind === 'sim' ? 150 : 255;
+      d[j] = col[0]; d[j + 1] = col[1]; d[j + 2] = col[2]; d[j + 3] = a;
+      if (L.px > 1) { const j2 = j + 4; d[j2] = col[0] * 0.6; d[j2 + 1] = col[1] * 0.6; d[j2 + 2] = col[2] * 0.6; d[j2 + 3] = a * 0.6; }
+      if (r.done > 0 && i >= r.done) live.push({ s, x: x / L.px + L.fx(s), y: y / L.px + L.y0, t: performance.now() / 1000, c: col });
+    }
+    const grew = n > r.done; r.done = Math.max(r.done, n); return grew;
+  }
+  function makeBloom() {
+    bctx.clearRect(0, 0, bloom.width, bloom.height);
+    for (const s of [0, 1]) bctx.drawImage(fields[s].c, L.fx(s) / 6, L.y0 / 6, L.fwCss / 6, fields[s].c.height / L.px / 6);
+  }
+  function drawWall(g) {
+    const { W, H } = L;
+    // a warm wall under a sodium street light (the light from the top left)
+    const bg = g.createLinearGradient(0, 0, W * 0.4, H); bg.addColorStop(0, '#3b2a1c'); bg.addColorStop(0.6, '#24180f'); bg.addColorStop(1, '#170f09');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // brick courses
+    g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 1;
+    const bh = 9 * L.u * (L.phone ? 1.2 : 1), bw = bh * 3.2;
+    for (let y = 0, i = 0; y < L.pave; y += bh, i++) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+      for (let x = (i % 2) * bw / 2; x < W; x += bw) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + bh); g.stroke(); } }
+    const sod = g.createRadialGradient(W * 0.12, -H * 0.1, 0, W * 0.12, -H * 0.1, H * 1.1); sod.addColorStop(0, 'rgba(255,156,60,.32)'); sod.addColorStop(1, 'rgba(255,156,60,0)');
+    g.fillStyle = sod; g.fillRect(0, 0, W, H);
+    // pavement
+    const pv = g.createLinearGradient(0, L.pave, 0, H); pv.addColorStop(0, '#120c08'); pv.addColorStop(1, '#070504');
+    g.fillStyle = pv; g.fillRect(0, L.pave, W, H - L.pave);
+    g.fillStyle = 'rgba(255,190,120,.10)'; g.fillRect(0, L.pave, W, 1.5);
+    for (const s of [0, 1]) shopFrame(g, s);
+    pillarWeb(g);
+  }
+  function shopFrame(g, s) {
+    const x0 = L.sh[s], w = L.sw, F = L.fasc;
+    // fascia board
+    g.fillStyle = '#0f1416'; g.fillRect(x0 - 8 * L.u, F.y, w + 16 * L.u, F.h);
+    g.strokeStyle = 'rgba(190,210,205,.25)'; g.lineWidth = 1; g.strokeRect(x0 - 8 * L.u + .5, F.y + .5, w + 16 * L.u - 1, F.h - 1);
+    g.fillStyle = '#c9d6cf'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.font = `600 ${(L.phone ? 22 : 40) * L.u}px ${NARROW}`; g.fillText(`No. ${s ? 2026 : 2025}`, x0 + 6 * L.u, F.y + (L.phone ? 26 : 50) * L.u);
+    g.fillStyle = 'rgba(201,214,207,.62)'; g.font = `${(L.phone ? 7.5 : 10.5) * L.u}px ${MONO}`;
+    g.fillText(s ? '18 DEC 2026 – 2 JAN 2027' : '18 DEC 2025 – 2 JAN 2026', x0 + 7 * L.u, F.y + (L.phone ? 39 : 72) * L.u);
+    if (!L.phone) { g.font = `${10.5 * L.u}px ${SANS}`; g.fillText(s ? '2026/12/18 至 2027/1/2' : '2025/12/18 至 2026/1/2', x0 + 7 * L.u, F.y + 88 * L.u); }
+    // neon backing plate and dead tube
+    const nb = s ? L.neon1 : L.neon0;
+    g.save(); g.strokeStyle = 'rgba(255,120,180,.14)'; g.lineWidth = Math.max(2, nb.h * 0.11); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); neonLetters(g, nb, false); g.stroke(); g.restore();
+    // roll box, guide rails
+    const hb = g.createLinearGradient(0, L.top, 0, L.top + L.house); hb.addColorStop(0, '#4c5f61'); hb.addColorStop(1, '#22302f');
+    g.fillStyle = hb; g.fillRect(x0 - 4 * L.u, L.top, w + 8 * L.u, L.house);
+    g.fillStyle = '#1a2524'; g.fillRect(x0, L.y0, L.rail, L.y1 - L.y0); g.fillRect(x0 + w - L.rail, L.y0, L.rail, L.y1 - L.y0);
+    // slats: corrugated steel, each slat a timesheet line
+    for (let k = 0; k < 16; k++) {
+      const y = L.rowY(k), gr = g.createLinearGradient(0, y, 0, y + L.rowH);
+      gr.addColorStop(0, '#5d777a'); gr.addColorStop(0.18, '#3f5759'); gr.addColorStop(0.8, '#2a3c3d'); gr.addColorStop(1, '#141d1d');
+      g.fillStyle = gr; g.fillRect(x0 + L.rail, y, w - 2 * L.rail, L.rowH);
+      // fine corrugation hairlines
+      g.strokeStyle = 'rgba(160,190,190,.06)';
+      for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(x0 + L.rail, y + i * L.rowH / 4); g.lineTo(x0 + w - L.rail, y + i * L.rowH / 4); g.stroke(); }
+      // the perforated field is darker (the shop is dark where there is no hole)
+      g.fillStyle = 'rgba(4,8,8,.55)'; g.fillRect(L.fx(s), L.fy(k), L.fwCss, L.fhCss);
+    }
+    // bottom rail with rivets = ASCII bits of xxeye (signature A, not data)
+    const br = g.createLinearGradient(0, L.y1, 0, L.bot); br.addColorStop(0, '#6c8385'); br.addColorStop(1, '#223030');
+    g.fillStyle = br; g.fillRect(x0, L.y1, w, L.lock);
+    const bits = rivetBits();
+    for (let i = 0; i < 40; i++) { const rx = x0 + 10 * L.u + (w - 20 * L.u) * i / 39, ry = L.y1 + L.lock / 2;
+      g.beginPath(); g.arc(rx, ry, (bits[i] === '1' ? 2.2 : 1.1) * L.u * (L.phone ? 0.8 : 1), 0, 7); g.fillStyle = bits[i] === '1' ? '#a9bcbb' : '#3c4c4c'; g.fill(); }
+    // counts outside the shutter
+    if (!L.phone) {
+      g.font = `${9 * L.u}px ${MONO}`; g.textBaseline = 'middle'; g.textAlign = s ? 'left' : 'right';
+      const xx = s ? x0 + w + 7 * L.u : x0 - 7 * L.u;
+      g.fillStyle = 'rgba(240,226,200,.45)'; g.fillText('PRs', xx, L.top + L.house * 0.3); g.fillText('footer', xx, L.top + L.house * 0.85);
+      for (let k = 0; k < 16; k++) { const sl = SLATS[s][k], y = L.rowY(k) + L.rowH / 2;
+        g.fillStyle = k === 7 ? 'rgba(255,236,200,.95)' : 'rgba(240,226,200,.62)';
+        g.fillText(sl.r ? fmt(sl.r.all) : (s && k >= 12 ? 'SIM' : '—'), xx, y - 5.5 * L.u);
+        g.fillStyle = 'rgba(255,110,180,.75)'; if (sl.r) g.fillText(pct(sl.r.fc, sl.r.all), xx, y + 6 * L.u); }
+    }
+  }
+  function pillarWeb(g) {
+    const x = L.sh[0] + L.sw, w = L.pillar, cx = x + w / 2;
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x + 5 * L.u, L.fasc.y, w - 10 * L.u, L.bot - L.fasc.y);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `${(L.phone ? 6.5 : 8.5) * L.u}px ${MONO}`; g.fillStyle = 'rgba(240,226,200,.5)';
+    g.fillText(L.phone ? 'UTC' : '2025 · UTC · 2026', cx, L.top + L.house / 2);
+    for (let k = 0; k < 16; k++) {
+      const a = SLATS[0][k], b = SLATS[1][k], y = L.rowY(k) + L.rowH / 2;
+      g.fillStyle = k === 7 ? '#ffe9c4' : 'rgba(240,226,200,.78)';
+      g.font = `${k === 7 ? 'bold ' : ''}${(L.phone ? 9 : 12) * L.u}px ${MONO}`; g.fillText(a.md.replace('-', '/'), cx, y - (L.phone ? 3.5 : 5) * L.u);
+      g.fillStyle = 'rgba(240,226,200,.45)'; g.font = `${(L.phone ? 6 : 8.5) * L.u}px ${MONO}`;
+      g.fillText(L.phone ? `${WD[a.wd][0]}·${WD[b.wd][0]}` : `${WD[a.wd]} · ${WD[b.wd]}`, cx, y + (L.phone ? 5 : 8) * L.u);
+    }
+    const y = L.rowY(7); g.strokeStyle = 'rgba(255,214,150,.55)'; g.lineWidth = 1; g.strokeRect(x + 9 * L.u, y + 1.5, w - 18 * L.u, L.rowH - 3);
+  }
+  function frame(now) {
+    const t = now / 1000, T = NOW();
+    // live rows: punch what the clock says is due (SIM), refresh the glow every second
+    let grew = false;
+    for (const r of fields[1].rows) if (!r.sl.r) grew = punch(1, r, T) || grew;
+    if (grew) fields[1].g.putImageData(fields[1].img, 0, 0);
+    if (grew || t - lastBloom > 2) { makeBloom(); lastBloom = t; }
+    const scan = Math.floor(t / SCAN) % 16, sp = (t / SCAN) % 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(wall, 0, 0, L.W, L.H);
+    // light inside each shop through the holes
+    for (const s of [0, 1]) ctx.drawImage(fields[s].c, L.fx(s), L.y0, L.fwCss, fields[s].c.height / L.px);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.85; ctx.drawImage(bloom, 0, 0, L.W, L.H);
+    ctx.globalAlpha = 0.35; ctx.filter = 'none'; ctx.drawImage(bloom, -L.W * 0.01, -L.H * 0.01, L.W * 1.02, L.H * 1.02);
+    // time clock: one slat at a time is lit again from inside
+    const pulse = Math.sin(Math.min(1, sp * 1.4) * Math.PI);
+    for (const s of [0, 1]) {
+      const fy = L.fy(scan), r = fields[s].rows[scan];
+      ctx.globalAlpha = 0.55 * pulse; ctx.drawImage(fields[s].c, 0, r.oy, fields[s].c.width, Math.round(L.fhCss * L.px), L.fx(s), fy, L.fwCss, L.fhCss);
+      // Dependabot's lantern passes along the slat on his days
+      const sl = SLATS[s][scan];
+      if (sl.r && sl.r.dep / sl.r.all > 0.09) {
+        const bx = L.fx(s) + L.fwCss * sp, gr = ctx.createRadialGradient(bx, fy + L.fhCss / 2, 0, bx, fy + L.fhCss / 2, L.rowH * 1.6);
+        gr.addColorStop(0, 'rgba(96,255,190,.42)'); gr.addColorStop(1, 'rgba(96,255,190,0)');
+        ctx.globalAlpha = 1; ctx.fillStyle = gr; ctx.fillRect(bx - L.rowH * 1.6, fy - L.rowH, L.rowH * 3.2, L.rowH * 2 + L.fhCss);
+      }
+    }
+    // fresh holes flash white for a moment
+    ctx.globalAlpha = 1;
+    live = live.filter(p => t - p.t < 1.2);
+    for (const p of live) { const a = 1 - (t - p.t) / 1.2; ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.beginPath(); ctx.arc(p.x, p.y, 1 + 3 * a, 0, 7); ctx.fill(); }
+    // neon OPEN: brightness = footer share of the slat on the time clock
+    for (const s of [0, 1]) {
+      const sl = SLATS[s][scan], st = s ? slatState(sl, T) : { all: sl.r.all, fc: sl.r.fc };
+      const share = st.all ? st.fc / st.all : 0, nb = s ? L.neon1 : L.neon0;
+      const buzz = 0.92 + 0.08 * Math.sin(t * 61 + s) + (rngFlick(t, s) ? -0.5 : 0);
+      neonGlow(ctx, nb, Math.min(1, share / 0.22) * buzz);
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      ctx.font = `${(L.phone ? 7.5 : 10) * L.u}px ${MONO}`; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = 'rgba(255,150,200,.85)';
+      ctx.fillText(st.all ? `${(100 * share).toFixed(1)}% · ${sl.md.replace('-', '/')}${st.kind === 'sim' ? ' SIM' : ''}` : `— · ${sl.md.replace('-', '/')}`, nb.x + nb.w, L.fasc.y + L.fasc.h - (L.phone ? 5 : 9) * L.u);
+      ctx.globalCompositeOperation = 'lighter';
+    }
+    // time-clock cursor in the pillar
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    const px0 = L.sh[0] + L.sw, py = L.rowY(scan);
+    ctx.fillStyle = 'rgba(255,236,190,.9)';
+    ctx.fillRect(px0 + 3 * L.u, py + L.rowH * 0.2, 2.5 * L.u, L.rowH * 0.6); ctx.fillRect(px0 + L.pillar - 5.5 * L.u, py + L.rowH * 0.2, 2.5 * L.u, L.rowH * 0.6);
+    reflection();
+    egg && drawEgg(t);
+    sideWeb(t, T, scan);
+    bigNumbers();
+    requestAnimationFrame(frame);
+  }
+  function rngFlick(t, s) { const k = Math.floor(t * 9) + s * 131; return ((Math.sin(k * 12.9898) * 43758.5453) % 1 + 1) % 1 > 0.985; }
+  function neonGlow(c, nb, b) {
+    c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const [lw, a] of [[nb.h * 0.55, 0.06], [nb.h * 0.28, 0.14], [nb.h * 0.12, 0.6], [nb.h * 0.05, 1]]) {
+      c.strokeStyle = lw < nb.h * 0.06 ? `rgba(255,228,240,${a * b})` : `rgba(255,70,160,${a * b})`; c.lineWidth = Math.max(1, lw); c.beginPath(); neonLetters(c, nb, false); c.stroke(); }
+    c.restore();
+  }
+  function reflection() {
+    // the lit shutters and the neon, smeared on the wet pavement
+    const h = L.H - L.pave;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.28;
+    ctx.translate(0, L.pave); ctx.scale(1, -0.5);
+    ctx.drawImage(bloom, 0, -L.H * 1.0 + L.pave * 0, L.W, L.H);
+    ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'source-over';
+    const fade = ctx.createLinearGradient(0, L.pave, 0, L.H); fade.addColorStop(0, 'rgba(8,5,3,0)'); fade.addColorStop(1, 'rgba(8,5,3,.85)');
+    ctx.fillStyle = fade; ctx.fillRect(0, L.pave, L.W, h); ctx.restore();
+  }
+  function bigNumbers() {
+    ctx.save(); ctx.globalCompositeOperation = 'source-over';
+    for (const s of [0, 1]) {
+      const x = L.sh[s] + L.sw / 2, r = XMAS[s].ratio, y = L.pave + (L.phone ? 34 : 70) * L.u;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = s ? '#ffe3b8' : 'rgba(255,227,184,.55)';
+      ctx.font = `600 ${(L.phone ? 34 : 66) * L.u}px ${NARROW}`; ctx.fillText('×' + r.toFixed(2), x, y);
+      ctx.fillStyle = 'rgba(240,226,200,.6)'; ctx.font = `${(L.phone ? 7 : 10) * L.u}px ${MONO}`;
+      ctx.fillText(`25 DEC ÷ 18 DEC ${s ? 2026 : 2025} · same weekday`, x, y + (L.phone ? 11 : 17) * L.u);
+      ctx.font = `${(L.phone ? 7.5 : 10.5) * L.u}px ${SANS}`; ctx.fillText('聖誕節 ÷ 前一週同一天', x, y + (L.phone ? 21 : 31) * L.u);
+    }
+    ctx.restore();
+  }
+  function sideWeb(t, T, scan) {
+    const S = L.side;
+    ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    // title
+    ctx.fillStyle = '#f4e8d4';
+    if (L.phone) { ctx.font = `600 ${22 * L.u}px ${NARROW}`; ctx.fillText('OPEN ON CHRISTMAS DAY', L.title.x, L.title.y + 22 * L.u);
+      ctx.font = `${13 * L.u}px ${SANS}`; ctx.fillStyle = 'rgba(244,232,212,.75)'; ctx.fillText('聖誕節照常營業', L.title.x, L.title.y + 42 * L.u);
+      ctx.font = `${8 * L.u}px ${MONO}`; ctx.fillText(clockLine(T), L.title.x, L.title.y + 55 * L.u); }
+    else { ctx.font = `600 ${38 * L.u}px ${NARROW}`; ctx.fillText('OPEN ON', S.x, L.title.y + 32 * L.u); ctx.fillText('CHRISTMAS DAY', S.x, L.title.y + 68 * L.u);
+      ctx.font = `${19 * L.u}px ${SANS}`; ctx.fillStyle = 'rgba(244,232,212,.78)'; ctx.fillText('聖誕節照常營業', S.x, L.title.y + 96 * L.u); }
+    // watchman's clock
+    const R = L.phone ? 50 * L.u : Math.min(84 * L.u, S.w * 0.3), cx = S.x + R + 6 * L.u, cy = L.phone ? S.y + R + 10 * L.u : S.y + R + 28 * L.u;
+    // hand points at the slat on the time clock (outer ring, Dec 2026 dates)
+    const k = (SLATS[1][scan].t - Date.UTC(2026, 11, 1)) / DAY, hand = -Math.PI / 2 + (k + 0.5) / 33 * Math.PI * 2;
+    ctx.fillStyle = 'rgba(244,232,212,.06)'; ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, 7); ctx.fill();
+    dial(ctx, cx, cy, R, { line: 'rgba(244,232,212,.55)', hot: 'rgba(96,255,190,.95)', hand: 'rgba(255,236,190,.9)', w: 0.7, bar: 2.4 * L.u }, T, hand);
+    const tx = cx + R * 1.3, tw = S.x + S.w - tx;
+    ctx.fillStyle = '#9dffd5'; ctx.font = `bold ${(L.phone ? 9 : 11) * L.u}px ${MONO}`; ctx.fillText('NIGHT WATCH · 夜巡', tx, cy - R * 0.72);
+    ctx.fillStyle = 'rgba(244,232,212,.72)'; ctx.font = `${(L.phone ? 8 : 10) * L.u}px ${SANS}`;
+    let yy = cy - R * 0.72 + 14 * L.u;
+    const next = Date.UTC(2027, 0, 1), hrs = (next - T) / 36e5;
+    const nx = hrs > 0 ? `His next round is expected around 1 Jan, in about ${hrs < 48 ? Math.round(hrs) + ' hours' : Math.round(hrs / 24) + ' days'} (a forecast, not data).` : 'His 1 January round is due now or done (forecast, not counted here).';
+    const txt = L.phone ? ['Dependabot clocks in on Mondays and around the 1st.', nx, '依賴更新機器人週一和每月 1 日前後上班。'] :
+      ['Dependabot, pull requests a day. He clocks in on Mondays and around the 1st, whatever the holiday.', nx, '依賴更新機器人：週一和每月 1 日前後上班，不管放不放假。下一班預計在 1 月 1 日前後（預測，不是資料）。'];
+    for (const p of txt) { for (const l of wrap(ctx, p, tw)) { ctx.fillText(l, tx, yy); yy += (L.phone ? 10 : 12.5) * L.u; } yy += 3 * L.u; }
+    // notice taped on the wall
+    const nx0 = S.x, ny = L.phone ? cy + R * 1.25 : cy + R * 1.35, nw = S.w, nl = noticeLines();
+    const nh = (L.phone ? S.y + S.h : L.bot) - ny;
+    ctx.fillStyle = 'rgba(236,226,206,.93)'; ctx.translate(nx0 + nw / 2, ny + nh / 2); ctx.rotate(L.phone ? 0 : -0.012); ctx.translate(-(nx0 + nw / 2), -(ny + nh / 2));
+    ctx.fillRect(nx0, ny, nw, nh);
+    ctx.fillStyle = 'rgba(255,255,240,.35)'; ctx.fillRect(nx0 + nw / 2 - 24 * L.u, ny - 6 * L.u, 48 * L.u, 12 * L.u);
+    ctx.fillStyle = '#1d1712'; let y = ny + 18 * L.u;
+    ctx.font = `bold ${(L.phone ? 11 : 15) * L.u}px ${NARROW}`; ctx.fillText(nl[0][0] + ' · ' + nl[0][1], nx0 + 10 * L.u, y); y += (L.phone ? 12 : 17) * L.u;
+    const body = L.phone ? [nl[1], nl[2], nl[4]] : nl.slice(1);
+    for (const [en, zh] of body) {
+      ctx.font = `${(L.phone ? 8 : 10.2) * L.u}px ${SANS}`; ctx.fillStyle = '#1d1712';
+      for (const l of wrap(ctx, en, nw - 20 * L.u)) { if (y > ny + nh - 6 * L.u) break; ctx.fillText(l, nx0 + 10 * L.u, y); y += (L.phone ? 9.5 : 12.3) * L.u; }
+      ctx.font = `${(L.phone ? 7.5 : 9.6) * L.u}px ${SANS}`; ctx.fillStyle = '#4a3f33';
+      for (const l of wrap(ctx, zh, nw - 20 * L.u)) { if (y > ny + nh - 6 * L.u) break; ctx.fillText(l, nx0 + 10 * L.u, y); y += (L.phone ? 9.5 : 12) * L.u; }
+      y += 4 * L.u;
+    }
+    if (!L.phone && y < ny + nh - 30 * L.u) { ctx.font = `${9 * L.u}px ${MONO}`; ctx.fillStyle = '#4a3f33'; ctx.fillText(clockLine(T), nx0 + 10 * L.u, ny + nh - 22 * L.u);
+      ctx.fillText(`one point of light = ${fmt(L.unit)} PRs`, nx0 + 10 * L.u, ny + nh - 10 * L.u); }
+    ctx.restore();
+    // museum label (signature C)
+    ctx.save(); ctx.globalCompositeOperation = 'source-over';
+    if (!L.phone) labelBlock(ctx, S.x, L.pave + 30 * L.u, S.w, { ink: 'rgba(244,232,212,.85)', soft: 'rgba(244,232,212,.55)' });
+    else { ctx.font = `${7.5 * L.u}px ${MONO}`; ctx.fillStyle = 'rgba(244,232,212,.5)'; ctx.textAlign = 'left';
+      ctx.fillText(`1 point = ${fmt(L.unit)} PRs · public only · GitHub search, read ${DATA.readAt2h} Taipei`, L.m, L.H - 16 * L.u);
+      ctx.fillText(`${SIG} · ${RIGHTS}`, L.m, L.H - 6 * L.u); }
+    ctx.restore();
+  }
+  function clockLine(T) { const d = new Date(T); return `NOW ${d.toISOString().slice(11, 16)} UTC ${d.getUTCDate()} ${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()]} · rows after 29/12 SIM at its pace`; }
+  // type xxeye: the not-yet slats punch the name, then let it go (signature D)
+  function drawEgg(t) {
+    const a = t - egg.t; if (a > 7) { egg = null; return; }
+    const k = 14, y = L.fy(k), x = L.fx(1), off = document.createElement('canvas'); off.width = 80; off.height = 14;
+    const o = off.getContext('2d'); o.font = 'bold 13px monospace'; o.textBaseline = 'top'; o.fillStyle = '#fff'; o.fillText(SIG, 1, 0);
+    const d = o.getImageData(0, 0, 80, 14).data, sx = L.fwCss / 80, sy = (L.rowH * 2) / 14;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(1, a, 7 - a) * 0.9; ctx.fillStyle = 'rgb(96,255,190)';
+    for (let j = 0; j < 14; j++) for (let i = 0; i < 80; i++) if (d[(j * 80 + i) * 4 + 3] > 120) ctx.fillRect(x + i * sx, L.rowY(k) + j * sy, 1.4, 1.4);
+    ctx.restore();
+  }
+  cv.addEventListener('mousemove', e => {
+    const x = e.clientX, y = e.clientY; tip.style.display = 'none';
+    for (const s of [0, 1]) if (x > L.sh[s] && x < L.sh[s] + L.sw && y > L.y0 && y < L.y1) {
+      const k = Math.floor((y - L.y0) / L.rowH), sl = SLATS[s][k], st = s ? slatState(sl, NOW()) : { kind: 'real', ...sl.r };
+      const head = `No. ${sl.y} · ${sl.d} ${WD[sl.wd]} (UTC)`;
+      tip.textContent = st.kind === 'real'
+        ? `${head}\n${fmt(st.all)} public PRs\n${fmt(st.fc)} with the footer (${pct(st.fc, st.all)})\n${fmt(st.dep)} by Dependabot` + (sl.ratio ? `\n${sl.ratio.toFixed(2)} × the same weekday a week before` : '') + (sl.r.all1 !== sl.r.all ? `\nmoved since the first read: ${sl.r.all - sl.r.all1 > 0 ? '+' : ''}${fmt(sl.r.all - sl.r.all1)}` : '')
+        : st.kind === 'sim' ? `${head}\nSIM: not counted. Punched at 29 Dec's pace,\n${fmt(st.all)} so far (${(100 * st.f).toFixed(0)}% of the day)` : `${head}\nnot yet · 還沒到`;
+      tip.style.display = 'block'; tip.style.left = Math.min(x + 14, innerWidth - 310) + 'px'; tip.style.top = Math.min(y + 14, innerHeight - 110) + 'px';
+    }
+  });
+  cv.addEventListener('mouseleave', () => tip.style.display = 'none');
+  addEventListener('keydown', e => { typed = (typed + e.key).slice(-5); if (typed === SIG) egg = { t: performance.now() / 1000 }; });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  build(); requestAnimationFrame(frame);
+  console.log('%cOpen on Christmas Day \u00b7 聖誕節照常營業%c\n\u00a9 2026 xxeye \u00b7 all rights reserved \u00b7 https://xxeye.github.io/rights/\nType xxeye and the slats that have not happened yet punch a name.', 'font:600 14px Georgia,serif;color:#ff48a0', 'color:#998');
+}
+if (EINK) eink(); else web();
+</script>
+<script src="../../i18n.js"></script>
+</body>
+</html>
