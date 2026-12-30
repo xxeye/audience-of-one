@@ -347,7 +347,7 @@ function noticeLines() {
     ['Public pull requests only.', '只算公開的 PR。'],
     ['Counted today, among those that still exist. Last year’s spam has had a year to be cleaned up; this year’s has not. Part of the growth is survivors.', '今天數的，只數還在的。去年的垃圾 PR 已經有一年可以清，今年的還沒；成長有一部分是倖存者。'],
     [`Even four hours apart, the counts moved: between two reads, last year’s sixteen days lost ${fmt(a.y25)} and this year’s twelve lost ${fmt(a.y26)}.`, `隔四小時再數一次就不一樣：去年那 16 天少了 ${fmt(a.y25)} 個，今年這 12 天少了 ${fmt(a.y26)} 個。`],
-    ['Each point of light is the same size in both shops. The lamp behind a slat is that day against the shop’s own busiest day.', '兩間店的一點光一樣大；每格後面的燈，是那天比上這間店自己最忙的一天。'],
+    ['Each point of light is the same size in both shops. The lamp behind a slat is that day against the shop’s own busiest day; the older shop has weaker bulbs.', '兩間店的一點光一樣大；每格後面的燈，是那天比上這間店自己最忙的一天，舊店的燈泡比較弱。'],
     ['The sign counts a line of text, not who did the work. People delete it; other tools write other lines.', '招牌算的是一行字，不是誰做的。這行字可以刪，別的工具寫別的字。'],
     ['The footer count jumped 64% on 22 December (marked ?). Nobody has explained why.', '12 月 22 日那行字一天多了 64%（標 ?），原因不明。'],
     ['Counts only: nobody’s pull request, name or repository is shown.', '只放數字，不放任何人的 PR、名字或倉庫。'],
@@ -551,7 +551,7 @@ function web() {
     // the lamp inside: each slat glows by that day against the shop's own busiest day
     for (const s of [0, 1]) for (let k = 0; k < 16; k++) {
       const sl = SLATS[s][k], st = s ? slatState(sl, T) : { all: sl.r.all };
-      const v = lampOf(s, st.all); if (v <= 0) continue;
+      const v = lampOf(s, st.all) * (0.3 + 0.7 * OWNMAX[s] / MAXALL); if (v <= 0) continue;   // the older shop has weaker bulbs
       const y = L.fy(k), gr = ctx.createLinearGradient(L.fx(s), 0, L.fx(s) + L.fwCss, 0);
       gr.addColorStop(0, `rgba(255,170,90,${0.10 * v})`); gr.addColorStop(0.5, `rgba(255,190,110,${0.42 * v})`); gr.addColorStop(1, `rgba(255,170,90,${0.10 * v})`);
       ctx.fillStyle = gr; ctx.fillRect(L.fx(s), y, L.fwCss, L.fhCss);
@@ -681,8 +681,6 @@ function web() {
       for (const l of wrap(ctx, zh, nw - 20 * L.u)) { if (y > ny + nh - 6 * L.u) break; ctx.fillText(l, nx0 + 10 * L.u, y); y += (L.phone ? 10.5 : 11) * L.u; }
       y += 3.5 * L.u;
     }
-    if (!L.phone && y < ny + nh - 30 * L.u) { ctx.font = `${9 * L.u}px ${MONO}`; ctx.fillStyle = '#4a3f33'; ctx.fillText(clockLine(T), nx0 + 10 * L.u, ny + nh - 22 * L.u);
-      ctx.fillText(`one point of light = ${fmt(L.unit)} PRs`, nx0 + 10 * L.u, ny + nh - 10 * L.u); }
     ctx.restore();
     // museum label (signature C)
     ctx.save(); ctx.globalCompositeOperation = 'source-over';
