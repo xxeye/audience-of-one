@@ -37,6 +37,7 @@
 //   watchman's clock = Dependabot's pull requests a day (Dec 2026 outer ring, 18 Dec 2025 – 2 Jan 2026 inner ring)
 //   rivets on the bottom rail = the ASCII bits of "xxeye" (signature A, not data)
 'use strict';
+addEventListener('error', e => { document.title = 'ERR ' + e.message + ' @' + e.lineno; });
 const Q = new URLSearchParams(location.search);
 const EINK = Q.get('mode') === 'eink';
 const SIG = 'xxeye', RIGHTS = 'xxeye.github.io/rights';
@@ -68,6 +69,9 @@ function slatState(s, t) {
   return { kind: 'sim', all: LAST.all * f, fc: LAST.fc * f, dep: 0, f };
 }
 const XMAS = [SLATS[0][7], SLATS[1][7]];
+// the lamp inside each shop: that day against the shop's own busiest day in the window (the holes are on one scale for both)
+const OWNMAX = SLATS.map(a => Math.max(...a.filter(s => s.r).map(s => s.r.all)));
+const lampOf = (s, all) => all / OWNMAX[s];
 const MAXALL = Math.max(...DATA.rows.map(r => r[1]));
 
 const NARROW = '"Bahnschrift SemiCondensed",Bahnschrift,"Arial Narrow","Roboto Condensed","Liberation Sans Narrow","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif';
@@ -79,15 +83,15 @@ function layout(W, H, eink) {
   const L = { W, H, eink };
   L.phone = !eink && W < 760 && H > W;
   if (L.phone) {
-    L.u = Math.min(W / 390, H / 844);
+    L.u = W / 390;
     L.m = 12 * L.u;
     L.title = { x: L.m, y: 14 * L.u };
-    L.fasc = { y: 74 * L.u, h: 70 * L.u };
+    L.fasc = { y: 72 * L.u, h: 70 * L.u };
     L.pillar = 46 * L.u; L.cnt = 0;
     L.sw = (W - 2 * L.m - L.pillar) / 2;
     L.sh = [L.m, L.m + L.sw + L.pillar];
     L.top = L.fasc.y + L.fasc.h + 6 * L.u;
-    L.bot = Math.min(H * 0.66, L.top + 470 * L.u);
+    L.bot = L.top + 470 * L.u;
     L.pave = L.bot + 12 * L.u;
     L.side = { x: L.m, y: L.pave + 66 * L.u, w: W - 2 * L.m, h: H - (L.pave + 66 * L.u) - 8 * L.u };
   } else {
@@ -150,7 +154,7 @@ function rivetBits() { return [...SIG].map(c => c.charCodeAt(0).toString(2).padS
 
 // ════════════════ e-ink ════════════════
 function eink() {
-  document.body.classList.add('eink');
+  document.body.classList.add('eink'); document.documentElement.style.background = '#fff';
   const W = 1200, H = 760, cv = document.getElementById('c');
   cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
   const ctx = cv.getContext('2d');
@@ -227,6 +231,10 @@ function shopEink(ctx, L, s, T) {
     }
   }
   ctx.putImageData(img, Math.round(L.fx(s)), 0);
+  // the lamp: a filament under each slat, as long as that day against the shop's own busiest day
+  for (let k = 0; k < 16; k++) { const sl = SLATS[s][k]; if (!sl.r) continue;
+    const y = Math.round(L.rowY(k + 1)) - 2.5, len = (L.sw - 2 * L.rail - 8) * lampOf(s, sl.r.all);
+    ctx.lineWidth = 1; ctx.setLineDash([3, 1]); ctx.beginPath(); ctx.moveTo(L.fx(s) + 4, y); ctx.lineTo(L.fx(s) + 4 + len, y); ctx.stroke(); ctx.setLineDash([]); }
   for (let k = 0; k <= 16; k++) { const y = Math.round(L.rowY(k)) + 0.5; ctx.lineWidth = k % 16 ? 0.6 : 1.2; ctx.beginPath(); ctx.moveTo(x0 + L.rail, y); ctx.lineTo(x0 + w - L.rail, y); ctx.stroke(); }
   // rows not counted (2026, after the read): say so in the slat
   if (s) for (let k = 12; k < 16; k++) {
@@ -235,10 +243,6 @@ function shopEink(ctx, L, s, T) {
     ctx.font = `9px ${MONO}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(k === 12 ? 'not over when read · 讀的時候還沒過完' : 'not yet · 還沒到', L.fx(s) + 12, y);
   }
-  // 22 Dec 2026: the jump nobody explained
-  if (s) { const y = L.rowY(4) + L.rowH / 2; ctx.font = `italic 10px ${SANS}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#fff'; ctx.fillRect(x0 + w - L.rail - 190, y - 8, 184, 16); ctx.fillStyle = '#000';
-    ctx.fillText('footer +64% overnight: why? · 原因不明', x0 + w - L.rail - 8, y); }
   // bottom rail with 40 rivets: ASCII bits of xxeye (signature A)
   ctx.strokeRect(x0, L.y1, w, L.lock);
   const bits = rivetBits();
@@ -249,15 +253,15 @@ function shopEink(ctx, L, s, T) {
     const sl = SLATS[s][k], y = L.rowY(k) + L.rowH / 2, xx = s ? x0 + w + 6 : x0 - 6;
     ctx.textAlign = s ? 'left' : 'right';
     ctx.fillText(sl.r ? fmt(sl.r.all) : '—', xx, y - 5);
-    if (sl.r) ctx.fillText(pct(sl.r.fc, sl.r.all), xx, y + 6);
+    if (sl.r) ctx.fillText(pct(sl.r.fc, sl.r.all) + (sl.d === '2026-12-22' ? ' ?' : ''), xx, y + 6);
   }
   ctx.textAlign = s ? 'left' : 'right'; ctx.font = `8px ${MONO}`;
   ctx.fillText('PRs · footer', s ? x0 + w + 6 : x0 - 6, L.top + L.house / 2);
 }
 
 function neonPath(ctx, L, s) {
-  const F = L.fasc, w = L.eink ? 150 : (L.phone ? L.sw * 0.62 : Math.min(230 * L.u, L.sw * 0.5)), h = w * 0.3;
-  L.neon = { x: L.sh[s] + L.sw - w - (L.phone ? 6 : 14) * L.u, y: F.y + (L.phone ? F.h * 0.38 : F.h * 0.2), w, h };
+  const F = L.fasc, w = L.eink ? 118 : (L.phone ? L.sw * 0.42 : Math.min(230 * L.u, L.sw * 0.5)), h = w * 0.3;
+  L.neon = { x: L.sh[s] + L.sw - w - (L.eink ? 10 : (L.phone ? 5 : 14) * L.u), y: F.y + (L.eink ? 12 : L.phone ? 7 * L.u : F.h * 0.2), w, h };
 }
 // four letters O P E N as tube strokes (a single path; when `fat`, as outlines for clipping)
 function neonLetters(ctx, b, fat) {
@@ -343,8 +347,9 @@ function noticeLines() {
     ['Public pull requests only.', '只算公開的 PR。'],
     ['Counted today, among those that still exist. Last year’s spam has had a year to be cleaned up; this year’s has not. Part of the growth is survivors.', '今天數的，只數還在的。去年的垃圾 PR 已經有一年可以清，今年的還沒；成長有一部分是倖存者。'],
     [`Even four hours apart, the counts moved: between two reads, last year’s sixteen days lost ${fmt(a.y25)} and this year’s twelve lost ${fmt(a.y26)}.`, `隔四小時再數一次就不一樣：去年那 16 天少了 ${fmt(a.y25)} 個，今年這 12 天少了 ${fmt(a.y26)} 個。`],
+    ['Each point of light is the same size in both shops. The lamp behind a slat is that day against the shop’s own busiest day.', '兩間店的一點光一樣大；每格後面的燈，是那天比上這間店自己最忙的一天。'],
     ['The sign counts a line of text, not who did the work. People delete it; other tools write other lines.', '招牌算的是一行字，不是誰做的。這行字可以刪，別的工具寫別的字。'],
-    ['The jump on 22 December is not explained.', '12 月 22 日那一跳，原因不明。'],
+    ['The footer count jumped 64% on 22 December (marked ?). Nobody has explained why.', '12 月 22 日那行字一天多了 64%（標 ?），原因不明。'],
     ['Counts only: nobody’s pull request, name or repository is shown.', '只放數字，不放任何人的 PR、名字或倉庫。'],
   ];
 }
@@ -359,42 +364,39 @@ function sideEink(ctx, L) {
   ctx.font = `600 31px ${NARROW}`; ctx.fillText('OPEN ON', x, L.m + 26); ctx.fillText('CHRISTMAS DAY', x, L.m + 56);
   ctx.font = `17px ${SANS}`; ctx.fillText('聖誕節照常營業', x, L.m + 80);
   // watchman's clock
-  const cx = x + 82, cy = S.y + 102, R = 70;
-  dial(ctx, cx, cy, R, { line: '#000', hot: '#000', hand: '#000', w: 0.8, bar: 2.2 }, 0, null);
-  ctx.font = `bold 11px ${MONO}`; ctx.fillText('NIGHT WATCH', x + 168, S.y + 44);
-  ctx.font = `11px ${SANS}`; ctx.fillText('夜巡', x + 168, S.y + 58);
-  ctx.font = `9.5px ${SANS}`;
-  let yy = S.y + 76;
-  for (const l of wrap(ctx, 'Dependabot, pull requests a day. He clocks in on Mondays and around the 1st. Outer ring Dec 2026, inner 18 Dec 2025 – 2 Jan 2026. Dashed: his next round, expected around 1 Jan (a forecast, not data).', w - 170)) { ctx.fillText(l, x + 168, yy); yy += 12; }
-  for (const l of wrap(ctx, '週一和每月 1 日前後上班。虛線是預測，不是資料。', w - 170)) { ctx.fillText(l, x + 168, yy); yy += 12; }
-  // the notice, taped to the wall
-  const ny = S.y + 196, nh = 268;
-  ctx.lineWidth = 1; ctx.strokeRect(x, ny, w, nh);
-  ctx.save(); ctx.translate(x + w / 2, ny); ctx.rotate(-0.04); ctx.strokeRect(-22, -6, 44, 12); ctx.restore();
-  let y = ny + 22;
-  const lines = noticeLines();
-  ctx.font = `bold 13px ${NARROW}`; ctx.fillText(lines[0][0] + ' · ' + lines[0][1], x + 10, y); y += 14;
-  for (const [en, zh] of lines.slice(1)) {
-    ctx.font = `9.5px ${SANS}`;
-    for (const l of wrap(ctx, en, w - 20)) { ctx.fillText(l, x + 10, y); y += 11.5; }
-    ctx.font = `9px ${SANS}`;
-    for (const l of wrap(ctx, zh, w - 20)) { ctx.fillText(l, x + 10, y); y += 11; }
-    y += 4;
-  }
+  const cx = x + 64, cy = S.y + 78, R = 56;
+  dial(ctx, cx, cy, R, { line: '#000', hot: '#000', hand: '#000', w: 0.8, bar: 2 }, 0, null);
+  const tx = x + 134, tw = w - 134;
+  ctx.font = `bold 11px ${MONO}`; ctx.fillText('NIGHT WATCH · 夜巡', tx, S.y + 26);
+  ctx.font = `9px ${SANS}`;
+  let yy = S.y + 40;
+  for (const l of wrap(ctx, 'Dependabot, pull requests a day. He clocks in on Mondays and around the 1st. Outer ring Dec 2026, inner 18 Dec 2025 – 2 Jan 2026. Dashed: his next round, around 1 Jan (a forecast, not data).', tw)) { ctx.fillText(l, tx, yy); yy += 10.5; }
+  for (const l of wrap(ctx, '週一和每月 1 日前後上班；虛線是預測，不是資料。', tw)) { ctx.fillText(l, tx, yy); yy += 10.5; }
+  // the notice, taped to the wall (height follows its text)
+  const ny = Math.max(yy, cy + R + 14) + 10;
+  const lines = noticeLines(), body = [];
+  for (const [en, zh] of lines.slice(1)) { ctx.font = `9px ${SANS}`; body.push(...wrap(ctx, en, w - 18).map(t => [t, 9, 10.3])); ctx.font = `8.5px ${SANS}`; body.push(...wrap(ctx, zh, w - 18).map(t => [t, 8.5, 10])); body.push(null); }
+  const nh = 30 + body.reduce((a, b) => a + (b ? b[2] : 3), 0);
+  ctx.lineWidth = 1; ctx.fillStyle = '#fff'; ctx.fillRect(x, ny, w, nh); ctx.fillStyle = '#000'; ctx.strokeRect(x, ny, w, nh);
+  ctx.save(); ctx.translate(x + w / 2, ny); ctx.rotate(-0.04); ctx.fillStyle = '#fff'; ctx.fillRect(-22, -6, 44, 12); ctx.strokeRect(-22, -6, 44, 12); ctx.restore();
+  let y = ny + 20;
+  ctx.font = `bold 13px ${NARROW}`; ctx.fillText(lines[0][0] + ' · ' + lines[0][1], x + 9, y); y += 12;
+  for (const b of body) { if (!b) { y += 3; continue; } ctx.font = `${b[1]}px ${SANS}`; ctx.fillText(b[0], x + 9, y); y += b[2]; }
   // legend
-  const ly = ny + nh + 14;
-  const sw = (dx, kind, en, zh) => { for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { const px = x + dx + i * 2, py = ly + j * 2; ctx.fillRect(px, py, kind === 2 ? 2 : (kind === 1 ? 2 : 1), kind === 2 ? 2 : 1); }
+  const ly = ny + nh + 12;
+  const sw = (dx, kind, en, zh) => { for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { const px = x + dx + i * 2, py = ly + j * 2; ctx.fillRect(px, py, kind ? 2 : 1, kind === 2 ? 2 : 1); }
     ctx.font = `9px ${SANS}`; ctx.fillText(en, x + dx + 22, ly + 4); ctx.fillText(zh, x + dx + 22, ly + 15); };
   sw(0, 0, `${fmt(L.unit)} PRs`, `${fmt(L.unit)} 個 PR`); sw(96, 2, 'with the footer', '帶那行字'); sw(196, 1, 'Dependabot', '依賴更新機器人');
   ctx.font = `8.5px ${SANS}`;
-  ctx.fillText('Each dot is a batch of pull requests opened that UTC day.', x, ly + 32);
+  ctx.fillText('Each dot is a batch of PRs opened that UTC day; the dashed', x, ly + 30);
+  ctx.fillText('filament under a slat is its lamp (against its own busiest day).', x, ly + 41);
   // museum label (signature C)
   labelBlock(ctx, x, L.pave + 18, w, { ink: '#000', soft: '#000', eink: true });
 }
 
 function labelBlock(ctx, x, y, w, st) {
   ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = st.ink;
-  if (st.eink) { ctx.fillStyle = '#fff'; ctx.fillRect(x - 6, y - 12, w + 6, 92); ctx.fillStyle = st.ink; ctx.strokeRect(x - 6, y - 12, w + 6, 92); }
+  if (st.eink) { ctx.fillStyle = '#fff'; ctx.fillRect(x - 6, y - 12, w + 6, 98); ctx.fillStyle = st.ink; ctx.strokeRect(x - 6, y - 12, w + 6, 98); }
   ctx.font = `bold 11px ${SANS}`; ctx.fillText('Open on Christmas Day · 聖誕節照常營業', x, y + 2);
   ctx.font = `9.5px ${SANS}`; ctx.fillStyle = st.soft;
   const l = [
@@ -415,7 +417,8 @@ function web() {
   const PAL = { other: [255, 236, 190], fc: [255, 72, 160], dep: [96, 255, 190] };
   const SCAN = 1.55;                                  // seconds per slat for the time clock
   function build() {
-    const W = innerWidth, H = innerHeight;
+    const W = innerWidth, ph = W < 760 && innerHeight > W, H = ph ? Math.max(innerHeight, Math.round(W / 390 * 1130)) : innerHeight;
+    document.documentElement.style.overflowY = document.body.style.overflowY = ph ? 'auto' : 'hidden';
     L = layout(W, H, false);
     cv.width = W * L.px; cv.height = H * L.px; cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx.setTransform(L.px, 0, 0, L.px, 0, 0);
@@ -479,9 +482,9 @@ function web() {
     g.fillStyle = '#0f1416'; g.fillRect(x0 - 8 * L.u, F.y, w + 16 * L.u, F.h);
     g.strokeStyle = 'rgba(190,210,205,.25)'; g.lineWidth = 1; g.strokeRect(x0 - 8 * L.u + .5, F.y + .5, w + 16 * L.u - 1, F.h - 1);
     g.fillStyle = '#c9d6cf'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    g.font = `600 ${(L.phone ? 22 : 40) * L.u}px ${NARROW}`; g.fillText(`No. ${s ? 2026 : 2025}`, x0 + 6 * L.u, F.y + (L.phone ? 26 : 50) * L.u);
+    g.font = `600 ${(L.phone ? 18 : 40) * L.u}px ${NARROW}`; g.fillText(`No. ${s ? 2026 : 2025}`, x0 + 6 * L.u, F.y + (L.phone ? 24 : 50) * L.u);
     g.fillStyle = 'rgba(201,214,207,.62)'; g.font = `${(L.phone ? 7.5 : 10.5) * L.u}px ${MONO}`;
-    g.fillText(s ? '18 DEC 2026 – 2 JAN 2027' : '18 DEC 2025 – 2 JAN 2026', x0 + 7 * L.u, F.y + (L.phone ? 39 : 72) * L.u);
+    g.fillText(s ? '18 DEC 2026 – 2 JAN 2027' : '18 DEC 2025 – 2 JAN 2026', x0 + 7 * L.u, F.y + (L.phone ? 40 : 72) * L.u);
     if (!L.phone) { g.font = `${10.5 * L.u}px ${SANS}`; g.fillText(s ? '2026/12/18 至 2027/1/2' : '2025/12/18 至 2026/1/2', x0 + 7 * L.u, F.y + 88 * L.u); }
     // neon backing plate and dead tube
     const nb = s ? L.neon1 : L.neon0;
@@ -515,7 +518,7 @@ function web() {
       for (let k = 0; k < 16; k++) { const sl = SLATS[s][k], y = L.rowY(k) + L.rowH / 2;
         g.fillStyle = k === 7 ? 'rgba(255,236,200,.95)' : 'rgba(240,226,200,.62)';
         g.fillText(sl.r ? fmt(sl.r.all) : (s && k >= 12 ? 'SIM' : '—'), xx, y - 5.5 * L.u);
-        g.fillStyle = 'rgba(255,110,180,.75)'; if (sl.r) g.fillText(pct(sl.r.fc, sl.r.all), xx, y + 6 * L.u); }
+        g.fillStyle = 'rgba(255,110,180,.75)'; if (sl.r) g.fillText(pct(sl.r.fc, sl.r.all) + (sl.d === '2026-12-22' ? ' ?' : ''), xx, y + 6 * L.u); }
     }
   }
   function pillarWeb(g) {
@@ -543,6 +546,14 @@ function web() {
     const scan = Math.floor(t / SCAN) % 16, sp = (t / SCAN) % 1;
     ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(wall, 0, 0, L.W, L.H);
+    // the lamp inside: each slat glows by that day against the shop's own busiest day
+    for (const s of [0, 1]) for (let k = 0; k < 16; k++) {
+      const sl = SLATS[s][k], st = s ? slatState(sl, T) : { all: sl.r.all };
+      const v = lampOf(s, st.all); if (v <= 0) continue;
+      const y = L.fy(k), gr = ctx.createLinearGradient(L.fx(s), 0, L.fx(s) + L.fwCss, 0);
+      gr.addColorStop(0, `rgba(255,190,110,${0.05 * v})`); gr.addColorStop(0.5, `rgba(255,200,120,${0.30 * v * v})`); gr.addColorStop(1, `rgba(255,190,110,${0.05 * v})`);
+      ctx.fillStyle = gr; ctx.fillRect(L.fx(s), y, L.fwCss, L.fhCss);
+    }
     // light inside each shop through the holes
     for (const s of [0, 1]) ctx.drawImage(fields[s].c, L.fx(s), L.y0, L.fwCss, fields[s].c.height / L.px);
     ctx.globalCompositeOperation = 'lighter';
@@ -643,15 +654,21 @@ function web() {
     const txt = L.phone ? ['Dependabot clocks in on Mondays and around the 1st.', nx, '依賴更新機器人週一和每月 1 日前後上班。'] :
       ['Dependabot, pull requests a day. He clocks in on Mondays and around the 1st, whatever the holiday.', nx, '依賴更新機器人：週一和每月 1 日前後上班，不管放不放假。下一班預計在 1 月 1 日前後（預測，不是資料）。'];
     for (const p of txt) { for (const l of wrap(ctx, p, tw)) { ctx.fillText(l, tx, yy); yy += (L.phone ? 10 : 12.5) * L.u; } yy += 3 * L.u; }
+    // legend
+    const ly = Math.max(yy, cy + R * 1.22) + 6 * L.u; let lx = S.x;
+    ctx.font = `${(L.phone ? 8 : 10) * L.u}px ${SANS}`;
+    for (const [c, en] of [['rgb(255,72,160)', 'footer line · 那行字'], ['rgb(96,255,190)', 'Dependabot'], ['rgb(255,236,190)', 'the rest · 其他']]) {
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(lx + 3 * L.u, ly - 3 * L.u, 2.6 * L.u, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(244,232,212,.75)'; ctx.fillText(en, lx + 9 * L.u, ly); lx += ctx.measureText(en).width + 20 * L.u; }
     // notice taped on the wall
-    const nx0 = S.x, ny = L.phone ? cy + R * 1.25 : cy + R * 1.35, nw = S.w, nl = noticeLines();
+    const nx0 = S.x, ny = ly + 16 * L.u, nw = S.w, nl = noticeLines();
     const nh = (L.phone ? S.y + S.h : L.bot) - ny;
     ctx.fillStyle = 'rgba(236,226,206,.93)'; ctx.translate(nx0 + nw / 2, ny + nh / 2); ctx.rotate(L.phone ? 0 : -0.012); ctx.translate(-(nx0 + nw / 2), -(ny + nh / 2));
     ctx.fillRect(nx0, ny, nw, nh);
     ctx.fillStyle = 'rgba(255,255,240,.35)'; ctx.fillRect(nx0 + nw / 2 - 24 * L.u, ny - 6 * L.u, 48 * L.u, 12 * L.u);
     ctx.fillStyle = '#1d1712'; let y = ny + 18 * L.u;
     ctx.font = `bold ${(L.phone ? 11 : 15) * L.u}px ${NARROW}`; ctx.fillText(nl[0][0] + ' · ' + nl[0][1], nx0 + 10 * L.u, y); y += (L.phone ? 12 : 17) * L.u;
-    const body = L.phone ? [nl[1], nl[2], nl[4]] : nl.slice(1);
+    const body = L.phone ? [nl[1], nl[2], nl[5]] : nl.slice(1);
     for (const [en, zh] of body) {
       ctx.font = `${(L.phone ? 8 : 10.2) * L.u}px ${SANS}`; ctx.fillStyle = '#1d1712';
       for (const l of wrap(ctx, en, nw - 20 * L.u)) { if (y > ny + nh - 6 * L.u) break; ctx.fillText(l, nx0 + 10 * L.u, y); y += (L.phone ? 9.5 : 12.3) * L.u; }
@@ -670,7 +687,7 @@ function web() {
       ctx.fillText(`${SIG} · ${RIGHTS}`, L.m, L.H - 6 * L.u); }
     ctx.restore();
   }
-  function clockLine(T) { const d = new Date(T); return `NOW ${d.toISOString().slice(11, 16)} UTC ${d.getUTCDate()} ${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()]} · rows after 29/12 SIM at its pace`; }
+  function clockLine(T) { const d = new Date(T); return `NOW ${d.toISOString().slice(11, 16)} UTC ${d.getUTCDate()} ${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()]} · after 29/12: SIM`; }
   // type xxeye: the not-yet slats punch the name, then let it go (signature D)
   function drawEgg(t) {
     const a = t - egg.t; if (a > 7) { egg = null; return; }
