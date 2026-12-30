@@ -935,8 +935,14 @@ function buildBay(w, pulled){
     h("div",{class:"foot",text:L("格式參考 Dataset Nutrition Label；欄位是自訂的。","Format after the Dataset Nutrition Label; the fields are the gallery’s own.")}));
 
   const head = h("div",{class:"bay-h"}, h("span",{class:"no",text:L(`展位 ${w.no}`,`Bay ${w.no}`)}), h("h2",{text:ttl(w)}), h("span",{class:"en",text:ttl2(w)}), h("button",{type:"button",class:"stopbtn","data-stop":w.slug,"aria-label":L(`語音導覽第 ${+w.no} 站`,`Audio guide stop ${+w.no}`),text:L(`導覽 ${+w.no}#`,`audio ${+w.no}#`)}));
-  const desk = pulled
-    ? h("p",{class:"desk"}, h("span",{class:"pill",text:L("調件中","pulled")}), L(`《${w.title}》從庫房調出，${accNo(w)}。`,`${ttl(w)}, brought out of storage, ${accNo(w)}.`), h("button",{type:"button",class:"jump","data-jump":"1",text:L(`看庫房 ${WORKS.length} 件 ↓`,`see all ${WORKS.length} in storage ↓`)}), h("a",{href:"#",class:"back","data-back":"1",text:L("放回庫房，回到最新 →","put it back, show the newest →")}))
+  const newest = WORKS[0], hold = holding();
+  const besideNewest = hold && w.slug === HOLD.slug ? h("a",{href:"#"+newest.slug,class:"back",text:L(`最新入庫的${ttl(newest)}掛在旁邊，點這裡調出 →`,`The newest, ${ttl(newest)}, hangs beside it: bring it here →`)}) : null;
+  const desk = hold && w.slug === HOLD.slug
+    ? h("p",{class:"desk"}, h("span",{class:"pill new",text:L("跨年展出","on view for New Year")}), L(`它在你的時鐘 1 月 1 日 00:00 放一次煙火；到 1 月 2 日 00:00 前都在前廳。`,`It fires once at 00:00 on 1 January by your clock, and stays in the front room until 00:00 on 2 January.`), h("button",{type:"button",class:"jump","data-jump":"1",text:L(`看庫房 ${WORKS.length} 件 ↓`,`see all ${WORKS.length} in storage ↓`)}), besideNewest)
+    : hold && w === newest
+    ? h("p",{class:"desk"}, h("span",{class:"pill new",text:L("最新入庫","newest")}), L(`${w.date} 入庫，跨年期間掛在《早就自由了》旁邊。`,`Accessioned ${w.date}; over New Year it hangs beside Free Since 1959.`), h("button",{type:"button",class:"jump","data-jump":"1",text:L(`看庫房 ${WORKS.length} 件 ↓`,`see all ${WORKS.length} in storage ↓`)}), h("a",{href:"#",class:"back","data-back":"1",text:L("回到跨年作品 →","back to the New Year piece →")}))
+    : pulled
+    ? h("p",{class:"desk"}, h("span",{class:"pill",text:L("調件中","pulled")}), L(`《${w.title}》從庫房調出，${accNo(w)}。`,`${ttl(w)}, brought out of storage, ${accNo(w)}.`), h("button",{type:"button",class:"jump","data-jump":"1",text:L(`看庫房 ${WORKS.length} 件 ↓`,`see all ${WORKS.length} in storage ↓`)}), h("a",{href:"#",class:"back","data-back":"1",text:L(hold ? "放回庫房，回到跨年作品 →" : "放回庫房，回到最新 →", hold ? "put it back, show the New Year piece →" : "put it back, show the newest →")}))
     : h("p",{class:"desk"}, h("span",{class:"pill new",text:L("最新入庫","newest")}), L(`${w.date} 入庫。舊作都在下面的庫房，點一格就調到這裡。`,`Accessioned ${w.date}. Older pieces are in storage below; click one to bring it here.`), h("button",{type:"button",class:"jump","data-jump":"1",text:L(`看庫房 ${WORKS.length} 件 ↓`,`see all ${WORKS.length} in storage ↓`)}));
   const dw = buildDwell(w);
   const bay = h("article",{class:"bay",id:"bay-"+w.slug}, desk, head,
@@ -1004,11 +1010,16 @@ const io = still ? null : new IntersectionObserver(es => { for (const e of es) {
 if (!still) document.addEventListener("visibilitychange", () => { if (document.hidden) unmount(cur);
   else if (cur) { const r = cur.web.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) mount(cur); } });
 
+// 跨年：《早就自由了》在觀眾自己時區 1 月 1 日午夜放一次煙火，所以到 2027-01-02 00:00（觀眾的時鐘）前由它當前廳預設，
+// 最新的《聖誕節照常營業》掛在旁邊（前廳上方一行可直接調出）；之後自動回到「最新的在前面」。?at= 可以彩排。
+const HOLD = { slug:"free-since-1959", until:new Date(2027, 0, 2).getTime() };
+const holding = () => clockNow().getTime() < HOLD.until && WORKS.some(x => x.slug === HOLD.slug);
+const homeSlug = () => holding() ? HOLD.slug : WORKS[0].slug;
 function show(slug, scroll){
-  const w = WORKS.find(x => x.slug === slug) || WORKS[0];
+  const w = WORKS.find(x => x.slug === slug) || WORKS.find(x => x.slug === homeSlug());
   if (cur && cur.w === w) return;
   if (cur) { unmount(cur); clearTimeout(cur.t); ro.unobserve(cur.web); if (io) io.unobserve(cur.web); cur.bay.remove(); }
-  cur = buildBay(w, w !== WORKS[0]);
+  cur = buildBay(w, w.slug !== homeSlug());
   front.append(cur.bay);
   ro.observe(cur.web);
   if (still) { cur.wtag.className = "tag still"; cur.wtag.lastChild.textContent = L("網頁版 · 截圖","web version · screenshot"); } else io.observe(cur.web);
@@ -1024,7 +1035,7 @@ addEventListener("hashchange", () => { const k = decodeURIComponent(location.has
 document.addEventListener("click", e => { if (e.target.closest("button[data-jump]"))
   document.querySelector(".store").scrollIntoView({behavior: still ? "auto" : "smooth", block:"start"}); });
 document.addEventListener("click", e => { const a = e.target.closest("a[data-back]"); if (!a) return;
-  e.preventDefault(); history.pushState(null, "", location.pathname + location.search); show(WORKS[0].slug, true); });
+  e.preventDefault(); history.pushState(null, "", location.pathname + location.search); show(homeSlug(), true); });
 
 // ── 庫房：一格一張電子書版；不通電，不全刷 ─────────
 const tiles = [];
@@ -1125,6 +1136,7 @@ addEventListener("pagehide", () => safeSet(DWELL_KEY, JSON.stringify(dwell)));
 document.getElementById("langsw").append(AOO.toggle());
 if (!EN) document.title = "觀眾一人 Audience of One";
 show(decodeURIComponent(location.hash.slice(1)), false);
+setInterval(() => { if (!location.hash.slice(1) && cur && cur.w.slug === HOLD.slug && !holding() && WORKS[0].slug !== HOLD.slug) show(WORKS[0].slug, false); }, 20000);
 if (qs.has("sort") && SORTS[qs.get("sort")]) sortBy(qs.get("sort")); else sortBy("in");
 tick(); setInterval(tick, 250);
 dwellTick(); setInterval(dwellTick, 250);
