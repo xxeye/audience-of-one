@@ -663,7 +663,7 @@ function web() {
       ctx.fillStyle = 'rgba(244,232,212,.75)'; ctx.fillText(en, lx + 9 * L.u, ly); lx += ctx.measureText(en).width + 20 * L.u; }
     let ly2 = ly;
     if (!L.phone) { ly2 = ly + 14 * L.u; ctx.font = `${9 * L.u}px ${MONO}`; ctx.fillStyle = 'rgba(244,232,212,.55)';
-      ctx.fillText(`1 point = ${fmt(L.unit)} PRs · ${clockLine(T)}`, S.x, ly2); }
+      ctx.fillText(`1 point = ${fmt(L.unit)} PRs · ${clockLine(T).split(' · ')[0]}`, S.x, ly2); }
     // notice taped on the wall
     const nx0 = S.x, ny = ly2 + 16 * L.u, nw = S.w, nl = noticeLines();
     const nh = (L.phone ? S.y + S.h : L.bot) - ny;
