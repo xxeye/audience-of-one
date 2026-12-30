@@ -279,6 +279,27 @@ const ttl2 = w => EN ? `《${w.title}》` : w.en;                     // 副標�
 // from：資料從哪一年開始（庫房排序用）；label、nut：牆上標籤與資料營養標示
 const WORKS = [
  {
+  "slug": "open-on-christmas-day",
+  "no": "27",
+  "date": "2026-12-30",
+  "from": 2025,
+  "title": "聖誕節照常營業",
+  "en": "Open on Christmas Day",
+  "bg": "#1c140e",
+  "acc": "#ff48a0",
+  "media": "網頁：夜裡同一條街上兩間店，2025 號和 2026 號。鐵捲門是工時表，12 月 18 日到 1 月 2 日一天一片，每片上的小孔透出店裡的光，一個孔是一批當天開的公開 PR；粉紅的孔帶著「Generated with Claude Code」那行字，綠的是 Dependabot。打卡鐘一格一格照過去，霓虹 OPEN 照那天那行字的比例亮。今天之後的幾片照 12/29 的速度即時打孔，標 SIM。牆上一座巡更鐘記 Dependabot 的班，一張告示寫數字沒說的事。電子書：同一條街畫成立面圖，孔是黑點，帶那行字的是實心方點。",
+  "size": "網頁依螢幕而變（手機版可往下捲）／電子書 1200×760",
+  "blurb": "以前聖誕節工坊會關門。2025 年聖誕節，GitHub 上的公開 PR 是前一週同一天的 0.54；2026 年是 1.22，燈整晚亮著，誰在裡面也說不上來。說明裡帶著 Claude Code 預設那行字的，從 1.7% 變成 21.4%，霓虹招牌就照這個比例亮；但它算的是一行字，不是誰做的事。只有 Dependabot 照自己的班表，週一和每月 1 日前後來巡一次。數字是今天數、只數還在的：去年的垃圾 PR 已經有一年可以清，今年的還沒。",
+  "nut": {
+   "real": "GitHub 搜尋 API 逐日的公開 PR 數：全部、說明裡有「Generated with Claude Code」、Dependabot 開的（2025-12-18 到 2026-01-02、2026-12-01 到 12-29）",
+   "sim": "12/29 之後還沒數的日子，照 12/29 的速度即時打孔（標 SIM）；孔的位置、店面、燈光是編的",
+   "lic": "數字沒有資料授權；只放自己數的數字，不放任何人的 PR 內容、名字或倉庫",
+   "got": "2026-12-30 台北時間 10:56 與 14:54 各讀一次，作品用第二次",
+   "yes": "假期的低谷不見了（0.54 → 1.22）；那行字 1.7% → 21.4%；Dependabot 週一和每月 1 日前後衝高",
+   "no": "誰做的；私人倉庫；被刪掉的垃圾 PR（今年的還沒清完）；12-22 那一跳的原因；GitHub 的數字是估計"
+  }
+ },
+ {
   "slug": "one-and-three-chairs",
   "no": "26",
   "date": "2026-12-26",
@@ -829,7 +850,7 @@ const WORKS = [
 // 別人看一件多久：Met 2001 與芝加哥藝術博物館 2017 的中位數；Abramović 對坐平均（MoMA 部落格，非正式）
 const LOOK = { met:17, aic:21, sit:21*60 };
 const pv = (s,k) => `works/${s}/preview-${k}${!EN && !PIC_EN.includes(s) ? ".zh" : ""}.png`;   // 圖裡的字：英文版、中文版各一張
-const PIC_EN = ["one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
+const PIC_EN = ["open-on-christmas-day","one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
 const CPM = 255, WPM = 228;   // 中文每分鐘字數、英文每分鐘字數（IReST 2012 的常模，二手轉述）
 const nutOf = w => EN && enOf(w).n || w.nut;
 function labelWords(w){ const e = enOf(w), n = nutOf(w); return [e.t, e.zh, e.m, e.b, n.real, n.sim, n.lic, n.got, n.yes, n.no].join(" ").trim().split(/\s+/).length; }
