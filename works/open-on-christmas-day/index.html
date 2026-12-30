@@ -93,7 +93,7 @@ function layout(W, H, eink) {
     L.top = L.fasc.y + L.fasc.h + 6 * L.u;
     L.bot = L.top + 470 * L.u;
     L.pave = L.bot + 12 * L.u;
-    L.side = { x: L.m, y: L.pave + 66 * L.u, w: W - 2 * L.m, h: H - (L.pave + 66 * L.u) - 8 * L.u };
+    L.side = { x: L.m, y: L.pave + 66 * L.u, w: W - 2 * L.m, h: H - (L.pave + 66 * L.u) - 34 * L.u };
   } else {
     L.u = Math.min(W / 1440, H / 900);
     L.m = 34 * L.u;
@@ -331,7 +331,7 @@ function dial(ctx, cx, cy, R, ink, T, hand) {
       ctx.setLineDash([2, 2]); ctx.strokeStyle = ink.hot; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke(); ctx.setLineDash([]); ctx.strokeStyle = ink.line;
     }
     if (outer && (dom === 1 || dom % 7 === 1 || dd.d === '2026-12-25')) {
-      ctx.font = `${Math.max(7, R * 0.075)}px ${MONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `${Math.max(7, R * 0.075)}px ${MONO}`; ctx.textAlign = dd.d === '2027-01-01' ? 'right' : dd.d === '2026-12-01' ? 'left' : 'center'; ctx.textBaseline = 'middle';
       const rl = R * 1.08; ctx.fillText(dom === 1 ? (dd.d.slice(5, 7) === '01' ? '1 JAN' : '1 DEC') : String(dom), cx + Math.cos(a) * rl, cy + Math.sin(a) * rl);
     }
   }
@@ -391,22 +391,24 @@ function sideEink(ctx, L) {
   ctx.fillText('Each dot is a batch of PRs opened that UTC day; the dashed', x, ly + 30);
   ctx.fillText('filament under a slat is its lamp (against its own busiest day).', x, ly + 41);
   // museum label (signature C)
-  labelBlock(ctx, x, L.pave + 18, w, { ink: '#000', soft: '#000', eink: true });
+  labelBlock(ctx, x, L.pave + 16, w, { ink: '#000', soft: '#000', eink: true });
 }
 
 function labelBlock(ctx, x, y, w, st) {
-  ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = st.ink;
-  if (st.eink) { ctx.fillStyle = '#fff'; ctx.fillRect(x - 6, y - 12, w + 6, 98); ctx.fillStyle = st.ink; ctx.strokeRect(x - 6, y - 12, w + 6, 98); }
-  ctx.font = `bold 11px ${SANS}`; ctx.fillText('Open on Christmas Day · 聖誕節照常營業', x, y + 2);
-  ctx.font = `9.5px ${SANS}`; ctx.fillStyle = st.soft;
+  ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const u = st.u || 1, lh = 11.5 * u;
+  ctx.font = `${9.5 * u}px ${SANS}`;
   const l = [
     'xxeye, 2026. Web: perforated light, live. E-ink: a timesheet in dots.',
-    `Public pull requests per UTC day, GitHub search API, read ${DATA.readAt1h} and ${DATA.readAt2h} (Taipei).`,
-    'Counts only; the counts carry no data licence of their own.',
+    `Public pull requests per UTC day, GitHub search API, read ${DATA.readAt1h} and ${DATA.readAt2h} (Taipei). Counts only; they carry no data licence of their own.`,
     '資料：GitHub 搜尋 API 的公開 PR 每日數量，只用數字。',
-  ];
-  let yy = y + 16; for (const t of l) { for (const s of wrap(ctx, t, w - 4)) { ctx.fillText(s, x, yy); yy += 11.5; } }
-  ctx.font = `9px ${MONO}`; ctx.fillText(`${SIG} · ${RIGHTS}`, x, yy + 2);
+  ].flatMap(t => wrap(ctx, t, w - 4));
+  const h = 16 * u + l.length * lh + 14 * u;
+  if (st.eink) { ctx.fillStyle = '#fff'; ctx.fillRect(x - 6, y - 12, w + 6, h + 4); ctx.strokeStyle = st.ink; ctx.strokeRect(x - 6, y - 12, w + 6, h + 4); }
+  ctx.fillStyle = st.ink; ctx.font = `bold ${11 * u}px ${SANS}`; ctx.fillText('Open on Christmas Day · 聖誕節照常營業', x, y + 2 * u);
+  ctx.font = `${9.5 * u}px ${SANS}`; ctx.fillStyle = st.soft;
+  let yy = y + 16 * u; for (const t of l) { ctx.fillText(t, x, yy); yy += lh; }
+  ctx.font = `${9 * u}px ${MONO}`; ctx.fillText(`${SIG} · ${RIGHTS}`, x, yy + 1 * u);
   ctx.restore();
 }
 
@@ -517,7 +519,7 @@ function web() {
       g.fillStyle = 'rgba(240,226,200,.45)'; g.fillText('PRs', xx, L.top + L.house * 0.3); g.fillText('footer', xx, L.top + L.house * 0.85);
       for (let k = 0; k < 16; k++) { const sl = SLATS[s][k], y = L.rowY(k) + L.rowH / 2;
         g.fillStyle = k === 7 ? 'rgba(255,236,200,.95)' : 'rgba(240,226,200,.62)';
-        g.fillText(sl.r ? fmt(sl.r.all) : (s && k >= 12 ? 'SIM' : '—'), xx, y - 5.5 * L.u);
+        g.fillText(sl.r ? fmt(sl.r.all) : (slatState(sl, NOW()).kind === 'sim' ? 'SIM' : 'not yet'), xx, y - 5.5 * L.u);
         g.fillStyle = 'rgba(255,110,180,.75)'; if (sl.r) g.fillText(pct(sl.r.fc, sl.r.all) + (sl.d === '2026-12-22' ? ' ?' : ''), xx, y + 6 * L.u); }
     }
   }
@@ -551,7 +553,7 @@ function web() {
       const sl = SLATS[s][k], st = s ? slatState(sl, T) : { all: sl.r.all };
       const v = lampOf(s, st.all); if (v <= 0) continue;
       const y = L.fy(k), gr = ctx.createLinearGradient(L.fx(s), 0, L.fx(s) + L.fwCss, 0);
-      gr.addColorStop(0, `rgba(255,190,110,${0.05 * v})`); gr.addColorStop(0.5, `rgba(255,200,120,${0.30 * v * v})`); gr.addColorStop(1, `rgba(255,190,110,${0.05 * v})`);
+      gr.addColorStop(0, `rgba(255,170,90,${0.10 * v})`); gr.addColorStop(0.5, `rgba(255,190,110,${0.42 * v})`); gr.addColorStop(1, `rgba(255,170,90,${0.10 * v})`);
       ctx.fillStyle = gr; ctx.fillRect(L.fx(s), y, L.fwCss, L.fhCss);
     }
     // light inside each shop through the holes
@@ -640,7 +642,7 @@ function web() {
     else { ctx.font = `600 ${38 * L.u}px ${NARROW}`; ctx.fillText('OPEN ON', S.x, L.title.y + 32 * L.u); ctx.fillText('CHRISTMAS DAY', S.x, L.title.y + 68 * L.u);
       ctx.font = `${19 * L.u}px ${SANS}`; ctx.fillStyle = 'rgba(244,232,212,.78)'; ctx.fillText('聖誕節照常營業', S.x, L.title.y + 96 * L.u); }
     // watchman's clock
-    const R = L.phone ? 50 * L.u : Math.min(84 * L.u, S.w * 0.3), cx = S.x + R + 6 * L.u, cy = L.phone ? S.y + R + 10 * L.u : S.y + R + 28 * L.u;
+    const R = L.phone ? 50 * L.u : Math.min(64 * L.u, S.w * 0.24), cx = S.x + R + 6 * L.u, cy = L.phone ? S.y + R + 10 * L.u : S.y + R + 20 * L.u;
     // hand points at the slat on the time clock (outer ring, Dec 2026 dates)
     const k = (SLATS[1][scan].t - Date.UTC(2026, 11, 1)) / DAY, hand = -Math.PI / 2 + (k + 0.5) / 33 * Math.PI * 2;
     ctx.fillStyle = 'rgba(244,232,212,.06)'; ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, 7); ctx.fill();
@@ -650,9 +652,9 @@ function web() {
     ctx.fillStyle = 'rgba(244,232,212,.72)'; ctx.font = `${(L.phone ? 8 : 10) * L.u}px ${SANS}`;
     let yy = cy - R * 0.72 + 14 * L.u;
     const next = Date.UTC(2027, 0, 1), hrs = (next - T) / 36e5;
-    const nx = hrs > 0 ? `His next round is expected around 1 Jan, in about ${hrs < 48 ? Math.round(hrs) + ' hours' : Math.round(hrs / 24) + ' days'} (a forecast, not data).` : 'His 1 January round is due now or done (forecast, not counted here).';
+    const nx = hrs > 0 ? `Next round: around 1 Jan, in about ${hrs < 48 ? Math.round(hrs) + ' h' : Math.round(hrs / 24) + ' days'} (a forecast, not data).` : 'His 1 January round is due now or done (a forecast, not counted here).';
     const txt = L.phone ? ['Dependabot clocks in on Mondays and around the 1st.', nx, '依賴更新機器人週一和每月 1 日前後上班。'] :
-      ['Dependabot, pull requests a day. He clocks in on Mondays and around the 1st, whatever the holiday.', nx, '依賴更新機器人：週一和每月 1 日前後上班，不管放不放假。下一班預計在 1 月 1 日前後（預測，不是資料）。'];
+      ['Dependabot, pull requests a day. Clocks in on Mondays and around the 1st, holiday or not.', nx, '依賴更新機器人：週一和每月 1 日前後上班，不管放不放假。'];
     for (const p of txt) { for (const l of wrap(ctx, p, tw)) { ctx.fillText(l, tx, yy); yy += (L.phone ? 10 : 12.5) * L.u; } yy += 3 * L.u; }
     // legend
     const ly = Math.max(yy, cy + R * 1.22) + 6 * L.u; let lx = S.x;
@@ -668,20 +670,20 @@ function web() {
     ctx.fillStyle = 'rgba(255,255,240,.35)'; ctx.fillRect(nx0 + nw / 2 - 24 * L.u, ny - 6 * L.u, 48 * L.u, 12 * L.u);
     ctx.fillStyle = '#1d1712'; let y = ny + 18 * L.u;
     ctx.font = `bold ${(L.phone ? 11 : 15) * L.u}px ${NARROW}`; ctx.fillText(nl[0][0] + ' · ' + nl[0][1], nx0 + 10 * L.u, y); y += (L.phone ? 12 : 17) * L.u;
-    const body = L.phone ? [nl[1], nl[2], nl[5]] : nl.slice(1);
+    const body = nl.slice(1);
     for (const [en, zh] of body) {
-      ctx.font = `${(L.phone ? 8 : 10.2) * L.u}px ${SANS}`; ctx.fillStyle = '#1d1712';
-      for (const l of wrap(ctx, en, nw - 20 * L.u)) { if (y > ny + nh - 6 * L.u) break; ctx.fillText(l, nx0 + 10 * L.u, y); y += (L.phone ? 9.5 : 12.3) * L.u; }
-      ctx.font = `${(L.phone ? 7.5 : 9.6) * L.u}px ${SANS}`; ctx.fillStyle = '#4a3f33';
-      for (const l of wrap(ctx, zh, nw - 20 * L.u)) { if (y > ny + nh - 6 * L.u) break; ctx.fillText(l, nx0 + 10 * L.u, y); y += (L.phone ? 9.5 : 12) * L.u; }
-      y += 4 * L.u;
+      ctx.font = `${(L.phone ? 9 : 9.6) * L.u}px ${SANS}`; ctx.fillStyle = '#1d1712';
+      for (const l of wrap(ctx, en, nw - 20 * L.u)) { if (y > ny + nh - 6 * L.u) break; ctx.fillText(l, nx0 + 10 * L.u, y); y += (L.phone ? 10.5 : 11.4) * L.u; }
+      ctx.font = `${(L.phone ? 8.5 : 9) * L.u}px ${SANS}`; ctx.fillStyle = '#4a3f33';
+      for (const l of wrap(ctx, zh, nw - 20 * L.u)) { if (y > ny + nh - 6 * L.u) break; ctx.fillText(l, nx0 + 10 * L.u, y); y += (L.phone ? 10.5 : 11) * L.u; }
+      y += 3.5 * L.u;
     }
     if (!L.phone && y < ny + nh - 30 * L.u) { ctx.font = `${9 * L.u}px ${MONO}`; ctx.fillStyle = '#4a3f33'; ctx.fillText(clockLine(T), nx0 + 10 * L.u, ny + nh - 22 * L.u);
       ctx.fillText(`one point of light = ${fmt(L.unit)} PRs`, nx0 + 10 * L.u, ny + nh - 10 * L.u); }
     ctx.restore();
     // museum label (signature C)
     ctx.save(); ctx.globalCompositeOperation = 'source-over';
-    if (!L.phone) labelBlock(ctx, S.x, L.pave + 30 * L.u, S.w, { ink: 'rgba(244,232,212,.85)', soft: 'rgba(244,232,212,.55)' });
+    if (!L.phone) labelBlock(ctx, S.x, L.pave + 30 * L.u, S.w, { ink: 'rgba(244,232,212,.85)', soft: 'rgba(244,232,212,.55)', u: L.u });
     else { ctx.font = `${7.5 * L.u}px ${MONO}`; ctx.fillStyle = 'rgba(244,232,212,.5)'; ctx.textAlign = 'left';
       ctx.fillText(`1 point = ${fmt(L.unit)} PRs · public only · GitHub search, read ${DATA.readAt2h} Taipei`, L.m, L.H - 16 * L.u);
       ctx.fillText(`${SIG} · ${RIGHTS}`, L.m, L.H - 6 * L.u); }
