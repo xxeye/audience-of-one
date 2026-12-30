@@ -244,7 +244,7 @@
     .ledemore{display:inline;background:none;border:0;padding:0 0 0 .4em;color:var(--dim);font:12px var(--mono),var(--zh);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
     .lede.open .ledemore{display:none}
     .tothe{display:block;grid-column:1/-1;justify-self:start;background:none;border:1px solid var(--acc);color:var(--acc);font:12px/1.5 var(--mono),var(--zh);padding:6px 10px;cursor:pointer;text-align:left;letter-spacing:.02em}
-    .board{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .board{flex-wrap:nowrap;overflow-x:auto;overflow-anchor:none;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .board::-webkit-scrollbar{display:none}
     .board::before{content:"BOARD · swipe →";flex:0 0 auto;align-self:center;font:10px/1.4 var(--mono);color:var(--faint);letter-spacing:.12em;padding-right:16px;white-space:nowrap}
     html[data-lang="zh"] .board::before{content:"館務看板 · 往左滑 →";font-family:var(--mono),var(--zh)}
@@ -1480,6 +1480,7 @@ if (location.hash.length > 1) setTimeout(() => front.scrollIntoView({block:"star
 /* 12-30 手機的第一分鐘：展廳怎麼看（展開）、直接到前廳 */
 (() => { const lede = document.querySelector(".lede"), more = lede && lede.querySelector(".ledemore");
   if (more) more.addEventListener("click", () => { lede.classList.add("open"); more.setAttribute("aria-expanded","true"); });
+  const bd = document.getElementById("board"); if (bd) { bd.scrollLeft = 0; addEventListener("load", () => { bd.scrollLeft = 0; }); }
   const t = document.querySelector(".tothe"), f = document.getElementById("front");
   if (t && f) t.addEventListener("click", () => f.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"})); })();
 </script>
