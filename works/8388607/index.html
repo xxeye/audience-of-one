@@ -193,8 +193,10 @@ function ditherTape(g) {
   const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const inL = md[(y * w + x) * 4 + 3] > 128;
-    const tone = inL ? 0.84 : 0.875;      // one Bayer step apart: invisible at arm's length
-    const on = tone * 16 > B[(y & 3) * 4 + (x & 3)] + 0.5;
+    // same tone everywhere; inside the letters the Bayer matrix is shifted by two pixels,
+    // so the density is identical and the letters show only as seams under a loupe
+    const sx = inL ? x + 2 : x, sy = inL ? y + 2 : y;
+    const on = 0.9375 * 16 > B[(sy & 3) * 4 + (sx & 3)] + 0.5;
     const o = (y * w + x) * 4; const c = on ? 255 : 0; d[o] = d[o + 1] = d[o + 2] = c; d[o + 3] = 255;
   }
   g.putImageData(id, x0, y0);
