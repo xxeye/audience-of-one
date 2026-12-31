@@ -296,6 +296,27 @@ const ttl2 = w => EN ? `《${w.title}》` : w.en;                     // 副標�
 // from：資料從哪一年開始（庫房排序用）；label、nut：牆上標籤與資料營養標示
 const WORKS = [
  {
+  "slug": "8388607",
+  "no": "29",
+  "date": "2026-12-31",
+  "from": 2013,
+  "title": "八百三十八萬八千六百零七",
+  "en": "8,388,607",
+  "bg": "#101215",
+  "acc": "#ff5a3c",
+  "media": "網頁：深色桌上一條馬尼拉色打孔紙帶，一個月一欄（2013 年 11 月到 2026 年 8 月，154 欄），孔就是二進位的 1，第四排小孔是送帶孔。琥珀色讀頭一個月一個月走，走到滿的那兩欄會卡住、抖一下。下面是同樣的月份畫成細柱，紅線是蓋子；最下面是這台裝置的時鐘，32 個孔，即時。指到一欄看月份、數字和位元。電子書：白底，紙帶是抖動網點，孔是黑點，讀頭停在 2020 年 5 月，時鐘停在 2027 年 1 月 1 日 00:00 UTC。",
+  "size": "網頁依螢幕而變（手機版紙帶改成直的、可往下捲）／電子書 1200×760",
+  "blurb": "bioRxiv 會公布每個月摘要被看了幾次。2020 年 5 月，疫情第一個春天，數字是 8,388,607；2022 年 10 月又是 8,388,607。這剛好是 2²³ − 1，MySQL 有號 MEDIUMINT 欄位裝得下的最大數，看起來像計數器兩次沒位子了；2023 年 11 月起有九個月超過它。bioRxiv 沒說原因，所以最熱鬧的那個月，正好是讀不出來的那個月。打成紙帶，只有這兩欄是實心的。底下是你自己電腦的時鐘，32 個孔，今晚滿了 83.76%，往 2038 年走。",
+  "nut": {
+   "real": "bioRxiv 使用統計 API 的每月摘要瀏覽數，2013 年 11 月到 2026 年 8 月（154 個月）；這台裝置自己的時鐘",
+   "sim": "沒有模擬；讀頭速度、紙纖維和引帶是畫的，不是量的",
+   "lic": "bioRxiv（冷泉港實驗室）沒有寫出使用統計的授權，這裡只用每月的數字當事實；另用 MySQL 8.0 手冊的一個事實（有號 MEDIUMINT 上限）",
+   "got": "2026-12-31 台北 18:53，經 API 讀取；154 個月加起來等於 API 自己的累計（677,023,121）",
+   "yes": "2020 年 5 月和 2022 年 10 月都剛好是 8,388,607；沒有別的月份等於它；2023 年 11 月起九個月比它高，最高 9,779,102（2024 年 11 月）",
+   "no": "數字為什麼停在這裡（bioRxiv 沒說，MEDIUMINT 上限是推論）；少算了多少；現在欄位是什麼型別"
+  }
+ },
+ {
   "slug": "condition-artificial-intelligence",
   "no": "28",
   "date": "2026-12-31",
@@ -888,7 +909,7 @@ const WORKS = [
 // 別人看一件多久：Met 2001 與芝加哥藝術博物館 2017 的中位數；Abramović 對坐平均（MoMA 部落格，非正式）
 const LOOK = { met:17, aic:21, sit:21*60 };
 const pv = (s,k) => `works/${s}/preview-${k}${!EN && !PIC_EN.includes(s) ? ".zh" : ""}.png`;   // 圖裡的字：英文版、中文版各一張
-const PIC_EN = ["condition-artificial-intelligence","open-on-christmas-day","one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
+const PIC_EN = ["8388607","condition-artificial-intelligence","open-on-christmas-day","one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
 const CPM = 255, WPM = 228;   // 中文每分鐘字數、英文每分鐘字數（IReST 2012 的常模，二手轉述）
 const nutOf = w => EN && enOf(w).n || w.nut;
 function labelWords(w){ const e = enOf(w), n = nutOf(w); return [e.t, e.zh, e.m, e.b, n.real, n.sim, n.lic, n.got, n.yes, n.no].join(" ").trim().split(/\s+/).length; }
