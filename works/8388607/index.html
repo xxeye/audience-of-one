@@ -82,8 +82,8 @@ function layout() {
   const m = PHONE ? 12 : Math.max(16, 30 * S);
   L = { m };
   if (!PHONE) {
-    L.head = { x: m, y: m, w: W - 2 * m, h: 150 * S };
-    const tapeTop = L.head.y + L.head.h + 14 * S;
+    L.head = { x: m, y: m, w: W - 2 * m, h: 196 * S };
+    const tapeTop = L.head.y + L.head.h + 6 * S;
     const footH = 128 * S;
     const avail = H - m - footH - tapeTop;
     const th = Math.min(avail * 0.6, 330 * S);
@@ -208,7 +208,7 @@ function tapeLabels(g) {
     g.textAlign = 'left';
     for (let k = 0; k < N; k++) { const m = 10 + k; if (m % 12) continue; const x = along(colOfMonth(k)) - L.cw / 2;
       g.fillStyle = C.faint; g.fillRect(x, t.y - 7 * S, 1, 6 * S); g.fillStyle = C.dim; g.fillText(String(2013 + m / 12), x + 3, t.y - 8 * S); }
-    g.textAlign = 'right'; g.fillText('LEADER · 引帶', along(LEAD.length) - L.cw, t.y - 8 * S);
+    g.textAlign = 'left'; g.fillText('↑ LEADER · 引帶', t.x, t.y + t.h + 8 * S);
     // bit labels at the right end
     g.textAlign = 'left';
     const xr = t.x + t.w + 4 * S;
@@ -289,7 +289,7 @@ function foot(g) {
   const f = L.foot;
   // museum label (signature C)
   const lw = PHONE ? f.w : Math.min(340 * S, f.w * 0.3), lx = PHONE ? f.x : f.x + f.w - lw, ly = PHONE ? f.y + 132 * S : f.y + 6 * S;
-  g.strokeStyle = C.faint; g.lineWidth = 1; g.strokeRect(lx + 0.5, ly + 0.5, lw - 1, (PHONE ? 150 : 104) * S);
+  g.strokeStyle = C.faint; g.lineWidth = 1; g.strokeRect(lx + 0.5, ly + 0.5, lw - 1, (PHONE ? 160 : 118) * S);
   let y = ly + 18 * S; const x = lx + 10 * S, fs = 10.5 * S;
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   g.fillStyle = C.ink; g.font = font(13 * S, NARROW, '700'); g.fillText('8,388,607 · 八百三十八萬八千六百零七', x, y); y += 15 * S;
