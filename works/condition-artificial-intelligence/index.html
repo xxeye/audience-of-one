@@ -401,7 +401,7 @@ function footer() {
   const caveat = 'The condition field is free text typed by whoever registers a study: a registry habit, not a diagnosis. Enrollment counts people or records. A start given only as a month is placed in that month at random. Most of these are not drug trials and need not post results.';
   for (const ln of wrap(caveat, r.w, 9.5 * s, MONO)) { txt(ln, r.x, y, 9.5 * s, MONO, COL.faint); y += 11.5 * s; }
   y += 2 * s;
-  for (const ln of wrap('Condition: Artificial Intelligence · 病名：人工智慧 · 2026 · ' + SIG + ' · ' + RIGHTS + ' · data: ClinicalTrials.gov (U.S. NLM), ICD-10-CM FY2027 (CDC/NCHS), read 31 Dec 2026', r.w, 9.5 * s, MONO)) { txt(ln, r.x, y, 9.5 * s, MONO, COL.ink); y += 11.5 * s; }
+  for (const ln of wrap('Condition: Artificial Intelligence · 病名：人工智慧 · 2026 · ' + SIG + ' · ' + RIGHTS + ' · data: ClinicalTrials.gov (U.S. NLM; processed 29 Dec 2026, read 31 Dec 2026; sponsors left out, see notes), ICD-10-CM FY2027 (CDC/NCHS)', r.w, 9.5 * s, MONO)) { txt(ln, r.x, y, 9.5 * s, MONO, COL.ink); y += 11.5 * s; }
 }
 
 let sigUntil = 0;
