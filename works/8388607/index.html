@@ -67,7 +67,7 @@ const bin24 = v => { const s = (v >>> 0).toString(2).padStart(24, '0').slice(-24
 const C = {
   desk: EINK ? '#fff' : '#101215', tape: EINK ? '#fff' : '#e8dcb5', hole: EINK ? '#000' : '#08090b',
   ink: EINK ? '#000' : '#e8dcb5', dim: EINK ? '#333' : 'rgba(232,220,181,.62)', faint: EINK ? '#777' : 'rgba(232,220,181,.28)',
-  red: EINK ? '#000' : '#ff5a3c', amber: '#ffb547', tapeInk: EINK ? '#000' : '#3b3426'
+  red: EINK ? '#000' : '#ff5a3c', amber: '#ffb547', tapeInk: EINK ? '#000' : '#3b3426', bar: EINK ? '#8c8c8c' : 'rgba(232,220,181,.62)'
 };
 
 const cv = document.getElementById('c'), cx = cv.getContext('2d'), tip = document.getElementById('tip');
@@ -175,7 +175,12 @@ function bake() {
     g.strokeStyle = C.red; g.lineWidth = EINK ? 2 : 1.6; g.beginPath();
     if (t.vert) { const y = along(i), h = L.cw * 0.7; g.moveTo(x0 + 6, y - h); g.lineTo(x0 + 9, y - h); g.lineTo(x0 + 9, y + h); g.lineTo(x0 + 6, y + h); g.moveTo(x1 - 6, y - h); g.lineTo(x1 - 9, y - h); g.lineTo(x1 - 9, y + h); g.lineTo(x1 - 6, y + h); }
     else { const x = along(i), w = L.cw * 0.7; g.moveTo(x - w, y0 + 6); g.lineTo(x - w, y0 + 9); g.lineTo(x + w, y0 + 9); g.lineTo(x + w, y0 + 6); g.moveTo(x - w, y1 - 6); g.lineTo(x - w, y1 - 9); g.lineTo(x + w, y1 - 9); g.lineTo(x + w, y1 - 6); }
-    g.stroke(); });
+    g.stroke();
+    // a thin frame round the whole full column, so it reads as one block
+    const fw = L.cw * 0.92, a0 = along(i) - fw / 2, [q0] = t.vert ? [across(slot(22)) - L.rh / 2] : [across(slot(22)) - L.rh / 2];
+    g.lineWidth = EINK ? 1.5 : 1; g.strokeStyle = EINK ? '#000' : 'rgba(255,90,60,.75)';
+    if (t.vert) g.strokeRect(across(slot(22)) - L.rh / 2, a0, across(0) - across(slot(22)) + L.rh, fw);
+    else g.strokeRect(a0, q0, fw, across(0) - q0 + L.rh / 2); });
   // tape annotations
   tapeLabels(g);
   plot(g);
@@ -229,7 +234,7 @@ function plot(g) {
     const yb = p.y + p.h, k = p.h / VMAX, yl = yb - LID * k;
     g.lineWidth = Math.max(1, L.cw * 0.42);
     V.forEach((v, j) => { const x = along(colOfMonth(j)); const full = v === LID;
-      g.strokeStyle = full ? C.red : v > LID ? C.ink : C.dim; g.beginPath(); g.moveTo(x, yb); g.lineTo(x, yb - v * k); g.stroke();
+      g.strokeStyle = full ? C.red : v > LID ? C.ink : C.bar; g.beginPath(); g.moveTo(x, yb); g.lineTo(x, yb - v * k); g.stroke();
       if (full) { g.save(); g.setLineDash([2, 3]); g.lineWidth = 1; g.strokeStyle = C.red; g.beginPath(); g.moveTo(x, yl - 3 * S); g.lineTo(x, p.y - 4 * S); g.stroke(); g.restore();
         g.fillStyle = C.red; g.font = font(fs * 1.25, NARROW, '700'); g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText('?', x, p.y - 4 * S); } });
     // lid
@@ -244,7 +249,7 @@ function plot(g) {
     const xb = p.x, k = (p.w - 4) / VMAX, xl = xb + LID * k;
     g.lineWidth = Math.max(1, L.cw * 0.45);
     V.forEach((v, j) => { const y = along(colOfMonth(j)); const full = v === LID;
-      g.strokeStyle = full ? C.red : v > LID ? C.ink : C.dim; g.beginPath(); g.moveTo(xb, y); g.lineTo(xb + v * k, y); g.stroke(); });
+      g.strokeStyle = full ? C.red : v > LID ? C.ink : C.bar; g.beginPath(); g.moveTo(xb, y); g.lineTo(xb + v * k, y); g.stroke(); });
     g.strokeStyle = C.red; g.lineWidth = 1.2; g.beginPath(); g.moveTo(xl, p.y); g.lineTo(xl, p.y + p.h); g.stroke();
     g.save(); g.translate(xl + 3, p.y + 4); g.rotate(1.5708); g.fillStyle = C.red; g.font = font(fs, MONO); g.textAlign = 'left'; g.textBaseline = 'bottom';
     g.fillText('LID 2²³ − 1 · 蓋子', 0, 0); g.restore();
