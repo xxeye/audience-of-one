@@ -1,0 +1,394 @@
+<!doctype html>
+<!--
+  8,388,607 · 八百三十八萬八千六百零七 — Audience of One · 觀眾一人
+  © 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data: bioRxiv usage statistics (Cold Spring Harbor Laboratory), monthly abstract views Nov 2013 – Aug 2026,
+  read 31 Dec 2026 through the bioRxiv API connector; the series adds up to the API's own cumulative total (677,023,121).
+  The "lid" is an inference: 8,388,607 = 2^23 − 1, the largest value of a signed MySQL MEDIUMINT. bioRxiv states no reason.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2026 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<title>8,388,607 · 八百三十八萬八千六百零七 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noindex, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<style>
+  html,body{margin:0;background:#101215;color:#e8dcb5;overflow:hidden}
+  body.scroll{overflow-x:hidden;overflow-y:auto}
+  body.eink{background:#fff;overflow:auto}
+  canvas{display:block}
+  #tip{position:fixed;display:none;pointer-events:none;font:12px/1.45 Consolas,"DejaVu Sans Mono",monospace;color:#101215;background:#f3ead0;border:1px solid #ff5a3c;padding:6px 9px;white-space:pre}
+  body.eink #tip{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="8,388,607. A strip of punched paper tape on a dark desk. Each column is one month of abstract views on bioRxiv, November 2013 to August 2026, written in binary as holes. Two columns, May 2020 and October 2022, are punched solid: every bit is one, the number 8,388,607, the largest a signed 24-bit MySQL column can hold. Below, the same months as hairline bars under a red lid. At the bottom, the computer clock as 32 holes, about 84 percent full, counting toward 19 January 2038."></canvas>
+<div id="tip"></div>
+<script>
+// 《8,388,607》 xxeye，2026-12-31。 © 2026 xxeye · https://xxeye.github.io/rights/
+//   column  = one month of bioRxiv abstract views, Nov 2013 → Aug 2026 (154 months), binary, bit 0 at the bottom
+//   hole    = a 1 bit; the small holes in the fourth row are the tape's feed holes, not data
+//   top row = bit 23, the sign bit if the column is a signed MEDIUMINT (our inference); punched by 9 months from Nov 2023
+//   bars    = the same values in decimal; red lid = 8,388,607 = 2^23 − 1
+//   leader  = the blank tape before Nov 2013 carries the ASCII bits of "xxeye", one letter a column (signature A, not data)
+//   clock   = this device's Unix time as 32 holes, live; full at 2038-01-19 03:14:07 UTC
+'use strict';
+
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const SIG = 'xxeye', RIGHTS = 'xxeye.github.io/rights';
+const SEED = [...SIG].reduce((a, c) => a * 131 + c.charCodeAt(0), 7) >>> 0;   // seed from the char codes of xxeye (signature D)
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const fmt = n => Math.round(n).toLocaleString('en-US');
+console.log('%c8,388,607 · 八百三十八萬八千六百零七\n© 2026 xxeye · https://' + RIGHTS + '/', 'font:12px monospace;color:#ff5a3c');
+
+const V = [2665, 26295, 100890, 132095, 36801, 44537, 66647, 85094, 78385, 72288, 101814, 112952, 102615, 108215, 127130, 128186, 153237, 174606, 205078, 155953, 199325, 197918, 180136, 243156, 269394, 322458, 302247, 463618, 432294, 562255, 737949, 924192, 733632, 740134, 822136, 800486, 822729, 910474, 962176, 933984, 1163802, 1065386, 1281784, 1193593, 1259078, 1276987, 1703687, 1899601, 1886853, 1648858, 1630560, 1741280, 2233453, 2123520, 2513718, 2488869, 2829143, 3806564, 3336669, 3010685, 2621906, 2685790, 3329658, 3066214, 3477950, 3340714, 3563535, 3705482, 4179922, 4323576, 4214016, 6067381, 4701294, 4724245, 6270933, 7167583, 7559569, 7638566, 8388607, 7724360, 7063815, 7457870, 7984374, 6664857, 6734784, 6359424, 7719230, 7192882, 8350164, 7207637, 6760556, 7157560, 6908866, 7994292, 7471719, 6942449, 6208050, 7167312, 7737126, 7077275, 7501626, 7172967, 7147932, 6368155, 6637077, 6419134, 7273488, 8388607, 8203903, 6520722, 7055151, 6798708, 7171236, 6971455, 6358574, 6168516, 6164740, 6579158, 7311344, 7598013, 9239394, 8838377, 8422347, 7615908, 8614005, 7780405, 7889041, 8228995, 7938282, 7225273, 7874672, 9361097, 9779102, 8094918, 8842153, 7546827, 6493176, 6303152, 5892069, 4403390, 5034682, 3708531, 5409144, 4359526, 4990954, 5026629, 8262383, 6710849, 8422061, 6778222, 4596964, 4980980, 9371651, 6595647];            // bioRxiv monthly abstract views, Nov 2013 … Aug 2026, read 31 Dec 2026
+const N = V.length, LID = 8388607, VMAX = 10000000;
+const MONTH = i => { const m = 10 + i; return (2013 + Math.floor(m / 12)) + '-' + String(m % 12 + 1).padStart(2, '0'); };
+const MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const mLabel = i => { const m = 10 + i; return MON_EN[m % 12] + ' ' + (2013 + Math.floor(m / 12)); };
+const mLabelZh = i => { const m = 10 + i; return (2013 + Math.floor(m / 12)) + ' 年 ' + (m % 12 + 1) + ' 月'; };
+const LEAD = [0, ...[...SIG].map(c => c.charCodeAt(0)), 0];   // leader columns: blank, x x e y e, blank (signature A)
+const TRAIL = 3;
+const COLS = LEAD.length + N + TRAIL;
+const READ_AT = 'read 31 Dec 2026 18:53 Taipei';
+const ZH = '"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","Noto Sans TC",sans-serif';
+const MONO = 'Consolas,"DejaVu Sans Mono","Liberation Mono",monospace';
+const NARROW = 'Bahnschrift,"Bahnschrift SemiCondensed","Arial Narrow","Roboto Condensed","DejaVu Sans Condensed",sans-serif';
+const font = (px, fam, w) => (w || '') + ' ' + Math.max(7, px).toFixed(1) + 'px ' + fam;
+const slot = b => b + (b >= 3 ? 1 : 0);            // 25 slots: feed holes sit in slot 3
+const bin24 = v => { const s = (v >>> 0).toString(2).padStart(24, '0').slice(-24); return s.replace(/(....)(?=.)/g, '$1 '); };
+
+const C = {
+  desk: EINK ? '#fff' : '#101215', tape: EINK ? '#fff' : '#e8dcb5', hole: EINK ? '#000' : '#08090b',
+  ink: EINK ? '#000' : '#e8dcb5', dim: EINK ? '#333' : 'rgba(232,220,181,.62)', faint: EINK ? '#777' : 'rgba(232,220,181,.28)',
+  red: EINK ? '#000' : '#ff5a3c', amber: '#ffb547', tapeInk: EINK ? '#000' : '#3b3426'
+};
+
+const cv = document.getElementById('c'), cx = cv.getContext('2d'), tip = document.getElementById('tip');
+if (EINK) document.body.classList.add('eink');
+let W, H, S, PHONE, DPR, L, base;
+
+function layout() {
+  const vw = innerWidth, vh = innerHeight;
+  if (EINK) { W = 1200; H = 760; PHONE = false; }
+  else { PHONE = vw < 720 || vh > vw * 1.15; W = vw; H = vh; }
+  S = PHONE ? Math.min(W / 400, 1.2) : EINK ? 0.86 : Math.max(0.6, Math.min(W / 1600, H / 900));
+  const m = PHONE ? 12 : Math.max(16, 30 * S);
+  L = { m };
+  if (!PHONE) {
+    L.head = { x: m, y: m, w: W - 2 * m, h: 150 * S };
+    const tapeTop = L.head.y + L.head.h + 14 * S;
+    const footH = 128 * S;
+    const avail = H - m - footH - tapeTop;
+    const th = Math.min(avail * 0.6, 330 * S);
+    L.tape = { x: m, y: tapeTop, w: W - 2 * m, h: th, vert: false };
+    L.cw = L.tape.w / COLS; L.rh = (th - 16 * S) / 25;
+    L.plot = { x: m, y: tapeTop + th + 22 * S, w: W - 2 * m, h: avail - th - 40 * S };
+    L.foot = { x: m, y: H - m - footH + 8 * S, w: W - 2 * m, h: footH - 8 * S };
+    L.canvasH = H;
+  } else {
+    L.head = { x: m, y: m, w: W - 2 * m, h: 232 * S };
+    const top = L.head.y + L.head.h + 10;
+    const tw = Math.min(W - 2 * m - 96 * S, 300 * S);
+    const ch = Math.max(7, 8.4 * S);
+    L.tape = { x: m + 30 * S, y: top, w: tw, h: COLS * ch, vert: true };
+    L.cw = ch; L.rh = (tw - 12 * S) / 25;
+    L.plot = { x: L.tape.x + tw + 8 * S, y: top, w: W - m - (L.tape.x + tw + 8 * S), h: COLS * ch };
+    L.foot = { x: m, y: top + COLS * ch + 22, w: W - 2 * m, h: 330 * S };
+    L.canvasH = L.foot.y + L.foot.h + m;
+    document.body.classList.add('scroll');
+  }
+  if (!PHONE) document.body.classList.remove('scroll');
+  DPR = EINK ? 1 : Math.min(2, devicePixelRatio || 1);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(L.canvasH * DPR);
+  cv.style.width = W + 'px'; cv.style.height = L.canvasH + 'px';
+  bake();
+}
+
+// centre of column i (0 … COLS-1) along the tape
+function along(i) { const t = L.tape; return t.vert ? t.y + (i + 0.5) * L.cw : t.x + (i + 0.5) * L.cw; }
+// centre of slot s (0 … 24) across the tape; bit 0 at the bottom (horizontal) or at the right (phone)
+function across(s) { const t = L.tape, p = 8 * S * (t.vert ? 0.75 : 1); return t.vert ? t.x + t.w - p - (s + 0.5) * L.rh : t.y + t.h - p - (s + 0.5) * L.rh; }
+function P(i, s) { return L.tape.vert ? [across(s), along(i)] : [along(i), across(s)]; }
+const colOfMonth = k => LEAD.length + k;
+
+function holePath(g, x, y, r) { g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832); }
+
+function bake() {
+  base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height;
+  const g = base.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const R = rng(SEED);
+  g.fillStyle = C.desk; g.fillRect(0, 0, W, L.canvasH);
+  const t = L.tape;
+  // desk: faint drafting grid (web only)
+  if (!EINK) { g.strokeStyle = 'rgba(232,220,181,.035)'; g.lineWidth = 1; g.beginPath();
+    for (let x = 0; x < W; x += 24 * S) { g.moveTo(x, 0); g.lineTo(x, L.canvasH); }
+    for (let y = 0; y < L.canvasH; y += 24 * S) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke(); }
+  // tape body
+  if (!EINK) {
+    g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 18 * S; g.shadowOffsetY = 6 * S;
+    g.fillStyle = C.tape; g.fillRect(t.x, t.y, t.w, t.h); g.restore();
+    // paper fibres: thousands of short strokes
+    const n = Math.round(t.w * t.h / 22);
+    g.lineWidth = 0.6;
+    for (let k = 0; k < n; k++) { const x = t.x + R() * t.w, y = t.y + R() * t.h, a = (t.vert ? 1.5708 : 0) + (R() - 0.5) * 0.5, l = 2 + R() * 7;
+      g.strokeStyle = R() < 0.5 ? 'rgba(120,100,60,.10)' : 'rgba(255,250,230,.16)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    // slight yellowing toward the leader
+    const gr = t.vert ? g.createLinearGradient(0, t.y, 0, t.y + t.h) : g.createLinearGradient(t.x, 0, t.x + t.w, 0);
+    gr.addColorStop(0, 'rgba(150,110,40,.18)'); gr.addColorStop(0.4, 'rgba(150,110,40,0)'); g.fillStyle = gr; g.fillRect(t.x, t.y, t.w, t.h);
+  } else {
+    // e-ink: the tape is an ordered dither; the letters xxeye sit in it one step darker (signature B)
+    ditherTape(g);
+  }
+  g.strokeStyle = EINK ? '#000' : 'rgba(60,50,30,.5)'; g.lineWidth = EINK ? 1.2 : 1; g.strokeRect(t.x + 0.5, t.y + 0.5, t.w - 1, t.h - 1);
+  // sign row band (bit 23)
+  { const [a0, b0] = P(0, slot(23)); const hw = L.rh * 0.5;
+    g.setLineDash([3, 3]); g.strokeStyle = EINK ? '#000' : 'rgba(180,40,20,.55)'; g.lineWidth = 1; g.beginPath();
+    if (t.vert) { g.moveTo(a0 - hw, t.y); g.lineTo(a0 - hw, t.y + t.h); g.moveTo(a0 + hw, t.y); g.lineTo(a0 + hw, t.y + t.h); }
+    else { g.moveTo(t.x, b0 - hw); g.lineTo(t.x + t.w, b0 - hw); g.moveTo(t.x, b0 + hw); g.lineTo(t.x + t.w, b0 + hw); }
+    g.stroke(); g.setLineDash([]); }
+  // holes
+  const r = Math.min(L.cw, L.rh) * 0.36, rf = r * 0.5;
+  g.fillStyle = C.hole; g.beginPath();
+  for (let i = 0; i < COLS; i++) {
+    const [fx, fy] = P(i, 3); holePath(g, fx, fy, rf);                       // feed hole, every column
+    let v = 0;
+    if (i < LEAD.length) v = LEAD[i];
+    else if (i < LEAD.length + N) v = V[i - LEAD.length];
+    for (let b = 0; b < 24; b++) if ((v >> b) & 1) { const [x, y] = P(i, slot(b)); holePath(g, x, y, r); }
+  }
+  g.fill();
+  if (!EINK) { // lit lower rim of each hole: light from the desk lamp
+    g.strokeStyle = 'rgba(255,248,225,.35)'; g.lineWidth = 0.8; g.beginPath();
+    for (let i = LEAD.length; i < LEAD.length + N; i++) { const v = V[i - LEAD.length];
+      for (let b = 0; b < 24; b++) if ((v >> b) & 1) { const [x, y] = P(i, slot(b)); g.moveTo(x + r * 0.9, y + r * 0.3); g.arc(x, y, r, 0.3, 2.8); } }
+    g.stroke();
+  }
+  // red pencil brackets on the two full columns
+  V.forEach((v, k) => { if (v !== LID) return; const i = colOfMonth(k); const [x0, y0] = P(i, 0), [x1, y1] = P(i, 22);
+    g.strokeStyle = C.red; g.lineWidth = EINK ? 2 : 1.6; g.beginPath();
+    if (t.vert) { const y = along(i), h = L.cw * 0.7; g.moveTo(x0 + 6, y - h); g.lineTo(x0 + 9, y - h); g.lineTo(x0 + 9, y + h); g.lineTo(x0 + 6, y + h); g.moveTo(x1 - 6, y - h); g.lineTo(x1 - 9, y - h); g.lineTo(x1 - 9, y + h); g.lineTo(x1 - 6, y + h); }
+    else { const x = along(i), w = L.cw * 0.7; g.moveTo(x - w, y0 + 6); g.lineTo(x - w, y0 + 9); g.lineTo(x + w, y0 + 9); g.lineTo(x + w, y0 + 6); g.moveTo(x - w, y1 - 6); g.lineTo(x - w, y1 - 9); g.lineTo(x + w, y1 - 9); g.lineTo(x + w, y1 - 6); }
+    g.stroke(); });
+  // tape annotations
+  tapeLabels(g);
+  plot(g);
+  head(g);
+  foot(g);
+}
+
+function ditherTape(g) {
+  const t = L.tape, x0 = Math.round(t.x), y0 = Math.round(t.y), w = Math.round(t.w), h = Math.round(t.h);
+  const mk = document.createElement('canvas'); mk.width = w; mk.height = h; const m = mk.getContext('2d');
+  m.fillStyle = '#000'; m.font = font(h * 0.62, NARROW, '700'); m.textAlign = 'center'; m.textBaseline = 'middle';
+  m.fillText('xxeye', w * 0.5, h * 0.52);
+  const md = m.getImageData(0, 0, w, h).data;
+  const id = g.getImageData(x0, y0, w, h), d = id.data;
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const inL = md[(y * w + x) * 4 + 3] > 128;
+    const tone = inL ? 0.84 : 0.875;      // one Bayer step apart: invisible at arm's length
+    const on = tone * 16 > B[(y & 3) * 4 + (x & 3)] + 0.5;
+    const o = (y * w + x) * 4; const c = on ? 255 : 0; d[o] = d[o + 1] = d[o + 2] = c; d[o + 3] = 255;
+  }
+  g.putImageData(id, x0, y0);
+}
+
+function tapeLabels(g) {
+  const t = L.tape, fs = (PHONE ? 9 : 10.5) * S;
+  g.fillStyle = C.dim; g.font = font(fs, MONO); g.textBaseline = 'middle';
+  if (!t.vert) {
+    // year ticks above the tape
+    g.textAlign = 'left';
+    for (let k = 0; k < N; k++) { const m = 10 + k; if (m % 12) continue; const x = along(colOfMonth(k)) - L.cw / 2;
+      g.fillStyle = C.faint; g.fillRect(x, t.y - 7 * S, 1, 6 * S); g.fillStyle = C.dim; g.fillText(String(2013 + m / 12), x + 3, t.y - 8 * S); }
+    g.textAlign = 'right'; g.fillText('LEADER · 引帶', along(LEAD.length) - L.cw, t.y - 8 * S);
+    // bit labels at the right end
+    g.textAlign = 'left';
+    const xr = t.x + t.w + 4 * S;
+    if (xr + 30 * S < W) for (const b of [0, 8, 16, 22, 23]) { const [, y] = P(0, slot(b)); g.fillText('2^' + b, xr, y); }
+  } else {
+    g.textAlign = 'right';
+    for (let k = 0; k < N; k++) { const m = 10 + k; if (m % 12) continue; const y = along(colOfMonth(k)) - L.cw / 2;
+      g.fillStyle = C.faint; g.fillRect(t.x - 6, y, 5, 1); g.fillStyle = C.dim; g.fillText(String(2013 + m / 12), t.x - 8, y + 5 * S); }
+    g.fillText('xxeye ↓', t.x - 8, along(3));
+    g.textAlign = 'center'; g.fillText('2^23', across(slot(23)), t.y - 6 * S); g.fillText('2^0', across(0), t.y - 6 * S);
+  }
+}
+
+function plot(g) {
+  const p = L.plot, t = L.tape, fs = (PHONE ? 9 : 10.5) * S;
+  if (!t.vert) {
+    const yb = p.y + p.h, k = p.h / VMAX, yl = yb - LID * k;
+    g.lineWidth = Math.max(1, L.cw * 0.42);
+    V.forEach((v, j) => { const x = along(colOfMonth(j)); const full = v === LID;
+      g.strokeStyle = full ? C.red : v > LID ? C.ink : C.dim; g.beginPath(); g.moveTo(x, yb); g.lineTo(x, yb - v * k); g.stroke();
+      if (full) { g.save(); g.setLineDash([2, 3]); g.lineWidth = 1; g.strokeStyle = C.red; g.beginPath(); g.moveTo(x, yl - 3 * S); g.lineTo(x, p.y - 4 * S); g.stroke(); g.restore();
+        g.fillStyle = C.red; g.font = font(fs * 1.25, NARROW, '700'); g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText('?', x, p.y - 4 * S); } });
+    // lid
+    g.strokeStyle = C.red; g.lineWidth = EINK ? 2 : 1.4; g.beginPath(); g.moveTo(p.x, yl); g.lineTo(p.x + p.w, yl); g.stroke();
+    g.fillStyle = C.red; g.font = font(fs, MONO); g.textAlign = 'left'; g.textBaseline = 'bottom';
+    g.fillText('LID 8,388,607 = 2²³ − 1 · signed MEDIUMINT max · 有號 MEDIUMINT 上限', p.x + 2, yl - 3 * S);
+    g.fillStyle = C.faint; g.fillRect(p.x, yb, p.w, 1);
+    g.fillStyle = C.dim; g.textBaseline = 'top';
+    g.fillText('abstract views a month, 0 → 10,000,000 · 每月摘要瀏覽', p.x + 2, yb + 4 * S);
+    g.textAlign = 'right'; g.fillText('bioRxiv · ' + READ_AT, p.x + p.w, yb + 4 * S);
+  } else {
+    const xb = p.x, k = (p.w - 4) / VMAX, xl = xb + LID * k;
+    g.lineWidth = Math.max(1, L.cw * 0.45);
+    V.forEach((v, j) => { const y = along(colOfMonth(j)); const full = v === LID;
+      g.strokeStyle = full ? C.red : v > LID ? C.ink : C.dim; g.beginPath(); g.moveTo(xb, y); g.lineTo(xb + v * k, y); g.stroke(); });
+    g.strokeStyle = C.red; g.lineWidth = 1.2; g.beginPath(); g.moveTo(xl, p.y); g.lineTo(xl, p.y + p.h); g.stroke();
+    g.save(); g.translate(xl + 3, p.y + 4); g.rotate(1.5708); g.fillStyle = C.red; g.font = font(fs, MONO); g.textAlign = 'left'; g.textBaseline = 'bottom';
+    g.fillText('LID 2²³ − 1 · 蓋子', 0, 0); g.restore();
+  }
+}
+
+function head(g) {
+  const h = L.head, fs = PHONE ? 1 : 1;
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  const big = PHONE ? 62 * S : 104 * S;
+  g.fillStyle = C.ink; g.font = font(big, NARROW, '700'); g.fillText('8,388,607', h.x - 3 * S, h.y + big * 0.86);
+  const nw = g.measureText('8,388,607').width;
+  let y = h.y + big * 0.86 + (PHONE ? 20 : 26) * S;
+  const ls = (PHONE ? 12 : 14) * S;
+  const lines = [
+    ['Abstract views on bioRxiv, one month a column, written in holes.', NARROW, ls, C.ink],
+    ['bioRxiv 每月的摘要瀏覽數，一個月一欄，用孔寫成二進位。', ZH, ls * 0.92, C.dim],
+    ['Twice the count stopped at the largest number its box could hold.', NARROW, ls, C.ink],
+    ['有兩次，數字停在盒子裝得下的最大數。', ZH, ls * 0.92, C.dim]];
+  const maxW = PHONE ? h.w : Math.min(h.w * 0.5, 620 * S);
+  for (const [s, f, px, col] of lines) { g.fillStyle = col; g.font = font(px, f); for (const l of wrap(g, s, maxW, px, f)) { g.fillText(l, h.x, y); y += px * 1.32; } }
+  // honesty note
+  const nx = PHONE ? h.x : h.x + nw + 34 * S, ny = PHONE ? y + 6 * S : h.y + 18 * S, nwid = PHONE ? h.w : Math.min(300 * S, h.w * 0.22);
+  if (!PHONE) {
+    g.fillStyle = C.red; g.font = font(10 * S, MONO); g.fillText('WHY 2²³ − 1? · 為什麼', nx, ny);
+    let yy = ny + 16 * S; g.font = font(11.5 * S, NARROW); g.fillStyle = C.ink;
+    for (const l of wrap(g, 'bioRxiv doesn’t say. That it is a MySQL MEDIUMINT ceiling is our inference from the number alone.', nwid, 11.5 * S, NARROW)) { g.fillText(l, nx, yy); yy += 14 * S; }
+    g.font = font(10.5 * S, ZH); g.fillStyle = C.dim;
+    for (const l of wrap(g, 'bioRxiv 沒說。說它是 MySQL MEDIUMINT 的上限，是我們只從數字推出來的。', nwid, 10.5 * S, ZH)) { g.fillText(l, nx, yy); yy += 14 * S; }
+  } else L.phoneNoteY = ny;
+}
+
+function wrap(g, text, maxW, px, fam) { g.font = font(px, fam); const out = []; let line = '';
+  const cjk = /[\u3000-\u9fff]/.test(text) && text.split(' ').length < 4;
+  const toks = cjk ? [...text] : text.split(' '); const sep = cjk ? '' : ' ';
+  for (const t of toks) { const tryL = line ? line + sep + t : t; if (g.measureText(tryL).width > maxW && line) { out.push(line); line = t; } else line = tryL; }
+  if (line) out.push(line); return out; }
+
+// ---- bottom: the 32-bit clock (live) and the label
+const T2038 = 2147483647;
+function clockNow() { return EINK ? 1798761600 : Math.floor(Date.now() / 1000); }   // e-ink: midnight 1 Jan 2027 UTC
+function foot(g) {
+  const f = L.foot;
+  // museum label (signature C)
+  const lw = PHONE ? f.w : Math.min(340 * S, f.w * 0.3), lx = PHONE ? f.x : f.x + f.w - lw, ly = PHONE ? f.y + 132 * S : f.y + 6 * S;
+  g.strokeStyle = C.faint; g.lineWidth = 1; g.strokeRect(lx + 0.5, ly + 0.5, lw - 1, (PHONE ? 150 : 104) * S);
+  let y = ly + 18 * S; const x = lx + 10 * S, fs = 10.5 * S;
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = C.ink; g.font = font(13 * S, NARROW, '700'); g.fillText('8,388,607 · 八百三十八萬八千六百零七', x, y); y += 15 * S;
+  g.fillStyle = C.dim; g.font = font(fs, MONO);
+  const lab = ['xxeye, 2026 · punched tape, live clock', 'Data: bioRxiv usage statistics,', 'monthly abstract views Nov 2013–Aug 2026,', READ_AT + '; sums to the API total.', 'xxeye · ' + RIGHTS];
+  for (const l of lab) { for (const w of wrap(g, l, lw - 20 * S, fs, MONO)) { g.fillText(w, x, y); y += 13.5 * S; } }
+  if (PHONE) { g.font = font(fs, ZH); g.fillText('資料：bioRxiv 使用統計，2026-12-31 讀取', x, y); }
+}
+
+function drawClock(g) {
+  const f = L.foot, t = clockNow(), frac = t / T2038;
+  const cw = PHONE ? f.w : f.w - Math.min(340 * S, f.w * 0.3) - 30 * S;
+  const n = 32, pitch = Math.min(cw / n, 22 * S), r = pitch * 0.3, x0 = f.x, y0 = f.y + 30 * S;
+  // little tape for the clock
+  g.fillStyle = EINK ? '#fff' : C.tape; g.fillRect(x0, y0 - pitch * 0.6, pitch * n, pitch * 1.2);
+  if (EINK) { g.strokeStyle = '#000'; g.lineWidth = 1; g.strokeRect(x0 + 0.5, y0 - pitch * 0.6, pitch * n - 1, pitch * 1.2); }
+  g.fillStyle = C.hole; g.beginPath();
+  for (let b = 0; b < 32; b++) { const xb = x0 + (31 - b + 0.5) * pitch; if ((t / 2 ** b) & 1) holePath(g, xb, y0, r); else { g.moveTo(xb + 1, y0); g.arc(xb, y0, 1, 0, 6.2832); } }
+  g.fill();
+  // bit 31: the sign, always empty until 2038
+  g.strokeStyle = C.red; g.lineWidth = 1; g.strokeRect(x0 + 1.5, y0 - pitch * 0.5, pitch - 3, pitch);
+  const fs = (PHONE ? 9.5 : 11) * S;
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = C.red; g.font = font(fs, MONO);
+  g.fillText(EINK ? 'UNIX TIME AT 00:00 UTC, 1 JAN 2027 · signed 32-bit' : 'THIS DEVICE’S CLOCK · UNIX TIME · signed 32-bit', x0, f.y + 10 * S);
+  let y = y0 + pitch * 0.6 + 18 * S;
+  g.fillStyle = C.ink; g.font = font((PHONE ? 17 : 22) * S, NARROW, '700');
+  const pct = (frac * 100).toFixed(4) + '%';
+  g.fillText(fmt(t) + ' s  ·  ' + pct + ' full', x0, y); y += 16 * S;
+  g.fillStyle = C.dim; g.font = font(fs, MONO);
+  const days = (T2038 - t) / 86400;
+  for (const l of wrap(g, 'The left hole is the sign. It opens at 2,147,483,648 s: 19 Jan 2038, 03:14:08 UTC, ' + days.toFixed(1) + ' days away.', cw, fs, MONO)) { g.fillText(l, x0, y); y += 14 * S; }
+  g.font = font(fs, ZH);
+  for (const l of wrap(g, '最左邊那格是正負號，2038 年 1 月 19 日 03:14:08 UTC 會被打穿，還有 ' + days.toFixed(1) + ' 天。', cw, fs, ZH)) { g.fillText(l, x0, y); y += 14 * S; }
+}
+
+// ---- the reader head (web) and the readout
+let idx = 70, hold = 0, last = 0, typed = '', sigUntil = 0, hoverK = -1;
+function readout(g, k) {
+  const h = L.head;
+  const w = PHONE ? h.w : Math.min(430 * S, h.w * 0.3), x = PHONE ? h.x : h.x + h.w - w, y = PHONE ? (L.phoneNoteY || h.y + 150 * S) : h.y + 6 * S;
+  const fs = (PHONE ? 10 : 11) * S;
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  if (sigUntil > performance.now()) {
+    g.fillStyle = C.amber; g.font = font(fs, MONO); g.fillText('LEADER · 引帶', x, y + 10 * S);
+    g.font = font(30 * S, NARROW, '700'); g.fillText('x x e y e', x, y + 46 * S);
+    g.font = font(fs, MONO); g.fillText(RIGHTS, x, y + 66 * S); return;
+  }
+  const v = V[k], full = v === LID, past = v > LID;
+  g.fillStyle = C.dim; g.font = font(fs, MONO); g.fillText('READER · ' + MONTH(k) + ' · ' + mLabelZh(k), x, y + 10 * S);
+  g.fillStyle = full ? C.red : C.ink; g.font = font((PHONE ? 30 : 40) * S, NARROW, '700'); g.fillText(fmt(v), x, y + (PHONE ? 42 : 50) * S);
+  g.fillStyle = full ? C.red : C.dim; g.font = font(fs, MONO); g.fillText(bin24(v), x, y + (PHONE ? 60 : 70) * S);
+  const st = full ? ['FULL. Every bit is one; the box holds nothing bigger.', '滿了：每一位都是 1，盒子裝不下更大的數。']
+    : past ? ['Past the old lid: the top hole is punched.', '超過舊蓋子：最上面那格被打穿了。'] : ['', ''];
+  g.fillStyle = full ? C.red : C.ink; g.font = font(fs * 1.05, NARROW); g.fillText(st[0], x, y + (PHONE ? 78 : 90) * S);
+  g.fillStyle = full ? C.red : C.dim; g.font = font(fs, ZH); g.fillText(st[1], x, y + (PHONE ? 94 : 106) * S);
+}
+
+function frame(now) {
+  if (!last) last = now; const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (hold > 0) hold -= dt; else { idx += dt / 0.16; if (idx >= N + 12) idx = 0; const k = Math.floor(idx); if (k < N && V[k] === LID && idx - k < dt / 0.16 + 0.001) hold = 2.6; }
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  cx.drawImage(base, 0, 0, W, L.canvasH);
+  const k = Math.min(N - 1, Math.floor(idx));
+  const kk = hoverK >= 0 ? hoverK : k;
+  if (idx < N || hoverK >= 0) {
+    const i = colOfMonth(kk), t = L.tape, c = along(i), jam = hoverK < 0 && hold > 0 ? (Math.random() - 0.5) * 1.6 : 0;
+    cx.fillStyle = 'rgba(255,181,71,.22)';
+    if (t.vert) cx.fillRect(t.x - 4, c - L.cw / 2 + jam, t.w + 8, L.cw); else cx.fillRect(c - L.cw / 2 + jam, t.y - 4, L.cw, t.h + 8);
+    cx.strokeStyle = C.amber; cx.lineWidth = 1; cx.beginPath();
+    if (t.vert) { cx.moveTo(t.x - 10, c + jam); cx.lineTo(t.x - 2, c + jam); } else { cx.moveTo(c + jam, t.y - 12 * S); cx.lineTo(c + jam, t.y - 2); cx.moveTo(c + jam, t.y + t.h + 2); cx.lineTo(c + jam, t.y + t.h + 10 * S); }
+    cx.stroke();
+  }
+  if (sigUntil > now) { cx.fillStyle = 'rgba(255,181,71,.3)'; const t = L.tape, a = along(1) - L.cw / 2, b = L.cw * 5;
+    if (t.vert) cx.fillRect(t.x, a, t.w, b); else cx.fillRect(a, t.y, b, t.h); }
+  readout(cx, kk);
+  drawClock(cx);
+  requestAnimationFrame(frame);
+}
+
+function pick(ev) {
+  const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, t = L.tape;
+  const a = t.vert ? y : x, inside = t.vert ? (x > t.x - 10 && x < L.plot.x + L.plot.w) : (y > t.y - 10 && y < L.plot.y + L.plot.h + 10);
+  const i = Math.floor((a - (t.vert ? t.y : t.x)) / L.cw) - LEAD.length;
+  if (!inside || i < 0 || i >= N) { hoverK = -1; tip.style.display = 'none'; return; }
+  hoverK = i; const v = V[i];
+  tip.textContent = mLabel(i) + ' · ' + mLabelZh(i) + '\n' + fmt(v) + ' abstract views\n' + bin24(v) + (v === LID ? '\nFULL · 滿了' : v > LID ? '\npast the old lid · 超過舊蓋子' : '');
+  tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 260, ev.clientX + 14) + 'px'; tip.style.top = (ev.clientY + 14) + 'px';
+}
+
+layout();
+if (EINK) {
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(base, 0, 0);
+  readout(cx, 78); drawClock(cx);                      // e-ink: reader parked on May 2020; clock at midnight
+} else {
+  addEventListener('resize', layout);
+  cv.addEventListener('pointermove', pick); cv.addEventListener('pointerleave', () => { hoverK = -1; tip.style.display = 'none'; });
+  addEventListener('keydown', e => { typed = (typed + e.key).slice(-5); if (typed.toLowerCase() === SIG) { sigUntil = performance.now() + 6000; console.log('%cxxeye · https://' + RIGHTS + '/', 'font:14px monospace;color:#ffb547'); } });
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
