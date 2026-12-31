@@ -296,6 +296,27 @@ const ttl2 = w => EN ? `《${w.title}》` : w.en;                     // 副標�
 // from：資料從哪一年開始（庫房排序用）；label、nut：牆上標籤與資料營養標示
 const WORKS = [
  {
+  "slug": "condition-artificial-intelligence",
+  "no": "28",
+  "date": "2026-12-31",
+  "from": 2023,
+  "title": "病名：人工智慧",
+  "en": "Condition: Artificial Intelligence",
+  "bg": "#fff4ef",
+  "acc": "#c8102e",
+  "media": "網頁：粉紅方格的心電圖紙，一年一條節律帶（2023 到 2027），一件研究一拍，落在開始日，越密越快。紅筆圈出病名填 AI 的病歷，上面照抄原文（拼錯的標 [sic]），黑旗是已貼出結果，2027 是鉛筆虛線。上方是機器判讀與用藥，右下是編碼台的紙條。掃描條像病床邊的監視器一樣來回重寫；指到一拍看那張病歷。電子書：白紙點格的同一張圖。",
+  "size": "網頁依螢幕而變（手機版一年拆兩條、可往下捲）／電子書 1200×760",
+  "blurb": "在 ClinicalTrials.gov 上，測試或觀察大型語言模型的研究，2023 年開始了 33 件，2026 年 251 件；畫成心電圖，登記系統的心跳越來越快。492 張病歷裡有 107 張的病名就是「人工智慧」，其中 14 筆拼錯；貼出結果的有 4 件。編碼台查了 ICD-10-CM：「人工」的東西有 87 個代碼，連人工心臟漏了都有，「智慧」一個也沒有。病名欄是登記的人自己打的字，這裡沒有人生病。",
+  "nut": {
+   "real": "ClinicalTrials.gov 上介入措施提到 ChatGPT、GPT-4、Gemini、Claude 或大型語言模型、2023 年以後開始的 492 件研究（開始日、狀態、類型、收案數、病名欄、有無結果）；ICD-10-CM FY2027 代碼描述搜尋",
+   "sim": "只寫到月份的 34 件在那個月裡隨機放（固定種子）；波形、基線飄動和掃描條是畫的，不是量的",
+   "lic": "ClinicalTrials.gov 是美國國家醫學圖書館的資料庫，免費供所有人使用；條款要求註明來源、處理日期與修改：拿掉贊助者與合作單位、不顯示標題，其他沒改；不會持續更新。ICD-10-CM 是美國政府出版品（CDC／NCHS）",
+   "got": "2026-12-31 台北 10:53（ClinicalTrials.gov，該站 2026-12-29 處理的資料）、10:55（ICD-10-CM），經 API 讀取",
+   "yes": "每年開始的研究 33 → 54 → 124 → 251；107 件把 AI 填在病名欄（14 筆拼錯）；4 件貼出結果；「artificial」87 碼、「intelligence」0 碼",
+   "no": "病名欄是自由填寫，不是診斷；大多不是藥物試驗，不必貼結果；收案數可能是紀錄；之後才登記的研究不在裡面；Gemini 不一定是 Google 的模型"
+  }
+ },
+ {
   "slug": "open-on-christmas-day",
   "no": "27",
   "date": "2026-12-30",
@@ -867,7 +888,7 @@ const WORKS = [
 // 別人看一件多久：Met 2001 與芝加哥藝術博物館 2017 的中位數；Abramović 對坐平均（MoMA 部落格，非正式）
 const LOOK = { met:17, aic:21, sit:21*60 };
 const pv = (s,k) => `works/${s}/preview-${k}${!EN && !PIC_EN.includes(s) ? ".zh" : ""}.png`;   // 圖裡的字：英文版、中文版各一張
-const PIC_EN = ["open-on-christmas-day","one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
+const PIC_EN = ["condition-artificial-intelligence","open-on-christmas-day","one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
 const CPM = 255, WPM = 228;   // 中文每分鐘字數、英文每分鐘字數（IReST 2012 的常模，二手轉述）
 const nutOf = w => EN && enOf(w).n || w.nut;
 function labelWords(w){ const e = enOf(w), n = nutOf(w); return [e.t, e.zh, e.m, e.b, n.real, n.sim, n.lic, n.got, n.yes, n.no].join(" ").trim().split(/\s+/).length; }

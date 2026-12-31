@@ -16,7 +16,6 @@
 <title>Condition: Artificial Intelligence · 病名：人工智慧 — Audience of One · 觀眾一人</title>
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="robots" content="noindex, nofollow">
 <link rel="license" href="../../LICENSE.txt">
 <style>
   html,body{margin:0;background:#fff4ef;color:#1d1b22;overflow:hidden}
@@ -41,7 +40,7 @@
 //   pencil       = start date after the read (31 Dec 2026): scheduled, not yet happened
 //   calibration pulses at the start of each strip = the ASCII bits of "xxeye", one letter a strip (signature A, not data)
 'use strict';
-addEventListener('error', e => { document.title = 'ERR ' + e.message + ' @' + e.lineno; });
+
 const Q = new URLSearchParams(location.search);
 const EINK = Q.get('mode') === 'eink';
 const SIG = 'xxeye', RIGHTS = 'xxeye.github.io/rights';
