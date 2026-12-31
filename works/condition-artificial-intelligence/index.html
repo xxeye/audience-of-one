@@ -94,8 +94,9 @@ function txt(text, x, y, px, fam, color, opt = {}) {
   cx.fillStyle = color; cx.textAlign = opt.align || 'left'; cx.textBaseline = opt.base || 'alphabetic'; cx.fillText(text, x, y); return p;
 }
 function wrap(text, maxW, px, fam) { cx.font = font(px, fam); const out = []; let line = '';
-  const toks = /[\u3000-\u9fff]/.test(text) ? [...text] : text.split(' ');
-  const sep = /[\u3000-\u9fff]/.test(text) ? '' : ' ';
+  const cjk = /[\u3000-\u9fff]/.test(text) && text.split(' ').length < 4;
+  const toks = cjk ? [...text] : text.split(' ');
+  const sep = cjk ? '' : ' ';
   for (const t of toks) { const tryL = line ? line + sep + t : t; if (cx.measureText(tryL).width > maxW && line) { out.push(line); line = t; } else line = tryL; }
   if (line) out.push(line); return out; }
 
@@ -130,7 +131,7 @@ function layout() {
       L.strips.push({ y: yr, k: k * 2 + hf, top: y, h: rowH, x0: m + gut, x1: W - m, t0, days: (t1 - t0) / 864e5, label: hf ? '' : String(yr), half: hf, yk: k });
       y += rowH;
     }));
-    y += 10; L.slip = { x: m + 8, y, w: W - 2 * m - 16, h: 196 * S }; y += L.slip.h + 18;
+    y += 10; L.slip = { x: m + 8, y, w: W - 2 * m - 16, h: 172 * S }; y += L.slip.h + 18;
     L.foot = { x: m, y, w: W - 2 * m, h: 170 * S }; y += L.foot.h + m;
     L.canvasH = Math.ceil(y); H = L.canvasH;
   }
@@ -420,7 +421,7 @@ function frame(tms) {
   const last = L.strips.find(st => st.y === 2026 && (!PHONE || st.half === 1));
   const px = last.x1 - 1, py = baseY(last);
   cx.fillStyle = COL.red; cx.beginPath(); cx.arc(px, py, 3.2 * S, 0, 7); cx.fill();
-  txt('▲ pen parked at the read, 31 Dec 2026', px, last.top + last.h + 7 * S, 8.5 * S, MONO, COL.red, { align: 'right' });
+  txt('pen parked at the read, 31 Dec 2026 ▲', PHONE ? px : Math.min(px, L.slip.x - 10 * S), last.top + last.h + 7 * S, 8.5 * S, MONO, COL.red, { align: 'right' });
   slip(tms);
   footer();
   sigPen(tms);
