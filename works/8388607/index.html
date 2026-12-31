@@ -93,14 +93,14 @@ function layout() {
     L.foot = { x: m, y: H - m - footH + 8 * S, w: W - 2 * m, h: footH - 8 * S };
     L.canvasH = H;
   } else {
-    L.head = { x: m, y: m, w: W - 2 * m, h: 232 * S };
+    L.head = { x: m, y: m, w: W - 2 * m, h: 336 * S };
     const top = L.head.y + L.head.h + 10;
     const tw = Math.min(W - 2 * m - 96 * S, 300 * S);
     const ch = Math.max(7, 8.4 * S);
     L.tape = { x: m + 30 * S, y: top, w: tw, h: COLS * ch, vert: true };
     L.cw = ch; L.rh = (tw - 12 * S) / 25;
     L.plot = { x: L.tape.x + tw + 8 * S, y: top, w: W - m - (L.tape.x + tw + 8 * S), h: COLS * ch };
-    L.foot = { x: m, y: top + COLS * ch + 22, w: W - 2 * m, h: 330 * S };
+    L.foot = { x: m, y: top + COLS * ch + 22, w: W - 2 * m, h: 286 * S };
     L.canvasH = L.foot.y + L.foot.h + m;
     document.body.classList.add('scroll');
   }
@@ -219,7 +219,6 @@ function tapeLabels(g) {
     g.textAlign = 'right';
     for (let k = 0; k < N; k++) { const m = 10 + k; if (m % 12) continue; const y = along(colOfMonth(k)) - L.cw / 2;
       g.fillStyle = C.faint; g.fillRect(t.x - 6, y, 5, 1); g.fillStyle = C.dim; g.fillText(String(2013 + m / 12), t.x - 8, y + 5 * S); }
-    g.fillText('xxeye ↓', t.x - 8, along(3));
     g.textAlign = 'center'; g.fillText('2^23', across(slot(23)), t.y - 6 * S); g.fillText('2^0', across(0), t.y - 6 * S);
   }
 }
@@ -275,7 +274,15 @@ function head(g) {
     for (const l of wrap(g, 'bioRxiv doesn’t say. That it is a MySQL MEDIUMINT ceiling is our inference from the number alone.', nwid, 11.5 * S, NARROW)) { g.fillText(l, nx, yy); yy += 14 * S; }
     g.font = font(10.5 * S, ZH); g.fillStyle = C.dim;
     for (const l of wrap(g, 'bioRxiv 沒說。說它是 MySQL MEDIUMINT 的上限，是我們只從數字推出來的。', nwid, 10.5 * S, ZH)) { g.fillText(l, nx, yy); yy += 14 * S; }
-  } else L.phoneNoteY = ny;
+  } else {
+    L.phoneNoteY = ny;
+    let yy = ny + 122 * S;
+    g.fillStyle = C.red; g.font = font(9.5 * S, MONO); g.fillText('WHY 2²³ − 1? · 為什麼', h.x, yy); yy += 15 * S;
+    g.font = font(11.5 * S, NARROW); g.fillStyle = C.ink;
+    for (const l of wrap(g, 'bioRxiv doesn’t say. That it is a MySQL MEDIUMINT ceiling is our inference from the number alone.', h.w, 11.5 * S, NARROW)) { g.fillText(l, h.x, yy); yy += 14 * S; }
+    g.font = font(10.5 * S, ZH); g.fillStyle = C.dim;
+    for (const l of wrap(g, 'bioRxiv 沒說。說它是 MySQL MEDIUMINT 的上限，是我們只從數字推出來的。', h.w, 10.5 * S, ZH)) { g.fillText(l, h.x, yy); yy += 14 * S; }
+  }
 }
 
 function wrap(g, text, maxW, px, fam) { g.font = font(px, fam); const out = []; let line = '';
@@ -291,7 +298,7 @@ function foot(g) {
   const f = L.foot;
   // museum label (signature C)
   const lw = PHONE ? f.w : Math.min(340 * S, f.w * 0.3), lx = PHONE ? f.x : f.x + f.w - lw, ly = PHONE ? f.y + 132 * S : f.y + 6 * S;
-  g.strokeStyle = C.faint; g.lineWidth = 1; g.strokeRect(lx + 0.5, ly + 0.5, lw - 1, (PHONE ? 160 : 118) * S);
+  g.strokeStyle = C.faint; g.lineWidth = 1; g.strokeRect(lx + 0.5, ly + 0.5, lw - 1, (PHONE ? 126 : 118) * S);
   let y = ly + 18 * S; const x = lx + 10 * S, fs = 10.5 * S;
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   g.fillStyle = C.ink; g.font = font(13 * S, NARROW, '700'); g.fillText('8,388,607 · 八百三十八萬八千六百零七', x, y); y += 15 * S;
