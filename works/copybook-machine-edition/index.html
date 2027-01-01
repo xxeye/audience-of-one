@@ -232,7 +232,7 @@ function feat48(get) {          // get(x,y) over a 48 × 48 alpha grid → norma
 }
 const c48 = document.createElement('canvas'); c48.width = c48.height = 48;
 const x48 = c48.getContext('2d', { willReadFrequently: true });
-const cR = document.createElement('canvas'); cR.width = cR.height = R; const xR = cR.getContext('2d');
+const cR = document.createElement('canvas'); cR.width = cR.height = R; const xR = cR.getContext('2d', { willReadFrequently: true });
 function featOfMask(m) {
   const id = xR.createImageData(R, R); for (let i = 0; i < R * R; i++) { id.data[i * 4 + 3] = m[i]; }
   xR.putImageData(id, 0, 0); x48.clearRect(0, 0, 48, 48); x48.imageSmoothingQuality = 'high'; x48.drawImage(cR, 0, 0, 48, 48);
@@ -251,7 +251,7 @@ function buildPool(chars, onStep, done) {
     for (let k = 0; k < n; k++) { const ox = (k % K) * 48, oy = ((k / K) | 0) * 48;
       PF.set(feat48((x, y) => d[((oy + y) * W4 + ox + x) * 4 + 3]), (i0 + k) * FD); }
     i0 += n; onStep(i0, chars.length);
-    if (i0 < chars.length) (EINK ? step() : requestAnimationFrame(step)); else done();
+    if (i0 < chars.length) requestAnimationFrame(step); else done();
   };
   step();
 }
@@ -287,7 +287,7 @@ function makeColumn(model, r, ci, xj) {
 }
 function makeCell(model, mm, r, extra, prev = []) {
   const order = KINDS.slice().sort(() => r() - 0.5);
-  if (r() < 0.45) order.unshift('swap');
+  if (r() < 0.55) order.unshift('swap');
   for (let t = 0; t < 14; t++) {
     const kind = order[t % order.length];
     const cp = makeCopy(model, mm, kind, r, POOL); if (!cp) continue;
@@ -318,11 +318,11 @@ function layout() {
   else { W = innerWidth; H = innerHeight; DPR = Math.min(2, devicePixelRatio || 1); PORT = W < 720 && H > W; }
   const sw = PORT ? 600 : 1200;
   const grid = PORT
-    ? (() => { const S0 = 560 / (COLS * 1.34); return { x: 20, y: 150, S: S0, Z: S0 * 0.34 }; })()
+    ? (() => { const S0 = 560 / (COLS * 1.34); return { x: 20, y: 160, S: S0, Z: S0 * 0.34 }; })()
     : { x: 340, y: 150, S: 56, Z: 56 * 0.34 };
   grid.cw = grid.S + grid.Z; grid.w = grid.cw * COLS; grid.h = grid.S * ROWS;
   if (!PORT) grid.x = 1165 - grid.w;
-  const sh = PORT ? grid.y + grid.h + 700 : 760;
+  const sh = PORT ? grid.y + grid.h + 580 : 760;
   S = EINK ? 1 : PORT ? W / sw : Math.min(W / sw, H / sh);
   const ox = EINK ? 0 : (W - sw * S) / 2, oy = EINK ? 0 : PORT ? 0 : (H - sh * S) / 2;
   L = { sw, sh, ox, oy, grid, panel: PORT ? { x: 30, y: grid.y + grid.h + 78, w: 540 } : { x: 44, y: 44, w: 262 } };
@@ -400,44 +400,44 @@ function drawText(p, sheet, tally) {
   const hx = PORT ? 30 : gr.x - 4, hw = PORT ? 540 : gr.w + 8;
   p.fillStyle = C.ink; p.font = font(22 * s, NARROW, '700'); p.fillText('COPYBOOK · MACHINE EDITION', X(hx), Y(70));
   const w1 = p.measureText('COPYBOOK · MACHINE EDITION').width / s;
-  p.font = font(17 * s, KAI); p.fillText('習字簿・機印本', X(hx + w1 + 12), Y(70));
+  const yz = PORT ? 92 : 70, yc = PORT ? 112 : 92;
+  p.font = font(17 * s, KAI); if (PORT) p.fillText('習字簿・機印本', X(hx), Y(yz)); else p.fillText('習字簿・機印本', X(hx + w1 + 12), Y(yz));
   p.font = font(11 * s, SANS); p.fillStyle = C.dim;
-  p.fillText('Class: Big5, level 1 (5,401 characters, 1984)   ·   班級：Big5 常用字', X(hx), Y(92));
+  p.fillText('Class: Big5, level 1 (5,401 characters, 1984)   ·   班級：Big5 常用字', X(hx), Y(yc));
   p.textAlign = 'right';
-  p.fillText('Name 姓名 ____________', X(hx + hw), Y(70));
-  p.fillText('Lesson ' + (sheet.n % LESSONS.length + 1) + ' of ' + LESSONS.length + '  第 ' + (sheet.n % LESSONS.length + 1) + ' 課', X(hx + hw), Y(92));
+  p.fillText('Name 姓名 ____________', X(hx + hw), Y(yz));
+  p.fillText('Lesson ' + (sheet.n % LESSONS.length + 1) + ' of ' + LESSONS.length + '  第 ' + (sheet.n % LESSONS.length + 1) + ' 課', X(hx + hw), Y(PORT ? 70 : 92));
   p.textAlign = 'left'; p.fillStyle = C.ink2; p.font = font(12 * s, SANS, '600');
-  p.fillText('Top row, right to left:  \u201c' + sheet.en + '\u201d', X(hx), Y(116));
+  p.fillText('Top row, right to left:  \u201c' + sheet.en + '\u201d', X(hx), Y(PORT ? 134 : 116));
   p.font = font(10 * s, MONO); p.fillStyle = C.faint; p.textAlign = 'right';
-  p.fillText('read ← · 由右往左讀', X(hx + hw), Y(116));
+  if (!PORT) p.fillText('read ← · 由右往左讀', X(hx + hw), Y(116));
   p.textAlign = 'center'; p.font = font(9.5 * s, MONO); p.fillStyle = C.dim;
-  const xj = cellXY(COLS - 1, 0); p.fillText('UNICODE 17.0 · 2025', X(xj.x + gr.cw / 2), Y(gr.y - 9));
+  const xj = cellXY(COLS - 1, 0); if (PORT) p.textAlign = 'left'; p.fillText('UNICODE 17.0 · 2025', X(PORT ? xj.x : xj.x + gr.cw / 2), Y(gr.y - (PORT ? 3 : 9)));
   p.textAlign = 'left';
   // panel
   let y = pn.y + (PORT ? 0 : 24); const x = pn.x, w = pn.w;
   const lh = PORT ? 17 : 15.2, fe = PORT ? 13 : 11.6, fz = PORT ? 12.5 : 11.2;
-  if (!PORT) { p.fillStyle = C.ink; p.font = font(27 * s, NARROW, '700'); p.fillText('Copybook,', X(x), Y(y)); y += 28; p.fillText('Machine Edition', X(x), Y(y)); y += 26;
-    p.font = font(19 * s, KAI); p.fillText('習字簿，機印本', X(x), Y(y)); y += 24; }
+  if (!PORT) { p.fillStyle = C.ink; p.font = font(27 * s, NARROW, '700'); p.fillText('Copybook,', X(x), Y(y)); y += 28; p.fillText('Machine Edition', X(x), Y(y)); y += 25;
+    p.font = font(19 * s, KAI); p.fillText('習字簿，機印本', X(x), Y(y)); y += 22; }
   const para = (en, zh) => { p.fillStyle = C.ink2; p.font = font(fe * s, SANS); y = wrapS(p, en, x, y, w, lh, false); y += 2;
     p.fillStyle = C.dim; p.font = font(fz * s, ZH); y = wrapS(p, zh, x, y, w, lh, true); y += 8; };
-  para('The top character of each column is real: one of the 5,401 \u201cfrequently used\u201d characters of Big5, the 1984 Taiwanese encoding, decoded just now by your browser. Each one under it was put together by this page from parts of real characters.',
-       '每一行最上面的字是真的：Big5（1984 年台灣的編碼）5,401 個常用字之一，剛剛由你的瀏覽器解出來。底下每一個字，都是這一頁拿真字的零件拼的。');
-  para('A small reader on the page (24 \u00d7 24 pixels, no trained model) compares every copy with all 5,401 characters and circles the ones it takes for the model. Beside each copy: its score, or what it read instead.',
-       '頁上有個小閱讀器（24×24 像素，沒有訓練過的模型），把每個抄寫拿去跟 5,401 個字比，認成範字的就圈起來。旁邊寫的是分數，或它認成了哪個字。');
+  para('The top of each column is a real character, one of the 5,401 \u201cfrequently used\u201d in Big5 (Taiwan, 1984), decoded just now by your browser. Everything under it was pieced together by this page from parts of real characters.',
+       '每行最上面是真字：Big5（台灣，1984）5,401 個常用字之一，剛剛由你的瀏覽器解出來。底下每一個，都是這一頁拿真字的零件拼的。');
+  para('A small reader (24 \u00d7 24 pixels, no trained model) compares each copy with all 5,401 and circles the ones it takes for the model. Beside each: its score, or what it read instead.',
+       '小閱讀器（24×24 像素，沒有訓練過的模型）拿每一個去跟 5,401 個字比，認成範字就圈起來。旁邊是分數，或它認成的字。');
   // tally
   y += 4; p.fillStyle = C.red; p.font = font(34 * s, NARROW, '700'); const tx = tally.ok + ' / ' + tally.n; p.fillText(tx, X(x), Y(y + 24));
   const tw = p.measureText(tx).width / s; p.font = font(12 * s, SANS, '600'); p.fillText('circled', X(x + tw + 10), Y(y + 11)); p.font = font(12 * s, ZH, '600'); p.fillText('圈起來', X(x + tw + 10), Y(y + 26));
   p.fillStyle = C.ink2; p.font = font(11 * s, SANS); p.fillText('identical to the model: 0 of ' + tally.n + ' · 跟範字一樣：0', X(x), Y(y + 44)); y += 62;
   const xjt = sheet.extj, cps = 'U+' + xjt.cp.toString(16).toUpperCase();
   const how = xjt.drawn ? ['as a glyph from one of its fonts', '用它某個字型畫出了字形'] : xjt.blank ? ['as nothing at all', '什麼也沒畫'] : ['as an empty box, the same as a code point with no character', '畫成空框，跟沒有字的碼位一樣'];
-  para(`The last column is newer: ${cps}, one of 4,298 rare and historic characters added to Unicode 17.0 in September 2025. This device drew it ${how[0]}. The copies are copies of that.`,
-       `最後一行是新字：${cps}，2025 年 9 月 Unicode 17.0 加進來的 4,298 個罕用、歷史字之一。這台裝置${how[1]}。底下抄的就是那個。`);
-  const yMain = y; y = PORT ? y + 6 : L.sh - 150;
-  if (y < yMain) y = yMain;
+  para(`Last column: ${cps}, one of 4,298 rare and historic characters added to Unicode 17.0 in September 2025. This device drew it ${how[0]}. The copies copy that.`,
+       `最後一行：${cps}，2025 年 9 月加進 Unicode 17.0 的 4,298 個罕用、歷史字之一。這台裝置${how[1]}。底下抄的就是它。`);
+  y += 2;
   p.fillStyle = C.faint; p.font = font((PORT ? 11 : 10) * s, SANS);
-  y = wrapS(p, 'After Xu Bing\u2019s A Book from the Sky, about 4,000 invented characters made to look like writing. The form and every character here are this page\u2019s own.', x, y, w, lh * 0.9, false);
+  y = wrapS(p, 'After Xu Bing\u2019s A Book from the Sky: about 4,000 invented characters made to look like writing. The form and the characters here are this page\u2019s own.', x, y, w, lh * 0.9, false);
   p.font = font((PORT ? 10.5 : 9.6) * s, ZH);
-  y = wrapS(p, '向徐冰《天書》致意：約四千個做得像字的自造字。這裡的形式和每一個字，都是這一頁自己的。', x, y, w, lh * 0.9, true);
+  y = wrapS(p, '向徐冰《天書》致意：約四千個做得像字的自造字。這裡的形式和字都是這一頁自己的。', x, y, w, lh * 0.9, true);
   L.commentY = y + 8;
   // museum label (signature C)
   const ly = PORT ? L.sh - 46 : L.sh - 52;
@@ -577,7 +577,10 @@ if (LIST.length < 1000) {
   frame(0);
 } else {
   if (!EINK) { const tick = () => { if (!SHEET) { frame(performance.now()); requestAnimationFrame(tick); } }; requestAnimationFrame(tick); }
-  buildPool(LIST, (i, n) => { LOAD.msg = `decoding Big5 in this browser: ${i.toLocaleString('en-US')} / ${n.toLocaleString('en-US')} characters · 正在解 Big5`; }, begin);
+  const warm = () => { for (const c of LIST.slice(0, 64)) glyph(c); MASKS.clear(); };
+  const go = () => buildPool(LIST, (i, n) => { LOAD.msg = `decoding Big5 in this browser: ${i.toLocaleString('en-US')} / ${n.toLocaleString('en-US')} characters · 正在解 Big5`; }, begin);
+  const fl = document.fonts && document.fonts.load ? Promise.all([document.fonts.load(font(48, KAI), '永看'), document.fonts.ready]) : Promise.resolve();
+  fl.catch(() => 0).then(() => { warm(); requestAnimationFrame(() => requestAnimationFrame(() => { warm(); setTimeout(go, 120); })); });
 }
 console.log('Big5 level 1 decoded here:', LIST.length, 'characters');
 
