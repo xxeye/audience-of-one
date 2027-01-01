@@ -535,7 +535,7 @@ function nameSig(p, now) {   // typing xxeye: the teacher writes the name in (si
   const gr = L.grid, hx = PORT ? 30 : gr.x - 4, hw = PORT ? 540 : gr.w + 8, k = Math.min(1, (now - NAME) / 900);
   const yz = PORT ? 92 : 70, yu = PORT ? 112 : 104;
   p.save(); p.fillStyle = C.red; p.font = font(20 * S, KAI); p.textAlign = 'center';
-  const tw = p.measureText(SIG).width, cx = X(hx + hw - 44);
+  const tw = p.measureText(SIG).width, cx = X(hx + hw - 36);
   p.beginPath(); p.rect(cx - tw / 2 - 2, Y(yz - 24), (tw + 4) * k, 30 * S); p.clip();
   p.fillText(SIG, cx, Y(yz - 3)); p.restore();
   p.save(); p.globalAlpha = k; p.fillStyle = C.red; p.font = font(9.5 * S, MONO); p.textAlign = 'right'; p.fillText('https://' + RIGHTS + '/', X(hx + hw), Y(yu)); p.restore();
