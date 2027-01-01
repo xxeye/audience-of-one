@@ -1,0 +1,579 @@
+<!doctype html>
+<!--
+  Copybook, Machine Edition · 習字簿，機印本 — Audience of One · 觀眾一人
+  © 2027 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data: the 5,401 "frequently used" characters of Big5 (1984, lead bytes A4 40 – C6 7E), decoded at load time by the viewer's
+  own browser (TextDecoder 'big5', WHATWG Encoding Standard); nothing of the list is stored in this file.
+  One Unicode 17.0 fact: CJK Unified Ideographs Extension J, 4,298 characters, U+323B0..U+33479 (September 2025).
+  Every character below a model is assembled by this page from parts of real characters, drawn with the viewer's own fonts.
+  The "reader" is this page's own 24 × 24 template matcher, not an OCR product; its numbers are similarity scores.
+  After Xu Bing's A Book from the Sky (influence only: no characters, pages or layout of that work are used).
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2027 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<title>Copybook, Machine Edition · 習字簿，機印本 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noindex, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<style>
+  html,body{margin:0;background:#2a2824;overflow:hidden}
+  body.scroll{overflow-x:hidden;overflow-y:auto}
+  body.eink{background:#fff;overflow:auto}
+  canvas{display:block}
+  #tip{position:fixed;display:none;pointer-events:none;font:12px/1.5 Consolas,"DejaVu Sans Mono",monospace;color:#23262d;background:#fffdf6;border:1px solid #cf2e25;padding:6px 9px;white-space:pre;z-index:2}
+  body.eink #tip{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Copybook, Machine Edition. A pale green-ruled practice sheet of the kind used in Taiwanese schools, columns read right to left. The top character of each column is a real, common character, decoded by your own browser from the Big5 table. Every character below it was assembled by the page from parts of other real characters: a swapped half, a missing stroke, an extra dot. A small reader on the page compares each copy with all 5,401 characters and circles in red the ones it takes for the model, with a score beside it. The last column copies a character added to Unicode in 2025, which most devices draw as an empty box."></canvas>
+<div id="tip"></div>
+<script>
+// 《習字簿，機印本》 xxeye，2027-01-01。 © 2027 xxeye · https://xxeye.github.io/rights/
+//   column     = one lesson; read right to left; the top cell is the model, a real Big5 level-1 character
+//   copies     = nine characters assembled from parts of real characters (swap a half, drop a stroke group, add a dot, mirror, swap sides)
+//   red circle = this page's reader (24 × 24, cosine similarity over all 5,401) read the copy as the model
+//   side strip = where a child writes zhuyin; here the reader writes its score, or what it read instead
+//   last column= one character of Unicode 17.0 Extension J, drawn however this device can draw it
+//   perforation= the tear-off slots at the left edge carry the ASCII bits of "xxeye" (signature A, not data)
+'use strict';
+
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const SIG = 'xxeye', RIGHTS = 'xxeye.github.io/rights';
+const SEED = [...SIG].reduce((a, c) => a * 131 + c.charCodeAt(0), 7) >>> 0;   // seed from the char codes of xxeye (signature D)
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+console.log('%cCopybook, Machine Edition · 習字簿，機印本\n© 2027 xxeye · https://' + RIGHTS + '/', 'font:12px monospace;color:#cf2e25');
+
+const KAI = '"DFKai-SB","BiauKai","Kaiti TC","TW-Kai","AR PL UKai TW","AR PL UKai TW MBE","STKaiti","KaiTi","Noto Serif CJK TC","Noto Serif TC","PMingLiU","Songti TC",serif';
+const ZH = '"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","Noto Sans TC",sans-serif';
+const NARROW = 'Bahnschrift,"DIN Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif';
+const SANS = '"Segoe UI",Bahnschrift,"Helvetica Neue",Arial,' + ZH;
+const MONO = 'Consolas,"SF Mono",Menlo,"DejaVu Sans Mono",monospace';
+const font = (px, fam, w = '400') => `${w} ${px.toFixed(1)}px ${fam}`;
+
+// ── lessons: the top row of each sheet is a real sentence (my words), read right to left ──
+const LESSONS = [
+  ['看起來都對其實都不是', 'They all look right. None of them is.'],
+  ['老師說很工整謝謝老師', 'Teacher says: very neat. Thank you, teacher.'],
+  ['多一點少一撇算對了嗎', 'One dot too many, one stroke short: still right?'],
+  ['字很漂亮只是世上沒有', 'Lovely handwriting. The world just doesn\u2019t have these.'],
+  ['全都圈起來因為看來像', 'All circled, because they look the part.'],
+  ['這本作業請機器來改吧', 'Let the machine mark this one.'],
+];
+const EXTJ0 = 0x323B0, EXTJ_N = 4298;           // Unicode 17.0, CJK Unified Ideographs Extension J, U+323B0..U+33479
+const NOTDEF = 0x3347E;                          // reserved code point in the same block: whatever a device draws for "no character"
+const COLS = 11, ROWS = 10;                      // 10 lesson columns + 1 Extension J column; 1 model + 9 copies
+
+// ── the list: Big5 level 1, decoded by this browser ──
+function big5L1() {
+  const out = []; let td;
+  try { td = new TextDecoder('big5'); } catch (e) { return out; }
+  const LO = []; for (let b = 0x40; b <= 0x7E; b++) LO.push(b); for (let b = 0xA1; b <= 0xFE; b++) LO.push(b);
+  for (let hi = 0xA4; hi <= 0xC6; hi++) for (const lo of LO) {
+    const v = hi * 256 + lo; if (v < 0xA440 || v > 0xC67E) continue;
+    const c = td.decode(new Uint8Array([hi, lo]));
+    if (c && c !== '\uFFFD' && [...c].length === 1) out.push(c);
+  }
+  return out;
+}
+
+// ── glyph masks at R × R, drawn with the viewer's own fonts ──
+const R = 120;
+const gcv = document.createElement('canvas'); gcv.width = gcv.height = R;
+const gx = gcv.getContext('2d', { willReadFrequently: true });
+const MASKS = new Map();
+function glyph(ch) {
+  let m = MASKS.get(ch); if (m) return m;
+  gx.clearRect(0, 0, R, R); gx.fillStyle = '#000'; gx.font = font(R * 0.84, KAI); gx.textAlign = 'center'; gx.textBaseline = 'middle';
+  gx.fillText(ch, R / 2, R * 0.53);
+  const d = gx.getImageData(0, 0, R, R).data; m = new Uint8Array(R * R);
+  for (let i = 0; i < R * R; i++) m[i] = d[i * 4 + 3];
+  if (MASKS.size > 2400) MASKS.delete(MASKS.keys().next().value);
+  MASKS.set(ch, m); return m;
+}
+const inkSum = m => { let s = 0; for (let i = 0; i < m.length; i++) s += m[i]; return s; };
+const diff = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s; };
+
+// where the character can be cut: a low valley in the column (left|right) or row (top/bottom) ink profile
+function split(m) {
+  const col = new Float32Array(R), row = new Float32Array(R);
+  for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) { const v = m[y * R + x]; col[x] += v; row[y] += v; }
+  const best = (p) => {
+    let lo = 0, hi = R - 1; while (lo < R && p[lo] < 1) lo++; while (hi > 0 && p[hi] < 1) hi--;
+    if (hi - lo < R * 0.4) return null;
+    let mean = 0; for (let i = lo; i <= hi; i++) mean += p[i]; mean /= (hi - lo + 1);
+    let bi = -1, bv = 1e9;
+    for (let i = Math.round(lo + (hi - lo) * 0.28); i <= Math.round(lo + (hi - lo) * 0.66); i++) {
+      const v = (p[i - 1] + p[i] * 2 + p[i + 1]) / 4; if (v < bv) { bv = v; bi = i; } }
+    return bi < 0 ? null : { at: bi, q: bv / mean };
+  };
+  const v = best(col), h = best(row);
+  const cands = [];
+  if (v && v.q < 0.16) cands.push({ dir: 'v', at: v.at, q: v.q });
+  if (h && h.q < 0.16) cands.push({ dir: 'h', at: h.at, q: h.q });
+  cands.sort((a, b) => a.q - b.q);
+  return cands[0] || null;
+}
+
+// connected groups of strokes (8-connected, on a low threshold so the soft edges come along)
+function components(m) {
+  const lab = new Int32Array(R * R).fill(-1), comps = [], st = [];
+  for (let i = 0; i < R * R; i++) {
+    if (m[i] < 40 || lab[i] >= 0) continue;
+    const c = { px: [], x0: R, y0: R, x1: 0, y1: 0, ink: 0 }; lab[i] = comps.length; st.push(i);
+    while (st.length) { const j = st.pop(), x = j % R, y = (j / R) | 0; c.px.push(j); c.ink += m[j];
+      if (x < c.x0) c.x0 = x; if (x > c.x1) c.x1 = x; if (y < c.y0) c.y0 = y; if (y > c.y1) c.y1 = y;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= R || yy >= R) continue; const k = yy * R + xx; if (m[k] >= 40 && lab[k] < 0) { lab[k] = comps.length; st.push(k); } } }
+    comps.push(c);
+  }
+  return comps;
+}
+
+// ── the machine: five ways to make a copy that is not the model ──
+const KINDS = ['swap', 'drop', 'dot', 'mirror', 'sides'];
+function makeCopy(model, mm, kind, r, POOL) {
+  const sp = split(mm), out = new Uint8Array(R * R);
+  if (kind === 'swap' && sp) {
+    for (let t = 0; t < 60; t++) {
+      const d = POOL[(r() * POOL.length) | 0]; if (d === model) continue;
+      const dm = glyph(d), ds = split(dm);
+      if (!ds || ds.dir !== sp.dir || Math.abs(ds.at - sp.at) > R * 0.1) continue;
+      const keepFirst = r() < 0.5;
+      for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) {
+        const a = sp.dir === 'v' ? x : y, first = a < sp.at;
+        let v;
+        if (first === keepFirst) v = mm[y * R + x];
+        else { const o = ds.at - sp.at; const xx = sp.dir === 'v' ? x + o : x, yy = sp.dir === 'h' ? y + o : y;
+          v = (xx >= 0 && yy >= 0 && xx < R && yy < R) ? dm[yy * R + xx] : 0; }
+        out[y * R + x] = v;
+      }
+      if (diff(out, dm) < inkSum(dm) * 0.12) continue;      // that would just be the donor, a real character
+      const side = sp.dir === 'v' ? (keepFirst ? ['left', 'right', '左', '右'] : ['right', 'left', '右', '左']) : (keepFirst ? ['top', 'bottom', '上', '下'] : ['bottom', 'top', '下', '上']);
+      return { m: out, en: `the ${side[0]} of ${model} + the ${side[1]} of ${d}`, zh: `${model}的${side[2]}半 ＋ ${d}的${side[3]}半`, kind };
+    }
+    return null;
+  }
+  if (kind === 'drop' || kind === 'dot') {
+    const cs = components(mm); if (cs.length < 2) return null;
+    const total = cs.reduce((s, c) => s + c.ink, 0);
+    if (kind === 'drop') {
+      const ok = cs.filter(c => c.ink < total * 0.45 && c.ink > total * 0.02); if (!ok.length) return null;
+      const c = ok[(r() * ok.length) | 0]; out.set(mm); for (const j of c.px) out[j] = 0;
+      return { m: out, en: `${model} with one group of strokes left out`, zh: `${model}，少了一組筆畫`, kind };
+    }
+    const small = cs.filter(c => c.ink < total * 0.08).sort((a, b) => a.ink - b.ink); if (!small.length) return null;
+    const c = small[0], w = c.x1 - c.x0 + 1, h = c.y1 - c.y0 + 1; out.set(mm);
+    const tries = [[w + 4, 0], [-w - 4, 0], [0, -h - 4], [0, h + 4], [w + 3, -h - 3], [-w - 3, h + 3], [w + 3, h + 3], [-w - 3, -h - 3]];
+    for (let t = tries.length - 1; t > 0; t--) { const k = (r() * (t + 1)) | 0; [tries[t], tries[k]] = [tries[k], tries[t]]; }
+    for (const [dx, dy] of tries) {
+      let hit = 0, inside = true;
+      for (const j of c.px) { const x = j % R + dx, y = ((j / R) | 0) + dy; if (x < 6 || y < 6 || x >= R - 6 || y >= R - 6) { inside = false; break; }
+        for (let yy = y - 2; yy <= y + 2; yy++) for (let xx = x - 2; xx <= x + 2; xx++) hit += mm[yy * R + xx] > 60 ? 1 : 0; }
+      if (!inside || hit > 0) continue;
+      for (const j of c.px) { const x = j % R + dx, y = ((j / R) | 0) + dy; out[y * R + x] = Math.max(out[y * R + x], mm[j]); }
+      return { m: out, en: `${model} with one dot too many`, zh: `${model}，多一點`, kind };
+    }
+    return null;
+  }
+  if ((kind === 'mirror' || kind === 'sides') && sp && sp.dir === 'v') {
+    const s = sp.at;
+    for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) {
+      let v;
+      if (kind === 'mirror') { const firstHalf = x < s; v = firstHalf ? mm[y * R + (s - 1 - x)] : mm[y * R + x]; }
+      else { const w2 = R - s; v = x < w2 ? mm[y * R + x + s] : mm[y * R + x - w2]; }
+      out[y * R + x] = v;
+    }
+    if (kind === 'mirror') return { m: out, en: `${model} with its left side mirrored`, zh: `${model}，左半邊左右顛倒`, kind };
+    return { m: out, en: `${model} with its left and right swapped`, zh: `${model}，左右對調`, kind };
+  }
+  return null;
+}
+
+// ── the reader: 24 × 24, softened, compared with every character in the list ──
+const F = 24, FD = F * F;
+function feat48(get) {          // get(x,y) over a 48 × 48 alpha grid → normalised 24 × 24 vector
+  const a = new Float32Array(FD), b = new Float32Array(FD);
+  for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) a[y * F + x] = get(2 * x, 2 * y) + get(2 * x + 1, 2 * y) + get(2 * x, 2 * y + 1) + get(2 * x + 1, 2 * y + 1);
+  for (let y = 0; y < F; y++) for (let x = 0; x < F; x++) { let s = 0, n = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= F || yy >= F) continue; s += a[yy * F + xx]; n++; }
+    b[y * F + x] = s / n; }
+  let mu = 0; for (let i = 0; i < FD; i++) mu += b[i]; mu /= FD;
+  let nn = 0; for (let i = 0; i < FD; i++) { b[i] -= mu; nn += b[i] * b[i]; } nn = Math.sqrt(nn) || 1;
+  for (let i = 0; i < FD; i++) b[i] /= nn;
+  return b;
+}
+const c48 = document.createElement('canvas'); c48.width = c48.height = 48;
+const x48 = c48.getContext('2d', { willReadFrequently: true });
+const cR = document.createElement('canvas'); cR.width = cR.height = R; const xR = cR.getContext('2d');
+function featOfMask(m) {
+  const id = xR.createImageData(R, R); for (let i = 0; i < R * R; i++) { id.data[i * 4 + 3] = m[i]; }
+  xR.putImageData(id, 0, 0); x48.clearRect(0, 0, 48, 48); x48.imageSmoothingQuality = 'high'; x48.drawImage(cR, 0, 0, 48, 48);
+  const d = x48.getImageData(0, 0, 48, 48).data; return feat48((x, y) => d[(y * 48 + x) * 4 + 3]);
+}
+let POOL = [], PF = null;        // the list and its reader features
+function buildPool(chars, onStep, done) {
+  POOL = chars; PF = new Float32Array(chars.length * FD);
+  const K = 32, cv = document.createElement('canvas'); cv.width = cv.height = 48 * K; const g = cv.getContext('2d', { willReadFrequently: true });
+  let i0 = 0;
+  const step = () => {
+    g.clearRect(0, 0, cv.width, cv.height); g.fillStyle = '#000'; g.font = font(48 * 0.84, KAI); g.textAlign = 'center'; g.textBaseline = 'middle';
+    const n = Math.min(K * K, chars.length - i0);
+    for (let k = 0; k < n; k++) g.fillText(chars[i0 + k], (k % K) * 48 + 24, ((k / K) | 0) * 48 + 48 * 0.53);
+    const d = g.getImageData(0, 0, cv.width, cv.height).data, W4 = cv.width;
+    for (let k = 0; k < n; k++) { const ox = (k % K) * 48, oy = ((k / K) | 0) * 48;
+      PF.set(feat48((x, y) => d[((oy + y) * W4 + ox + x) * 4 + 3]), (i0 + k) * FD); }
+    i0 += n; onStep(i0, chars.length);
+    if (i0 < chars.length) (EINK ? step() : requestAnimationFrame(step)); else done();
+  };
+  step();
+}
+function read(m, extra) {      // → {ch, s}
+  const f = featOfMask(m); let best = -2, bi = -1;
+  for (let i = 0, o = 0; i < POOL.length; i++, o += FD) { let s = 0; for (let k = 0; k < FD; k++) s += f[k] * PF[o + k]; if (s > best) { best = s; bi = i; } }
+  let ch = POOL[bi];
+  if (extra) { const s = dot(f, extra.f); if (s > best) { best = s; ch = extra.ch; } }
+  return { ch, s: best };
+}
+const dot = (a, b) => { let s = 0; for (let k = 0; k < a.length; k++) s += a[k] * b[k]; return s; };
+
+// ── a sheet ──
+let SHEET = null;
+function makeSheet(n) {
+  const r = rng(SEED + n * 7919);
+  const [text, en] = LESSONS[n % LESSONS.length];
+  const cols = [];
+  for (let c = 0; c < COLS - 1; c++) cols.push(makeColumn([...text][c], r, c));
+  // the last column: a character from Extension J, as this device draws it
+  const cp = EXTJ0 + ((r() * EXTJ_N) | 0), ch = String.fromCodePoint(cp);
+  const mm = glyph(ch), nd = glyph(String.fromCodePoint(NOTDEF));
+  const ink = inkSum(mm), drawn = ink > 0 && diff(mm, nd) > inkSum(nd) * 0.05 + 200;
+  const xc = makeColumn(ch, r, COLS - 1, { cp, drawn, blank: ink === 0 });
+  return { n, text, en, cols: [...cols, xc], extj: { cp, drawn, blank: ink === 0 } };
+}
+function makeColumn(model, r, ci, xj) {
+  const mm = glyph(model), col = { model, mm, cells: [], xj, ci };
+  const extra = xj ? { ch: model, f: featOfMask(mm) } : null;
+  col.extra = extra;
+  for (let k = 0; k < ROWS - 1; k++) col.cells.push(makeCell(model, mm, r, extra));
+  return col;
+}
+function makeCell(model, mm, r, extra) {
+  const order = KINDS.slice().sort(() => r() - 0.5);
+  if (r() < 0.45) order.unshift('swap');
+  for (let t = 0; t < 14; t++) {
+    const kind = order[t % order.length];
+    const cp = makeCopy(model, mm, kind, r, POOL); if (!cp) continue;
+    if (diff(cp.m, mm) < Math.max(inkSum(mm) * 0.05, 2000)) continue;       // never the model itself
+    const rd = read(cp.m, extra);
+    if (rd.ch !== model && rd.s > 0.965 && t < 12) continue;                   // too close to another real character: throw it out
+    return { ...cp, rd, ok: rd.ch === model };
+  }
+  // fallback: nothing could be cut; the machine shifts the model by a few pixels and drops a corner
+  const out = new Uint8Array(R * R); const dx = 3 + ((r() * 4) | 0);
+  for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) out[y * R + x] = (x - dx >= 0 && !(x > R * 0.6 && y > R * 0.6)) ? mm[y * R + x - dx] : 0;
+  const rd = read(out, extra);
+  return { m: out, en: `${model}, slipped sideways with a corner missing`, zh: `${model}，歪了、缺一角`, kind: 'slip', rd, ok: rd.ch === model };
+}
+
+// ── canvas, layout ──
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+let W, H, DPR, S, PORT, L;
+const C = EINK
+  ? { desk: '#fff', paper: '#fff', ink: '#000', ink2: '#000', grid: '#777', grid2: '#aaa', red: '#000', dim: '#333', faint: '#888', copy: '#111' }
+  : { desk: '#2a2824', paper: '#f3eedf', ink: '#23262d', ink2: '#3a3e47', grid: '#79ae90', grid2: '#b8d6c3', red: '#cf2e25', dim: '#59606b', faint: '#98a09a', copy: '#2c313b' };
+
+function layout() {
+  if (EINK) { W = 1200; H = 760; DPR = 1; PORT = false; }
+  else { W = innerWidth; H = innerHeight; DPR = Math.min(2, devicePixelRatio || 1); PORT = W < 720 && H > W; }
+  const sw = PORT ? 600 : 1200;
+  const grid = PORT
+    ? (() => { const S0 = 560 / (COLS * 1.34); return { x: 20, y: 150, S: S0, Z: S0 * 0.34 }; })()
+    : { x: 340, y: 150, S: 56, Z: 56 * 0.34 };
+  grid.cw = grid.S + grid.Z; grid.w = grid.cw * COLS; grid.h = grid.S * ROWS;
+  if (!PORT) grid.x = 1165 - grid.w;
+  const sh = PORT ? grid.y + grid.h + 700 : 760;
+  S = EINK ? 1 : PORT ? W / sw : Math.min(W / sw, H / sh);
+  const ox = EINK ? 0 : (W - sw * S) / 2, oy = EINK ? 0 : PORT ? 0 : (H - sh * S) / 2;
+  L = { sw, sh, ox, oy, grid, panel: PORT ? { x: 30, y: grid.y + grid.h + 34, w: 540 } : { x: 44, y: 44, w: 262 } };
+  const ch = PORT ? Math.ceil(sh * S) : H;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(ch * DPR); cv.style.width = W + 'px'; cv.style.height = ch + 'px';
+  document.body.classList.toggle('scroll', PORT); document.body.classList.toggle('eink', EINK);
+  paperLayer = null;
+}
+// sheet coords → device
+const X = x => L.ox + x * S, Y = y => L.oy + y * S;
+function cellXY(c, row) { const gr = L.grid; const x = gr.x + (COLS - 1 - c) * gr.cw; return { x, y: gr.y + row * gr.S, S: gr.S, Z: gr.Z }; }
+
+// ── paper, grid and fixed text, drawn once per size ──
+let paperLayer = null;
+function drawPaper() {
+  const pl = document.createElement('canvas'); pl.width = cv.width; pl.height = cv.height; const p = pl.getContext('2d');
+  p.setTransform(DPR, 0, 0, DPR, 0, 0);
+  p.fillStyle = C.desk; p.fillRect(0, 0, W, cv.height / DPR);
+  if (!EINK) { p.save(); p.shadowColor = 'rgba(0,0,0,.45)'; p.shadowBlur = 26 * S; p.shadowOffsetY = 6 * S; p.fillStyle = C.paper; p.fillRect(X(0), Y(0), L.sw * S, L.sh * S); p.restore(); }
+  p.fillStyle = C.paper; p.fillRect(X(0), Y(0), L.sw * S, L.sh * S);
+  // fibres
+  const fr = rng(SEED ^ 0x5eed);
+  if (!EINK) { for (let i = 0; i < 2600; i++) { const x = fr() * L.sw, y = fr() * L.sh, a = fr() * Math.PI, l = 2 + fr() * 9;
+    p.strokeStyle = `rgba(120,105,70,${0.03 + fr() * 0.05})`; p.lineWidth = 0.6 * S; p.beginPath(); p.moveTo(X(x), Y(y)); p.lineTo(X(x + Math.cos(a) * l), Y(y + Math.sin(a) * l)); p.stroke(); } }
+  // perforation at the left edge: slot lengths are the ASCII bits of "xxeye" (signature A)
+  const bits = [...SIG].map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join('');
+  const px = PORT ? L.sw - 14 : 16, py0 = PORT ? 40 : 40, py1 = L.sh - 40, step = (py1 - py0) / bits.length;
+  p.fillStyle = EINK ? '#bbb' : 'rgba(89,96,107,.35)';
+  for (let i = 0; i < bits.length; i++) { const len = bits[i] === '1' ? step * 0.72 : step * 0.34; p.fillRect(X(px - 1), Y(py0 + i * step), 2 * S, len * S); }
+  // grid
+  const gr = L.grid; p.lineWidth = Math.max(1, 1.1 * S);
+  for (let c = 0; c < COLS; c++) for (let row = 0; row < ROWS; row++) {
+    const { x, y } = cellXY(c, row);
+    p.strokeStyle = C.grid2; p.setLineDash([3 * S, 3 * S]); p.lineWidth = Math.max(0.8, 0.8 * S);
+    p.beginPath(); p.moveTo(X(x + gr.S / 2), Y(y + 3)); p.lineTo(X(x + gr.S / 2), Y(y + gr.S - 3)); p.moveTo(X(x + 3), Y(y + gr.S / 2)); p.lineTo(X(x + gr.S - 3), Y(y + gr.S / 2)); p.stroke();
+    p.setLineDash([]);
+  }
+  p.strokeStyle = C.grid; p.lineWidth = Math.max(1, 1.2 * S);
+  for (let c = 0; c < COLS; c++) { const { x } = cellXY(c, 0);
+    p.strokeRect(X(x), Y(gr.y), gr.S * S, gr.h * S); p.strokeRect(X(x + gr.S), Y(gr.y), gr.Z * S, gr.h * S);
+    for (let row = 1; row < ROWS; row++) { p.beginPath(); p.moveTo(X(x), Y(gr.y + row * gr.S)); p.lineTo(X(x + gr.S), Y(gr.y + row * gr.S)); p.stroke(); } }
+  p.lineWidth = Math.max(1.5, 2 * S); p.strokeRect(X(gr.x - 4), Y(gr.y - 4), (gr.w + 8) * S, (gr.h + 8) * S);
+  // model row shading
+  p.fillStyle = EINK ? 'rgba(0,0,0,.045)' : 'rgba(121,174,144,.10)'; p.fillRect(X(gr.x), Y(gr.y), gr.w * S, gr.S * S);
+  // Extension J column divider
+  const xj = cellXY(COLS - 1, 0).x; p.strokeStyle = C.grid; p.setLineDash([2 * S, 2 * S]); p.beginPath(); p.moveTo(X(xj + gr.cw + 0.5), Y(gr.y - 4)); p.lineTo(X(xj + gr.cw + 0.5), Y(gr.y + gr.h + 4)); p.stroke(); p.setLineDash([]);
+  if (EINK) einkFibres(p);
+  paperLayer = pl;
+}
+// e-ink: a faint ordered dither over the margins; inside the letters "xxeye" the Bayer phase is shifted (signature B)
+function einkFibres(p) {
+  const x0 = 24, y0 = L.sh - 30, w = 300, h = 26;
+  const mk = document.createElement('canvas'); mk.width = w; mk.height = h; const m = mk.getContext('2d');
+  m.fillStyle = '#000'; m.font = font(h * 0.9, NARROW, '700'); m.textAlign = 'left'; m.textBaseline = 'middle'; m.fillText('xxeye', 8, h * 0.55);
+  const md = m.getImageData(0, 0, w, h).data, id = p.getImageData(x0, y0, w, h), d = id.data;
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const inL = md[(y * w + x) * 4 + 3] > 128, sx = inL ? x + 2 : x, sy = inL ? y + 2 : y;
+    const on = 0.875 * 16 > B[(sy & 3) * 4 + (sx & 3)] + 0.5; const o = (y * w + x) * 4; if (d[o] > 200) { const c = on ? 255 : 150; d[o] = d[o + 1] = d[o + 2] = c; } }
+  p.putImageData(id, x0, y0);
+}
+
+// ── text helpers ──
+function wrap(p, text, x, y, w, lh, zh) {
+  const words = zh ? [...text] : text.split(' '); let line = '', yy = y;
+  for (const wd of words) { const t = line ? (zh ? line + wd : line + ' ' + wd) : wd;
+    if (p.measureText(t).width > w && line) { p.fillText(line, x, yy); yy += lh; line = wd; } else line = t; }
+  if (line) { p.fillText(line, x, yy); yy += lh; }
+  return yy;
+}
+function drawText(p, sheet, tally) {
+  const gr = L.grid, pn = L.panel, s = S;
+  p.textBaseline = 'alphabetic'; p.textAlign = 'left';
+  // header over the grid
+  const hx = PORT ? 30 : gr.x - 4, hw = PORT ? 540 : gr.w + 8;
+  p.fillStyle = C.ink; p.font = font(22 * s, NARROW, '700'); p.fillText('COPYBOOK · MACHINE EDITION', X(hx), Y(70));
+  const w1 = p.measureText('COPYBOOK · MACHINE EDITION').width / s;
+  p.font = font(17 * s, KAI); p.fillText('習字簿・機印本', X(hx + w1 + 12), Y(70));
+  p.font = font(11 * s, SANS); p.fillStyle = C.dim;
+  p.fillText('Class: Big5, level 1 (5,401 characters, 1984)   ·   班級：Big5 常用字', X(hx), Y(92));
+  p.textAlign = 'right';
+  p.fillText('Name 姓名 ____________', X(hx + hw), Y(70));
+  p.fillText('Lesson ' + (sheet.n % LESSONS.length + 1) + ' of ' + LESSONS.length + '  第 ' + (sheet.n % LESSONS.length + 1) + ' 課', X(hx + hw), Y(92));
+  p.textAlign = 'left'; p.fillStyle = C.ink2; p.font = font(12 * s, SANS, '600');
+  p.fillText('Top row, right to left:  \u201c' + sheet.en + '\u201d', X(hx), Y(118));
+  p.font = font(10 * s, MONO); p.fillStyle = C.faint; p.textAlign = 'right';
+  p.fillText('read ← · 由右往左讀', X(hx + hw), Y(118));
+  p.textAlign = 'center'; p.font = font(9.5 * s, MONO); p.fillStyle = C.dim;
+  const xj = cellXY(COLS - 1, 0); p.fillText('UNICODE 17.0', X(xj.x + gr.cw / 2), Y(gr.y - 18)); p.fillText('2025 新字', X(xj.x + gr.cw / 2), Y(gr.y - 8));
+  p.textAlign = 'left';
+  // panel
+  let y = pn.y + (PORT ? 0 : 24); const x = pn.x, w = pn.w;
+  const lh = PORT ? 17 : 15.2, fe = PORT ? 13 : 11.6, fz = PORT ? 12.5 : 11.2;
+  if (!PORT) { p.fillStyle = C.ink; p.font = font(27 * s, NARROW, '700'); p.fillText('Copybook,', X(x), Y(y)); y += 28; p.fillText('Machine Edition', X(x), Y(y)); y += 26;
+    p.font = font(19 * s, KAI); p.fillText('習字簿，機印本', X(x), Y(y)); y += 24; }
+  const para = (en, zh) => { p.fillStyle = C.ink2; p.font = font(fe * s, SANS); y = wrapS(p, en, x, y, w, lh, false); y += 2;
+    p.fillStyle = C.dim; p.font = font(fz * s, ZH); y = wrapS(p, zh, x, y, w, lh, true); y += 8; };
+  para('The top character of each column is real: one of the 5,401 \u201cfrequently used\u201d characters of Big5, the 1984 Taiwanese encoding, decoded just now by your browser. Each one under it was put together by this page from parts of real characters.',
+       '每一行最上面的字是真的：Big5（1984 年台灣的編碼）5,401 個常用字之一，剛剛由你的瀏覽器解出來。底下每一個字，都是這一頁拿真字的零件拼的。');
+  para('A small reader on the page (24 \u00d7 24 pixels, no trained model) compares every copy with all 5,401 characters and circles the ones it takes for the model. Beside each copy: its score, or what it read instead.',
+       '頁上有個小閱讀器（24×24 像素，沒有訓練過的模型），把每個抄寫拿去跟 5,401 個字比，認成範字的就圈起來。旁邊寫的是分數，或它認成了哪個字。');
+  // tally
+  y += 4; p.fillStyle = C.red; p.font = font(34 * s, NARROW, '700'); const tx = tally.ok + ' / ' + tally.n; p.fillText(tx, X(x), Y(y + 24));
+  const tw = p.measureText(tx).width / s; p.font = font(11.5 * s, SANS, '600'); p.fillText('circled 圈起來', X(x + tw + 10), Y(y + 10));
+  p.fillStyle = C.ink2; p.font = font(11 * s, SANS); p.fillText('identical to the model: 0 · 跟範字一樣：0', X(x + tw + 10), Y(y + 25)); y += 44;
+  const xjt = sheet.extj, cps = 'U+' + xjt.cp.toString(16).toUpperCase();
+  const how = xjt.drawn ? ['as a glyph from one of its fonts', '用它某個字型畫出了字形'] : xjt.blank ? ['as nothing at all', '什麼也沒畫'] : ['as an empty box, the same as a code point with no character', '畫成空框，跟沒有字的碼位一樣'];
+  para(`The last column is newer: ${cps}, one of 4,298 rare and historic characters added to Unicode 17.0 in September 2025. This device drew it ${how[0]}. The copies are copies of that.`,
+       `最後一行是新字：${cps}，2025 年 9 月 Unicode 17.0 加進來的 4,298 個罕用、歷史字之一。這台裝置${how[1]}。底下抄的就是那個。`);
+  p.fillStyle = C.faint; p.font = font((PORT ? 11 : 10) * s, SANS);
+  y = wrapS(p, 'After Xu Bing\u2019s A Book from the Sky, about 4,000 invented characters made to look like writing. The form and every character here are this page\u2019s own.', x, y, w, lh * 0.9, false);
+  y = wrapS(p, '向徐冰《天書》致意：約四千個做得像字的自造字。這裡的形式和每一個字，都是這一頁自己的。', x, y, w, lh * 0.9, true);
+  L.commentY = y + 8;
+  // museum label (signature C)
+  const ly = PORT ? L.sh - 46 : L.sh - 52;
+  p.strokeStyle = C.faint; p.lineWidth = Math.max(0.8, 0.8 * s); p.strokeRect(X(x - 6), Y(ly - 13), (w + 12) * s, 34 * s);
+  p.fillStyle = C.ink2; p.font = font(10 * s, SANS, '600'); p.fillText('Copybook, Machine Edition · 習字簿，機印本 · 2027', X(x), Y(ly));
+  p.fillStyle = C.dim; p.font = font(9.5 * s, MONO); p.fillText('canvas, your fonts · xxeye · ' + RIGHTS, X(x), Y(ly + 13));
+}
+const wrapS = (p, t, x, y, w, lh, zh) => { const yy = wrap(p, t, X(x), Y(y), w * S, lh * S, zh); return (yy - L.oy) / S; };
+
+// ── cells ──
+const cellCanvas = new Map();
+function inkCanvas(m, color) {
+  const k = document.createElement('canvas'); k.width = k.height = R; const kx = k.getContext('2d');
+  const id = kx.createImageData(R, R); const [r, g2, b] = hex(color);
+  for (let i = 0; i < R * R; i++) { id.data[i * 4] = r; id.data[i * 4 + 1] = g2; id.data[i * 4 + 2] = b; id.data[i * 4 + 3] = m[i]; }
+  kx.putImageData(id, 0, 0); return k;
+}
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function drawGlyph(p, k, x, y, S0, reveal = 1, alpha = 1) {
+  if (reveal <= 0) return;
+  p.save(); p.globalAlpha = alpha; const pad = S0 * 0.06;
+  p.imageSmoothingQuality = 'high';
+  p.drawImage(k, 0, 0, R, R * reveal, X(x + pad), Y(y + pad), (S0 - 2 * pad) * S, (S0 - 2 * pad) * reveal * S);
+  p.restore();
+}
+function circle(p, x, y, S0, seed, prog = 1) {
+  const r = rng(seed), cx = x + S0 / 2 + (r() - 0.5) * 2, cy = y + S0 / 2 + (r() - 0.5) * 2, rx = S0 * (0.44 + r() * 0.04), ry = S0 * (0.42 + r() * 0.05), a0 = r() * 6.28, tilt = (r() - 0.5) * 0.3;
+  p.save(); p.strokeStyle = C.red; p.lineWidth = Math.max(1.2, (EINK ? 1.6 : 1.7) * S); p.lineCap = 'round';
+  p.beginPath(); const N = 48, span = 6.28 * 1.08 * prog;
+  for (let i = 0; i <= N; i++) { const a = a0 + span * i / N, rr = 1 + (i / N) * 0.06; const ex = Math.cos(a) * rx * rr, ey = Math.sin(a) * ry * rr;
+    const px = cx + ex * Math.cos(tilt) - ey * Math.sin(tilt), py = cy + ex * Math.sin(tilt) + ey * Math.cos(tilt); if (i) p.lineTo(X(px), Y(py)); else p.moveTo(X(px), Y(py)); }
+  p.stroke(); p.restore();
+}
+function stripText(p, cell, x, y, S0, Z, alpha = 1) {
+  p.save(); p.globalAlpha = alpha; p.textAlign = 'center'; p.textBaseline = 'middle';
+  const sx = x + S0 + Z / 2, sc = cell.rd.s.toFixed(2).replace(/^0/, '');
+  if (cell.ok) { p.fillStyle = C.red; p.font = font(Math.min(10, Z * 0.5) * S, MONO, '700');
+    [...sc].forEach((ch, i) => p.fillText(ch, X(sx), Y(y + S0 * 0.22 + i * Z * 0.52))); }
+  else { p.fillStyle = C.dim; p.font = font(Z * 0.78 * S, KAI); p.fillText(cell.rd.ch.length > 2 ? '?' : cell.rd.ch, X(sx), Y(y + S0 * 0.3));
+    p.font = font(Math.min(9, Z * 0.46) * S, MONO); [...sc].forEach((ch, i) => p.fillText(ch, X(sx), Y(y + S0 * 0.58 + i * Z * 0.44))); }
+  p.restore();
+}
+function modelStrip(p, col, x, y, S0, Z) {
+  const cp = col.model.codePointAt(0).toString(16).toUpperCase();
+  p.save(); p.fillStyle = C.faint; p.font = font(Math.min(8.5, Z * 0.44) * S, MONO); p.textAlign = 'center'; p.textBaseline = 'middle';
+  [...cp].forEach((ch, i) => p.fillText(ch, X(x + S0 + Z / 2), Y(y + S0 * 0.14 + i * S0 * 0.16)));
+  p.restore();
+}
+
+// ── state and drawing ──
+let anim = null, NAME = 0, t0 = performance.now(), hovered = null;
+function tally(sheet) { let ok = 0, n = 0; for (const c of sheet.cols) for (const cl of c.cells) { n++; if (cl.ok) ok++; } return { ok, n }; }
+function prepCanvases(sheet) {
+  for (const col of sheet.cols) { col.k = inkCanvas(col.mm, C.ink); for (const cl of col.cells) cl.k = inkCanvas(cl.m, C.copy); }
+}
+function frame(now) {
+  if (!paperLayer) drawPaper();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(paperLayer, 0, 0);
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (!SHEET) { loading(); return; }
+  const tl = tally(SHEET); drawText(g, SHEET, tl);
+  const gr = L.grid;
+  SHEET.cols.forEach((col, c) => {
+    const m0 = cellXY(c, 0); drawGlyph(g, col.k, m0.x, m0.y, gr.S); modelStrip(g, col, m0.x, m0.y, gr.S, gr.Z);
+    col.cells.forEach((cl, k) => {
+      const { x, y } = cellXY(c, k + 1);
+      let rev = 1, rd = 1, al = 1;
+      if (anim && anim.c === c) { const st = anim.state(k, now); rev = st.rev; rd = st.rd; al = st.al; }
+      drawGlyph(g, cl.k, x, y, gr.S, rev, al);
+      if (rd > 0) { stripText(g, cl, x, y, gr.S, gr.Z, Math.min(1, rd * 2) * al); if (cl.ok) circle(g, x, y, gr.S, SEED + c * 97 + k * 13 + SHEET.n, Math.min(1, rd) ); }
+      if (anim && anim.c === c && rev > 0 && rev < 1) { g.fillStyle = C.red; g.globalAlpha = 0.5; g.fillRect(X(x + 2), Y(y + gr.S * rev), (gr.S - 4) * S, 1.2 * S); g.globalAlpha = 1; }
+      if (anim && anim.c === c && anim.scan(k, now)) { const sp = anim.scan(k, now); g.strokeStyle = C.ink2; g.lineWidth = 1; g.strokeRect(X(x + 1), Y(y + 1), (gr.S - 2) * S, (gr.S - 2) * S);
+        g.fillStyle = 'rgba(35,38,45,.35)'; g.fillRect(X(x + 1), Y(y + 1 + (gr.S - 2) * sp), (gr.S - 2) * S, 1 * S); }
+    });
+  });
+  comment(g, tl);
+  if (NAME) nameSig(g, now);
+}
+function loading() {
+  g.fillStyle = C.dim; g.font = font(13 * S, MONO); g.textAlign = 'left';
+  g.fillText(LOAD.msg, X(L.grid.x), Y(L.grid.y + L.grid.h / 2));
+}
+function comment(p, tl) {
+  const x = L.panel.x, y = Math.min(L.commentY + 26, L.sh - 76);
+  p.save(); p.translate(X(x), Y(y)); p.rotate(-0.035); p.fillStyle = C.red; p.textAlign = 'left';
+  p.font = font((PORT ? 18 : 17) * S, KAI); p.fillText('很工整。', 0, 0);
+  const w0 = p.measureText('很工整。').width; p.font = font((PORT ? 24 : 22) * S, KAI, '700'); p.fillText('甲上', w0 + 4 * S, 2 * S);
+  p.font = font((PORT ? 12.5 : 11.5) * S, SANS, '600'); p.fillText('Very neat. A+', 0, 18 * S);
+  p.strokeStyle = C.red; p.lineWidth = 1.2 * S; p.beginPath(); p.moveTo(w0 + 2 * S, 8 * S); p.quadraticCurveTo(w0 + 30 * S, 13 * S, w0 + 56 * S, 5 * S); p.stroke();
+  p.restore();
+}
+function nameSig(p, now) {   // typing xxeye: the teacher writes the name in (signature D)
+  const gr = L.grid, hx = PORT ? 30 : gr.x - 4, hw = PORT ? 540 : gr.w + 8, k = Math.min(1, (now - NAME) / 900);
+  p.save(); p.fillStyle = C.red; p.font = font(19 * S, KAI); p.textAlign = 'right';
+  const tx = SIG + '  ·  ' + RIGHTS, tw = p.measureText(tx).width;
+  p.beginPath(); p.rect(X(hx + hw) - tw - 2, Y(50), tw * k + 2, 26 * S); p.clip();
+  p.fillText(tx, X(hx + hw) - 0, Y(60)); p.restore();
+}
+
+// column animation: erase, write nine copies top to bottom, the reader follows one cell behind
+function startColumn(c) {
+  const r = rng(SEED + performance.now() | 0), col = SHEET.cols[c];
+  const fresh = []; for (let k = 0; k < ROWS - 1; k++) { const cl = makeCell(col.model, col.mm, r, col.extra); cl.k = inkCanvas(cl.m, C.copy); fresh.push(cl); }
+  const T0 = performance.now(), ER = 700, WR = 420, RD = 520, LAG = 1.3;
+  let swapped = false;
+  anim = { c, T0,
+    state(k, now) { const t = now - T0;
+      if (t < ER) return { rev: 1, rd: 1, al: 1 - t / ER };
+      if (!swapped) { col.cells = fresh; swapped = true; }
+      const tw = t - ER - k * WR, tr = t - ER - (k + LAG) * WR - 160;
+      return { rev: Math.max(0, Math.min(1, tw / (WR * 0.8))), rd: Math.max(0, Math.min(1, tr / RD)), al: 1 }; },
+    scan(k, now) { const t = now - T0 - ER - (k + LAG) * WR; return t > 0 && t < 180 ? t / 180 : 0; },
+    end: ER + (ROWS - 1 + LAG + 1) * WR + RD + 400 };
+}
+let colI = 0, pageAt = 0;
+function loop(now) {
+  if (anim && now - anim.T0 > anim.end) { anim = null; colI++; if (colI >= COLS) { colI = 0; pageAt = now; } nextAt = now + 900; }
+  if (!anim && SHEET && now > nextAt) {
+    if (pageAt && colI === 0 && now - pageAt > 400) { SHEET = makeSheet(SHEET.n + 1); prepCanvases(SHEET); pageAt = 0; nextAt = now + 2200; }
+    else startColumn(colI);
+  }
+  frame(now); requestAnimationFrame(loop);
+}
+let nextAt = 0;
+
+// ── start ──
+const LOAD = { msg: 'decoding Big5 in this browser …' };
+layout(); drawPaper();
+const LIST = big5L1();
+function begin() {
+  SHEET = makeSheet(Number(Q.get('sheet')) || 0); prepCanvases(SHEET);
+  if (EINK) { frame(0); window.__ready = true; return; }
+  nextAt = performance.now() + 600; requestAnimationFrame(loop);
+}
+if (LIST.length < 1000) {
+  LOAD.msg = 'This browser has no Big5 decoder, so the list of 5,401 characters is missing. 這個瀏覽器沒有 Big5 解碼器。';
+  frame(0);
+} else {
+  if (!EINK) { const tick = () => { if (!SHEET) { frame(performance.now()); requestAnimationFrame(tick); } }; requestAnimationFrame(tick); }
+  buildPool(LIST, (i, n) => { LOAD.msg = `decoding Big5 in this browser: ${i.toLocaleString('en-US')} / ${n.toLocaleString('en-US')} characters · 正在解 Big5`; }, begin);
+}
+console.log('Big5 level 1 decoded here:', LIST.length, 'characters');
+
+addEventListener('resize', () => { if (EINK) return; layout(); if (SHEET) prepCanvases(SHEET); });
+// hover
+const tip = document.getElementById('tip');
+function cellAt(mx, my) {
+  if (!SHEET) return null; const sx = (mx - L.ox) / S, sy = (my + (PORT ? scrollY : 0) - L.oy) / S, gr = L.grid;
+  if (sx < gr.x || sx > gr.x + gr.w || sy < gr.y || sy > gr.y + gr.h) return null;
+  const c = COLS - 1 - Math.floor((sx - gr.x) / gr.cw), row = Math.floor((sy - gr.y) / gr.S); return { c, row };
+}
+addEventListener('pointermove', e => {
+  const h = cellAt(e.clientX, e.clientY); if (!h) { tip.style.display = 'none'; return; }
+  const col = SHEET.cols[h.c]; let t;
+  const cpn = ch => 'U+' + ch.codePointAt(0).toString(16).toUpperCase();
+  if (h.row === 0) t = col.xj ? `Model: ${cpn(col.model)}, Unicode 17.0 Extension J (2025)\n${col.xj.drawn ? 'drawn by a font on this device' : 'this device has no glyph for it'}\n範字：2025 年的新字` : `Model: ${col.model}  ${cpn(col.model)}\na real character, Big5 level 1\n範字：真字`;
+  else { const cl = col.cells[h.row - 1];
+    t = `Copy ${h.row} of ${col.xj ? cpn(col.model) : col.model}\n${cl.en}\nreader: ${cl.rd.ch.length > 2 ? '?' : cl.rd.ch} · ${cl.rd.s.toFixed(3)}${cl.ok ? ' · circled' : ''}\n第 ${h.row} 個抄寫：${cl.zh}\n閱讀器：${cl.ok ? '認成範字，圈起來' : '認成「' + cl.rd.ch + '」'}`; }
+  tip.textContent = t; tip.style.display = 'block';
+  const tx = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), ty = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
+});
+addEventListener('pointerleave', () => tip.style.display = 'none');
+let typed = '';
+addEventListener('keydown', e => { typed = (typed + e.key).slice(-5); if (typed.toLowerCase() === SIG) { NAME = performance.now(); console.log('%cxxeye · https://' + RIGHTS + '/', 'font:14px monospace;color:#cf2e25'); } });
+</script>
+</body>
+</html>
