@@ -441,9 +441,11 @@ function drawText(p, sheet, tally) {
   L.commentY = y + 8;
   // museum label (signature C)
   const ly = PORT ? L.sh - 46 : L.sh - 52;
-  p.strokeStyle = C.faint; p.lineWidth = Math.max(0.8, 0.8 * s); p.strokeRect(X(x - 6), Y(ly - 13), (w + 12) * s, 34 * s);
-  p.fillStyle = C.ink2; p.font = font(10 * s, SANS, '600'); p.fillText('Copybook, Machine Edition · 習字簿，機印本 · 2027', X(x), Y(ly));
-  p.fillStyle = C.dim; p.font = font(9.5 * s, MONO); p.fillText('canvas, your fonts · xxeye · ' + RIGHTS, X(x), Y(ly + 13));
+  p.font = font(10 * s, SANS, '600'); const l1 = 'Copybook, Machine Edition · 習字簿，機印本 · 2027', w1l = p.measureText(l1).width / s;
+  p.font = font(9.5 * s, MONO); const l2 = 'canvas, your fonts · xxeye · ' + RIGHTS, w2l = p.measureText(l2).width / s;
+  p.strokeStyle = C.faint; p.lineWidth = Math.max(0.8, 0.8 * s); p.strokeRect(X(x - 7), Y(ly - 13), (Math.max(w1l, w2l) + 14) * s, 34 * s);
+  p.fillStyle = C.ink2; p.font = font(10 * s, SANS, '600'); p.fillText(l1, X(x), Y(ly));
+  p.fillStyle = C.dim; p.font = font(9.5 * s, MONO); p.fillText(l2, X(x), Y(ly + 13));
 }
 const wrapS = (p, t, x, y, w, lh, zh) => { const yy = wrap(p, t, X(x), Y(y), w * S, lh * S, zh); return (yy - L.oy) / S; };
 
@@ -531,10 +533,12 @@ function comment(p, tl) {
 }
 function nameSig(p, now) {   // typing xxeye: the teacher writes the name in (signature D)
   const gr = L.grid, hx = PORT ? 30 : gr.x - 4, hw = PORT ? 540 : gr.w + 8, k = Math.min(1, (now - NAME) / 900);
-  p.save(); p.fillStyle = C.red; p.font = font(19 * S, KAI); p.textAlign = 'right';
-  const tx = SIG + '  ·  ' + RIGHTS, tw = p.measureText(tx).width;
-  p.beginPath(); p.rect(X(hx + hw) - tw - 2, Y(50), tw * k + 2, 26 * S); p.clip();
-  p.fillText(tx, X(hx + hw) - 0, Y(60)); p.restore();
+  const yz = PORT ? 92 : 70, yu = PORT ? 112 : 104;
+  p.save(); p.fillStyle = C.red; p.font = font(20 * S, KAI); p.textAlign = 'center';
+  const tw = p.measureText(SIG).width, cx = X(hx + hw - 44);
+  p.beginPath(); p.rect(cx - tw / 2 - 2, Y(yz - 24), (tw + 4) * k, 30 * S); p.clip();
+  p.fillText(SIG, cx, Y(yz - 3)); p.restore();
+  p.save(); p.globalAlpha = k; p.fillStyle = C.red; p.font = font(9.5 * S, MONO); p.textAlign = 'right'; p.fillText('https://' + RIGHTS + '/', X(hx + hw), Y(yu)); p.restore();
 }
 
 // column animation: erase, write nine copies top to bottom, the reader follows one cell behind
