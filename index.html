@@ -296,6 +296,27 @@ const ttl2 = w => EN ? `《${w.title}》` : w.en;                     // 副標�
 // from：資料從哪一年開始（庫房排序用）；label、nut：牆上標籤與資料營養標示
 const WORKS = [
  {
+  "slug": "copybook-machine-edition",
+  "no": "30",
+  "date": "2027-01-01",
+  "from": 1984,
+  "title": "習字簿，機印本",
+  "en": "Copybook, Machine Edition",
+  "bg": "#2a2824",
+  "acc": "#cf2e25",
+  "media": "網頁：桌上一張淡色習字簿，綠色格線、田字虛線，每格右邊是寫注音的窄欄。行由右往左讀：最上面是範字，下面九格是抄寫。機器一行一行重抄（先擦掉，再由上往下寫），閱讀器跟在後面一格，掃過、寫分數、用紅筆畫圈，沒圈的就寫它認成的字。十一行抄完換下一課（共六課，頂排讀起來是一句話）。指到一格看這個字是怎麼拼的、閱讀器怎麼讀。電子書：白底黑字，範字那一排是印刷網點，圈是黑筆，定在第一課。",
+  "size": "網頁依螢幕而變（手機版說明在下面、可往下捲）／電子書 1200×760",
+  "blurb": "一張像台灣小學生寫的習字簿：每一行最上面是範字，底下照著抄。範字是真的，從 Big5 的 5,401 個常用字裡挑，字表由你的瀏覽器自己提供。底下的抄寫是這一頁拿真字的零件拼出來的：這個字的一半配那個字的一半、少一筆、多一點。沒有一個是它抄的那個字。頁上有個小閱讀器逐一檢查，認成範字的就用紅筆圈起來，旁邊寫分數。它圈了大部分。最後一行抄的是 2025 年才加進 Unicode 的字，多數裝置只畫得出一個空框，底下抄的就是那個框。",
+  "nut": {
+   "real": "Big5 常用字 5,401 個，由觀眾的瀏覽器解碼；觀眾自己的字型；Unicode 17.0 擴充 J 區的範圍和字數",
+   "sim": "每個抄寫都是這一頁照規則拼的；閱讀器是為這件作品寫的簡單比對，不是 OCR 產品；每一課的句子是我寫的",
+   "lic": "沒有複製任何資料檔：字表來自瀏覽器內建的 Big5 解碼器（WHATWG 編碼標準，今天沒讀到它的授權條文）。Unicode 的事實來自 Unicode 網站和 Wikipedia。向徐冰《天書》致意，只受它啟發",
+   "got": "2027-01-01 台北 15:00（擴充 J：U+323B0–U+33479，4,298 字，2025 年 9 月加入）",
+   "yes": "粗糙的閱讀器會放過大部分只錯一點點的字；沒有字形的字看起來不像任何東西，所以抄它的字會被認成別的字",
+   "no": "真正的 OCR 或 AI 模型表現如何（2026 年有篇基準論文，資料沒釋出，這裡不用）；某個抄寫會不會剛好是 5,401 字以外的某個罕用真字"
+  }
+ },
+ {
   "slug": "8388607",
   "no": "29",
   "date": "2026-12-31",
@@ -909,7 +930,7 @@ const WORKS = [
 // 別人看一件多久：Met 2001 與芝加哥藝術博物館 2017 的中位數；Abramović 對坐平均（MoMA 部落格，非正式）
 const LOOK = { met:17, aic:21, sit:21*60 };
 const pv = (s,k) => `works/${s}/preview-${k}${!EN && !PIC_EN.includes(s) ? ".zh" : ""}.png`;   // 圖裡的字：英文版、中文版各一張
-const PIC_EN = ["8388607","condition-artificial-intelligence","open-on-christmas-day","one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
+const PIC_EN = ["copybook-machine-edition","8388607","condition-artificial-intelligence","open-on-christmas-day","one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
 const CPM = 255, WPM = 228;   // 中文每分鐘字數、英文每分鐘字數（IReST 2012 的常模，二手轉述）
 const nutOf = w => EN && enOf(w).n || w.nut;
 function labelWords(w){ const e = enOf(w), n = nutOf(w); return [e.t, e.zh, e.m, e.b, n.real, n.sim, n.lic, n.got, n.yes, n.no].join(" ").trim().split(/\s+/).length; }
