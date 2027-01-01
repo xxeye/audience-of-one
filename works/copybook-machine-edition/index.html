@@ -136,7 +136,7 @@ function components(m) {
 }
 
 // ── the machine: five ways to make a copy that is not the model ──
-const KINDS = ['swap', 'drop', 'dot', 'mirror', 'sides'];
+const KINDS = ['swap', 'drop', 'dot', 'mirror', 'sides', 'cut', 'shift'];
 function makeCopy(model, mm, kind, r, POOL) {
   const sp = split(mm), out = new Uint8Array(R * R);
   if (kind === 'swap' && sp) {
@@ -180,6 +180,28 @@ function makeCopy(model, mm, kind, r, POOL) {
       return { m: out, en: `${model} with one dot too many`, zh: `${model}，多一點`, kind };
     }
     return null;
+  }
+  if (kind === 'sides' && sp && sp.dir === 'h') {
+    const s = sp.at, h2 = R - s;
+    for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) out[y * R + x] = y < h2 ? mm[(y + s) * R + x] : mm[(y - h2) * R + x];
+    return { m: out, en: `${model} with its top and bottom swapped`, zh: `${model}，上下對調`, kind };
+  }
+  if (kind === 'cut') {          // a gap bitten out of one stroke
+    const ink = []; for (let i = 0; i < R * R; i++) if (mm[i] > 160) ink.push(i);
+    if (ink.length < 50) return null;
+    out.set(mm); const n = 1 + (r() < 0.35 ? 1 : 0);
+    for (let t = 0; t < n; t++) { const j = ink[(r() * ink.length) | 0], cx = j % R, cy = (j / R) | 0, rad = 4 + r() * 4;
+      for (let y = Math.max(0, cy - 9); y < Math.min(R, cy + 10); y++) for (let x = Math.max(0, cx - 9); x < Math.min(R, cx + 10); x++) {
+        const d = Math.hypot(x - cx, y - cy); if (d < rad) out[y * R + x] = 0; else if (d < rad + 1.5) out[y * R + x] = out[y * R + x] * (d - rad) / 1.5; } }
+    return { m: out, en: n > 1 ? `${model} with two strokes broken` : `${model} with one stroke broken`, zh: n > 1 ? `${model}，斷了兩筆` : `${model}，斷了一筆`, kind };
+  }
+  if (kind === 'shift') {        // one group of strokes slipped out of place
+    const cs = components(mm); if (cs.length < 2) return null;
+    const total = cs.reduce((s, c) => s + c.ink, 0), ok = cs.filter(c => c.ink < total * 0.6 && c.ink > total * 0.03); if (!ok.length) return null;
+    const c = ok[(r() * ok.length) | 0], ang = r() * 6.283, d = 5 + r() * 7, dx = Math.round(Math.cos(ang) * d), dy = Math.round(Math.sin(ang) * d);
+    out.set(mm); for (const j of c.px) out[j] = 0;
+    for (const j of c.px) { const x = j % R + dx, y = ((j / R) | 0) + dy; if (x >= 0 && y >= 0 && x < R && y < R) out[y * R + x] = Math.max(out[y * R + x], mm[j]); }
+    return { m: out, en: `${model} with one group of strokes slipped out of place`, zh: `${model}，一組筆畫歪了位置`, kind };
   }
   if ((kind === 'mirror' || kind === 'sides') && sp && sp.dir === 'v') {
     const s = sp.at;
@@ -260,16 +282,19 @@ function makeColumn(model, r, ci, xj) {
   const mm = glyph(model), col = { model, mm, cells: [], xj, ci };
   const extra = xj ? { ch: model, f: featOfMask(mm) } : null;
   col.extra = extra;
-  for (let k = 0; k < ROWS - 1; k++) col.cells.push(makeCell(model, mm, r, extra));
+  for (let k = 0; k < ROWS - 1; k++) col.cells.push(makeCell(model, mm, r, extra, col.cells));
   return col;
 }
-function makeCell(model, mm, r, extra) {
+function makeCell(model, mm, r, extra, prev = []) {
   const order = KINDS.slice().sort(() => r() - 0.5);
   if (r() < 0.45) order.unshift('swap');
   for (let t = 0; t < 14; t++) {
     const kind = order[t % order.length];
     const cp = makeCopy(model, mm, kind, r, POOL); if (!cp) continue;
+    if (r() < 0.3) { const k2 = ['dot', 'cut', 'shift', 'drop'][(r() * 4) | 0], c2 = makeCopy(model, cp.m, k2, r, POOL);
+      if (c2) { const tail = c2.en.replace(model + ' with ', ''), tz = c2.zh.replace(model + '，', ''); cp.m = c2.m; cp.en += ', and ' + tail; cp.zh += '，又' + tz; } }
     if (diff(cp.m, mm) < Math.max(inkSum(mm) * 0.05, 2000)) continue;       // never the model itself
+    if (prev.some(q => diff(q.m, cp.m) < inkSum(mm) * 0.06) && t < 12) continue;   // and not a copy already on the column
     const rd = read(cp.m, extra);
     if (rd.ch !== model && rd.s > 0.965 && t < 12) continue;                   // too close to another real character: throw it out
     return { ...cp, rd, ok: rd.ch === model };
@@ -300,7 +325,7 @@ function layout() {
   const sh = PORT ? grid.y + grid.h + 700 : 760;
   S = EINK ? 1 : PORT ? W / sw : Math.min(W / sw, H / sh);
   const ox = EINK ? 0 : (W - sw * S) / 2, oy = EINK ? 0 : PORT ? 0 : (H - sh * S) / 2;
-  L = { sw, sh, ox, oy, grid, panel: PORT ? { x: 30, y: grid.y + grid.h + 34, w: 540 } : { x: 44, y: 44, w: 262 } };
+  L = { sw, sh, ox, oy, grid, panel: PORT ? { x: 30, y: grid.y + grid.h + 78, w: 540 } : { x: 44, y: 44, w: 262 } };
   const ch = PORT ? Math.ceil(sh * S) : H;
   cv.width = Math.round(W * DPR); cv.height = Math.round(ch * DPR); cv.style.width = W + 'px'; cv.style.height = ch + 'px';
   document.body.classList.toggle('scroll', PORT); document.body.classList.toggle('eink', EINK);
@@ -341,21 +366,22 @@ function drawPaper() {
     for (let row = 1; row < ROWS; row++) { p.beginPath(); p.moveTo(X(x), Y(gr.y + row * gr.S)); p.lineTo(X(x + gr.S), Y(gr.y + row * gr.S)); p.stroke(); } }
   p.lineWidth = Math.max(1.5, 2 * S); p.strokeRect(X(gr.x - 4), Y(gr.y - 4), (gr.w + 8) * S, (gr.h + 8) * S);
   // model row shading
-  p.fillStyle = EINK ? 'rgba(0,0,0,.045)' : 'rgba(121,174,144,.10)'; p.fillRect(X(gr.x), Y(gr.y), gr.w * S, gr.S * S);
+  if (!EINK) p.fillStyle = 'rgba(121,174,144,.10)'; if (!EINK) p.fillRect(X(gr.x), Y(gr.y), gr.w * S, gr.S * S);
   // Extension J column divider
   const xj = cellXY(COLS - 1, 0).x; p.strokeStyle = C.grid; p.setLineDash([2 * S, 2 * S]); p.beginPath(); p.moveTo(X(xj + gr.cw + 0.5), Y(gr.y - 4)); p.lineTo(X(xj + gr.cw + 0.5), Y(gr.y + gr.h + 4)); p.stroke(); p.setLineDash([]);
   if (EINK) einkFibres(p);
   paperLayer = pl;
 }
-// e-ink: a faint ordered dither over the margins; inside the letters "xxeye" the Bayer phase is shifted (signature B)
+// e-ink: the model row is a printed screen tint (ordered dither, one dot in sixteen);
+// inside the letters "xxeye" the Bayer phase is shifted by two pixels, same density (signature B)
 function einkFibres(p) {
-  const x0 = 24, y0 = L.sh - 30, w = 300, h = 26;
+  const gr = L.grid, x0 = Math.round(gr.x), y0 = Math.round(gr.y), w = Math.round(gr.w), h = Math.round(gr.S);
   const mk = document.createElement('canvas'); mk.width = w; mk.height = h; const m = mk.getContext('2d');
-  m.fillStyle = '#000'; m.font = font(h * 0.9, NARROW, '700'); m.textAlign = 'left'; m.textBaseline = 'middle'; m.fillText('xxeye', 8, h * 0.55);
+  m.fillStyle = '#000'; m.font = font(h * 0.8, NARROW, '700'); m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillText('x x e y e', w * 0.5, h * 0.55);
   const md = m.getImageData(0, 0, w, h).data, id = p.getImageData(x0, y0, w, h), d = id.data;
   const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const inL = md[(y * w + x) * 4 + 3] > 128, sx = inL ? x + 2 : x, sy = inL ? y + 2 : y;
-    const on = 0.875 * 16 > B[(sy & 3) * 4 + (sx & 3)] + 0.5; const o = (y * w + x) * 4; if (d[o] > 200) { const c = on ? 255 : 150; d[o] = d[o + 1] = d[o + 2] = c; } }
+    const on = 0.9375 * 16 > B[(sy & 3) * 4 + (sx & 3)] + 0.5; const o = (y * w + x) * 4; if (d[o] > 225) { const c = on ? 255 : 120; d[o] = d[o + 1] = d[o + 2] = c; } }
   p.putImageData(id, x0, y0);
 }
 
@@ -381,11 +407,11 @@ function drawText(p, sheet, tally) {
   p.fillText('Name 姓名 ____________', X(hx + hw), Y(70));
   p.fillText('Lesson ' + (sheet.n % LESSONS.length + 1) + ' of ' + LESSONS.length + '  第 ' + (sheet.n % LESSONS.length + 1) + ' 課', X(hx + hw), Y(92));
   p.textAlign = 'left'; p.fillStyle = C.ink2; p.font = font(12 * s, SANS, '600');
-  p.fillText('Top row, right to left:  \u201c' + sheet.en + '\u201d', X(hx), Y(118));
+  p.fillText('Top row, right to left:  \u201c' + sheet.en + '\u201d', X(hx), Y(116));
   p.font = font(10 * s, MONO); p.fillStyle = C.faint; p.textAlign = 'right';
-  p.fillText('read ← · 由右往左讀', X(hx + hw), Y(118));
+  p.fillText('read ← · 由右往左讀', X(hx + hw), Y(116));
   p.textAlign = 'center'; p.font = font(9.5 * s, MONO); p.fillStyle = C.dim;
-  const xj = cellXY(COLS - 1, 0); p.fillText('UNICODE 17.0', X(xj.x + gr.cw / 2), Y(gr.y - 18)); p.fillText('2025 新字', X(xj.x + gr.cw / 2), Y(gr.y - 8));
+  const xj = cellXY(COLS - 1, 0); p.fillText('UNICODE 17.0 · 2025', X(xj.x + gr.cw / 2), Y(gr.y - 9));
   p.textAlign = 'left';
   // panel
   let y = pn.y + (PORT ? 0 : 24); const x = pn.x, w = pn.w;
@@ -400,14 +426,17 @@ function drawText(p, sheet, tally) {
        '頁上有個小閱讀器（24×24 像素，沒有訓練過的模型），把每個抄寫拿去跟 5,401 個字比，認成範字的就圈起來。旁邊寫的是分數，或它認成了哪個字。');
   // tally
   y += 4; p.fillStyle = C.red; p.font = font(34 * s, NARROW, '700'); const tx = tally.ok + ' / ' + tally.n; p.fillText(tx, X(x), Y(y + 24));
-  const tw = p.measureText(tx).width / s; p.font = font(11.5 * s, SANS, '600'); p.fillText('circled 圈起來', X(x + tw + 10), Y(y + 10));
-  p.fillStyle = C.ink2; p.font = font(11 * s, SANS); p.fillText('identical to the model: 0 · 跟範字一樣：0', X(x + tw + 10), Y(y + 25)); y += 44;
+  const tw = p.measureText(tx).width / s; p.font = font(12 * s, SANS, '600'); p.fillText('circled', X(x + tw + 10), Y(y + 11)); p.font = font(12 * s, ZH, '600'); p.fillText('圈起來', X(x + tw + 10), Y(y + 26));
+  p.fillStyle = C.ink2; p.font = font(11 * s, SANS); p.fillText('identical to the model: 0 of ' + tally.n + ' · 跟範字一樣：0', X(x), Y(y + 44)); y += 62;
   const xjt = sheet.extj, cps = 'U+' + xjt.cp.toString(16).toUpperCase();
   const how = xjt.drawn ? ['as a glyph from one of its fonts', '用它某個字型畫出了字形'] : xjt.blank ? ['as nothing at all', '什麼也沒畫'] : ['as an empty box, the same as a code point with no character', '畫成空框，跟沒有字的碼位一樣'];
   para(`The last column is newer: ${cps}, one of 4,298 rare and historic characters added to Unicode 17.0 in September 2025. This device drew it ${how[0]}. The copies are copies of that.`,
        `最後一行是新字：${cps}，2025 年 9 月 Unicode 17.0 加進來的 4,298 個罕用、歷史字之一。這台裝置${how[1]}。底下抄的就是那個。`);
+  const yMain = y; y = PORT ? y + 6 : L.sh - 150;
+  if (y < yMain) y = yMain;
   p.fillStyle = C.faint; p.font = font((PORT ? 11 : 10) * s, SANS);
   y = wrapS(p, 'After Xu Bing\u2019s A Book from the Sky, about 4,000 invented characters made to look like writing. The form and every character here are this page\u2019s own.', x, y, w, lh * 0.9, false);
+  p.font = font((PORT ? 10.5 : 9.6) * s, ZH);
   y = wrapS(p, '向徐冰《天書》致意：約四千個做得像字的自造字。這裡的形式和每一個字，都是這一頁自己的。', x, y, w, lh * 0.9, true);
   L.commentY = y + 8;
   // museum label (signature C)
@@ -492,11 +521,11 @@ function loading() {
   g.fillText(LOAD.msg, X(L.grid.x), Y(L.grid.y + L.grid.h / 2));
 }
 function comment(p, tl) {
-  const x = L.panel.x, y = Math.min(L.commentY + 26, L.sh - 76);
-  p.save(); p.translate(X(x), Y(y)); p.rotate(-0.035); p.fillStyle = C.red; p.textAlign = 'left';
+  const gr = L.grid, x = gr.x + gr.w - 250, y = gr.y + gr.h + (PORT ? 40 : 34);
+  p.save(); p.translate(X(x), Y(y)); p.rotate(-0.03); p.fillStyle = C.red; p.textAlign = 'left';
   p.font = font((PORT ? 18 : 17) * S, KAI); p.fillText('很工整。', 0, 0);
   const w0 = p.measureText('很工整。').width; p.font = font((PORT ? 24 : 22) * S, KAI, '700'); p.fillText('甲上', w0 + 4 * S, 2 * S);
-  p.font = font((PORT ? 12.5 : 11.5) * S, SANS, '600'); p.fillText('Very neat. A+', 0, 18 * S);
+  p.font = font((PORT ? 12.5 : 11.5) * S, SANS, '600'); p.fillText('Very neat. A+', w0 + 66 * S, 0);
   p.strokeStyle = C.red; p.lineWidth = 1.2 * S; p.beginPath(); p.moveTo(w0 + 2 * S, 8 * S); p.quadraticCurveTo(w0 + 30 * S, 13 * S, w0 + 56 * S, 5 * S); p.stroke();
   p.restore();
 }
@@ -511,7 +540,7 @@ function nameSig(p, now) {   // typing xxeye: the teacher writes the name in (si
 // column animation: erase, write nine copies top to bottom, the reader follows one cell behind
 function startColumn(c) {
   const r = rng(SEED + performance.now() | 0), col = SHEET.cols[c];
-  const fresh = []; for (let k = 0; k < ROWS - 1; k++) { const cl = makeCell(col.model, col.mm, r, col.extra); cl.k = inkCanvas(cl.m, C.copy); fresh.push(cl); }
+  const fresh = []; for (let k = 0; k < ROWS - 1; k++) { const cl = makeCell(col.model, col.mm, r, col.extra, fresh); cl.k = inkCanvas(cl.m, C.copy); fresh.push(cl); }
   const T0 = performance.now(), ER = 700, WR = 420, RD = 520, LAG = 1.3;
   let swapped = false;
   anim = { c, T0,
