@@ -131,11 +131,11 @@ const C = EINK
 
 // ── layout ──
 const cv = document.getElementById('c'), g = cv.getContext('2d'), tipEl = document.getElementById('tip');
-let W, H, DPR, S, L, PORT;
+let W, H, DPR, S, L, PORT, PORT_SH = 1960;
 function layout() {
   W = EINK ? 1200 : innerWidth; H = EINK ? 760 : innerHeight; DPR = EINK ? 1 : Math.min(2, devicePixelRatio || 1);
   PORT = !EINK && W / H < 0.95;
-  const sw = PORT ? 600 : 1600, sh = PORT ? 1960 : 1000;
+  const sw = PORT ? 600 : 1600, sh = PORT ? PORT_SH : 1000;
   S = EINK ? Math.min(W / sw, H / sh) : PORT ? W / sw : Math.min(W / sw, H / sh);
   const ox = (W - sw * S) / 2, oy = PORT ? 0 : (H - sh * S) / 2;
   const R = PORT ? 232 : 392;
@@ -232,6 +232,7 @@ function drawPlate() {
   p.fillStyle = C.red; p.textAlign = 'left'; p.fillText('+' + DRIFT.toFixed(3) + ' m: last 12 months', X(cx + DRIFT * sc + 2), Y(cy + 24));
   drawText(p);
   plate = pl;
+  if (PORT && Math.abs(L.labelEnd + 40 - PORT_SH) > 12) { PORT_SH = Math.round(L.labelEnd + 40); layout(); }
 }
 function drawAnn(p) {
   const { cx, cy, R, k } = L;
@@ -347,7 +348,7 @@ let t0 = performance.now(), typed = '', SIGT = -1, hover = null;
 const trail = [];                                 // the pen's recent path (machine time)
 function machineTime(now) { const run = ((now - t0) / 1000 * SPEED * 1000) % MONTH; return T_OPEN + run; }
 function frame(now) {
-  if (!plate) drawPlate();
+  if (!plate) drawPlate(); if (!plate) drawPlate();
   g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(plate, 0, 0); g.setTransform(DPR, 0, 0, DPR, 0, 0);
   const tm = EINK ? T_EINK : machineTime(now);
   const { cx, cy } = L, sc = scaleM();
