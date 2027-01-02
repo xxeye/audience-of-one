@@ -275,7 +275,7 @@ function einkFuture(p, b0, b1) {
 
 // ── text ──
 function wrap(p, text, x, y, w, lh, zh) {
-  const words = zh ? [...text] : text.split(' '); let line = '', yy = y;
+  const words = zh ? text.match(/[\u2E80-\u9FFF\uFF00-\uFFEF\u3000-\u303F]|[^\u2E80-\u9FFF\uFF00-\uFFEF\u3000-\u303F]+/g) : text.split(' '); let line = '', yy = y;
   for (const wd of words) { const t = line ? (zh ? line + wd : line + ' ' + wd) : wd;
     if (p.measureText(t).width > w && line) { p.fillText(line, x, yy); yy += lh; line = wd; } else line = t; }
   if (line) { p.fillText(line, x, yy); yy += lh; }
