@@ -139,7 +139,7 @@ function layout() {
   S = EINK ? Math.min(W / sw, H / sh) : PORT ? W / sw : Math.min(W / sw, H / sh);
   const ox = (W - sw * S) / 2, oy = PORT ? 0 : (H - sh * S) / 2;
   const R = PORT ? 232 : 392;
-  L = { sw, sh, ox, oy, cx: PORT ? 300 : 486, cy: PORT ? 322 : 500, R, k: R * 0.4, panel: PORT ? { x: 34, y: 716, w: 532 } : { x: 1010, y: 34, w: 556 } };
+  L = { sw, sh, ox, oy, cx: PORT ? 300 : 486, cy: PORT ? 322 : 500, R, k: R * 0.4, panel: PORT ? { x: 34, y: 746, w: 532 } : { x: 1010, y: 34, w: 556 } };
   const ch = PORT ? Math.ceil(sh * S) : H;
   cv.width = Math.round(W * DPR); cv.height = Math.round(ch * DPR); cv.style.width = W + 'px'; cv.style.height = ch + 'px';
   document.body.classList.toggle('scroll', PORT); document.body.classList.toggle('eink', EINK);
@@ -246,11 +246,11 @@ function drawAnn(p) {
     p.fillStyle = col; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); p.fillText(t1, X(x), Y(y));
     if (t2) { p.fillStyle = C.dim; p.font = font((PORT ? 8.5 : 9.8) * S, ZH); p.fillText(t2, X(x), Y(y + (PORT ? 11 : 13))); } };
   const rA = R + k * 0.36 + 34;
-  ann(Math.round((E0 + E1) / 2), rA, 'TRAINING WINDOW 1983–2001 · the zero', '訓練期 1983–2001 · 零點', C.epoch);
-  ann(Math.round((N0 + N1) / 2), rA + 6, 'NEXT WINDOW 2002–2020 · retrain 2029 (proposed)', '下一期 2002–2020 · 2029 年重訓（預定）', C.text);
+  if (!PORT) ann(Math.round((E0 + E1) / 2), rA, 'TRAINING WINDOW 1983–2001 · the zero', '訓練期 1983–2001 · 零點', C.epoch);
+  if (!PORT) ann(Math.round((N0 + N1) / 2), rA + 6, 'NEXT WINDOW 2002–2020 · retrain 2029 (proposed)', '下一期 2002–2020 · 2029 年重訓（預定）', C.text);
   ann(MSL.length + 18, R + 48, 'NOT YET MEASURED', '還沒量到', C.dim, 'center');
   ann(idxOf(1920, 6), R - k * 0.5 - 26, 'JUN 1920', '', C.faint, 'left');
-  { const xx = cx - (R - k * 0.5 - 14); p.textAlign = 'left'; p.textBaseline = 'alphabetic'; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); const t = '◂ CUTOFF DEC 2001 · 知識截止', tw = p.measureText(t).width / S;
+  if (!PORT) { const xx = cx - (R - k * 0.5 - 14); p.textAlign = 'left'; p.textBaseline = 'alphabetic'; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); const t = '◂ CUTOFF DEC 2001 · 知識截止', tw = p.measureText(t).width / S;
     p.fillStyle = EINK ? 'rgba(255,255,255,.9)' : 'rgba(11,21,23,.82)'; p.fillRect(X(xx - 3), Y(cy + 24), (tw + 6) * S, 15 * S); p.fillStyle = C.epoch; p.fillText(t, X(xx), Y(cy + 35)); }
 }
 // e-ink: the not-yet-measured arc is a printed screen tint; inside the letters xxeye the Bayer phase is shifted (signature B)
@@ -337,6 +337,9 @@ function drawText(p) {
   items.forEach(([col, en, zh], j) => { const ix = PORT ? gx + (j % 4) * 133 : gx, iy = PORT ? gy + 14 : gy + 14 + j * 14;
     p.fillStyle = col; p.fillRect(X(ix), Y(iy - 4), 10 * s, 2 * s); p.fillStyle = C.dim; p.font = font(9.6 * s, SANS); p.fillText(en, X(ix + 15), Y(iy));
     const ew = p.measureText(en).width / s; p.font = font(9.2 * s, ZH); p.fillText(zh, X(ix + 19 + ew), Y(iy)); });
+  if (PORT) { p.fillStyle = C.epoch; p.font = font(9.6 * s, SANS); p.fillText('solid arc: training window 1983–2001 (the zero) · cutoff Dec 2001', X(gx), Y(gy + 30));
+    p.fillStyle = C.dim; p.fillText('dashed arc: next window 2002–2020, retrain 2029 (proposed)', X(gx), Y(gy + 43));
+    p.font = font(9.2 * s, ZH); p.fillText('實線弧：訓練期 1983–2001（零點）· 知識截止 2001-12 ／ 虛線弧：下一期 2002–2020，2029 年重訓（預定）', X(gx), Y(gy + 56)); }
 }
 // numbers for the live block
 const fmtM = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + ' m';
@@ -387,10 +390,10 @@ function frame(now) {
   g.fillStyle = C.epoch; g.beginPath(); g.moveTo(X(cx + x * sc), Y(cy - 1)); g.lineTo(X(cx + x * sc - 5), Y(cy - 9)); g.lineTo(X(cx + x * sc + 5), Y(cy - 9)); g.fill();
   g.fillStyle = C.red; g.beginPath(); g.moveTo(X(cx + (x + DRIFT) * sc), Y(cy + 1)); g.lineTo(X(cx + (x + DRIFT) * sc - 4), Y(cy + 8)); g.lineTo(X(cx + (x + DRIFT) * sc + 4), Y(cy + 8)); g.fill();
   // machine clock under the centre
-  g.fillStyle = EINK ? 'rgba(255,255,255,.9)' : 'rgba(11,21,23,.8)'; g.fillRect(X(cx - (PORT ? 190 : 230)), Y(cy + (PORT ? 34 : 41)), (PORT ? 380 : 460) * S, (PORT ? 27 : 31) * S);
+  g.fillStyle = EINK ? 'rgba(255,255,255,.9)' : 'rgba(11,21,23,.8)'; g.fillRect(X(cx - (PORT ? 190 : 230)), Y(cy + (PORT ? 48 : 41)), (PORT ? 380 : 460) * S, (PORT ? 27 : 31) * S);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = C.dim; g.font = font((PORT ? 9 : 10.5) * S, MONO);
-  g.fillText((EINK ? 'machine set to ' : 'machine clock ') + GMT.format(new Date(tm)) + ' GMT' + (EINK ? '' : ' · 30 min a second'), X(cx), Y(cy + (PORT ? 44 : 52)));
-  g.font = font((PORT ? 9 : 10.2) * S, ZH); g.fillText(EINK ? '預報機設在 2027 年 1 月 1 日 00:00（格林威治）；深線是一月，淡線是之後一個月' : '預報機時鐘（格林威治）· 一秒轉半小時 · 一個太陰月後回到現在', X(cx), Y(cy + (PORT ? 57 : 67)));
+  g.fillText((EINK ? 'machine set to ' : 'machine clock ') + GMT.format(new Date(tm)) + ' GMT' + (EINK ? '' : ' · 30 min a second'), X(cx), Y(cy + (PORT ? 58 : 52)));
+  g.font = font((PORT ? 9 : 10.2) * S, ZH); g.fillText(EINK ? '預報機設在 2027 年 1 月 1 日 00:00（格林威治）；深線是一月，淡線是之後一個月' : '預報機時鐘（格林威治）· 一秒轉半小時 · 一個太陰月後回到現在', X(cx), Y(cy + (PORT ? 71 : 67)));
   g.fillStyle = C.epoch; g.font = font((PORT ? 15 : 19) * S, NARROW, '700'); g.fillText(fmtM(x), X(cx + x * sc), Y(cy - (PORT ? 22 : 26)));
   drawAnn(g);
   drawLive(tm);
