@@ -157,7 +157,7 @@ const YEAR0 = Date.UTC(new Date(T_OPEN).getUTCFullYear(), new Date(T_OPEN).getUT
 // ── precompute: the year engraving, the extent ──
 const YEAR_TRAIL = sampleTip(YEAR0, YEAR1, 8);
 let MAXR = 0; for (let i = 0; i < YEAR_TRAIL.length; i += 2) MAXR = Math.max(MAXR, Math.hypot(YEAR_TRAIL[i], YEAR_TRAIL[i + 1]));
-const scaleM = () => (L.R - L.k * 0.5 - 52) / MAXR;        // px per metre for the rosette
+const scaleM = () => (L.R - L.k * 0.5 - 36) / MAXR;        // px per metre for the rosette
 
 // ring geometry
 const TOTAL = (2029 - 1920) * 12 + 12 - (MSL0.m - 1);   // Jun 1920 … Dec 2029 = 1,315 slots
@@ -231,7 +231,7 @@ function drawPlate() {
   ann(Math.round((N0 + N1) / 2), rA + 6, 'NEXT WINDOW 2002–2020 · retrain 2029 (proposed)', '下一期 2002–2020 · 2029 年重訓（預定）', C.text);
   ann(MSL.length + 18, R + 48, 'NOT YET MEASURED', '還沒量到', C.dim, 'center');
   ann(idxOf(1920, 6), R - k * 0.5 - 26, 'JUN 1920', '', C.faint, 'left');
-  ann(E1, R + k * 0.36 + 30, 'CUTOFF 2001-12 · 知識截止', '', C.epoch);
+  { const xx = cx - (R - k * 0.5 - 14); p.textAlign = 'left'; p.textBaseline = 'alphabetic'; p.fillStyle = C.epoch; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); p.fillText('◂ CUTOFF DEC 2001 · 知識截止', X(xx), Y(cy - 16)); }
   // the worst night of 2026 on the November 2026 tooth
   { const i = MSL.length - 1, a = monthAngle(i); p.strokeStyle = C.red; p.lineWidth = Math.max(1, 1.2 * S); p.beginPath(); p.arc(X(cx + Math.cos(a) * (R + MSL[i] / 1000 * k)), Y(cy + Math.sin(a) * (R + MSL[i] / 1000 * k)), 3.2 * S, 0, 7); p.stroke(); }
   // centre: ruler (height axis, metres above the 1983–2001 zero)
@@ -305,7 +305,7 @@ function drawText(p) {
   }
   L.liveY = y; y += 84;           // live block (drawn per frame)
   L.pulleyY = y; y += PORT ? 218 : 104;
-  L.chartY = y; y += 118;
+  L.chartY = y; y += 136;
   p.beginPath(); p.moveTo(X(x), Y(y)); p.lineTo(X(x + w), Y(y)); p.stroke(); y += 14;
   p.fillStyle = C.faint; p.font = font(10 * s, SANS);
   y = wrapS(p, 'Shows: at one gauge the monthly sea now sits above the average the table measures from; a fitted model stays exact about what repeats and silent about what drifts. Doesn\u2019t show: that AI models age this way (tides are physics with fixed periods), or that the drift is all climate (monthly means carry weather; the gauge measures the sea against its own land).', x, y, w, 12.6, false);
@@ -325,9 +325,9 @@ function drawText(p) {
   p.fillStyle = C.red; p.fillText('The place has moved.', X(PORT ? px + 162 : px), Y(py + (PORT ? 0 : 22)));
   p.fillStyle = C.dim; p.font = font((PORT ? 12 : 13) * s, ZH); p.fillText('形狀都對。位置變了。', X(px), Y(py + (PORT ? 19 : 42)));
   // legend
-  let gx = PORT ? 34 : 24, gy = PORT ? 672 : 866;
-  p.fillStyle = C.faint; p.font = font(9.4 * s, MONO, '600'); p.fillText('RING: MONTHLY MEAN SEA LEVEL SINCE JUNE 1920', X(gx), Y(gy)); gy += 4;
-  if (!PORT) { p.fillText('(m above / below the zero)', X(gx), Y(gy + 9)); gy += 9; }
+  let gx = PORT ? 34 : 20, gy = PORT ? 672 : 884;
+  p.fillStyle = C.faint; p.font = font(9.4 * s, MONO, '600'); p.fillText(PORT ? 'RING: MONTHLY MEAN SEA LEVEL SINCE JUNE 1920' : 'RING: MONTHLY MEAN SEA LEVEL', X(gx), Y(gy)); gy += 4;
+  if (!PORT) { p.font = font(9 * s, MONO); p.fillText('since June 1920, m above/below the zero', X(gx), Y(gy + 9)); gy += 9; }
   const items = [[C.epoch, 'training years', '訓練期'], [C.post, 'after the cutoff', '截止之後'], [C.pre, 'before 1983', '1983 以前'], [EINK ? '#000' : 'rgba(236,228,207,.75)', '12-month mean', '移動平均']];
   items.forEach(([col, en, zh], j) => { const ix = PORT ? gx + (j % 4) * 133 : gx, iy = PORT ? gy + 14 : gy + 14 + j * 14;
     p.fillStyle = col; p.fillRect(X(ix), Y(iy - 4), 10 * s, 2 * s); p.fillStyle = C.dim; p.font = font(9.6 * s, SANS); p.fillText(en, X(ix + 15), Y(iy));
@@ -439,9 +439,9 @@ function drawChart(tm) {
   g.strokeStyle = C.red; g.setLineDash([3 * S, 3 * S]); g.beginPath(); pts.forEach((v, i) => { const xx = X(x0 + i / N * w), yy = Y(mid - (v + DRIFT) * sc); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); }); g.stroke(); g.setLineDash([]);
   g.fillStyle = C.dim; g.font = font(8.8 * S, MONO); g.textAlign = 'right'; g.fillText('0 = 1983–2001', X(x0 + w), Y(mid - 3));
   g.textAlign = 'left'; g.fillStyle = C.red; g.font = font(9.6 * S, SANS);
-  g.fillText('- - - SIM: the same curve + 0.132 m, the last 12 months\u2019 average · 模擬：同一條線加 0.132 m', X(x0), Y(y0 + h + 44));
+  g.fillText('- - - SIM: the same curve + 0.132 m, the last 12 months\u2019 average · 模擬：同一條線加 0.132 m', X(x0), Y(y0 + h + 38));
   g.fillStyle = C.faint; g.font = font(9 * S, SANS);
-  g.fillText('Dec 2025 – Nov 2026, my mean of NOAA\u2019s monthly values; recent months may be preliminary · 近幾個月可能是初步值', X(x0), Y(y0 + h + 57));
+  g.fillText('Dec 2025 – Nov 2026, my mean of NOAA\u2019s monthly values; recent months may be preliminary · 近幾個月可能是初步值', X(x0), Y(y0 + h + 51));
 }
 function drawSig(now) {
   const t = (now - SIGT) / 1000; if (t > 7) { SIGT = -1; return; }
