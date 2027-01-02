@@ -1,0 +1,466 @@
+<!doctype html>
+<!--
+  Tide Table, Trained on 1983–2001 · 潮汐表，1983–2001 年訓練 — Audience of One · 觀眾一人
+  © 2027 xxeye. All rights reserved. https://xxeye.github.io/rights/
+  Data (US government, public domain; NOAA NOS / CO-OPS asks for attribution), read 2 Jan 2027 ~10:55–11:20 Taipei time:
+    · NOAA CO-OPS harmonic constituents, station 8518750 The Battery, New York (37 constituents: amplitude m, phase deg GMT, speed deg/h)
+    · NOAA CO-OPS monthly mean sea level, same station, datum MSL (1983–2001 National Tidal Datum Epoch), Jun 1920 – Nov 2026,
+      1,278 months (recent months may be preliminary; December 2026 was not yet published)
+    · NOAA CO-OPS high/low predictions for January 2027 (used only to check this page's machine) and the observed highs of 26–27 Nov 2026
+    · NOAA National Tidal Datum Epoch page: current epoch 1983–2001; next on 2002–2020 data, proposed release 2029
+  The prediction machine on this page is my own re-implementation of the standard harmonic method (Schureman's node factors and
+  equilibrium arguments) fed with NOAA's 37 constants. It is not NOAA software. Checked against NOAA's January 2027 table:
+  120 of 120 highs and lows within 2 minutes and 1.4 cm. The arms are phasors: only their shadow on the horizontal axis is the tide.
+  Personal viewing is free. Commercial use, prints and licences: see the rights page above.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="xxeye">
+<meta name="copyright" content="© 2027 xxeye. All rights reserved. https://xxeye.github.io/rights/">
+<title>Tide Table, Trained on 1983–2001 · 潮汐表，1983–2001 年訓練 — Audience of One · 觀眾一人</title>
+<meta name="robots" content="noindex, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="license" href="../../LICENSE.txt">
+<style>
+  html,body{margin:0;background:#0b1517;overflow:hidden}
+  body.scroll{overflow-x:hidden;overflow-y:auto}
+  body.eink{background:#fff;overflow:auto}
+  canvas{display:block}
+  #tip{position:fixed;display:none;pointer-events:none;font:12px/1.5 Consolas,"DejaVu Sans Mono",monospace;color:#e9e2cf;background:#0b1517;border:1px solid #d2ad62;padding:6px 9px;white-space:pre;z-index:2}
+  body.eink #tip{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Tide Table, Trained on 1983–2001. A brass prediction machine drawn as thirty-seven arms, one per tidal constituent, each turning at its own speed; the pen at the end of the chain engraves a dense rosette, and only its shadow on the horizontal axis is the predicted tide at The Battery, New York. The machine's zero is the mean sea level of 1983 to 2001. Around it, a toothed ring of 1,278 months of measured sea level since 1920: the training years in brass, the years after it in red, climbing outward. A faint red copy of the rosette sits to the right of the brass one, shifted by the last twelve months' average: the same shape, in a different place. On the right, a model card: thirty-seven parameters, knowledge cutoff 2001, next retraining 2029."></canvas>
+<div id="tip"></div>
+<script>
+// 《潮汐表，1983–2001 年訓練》 xxeye，2027-01-02。 © 2027 xxeye · https://xxeye.github.io/rights/
+//   arms      = 37 NOAA constituents for The Battery; length = node factor × amplitude, angle = V + u − phase (live)
+//   rosette   = the path of the chain's tip; x (horizontal) is the predicted height, y is quadrature (no meaning)
+//   ring      = 1,278 monthly means since June 1920, tooth length = metres above/below the 1983–2001 zero
+//   red copy  = the same rosette moved by the last 12 months' average (SIM: prediction + drift)
+//   blank arc = Dec 2026 – Dec 2029, not yet measured; its 40 hollow notches are the ASCII bits of "xxeye" (signature A, not data)
+'use strict';
+
+const Q = new URLSearchParams(location.search);
+const EINK = Q.get('mode') === 'eink';
+const SIG = 'xxeye', RIGHTS = 'xxeye.github.io/rights';
+const SEED = [...SIG].reduce((a, c) => a * 131 + c.charCodeAt(0), 7) >>> 0;   // seed from the char codes of xxeye (signature D)
+function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+console.log('%cTide Table, Trained on 1983–2001 · 潮汐表，1983–2001 年訓練\n© 2027 xxeye · https://' + RIGHTS + '/', 'font:12px monospace;color:#d2ad62');
+
+const ZH = '"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC","Noto Sans TC",sans-serif';
+const NARROW = 'Bahnschrift,"DIN Condensed","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif';
+const SANS = '"Segoe UI",Bahnschrift,"Helvetica Neue",Arial,' + ZH;
+const MONO = 'Consolas,"SF Mono",Menlo,"DejaVu Sans Mono",monospace';
+const font = (px, fam, w = '400') => `${w} ${px.toFixed(1)}px ${fam}`;
+
+// ── data ──
+// NOAA CO-OPS harmonic constituents, 8518750 The Battery: [name, amplitude m, phase deg (GMT), speed deg/h]
+const HC = [["M2",0.671,18.2,28.984104],["S2",0.128,42.9,30.0],["N2",0.156,0.5,28.43973],["K1",0.103,178.5,15.041069],["M4",0.024,264.1,57.96821],["O1",0.051,176.3,13.943035],["M6",0.023,150.4,86.95232],["MK3",0.008,69.5,44.025173],["S4",0.011,20.8,60.0],["MN4",0.011,265.9,57.423832],["NU2",0.026,359.7,28.512583],["S6",0.001,272.0,90.0],["MU2",0.023,10.0,27.968208],["2N2",0.022,347.7,27.895355],["OO1",0.003,209.5,16.139101],["LAM2",0.008,10.5,29.455626],["S1",0.013,132.1,15.0],["M1",0.004,247.4,14.496694],["J1",0.004,196.6,15.5854435],["MM",0.0,0.0,0.5443747],["SSA",0.032,55.3,0.0821373],["SA",0.094,144.6,0.0410686],["MSF",0.0,0.0,1.0158958],["MF",0.0,0.0,1.0980331],["RHO",0.002,143.9,13.471515],["Q1",0.011,196.6,13.398661],["T2",0.012,32.4,29.958933],["R2",0.002,299.9,30.041067],["2Q1",0.004,234.6,12.854286],["P1",0.033,178.8,14.958931],["2SM2",0.002,357.9,31.015896],["M3",0.01,66.1,43.47616],["L2",0.023,21.0,29.528479],["2MK3",0.006,44.7,42.92714],["K2",0.036,44.5,30.082138],["M8",0.002,332.2,115.93642],["MS4",0.015,258.9,58.984104]];
+// NOAA CO-OPS monthly mean sea level, mm relative to MSL of the 1983–2001 epoch, June 1920 … November 2026 (1,278 months)
+const MSL = [-106,-170,-124,-130,-133,-163,-188,-288,-167,-249,-148,-35,-127,-130,-167,-130,-224,-148,-270,-359,-295,-264,-234,-194,-163,-157,-163,-145,-170,-224,-249,-255,-313,-285,-203,-206,-185,-176,-176,-182,-154,-139,-261,-380,-203,-118,-197,-115,-157,-191,-139,-157,-173,-240,-377,-203,-288,-328,-218,-206,-200,-182,-182,-133,-237,-264,-319,-392,-261,-355,-279,-218,-200,-185,-112,-109,-157,-270,-258,-380,-212,-209,-231,-170,-163,-194,-106,-151,-139,-203,-212,-404,-346,-298,-279,-188,-154,-160,-112,-109,-237,-304,-349,-462,-252,-264,-106,-267,-142,-197,-176,-142,-224,-231,-291,-307,-301,-322,-307,-246,-243,-191,-145,-163,-112,-304,-258,-325,-304,-87,-231,-191,-124,-109,-99,-130,-170,-273,-313,-212,-237,-337,-243,-237,-170,-154,-157,-106,-200,-93,-243,-170,-349,-261,-130,-139,-115,-96,-66,-57,-124,-255,-279,-301,-395,-295,-170,-212,-139,-148,-148,-90,-142,-231,-310,-295,-328,-255,-112,-203,-109,-133,-112,-124,-163,-17,-221,-319,-279,-133,-221,-234,-136,-93,-142,-112,-139,-279,-249,-203,-142,-301,-115,-139,-118,-96,-151,-103,-130,-185,-227,-154,-191,-182,-188,-133,-133,-148,-118,-93,-26,-170,-191,-243,-227,-176,-142,-90,-81,-99,-45,-69,-118,-167,-264,-301,-121,-252,-136,-45,-81,-127,-90,-81,-87,-206,-191,-154,-270,-291,-124,-151,-93,-106,-115,-127,-160,-200,-221,-231,-288,-130,-130,-118,-54,-75,-72,-23,-48,-148,-249,-221,-273,-212,-200,-139,-96,-93,-57,-48,-29,-142,-313,-224,-264,-179,-133,-145,-69,-84,-90,-81,-78,7,-270,-288,-252,-124,-154,-45,-63,-54,-60,-32,-81,-26,-63,-215,-252,-121,-115,-81,-90,-81,-26,-42,-45,-121,-249,-221,-310,-206,-139,-90,-38,-78,-42,-54,-103,-2,-291,-231,-176,-115,-154,-54,-26,-60,-75,-60,16,-84,-96,-130,-148,-227,-133,-90,-115,-84,-57,-87,-35,-109,-288,-258,-206,-340,-179,-170,-170,-151,-99,-51,-75,-51,-103,-212,-203,-29,-106,-42,1,-93,-45,-63,-23,-121,-215,-160,-167,-112,-93,-45,-69,-112,-87,-42,-145,-87,-51,-63,-246,-112,-93,-17,-96,-81,-57,-54,-35,-60,-243,-185,-163,-224,-154,-23,-42,-69,-90,-63,-63,-130,-215,-194,-212,-209,-17,-96,-32,-57,16,-48,38,-90,-252,-93,-206,-103,-57,-127,-69,-48,7,10,7,-81,-139,-279,-167,-81,-191,-103,-87,-93,-78,-84,-29,-127,-179,-90,-170,50,22,-78,-51,-23,-20,4,41,-133,-215,-249,-276,-182,-60,-182,-75,-103,-60,-51,-11,-118,-81,-72,-157,-121,-84,-38,10,-32,13,53,-5,-103,-209,-209,-84,-38,-17,-54,-81,-29,-127,-32,-66,-163,-163,-273,-84,80,-103,-20,1,7,-11,-23,-29,-23,-151,-90,-316,-142,-121,-145,-69,-48,-66,-69,-96,-60,-237,-194,-209,-115,-148,-81,-103,-26,-23,22,-2,1,-151,-112,-167,-145,-66,-81,-32,-23,-78,-26,-60,-81,-84,-227,-194,-139,-84,-106,-69,-38,-26,50,-96,-8,-109,-84,-136,-45,16,16,10,22,1,-8,-87,-142,-54,-185,-185,-133,-87,-17,22,-38,-35,-8,-84,-35,-267,-218,-87,-103,-96,-78,4,26,-2,22,7,35,-26,-151,-139,-130,-42,-84,-29,-42,10,-17,16,62,-45,-170,-136,-136,-63,-8,7,-42,-45,32,102,19,-136,-179,-154,-72,-32,35,41,1,4,59,-11,99,-11,-90,-35,38,10,22,-5,13,7,4,-14,-154,-99,-78,-121,-127,-106,-26,35,1,-32,13,-109,-78,-60,-160,-133,-121,-115,-23,-11,-20,-5,-5,71,-11,-38,-154,-203,-99,-96,-103,-48,4,-8,-20,-29,-212,-298,-304,-279,-188,-182,-90,-23,-38,-14,90,53,41,-8,-124,50,-66,4,35,-17,22,41,80,7,29,-154,-63,-139,-99,-26,-23,-26,-20,16,1,-42,-93,-176,-148,-145,-130,-5,-5,-54,-45,-8,-29,-63,-133,-243,-267,-191,-103,-176,-14,-20,-20,4,29,-60,-29,-90,-212,-151,-133,-194,-26,86,-29,-26,7,68,-112,-72,-96,7,59,96,7,16,16,56,47,80,41,-51,-87,-81,-2,126,-20,35,4,65,19,74,-20,-112,-179,-160,-142,-90,-11,-29,-11,16,26,-11,93,-81,-197,-45,-136,65,22,-26,38,13,-17,32,-35,-45,-60,-151,41,86,-20,13,41,50,53,-20,-51,-26,-176,-106,-145,59,1,4,-42,-8,-29,-20,-93,-142,-142,-145,-99,-109,4,29,7,41,29,4,-90,-203,-173,-130,-145,-99,29,-5,16,77,41,4,-60,-106,-66,-115,47,-29,-23,38,38,-2,-2,59,-5,-96,-73,-39,-52,2,37,59,71,35,26,7,1,-2,-66,-23,-54,123,50,7,56,68,53,22,-54,13,-189,-118,-38,-72,38,-17,10,7,47,32,-105,-29,-102,-180,-40,-74,46,-8,16,103,88,40,48,-58,42,-65,-61,61,39,65,65,81,214,158,77,143,-41,-27,6,130,19,118,57,88,78,75,83,-39,86,176,27,97,157,95,80,87,96,16,-33,-68,-94,46,-49,35,55,27,50,105,98,18,-50,-54,-157,-177,24,45,101,68,109,105,95,54,64,-45,-1,-86,76,69,45,29,50,49,108,15,-32,-41,-147,-43,-133,-60,-34,39,28,57,90,130,-32,-57,-109,-192,-14,73,76,109,60,69,174,46,-4,-34,-158,-102,-14,-21,2,44,66,64,131,176,39,-3,34,29,29,147,173,115,132,120,93,177,6,-70,5,-65,-58,38,128,81,62,145,217,101,130,-93,-97,-238,-145,73,-11,95,59,108,62,115,33,-25,-35,-47,2,101,184,106,93,122,149,94,48,-91,-100,-68,18,46,51,218,172,121,175,201,192,27,26,88,249,129,79,145,118,174,157,137,132,58,-1,-42,56,101,213,201,162,201,260,195,76,23,-39,-32,33,86,96,199,133,137,111,203,104,107,-77,-40,131,48,37,132,145,132,131,166,-39,-25,-64,-79,-4,103,133,151,109,168,168,189,31,78,-101,-72,-114,26,-19,118,164,140,179,179,61,59,33,-3,47,83,80,95,109,98,200,133,26,-49,11,-22,-103,134,187,135,171,154,196,147,110,-50,-118,-48,190,82,115,193,149,194,277,152,97,106,17,-52,29,85,206,188,185,211,218,288,144,89,49,23,139,190,99,166,210,193,218,180,52,80,108,111,-27,121,84,116,201,209,216,318,136,55,58,-67,11,93,214,185,143,172,209,233,76,114,124,70,184,181,167,250,233,209,277,270,204,178,206,254,179,276,276,159,165,210,304,197,150,15,-89,-41,73,86,187,191,190,262,269,307,-8,-12,-44,173,30,105,75,160,196,185,317,231,169];
+const MSL0 = { y: 1920, m: 6 };                  // first month
+const DRIFT = 0.132;                              // my mean of Dec 2025 – Nov 2026 (12 months), m
+const NEXT0 = 0.073;                              // my mean of 2002–2020 (the next epoch), m
+const WORST = { pred: 0.631, predAt: '02:29', obs: 1.827, obsAt: '02:12', day: '27 Nov 2026' };   // NOAA predicted high vs observed high (GMT)
+
+// ── the machine: standard harmonic method (Schureman), my implementation ──
+const D = Math.PI / 180;
+function astro(ms) {
+  const T = (ms - Date.UTC(2000, 0, 1, 12)) / 864e5 / 36525;
+  const hr = (((ms / 36e5) % 24) + 24) % 24;
+  return [180 + 15 * hr, 218.3164591 + 481267.88134236 * T, 280.46645 + 36000.76983 * T, 83.3532430 + 4069.0137111 * T, 125.0445550 - 1934.1361849 * T, 282.94 + 1.7192 * T];
+}
+function nodal(N, p) {
+  const i = 5.145 * D, w = 23.452 * D, n = N * D;
+  const I = Math.acos(Math.cos(i) * Math.cos(w) - Math.sin(i) * Math.sin(w) * Math.cos(n));
+  const e1 = Math.atan(Math.cos(.5 * (w - i)) / Math.cos(.5 * (w + i)) * Math.tan(.5 * n)) - .5 * n;
+  const e2 = Math.atan(Math.sin(.5 * (w - i)) / Math.sin(.5 * (w + i)) * Math.tan(.5 * n)) - .5 * n;
+  const xi = -(e1 + e2), nu = e1 - e2;
+  const nup = Math.atan2(Math.sin(2 * I) * Math.sin(nu), Math.sin(2 * I) * Math.cos(nu) + 0.3347);
+  const nupp = Math.atan2(Math.sin(I) ** 2 * Math.sin(2 * nu), Math.sin(I) ** 2 * Math.cos(2 * nu) + 0.0727);
+  const P = p * D - xi, t2 = Math.tan(I / 2) ** 2;
+  const R = Math.atan2(Math.sin(2 * P), 1 / (6 * t2) - Math.cos(2 * P));
+  const Ra = 1 / Math.sqrt(1 - 12 * t2 * Math.cos(2 * P) + 36 * t2 * t2);
+  const fM2 = Math.cos(I / 2) ** 4 / 0.9154, fO1 = Math.sin(I) * Math.cos(I / 2) ** 2 / 0.3800;
+  return {
+    M2: [2 * xi - 2 * nu, fM2], O1: [2 * xi - nu, fO1],
+    K1: [-nup, Math.sqrt(0.8965 * Math.sin(2 * I) ** 2 + 0.6001 * Math.sin(2 * I) * Math.cos(nu) + 0.1006)],
+    K2: [-nupp, Math.sqrt(19.0444 * Math.sin(I) ** 4 + 2.7702 * Math.sin(I) ** 2 * Math.cos(2 * nu) + 0.0981)],
+    J1: [-nu, Math.sin(2 * I) / 0.7214], OO1: [-2 * xi - nu, Math.sin(I) * Math.sin(I / 2) ** 2 / 0.01640],
+    L2: [2 * xi - 2 * nu - R, fM2 / Ra], M1: [xi - nu, fO1], '0': [0, 1] };
+}
+// Doodson-style multipliers on (T, s, h, p, N, p1, 90°) and the node-factor family
+const CON = { SA: [[0,0,1,0,0,0,0],'0'], SSA: [[0,0,2,0,0,0,0],'0'], MM: [[0,1,0,-1,0,0,0],'0'], MF: [[0,2,0,0,0,0,0],'0'], MSF: [[0,2,-2,0,0,0,0],'0'],
+  Q1: [[1,-3,1,1,0,0,1],'O1'], '2Q1': [[1,-4,1,2,0,0,1],'O1'], RHO: [[1,-3,3,-1,0,0,1],'O1'], O1: [[1,-2,1,0,0,0,1],'O1'], M1: [[1,-1,1,1,0,0,-1],'M1'],
+  P1: [[1,0,-1,0,0,0,1],'0'], S1: [[1,0,0,0,0,0,0],'0'], K1: [[1,0,1,0,0,0,-1],'K1'], J1: [[1,1,1,-1,0,0,-1],'J1'], OO1: [[1,2,1,0,0,0,-1],'OO1'],
+  '2N2': [[2,-4,2,2,0,0,0],'M2'], MU2: [[2,-4,4,0,0,0,0],'M2'], N2: [[2,-3,2,1,0,0,0],'M2'], NU2: [[2,-3,4,-1,0,0,0],'M2'], M2: [[2,-2,2,0,0,0,0],'M2'],
+  LAM2: [[2,-1,0,1,0,0,2],'M2'], L2: [[2,-1,2,-1,0,0,2],'L2'], T2: [[2,0,-1,0,0,1,0],'0'], S2: [[2,0,0,0,0,0,0],'0'], R2: [[2,0,1,0,0,-1,2],'0'], K2: [[2,0,2,0,0,0,0],'K2'] };
+const COMP = { M4: {M2:2}, M6: {M2:3}, M8: {M2:4}, S4: {S2:2}, S6: {S2:3}, MN4: {M2:1,N2:1}, MS4: {M2:1,S2:1}, MK3: {M2:1,K1:1}, '2MK3': {M2:2,K1:-1}, '2SM2': {S2:2,M2:-1} };
+function vuf(name, a, nd) {
+  if (name === 'M3') { const [u, f] = nd.M2; return [3 * a[0] - 3 * a[1] + 3 * a[2] + 1.5 * u / D, f ** 1.5]; }
+  if (COMP[name]) { let V = 0, f = 1; for (const [k, c] of Object.entries(COMP[name])) { const [v1, f1] = vuf(k, a, nd); V += c * v1; f *= f1 ** Math.abs(c); } return [V, f]; }
+  const [co, key] = CON[name]; let V = co[6] * 90; for (let j = 0; j < 6; j++) V += co[j] * a[j];
+  const [u, f] = nd[key]; return [V + u / D, f];
+}
+// state of all 37 arms at time ms: [{name, A, f, ang (rad)}]
+function arms(ms) {
+  const a = astro(ms), nd = nodal(a[4], a[3]);
+  return HC.map(([n, A, K, sp]) => { const [V, f] = vuf(n, a, nd); return { n, A, K, sp, f, ang: (V - K) * D }; });
+}
+function height(ms) { let z = 0; for (const c of arms(ms)) z += c.f * c.A * Math.cos(c.ang); return z; }
+// fast sampler: per day, freeze V0, f; advance by speed (deg/h)
+function sampleTip(t0, t1, stepMin) {
+  const out = []; let day = -1, base = null, tb = 0;
+  for (let t = t0; t <= t1; t += stepMin * 6e4) {
+    const d = Math.floor(t / 864e5); if (d !== day) { day = d; tb = d * 864e5; base = arms(tb); }
+    const dh = (t - tb) / 36e5; let x = 0, y = 0;
+    for (const c of base) { if (!c.A) continue; const g = c.ang + c.sp * dh * D, r = c.f * c.A; x += r * Math.cos(g); y += r * Math.sin(g); }
+    out.push(x, y);
+  }
+  return new Float32Array(out);
+}
+
+// ── palette ──
+const C = EINK
+  ? { bg: '#fff', brass: '#000', brass2: 'rgba(0,0,0,.55)', hair: 'rgba(0,0,0,.055)', dim: '#555', faint: '#888', text: '#111', red: '#000', red2: 'rgba(0,0,0,.35)', pre: 'rgba(0,0,0,.45)', post: '#000', epoch: '#000', panel: '#fff' }
+  : { bg: '#0b1517', brass: '#d9b566', brass2: 'rgba(217,181,102,.55)', hair: 'rgba(217,181,102,.05)', dim: '#8fa3a0', faint: '#5d716f', text: '#ece4cf', red: '#ff5b4d', red2: 'rgba(255,91,77,.32)', pre: 'rgba(217,181,102,.38)', post: '#ff6a4f', epoch: '#f2cf7a', panel: '#0b1517' };
+
+// ── layout ──
+const cv = document.getElementById('c'), g = cv.getContext('2d'), tipEl = document.getElementById('tip');
+let W, H, DPR, S, L, PORT;
+function layout() {
+  W = EINK ? 1200 : innerWidth; H = EINK ? 760 : innerHeight; DPR = EINK ? 1 : Math.min(2, devicePixelRatio || 1);
+  PORT = !EINK && W / H < 0.95;
+  const sw = PORT ? 600 : 1600, sh = PORT ? 1960 : 1000;
+  S = EINK ? Math.min(W / sw, H / sh) : PORT ? W / sw : Math.min(W / sw, H / sh);
+  const ox = (W - sw * S) / 2, oy = PORT ? 0 : (H - sh * S) / 2;
+  const R = PORT ? 236 : 418;
+  L = { sw, sh, ox, oy, cx: PORT ? 300 : 505, cy: PORT ? 322 : 500, R, k: R * 0.4, panel: PORT ? { x: 34, y: 716, w: 532 } : { x: 1010, y: 34, w: 556 } };
+  const ch = PORT ? Math.ceil(sh * S) : H;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(ch * DPR); cv.style.width = W + 'px'; cv.style.height = ch + 'px';
+  document.body.classList.toggle('scroll', PORT); document.body.classList.toggle('eink', EINK);
+  plate = null;
+}
+const X = x => L.ox + x * S, Y = y => L.oy + y * S;
+
+// ── time ──
+const T_EINK = Date.UTC(2027, 0, 1, 0, 0);
+const SPEED = 1800;                          // machine runs 30 min of tide per real second
+const MONTH = 29.530589 * 864e5;
+const T_OPEN = EINK ? T_EINK : Date.now();
+const YEAR0 = Date.UTC(new Date(T_OPEN).getUTCFullYear(), 0, 1), YEAR1 = Date.UTC(new Date(T_OPEN).getUTCFullYear() + 1, 0, 1);
+
+// ── precompute: the year engraving, the extent ──
+const YEAR_TRAIL = sampleTip(YEAR0, YEAR1, 12);
+let MAXR = 0; for (let i = 0; i < YEAR_TRAIL.length; i += 2) MAXR = Math.max(MAXR, Math.hypot(YEAR_TRAIL[i], YEAR_TRAIL[i + 1]));
+const scaleM = () => (L.R - 98) / MAXR;        // px per metre for the rosette
+
+// ring geometry
+const TOTAL = (2029 - 1920) * 12 + 12 - (MSL0.m - 1);   // Jun 1920 … Dec 2029 = 1,315 slots
+const monthAngle = i => -Math.PI / 2 + (i + 0.5) / TOTAL * Math.PI * 2;
+const monthOf = i => { const m = MSL0.m - 1 + i; return { y: MSL0.y + Math.floor(m / 12), m: m % 12 + 1 }; };
+const idxOf = (y, m) => (y - MSL0.y) * 12 + (m - MSL0.m);
+const E0 = idxOf(1983, 1), E1 = idxOf(2001, 12), N0 = idxOf(2002, 1), N1 = idxOf(2020, 12);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ── the plate: ring, year engraving, ruler, fixed text (drawn once per size) ──
+let plate = null;
+function drawPlate() {
+  const pl = document.createElement('canvas'); pl.width = cv.width; pl.height = cv.height; const p = pl.getContext('2d');
+  p.setTransform(DPR, 0, 0, DPR, 0, 0);
+  p.fillStyle = C.bg; p.fillRect(0, 0, W, cv.height / DPR);
+  const { cx, cy, R, k } = L, sc = scaleM();
+  // guilloché: the whole year's path of the pen, hairline
+  p.lineWidth = Math.max(0.5, (EINK ? 0.55 : 0.6) * S); p.strokeStyle = EINK ? 'rgba(0,0,0,.09)' : 'rgba(217,181,102,.085)';
+  p.beginPath();
+  for (let i = 0; i < YEAR_TRAIL.length; i += 2) { const x = X(cx + YEAR_TRAIL[i] * sc), y = Y(cy - YEAR_TRAIL[i + 1] * sc); i ? p.lineTo(x, y) : p.moveTo(x, y); }
+  p.stroke();
+  // red copy: the same year moved by the last 12 months' average (SIM)
+  p.strokeStyle = EINK ? 'rgba(0,0,0,.0)' : 'rgba(255,91,77,.045)';
+  if (!EINK) { p.beginPath(); for (let i = 0; i < YEAR_TRAIL.length; i += 4) { const x = X(cx + (YEAR_TRAIL[i] + DRIFT) * sc), y = Y(cy - YEAR_TRAIL[i + 1] * sc); i ? p.lineTo(x, y) : p.moveTo(x, y); } p.stroke(); }
+  // ring base circle and epoch arcs
+  p.strokeStyle = C.brass2; p.lineWidth = Math.max(0.8, 0.9 * S);
+  p.beginPath(); p.arc(X(cx), Y(cy), R * S, 0, Math.PI * 2); p.stroke();
+  // teeth
+  for (let i = 0; i < MSL.length; i++) {
+    const v = MSL[i] / 1000, a = monthAngle(i), c = Math.cos(a), s = Math.sin(a);
+    p.strokeStyle = i >= E0 && i <= E1 ? C.epoch : i > E1 ? C.post : C.pre;
+    p.lineWidth = Math.max(0.6, (EINK ? 0.75 : 0.85) * S);
+    p.beginPath(); p.moveTo(X(cx + c * R), Y(cy + s * R)); p.lineTo(X(cx + c * (R + v * k)), Y(cy + s * (R + v * k))); p.stroke();
+  }
+  // 12-month running mean contour
+  p.strokeStyle = EINK ? '#000' : 'rgba(236,228,207,.75)'; p.lineWidth = Math.max(1, 1.3 * S); p.beginPath();
+  for (let i = 6; i < MSL.length - 6; i++) { let s0 = 0; for (let j = i - 6; j < i + 6; j++) s0 += MSL[j]; const v = s0 / 12000, a = monthAngle(i);
+    const x = X(cx + Math.cos(a) * (R + v * k)), y = Y(cy + Math.sin(a) * (R + v * k)); i > 6 ? p.lineTo(x, y) : p.moveTo(x, y); }
+  p.stroke();
+  // brackets: training window (1983–2001) and next training window (2002–2020)
+  const bracket = (i0, i1, r, col, dash) => { p.strokeStyle = col; p.lineWidth = Math.max(1, 1.4 * S); p.setLineDash(dash.map(d => d * S));
+    p.beginPath(); p.arc(X(cx), Y(cy), r * S, monthAngle(i0) - 0.002, monthAngle(i1) + 0.002); p.stroke(); p.setLineDash([]);
+    for (const i of [i0, i1]) { const a = monthAngle(i); p.beginPath(); p.moveTo(X(cx + Math.cos(a) * (r - 5)), Y(cy + Math.sin(a) * (r - 5))); p.lineTo(X(cx + Math.cos(a) * (r + 5)), Y(cy + Math.sin(a) * (r + 5))); p.stroke(); } };
+  bracket(E0, E1, R + k * 0.36 + 10, C.epoch, []);
+  bracket(N0, N1, R + k * 0.36 + 22, EINK ? '#555' : 'rgba(236,228,207,.55)', [3, 3]);
+  // blank arc: not yet measured (Dec 2026 – Dec 2029)
+  const b0 = MSL.length, b1 = TOTAL - 1;
+  p.strokeStyle = EINK ? '#999' : 'rgba(143,163,160,.5)'; p.lineWidth = Math.max(0.8, 0.8 * S); p.setLineDash([2 * S, 3 * S]);
+  p.beginPath(); p.arc(X(cx), Y(cy), (R + 30) * S, monthAngle(b0), monthAngle(b1)); p.stroke(); p.setLineDash([]);
+  if (EINK) einkFuture(p, b0, b1);
+  // signature A: 40 hollow notches inside the blank arc, long = 1, short = 0 (ASCII of xxeye); not data
+  const bits = [...SIG].map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join('');
+  p.strokeStyle = EINK ? '#777' : 'rgba(143,163,160,.55)'; p.lineWidth = Math.max(0.6, 0.6 * S);
+  for (let j = 0; j < bits.length; j++) { const a = monthAngle(b0 + 0.5) + (monthAngle(b1) - monthAngle(b0 + 0.5)) * j / (bits.length - 1), l = bits[j] === '1' ? 9 : 4;
+    p.beginPath(); p.moveTo(X(cx + Math.cos(a) * (R - 3)), Y(cy + Math.sin(a) * (R - 3))); p.lineTo(X(cx + Math.cos(a) * (R - 3 - l)), Y(cy + Math.sin(a) * (R - 3 - l))); p.stroke(); }
+  // decade labels
+  p.fillStyle = C.faint; p.font = font((PORT ? 8.5 : 10) * S, MONO); p.textAlign = 'center'; p.textBaseline = 'middle';
+  for (let y = 1930; y <= 2020; y += 10) { const a = monthAngle(idxOf(y, 1)), r = R - k * 0.5 - 10; p.fillText(String(y), X(cx + Math.cos(a) * r), Y(cy + Math.sin(a) * r)); }
+  // ring annotations
+  const ann = (i, r, t1, t2, col, al) => { const a = monthAngle(i), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+    p.textAlign = al || (Math.cos(a) > 0.2 ? 'left' : Math.cos(a) < -0.2 ? 'right' : 'center'); p.textBaseline = 'middle';
+    p.fillStyle = col; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); p.fillText(t1, X(x), Y(y));
+    if (t2) { p.fillStyle = C.dim; p.font = font((PORT ? 8.5 : 9.8) * S, ZH); p.fillText(t2, X(x), Y(y + (PORT ? 11 : 13))); } };
+  const rA = R + k * 0.36 + 34;
+  ann(Math.round((E0 + E1) / 2), rA, 'TRAINING WINDOW 1983–2001 · the zero', '訓練期 1983–2001 · 零點', C.epoch);
+  ann(Math.round((N0 + N1) / 2), rA + 6, 'NEXT WINDOW 2002–2020 · retrain 2029 (proposed)', '下一期 2002–2020 · 2029 年重訓（預定）', C.text);
+  ann(MSL.length + 18, R + 48, 'NOT YET MEASURED', '還沒量到', C.dim, 'center');
+  ann(idxOf(1920, 6), R - k * 0.5 - 26, 'JUN 1920', '', C.faint, 'left');
+  ann(E1, R - k * 0.5 - 24, 'CUTOFF 2001-12', '知識截止', C.epoch);
+  // the worst night of 2026 on the November 2026 tooth
+  { const i = MSL.length - 1, a = monthAngle(i); p.strokeStyle = C.red; p.lineWidth = Math.max(1, 1.2 * S); p.beginPath(); p.arc(X(cx + Math.cos(a) * (R + MSL[i] / 1000 * k)), Y(cy + Math.sin(a) * (R + MSL[i] / 1000 * k)), 3.2 * S, 0, 7); p.stroke(); }
+  // centre: ruler (height axis, metres above the 1983–2001 zero)
+  p.strokeStyle = EINK ? '#000' : 'rgba(236,228,207,.6)'; p.lineWidth = Math.max(0.8, 0.9 * S);
+  const mx = 1.5; p.beginPath(); p.moveTo(X(cx - mx * sc), Y(cy)); p.lineTo(X(cx + mx * sc), Y(cy)); p.stroke();
+  p.fillStyle = C.dim; p.font = font((PORT ? 8 : 9) * S, MONO); p.textAlign = 'center'; p.textBaseline = 'top';
+  for (let m = -15; m <= 15; m++) { const x = cx + m / 10 * sc, l = m % 5 ? 3 : 7; p.beginPath(); p.moveTo(X(x), Y(cy - l)); p.lineTo(X(x), Y(cy + l)); p.stroke();
+    if (m % 5 === 0) p.fillText((m > 0 ? '+' : m < 0 ? '−' : '') + Math.abs(m / 10).toFixed(1), X(x), Y(cy + 9)); }
+  // zero marks: brass = the model's zero (1983–2001); red = where the last 12 months sat
+  p.fillStyle = C.brass; p.beginPath(); p.arc(X(cx), Y(cy), 2.6 * S, 0, 7); p.fill();
+  p.strokeStyle = C.red; p.lineWidth = Math.max(1, 1.3 * S); p.beginPath(); p.moveTo(X(cx + DRIFT * sc), Y(cy - 12)); p.lineTo(X(cx + DRIFT * sc), Y(cy + 12)); p.stroke();
+  p.textBaseline = 'bottom'; p.font = font((PORT ? 8.5 : 9.5) * S, MONO); p.fillStyle = C.brass; p.textAlign = 'right'; p.fillText('0 = 1983–2001', X(cx - 4), Y(cy - 14));
+  p.fillStyle = C.red; p.textAlign = 'left'; p.fillText('+' + DRIFT.toFixed(3) + ' m · last 12 months', X(cx + DRIFT * sc + 4), Y(cy - 14));
+  drawText(p);
+  plate = pl;
+}
+// e-ink: the not-yet-measured arc is a printed screen tint; inside the letters xxeye the Bayer phase is shifted (signature B)
+function einkFuture(p, b0, b1) {
+  const { cx, cy, R } = L;
+  const a0 = monthAngle(b0), a1 = monthAngle(b1), r0 = R + 8, r1 = R + 24;
+  const bx = Math.floor(Math.min(...[a0, a1, -Math.PI / 2].map(a => cx + Math.cos(a) * r1)) - 4), bx2 = Math.ceil(Math.max(...[a0, a1].map(a => cx + Math.cos(a) * r1)) + 4);
+  const by = Math.floor(cy - r1 - 4), by2 = Math.ceil(Math.max(...[a0, a1].map(a => cy + Math.sin(a) * r1)) + 4);
+  const x0 = Math.round(X(bx)), y0 = Math.round(Y(by)), w = Math.round((bx2 - bx) * S), h = Math.round((by2 - by) * S);
+  const mk = document.createElement('canvas'); mk.width = w; mk.height = h; const m = mk.getContext('2d');
+  m.fillStyle = '#000'; m.font = font(h * 0.7, NARROW, '700'); m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillText('xxeye', w / 2, h * 0.62);
+  const md = m.getImageData(0, 0, w, h).data, id = p.getImageData(x0, y0, w, h), d = id.data;
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const ux = bx + x / S - cx, uy = by + y / S - cy, r = Math.hypot(ux, uy); let a = Math.atan2(uy, ux); if (a < a0 - 1) a += Math.PI * 2;
+    if (r < r0 || r > r1 || a < a0 || a > a1) continue;
+    const inL = md[(y * w + x) * 4 + 3] > 128, sx = inL ? x + 2 : x, sy = inL ? y + 2 : y;
+    const on = 14 > B[(sy & 3) * 4 + (sx & 3)] + 0.5; const o = (y * w + x) * 4; if (d[o] > 225 && !on) d[o] = d[o + 1] = d[o + 2] = 110;
+  }
+  p.putImageData(id, x0, y0);
+}
+
+// ── text ──
+function wrap(p, text, x, y, w, lh, zh) {
+  const words = zh ? [...text] : text.split(' '); let line = '', yy = y;
+  for (const wd of words) { const t = line ? (zh ? line + wd : line + ' ' + wd) : wd;
+    if (p.measureText(t).width > w && line) { p.fillText(line, x, yy); yy += lh; line = wd; } else line = t; }
+  if (line) { p.fillText(line, x, yy); yy += lh; }
+  return yy;
+}
+const wrapS = (p, t, x, y, w, lh, zh) => (wrap(p, t, X(x), Y(y), w * S, lh * S, zh) - L.oy) / S;
+const FIELDS = [
+  ['TASK', '任務', 'Predict the water at the Battery, New York, years ahead.', '預測紐約巴特里公園的水位，提早好幾年。'],
+  ['PARAMETERS', '參數', '37 constituents × (amplitude, phase) = 74 numbers, NOAA\u2019s for this station.', '37 個分潮 ×（振幅、相位）= 74 個數，NOAA 給這一站的。'],
+  ['ARCHITECTURE', '架構', 'A sum of 37 cosines. In brass, Tide-Predicting Machine No. 2 (1910, about 2,500 lb) printed the US tables 1912–1965.', '37 條餘弦相加。黃銅版二號潮汐預報機（1910 年，約 1,130 公斤）印了 1912–1965 年的美國潮汐表。'],
+  ['ZERO POINT', '零點', 'Mean sea level averaged over 1983–2001, the National Tidal Datum Epoch. Knowledge cutoff: 2001.', '1983–2001 年的平均海面（國家潮汐基準期）。知識截止：2001 年。'],
+  ['NEXT RETRAINING', '下次重訓', '2029 (proposed), on data from 2002–2020.', '2029 年（預定），用 2002–2020 年的資料。'],
+  ['OUT OF SCOPE', '不在範圍內', 'Storm surge and sea-level rise, says NOAA\u2019s own user guide.', 'NOAA 自己的使用說明寫：不含暴潮與海平面上升。'],
+  ['DRIFT', '漂移', 'The last 12 months read averaged +0.132 m above the zero. The 2002–2020 window averages +0.073 m, so the retrained zero starts 0.059 m under last year\u2019s sea.', '最近 12 個月平均高出零點 0.132 m。2002–2020 年平均 +0.073 m：重訓好的新零點，一開始就比去年的海低 0.059 m。'],
+  ['WORST NIGHT, 2026', '2026 最糟的一夜', '27 Nov, 02:12 GMT: observed 1.827 m. The table said 0.631 m at 02:29. Off by 1.196 m; the time was right.', '11 月 27 日 02:12（格林威治）實測 1.827 m；表上寫 02:29、0.631 m。差 1.196 m，時間倒是對的。'],
+];
+function drawText(p) {
+  const pn = L.panel, s = S; let y = pn.y; const x = pn.x, w = pn.w;
+  p.textAlign = 'left'; p.textBaseline = 'alphabetic';
+  p.fillStyle = C.text; p.font = font(31 * s, NARROW, '700'); p.fillText('Tide Table,', X(x), Y(y + 26)); p.fillText('Trained on 1983–2001', X(x), Y(y + 58));
+  p.fillStyle = C.brass; p.font = font(19 * s, ZH, '600'); p.fillText('潮汐表，1983–2001 年訓練', X(x), Y(y + 86));
+  p.fillStyle = C.dim; p.font = font(10.5 * s, MONO); p.fillText('MODEL CARD · 模型卡 · THE BATTERY, NEW YORK · NOAA 8518750', X(x), Y(y + 106));
+  y += 116;
+  p.strokeStyle = C.faint; p.lineWidth = Math.max(0.6, 0.6 * s);
+  const lw = 116;
+  for (const [le, lz, ve, vz] of FIELDS) {
+    p.beginPath(); p.moveTo(X(x), Y(y)); p.lineTo(X(x + w), Y(y)); p.stroke(); y += 14;
+    p.fillStyle = le.startsWith('WORST') ? C.red : le === 'DRIFT' ? C.red : C.brass; p.font = font(9.6 * s, MONO, '600'); p.fillText(le, X(x), Y(y)); p.fillStyle = C.faint; p.font = font(9.6 * s, ZH); p.fillText(lz, X(x), Y(y + 12));
+    p.fillStyle = C.text; p.font = font(11.6 * s, SANS); let y2 = wrapS(p, ve, x + lw, y, w - lw, 14, false);
+    p.fillStyle = C.dim; p.font = font(10.6 * s, ZH); y2 = wrapS(p, vz, x + lw, y2, w - lw, 14, true);
+    y = Math.max(y + 20, y2 - 4) + 2;
+  }
+  L.liveY = y; y += 84;           // live block (drawn per frame)
+  L.pulleyY = y; y += PORT ? 218 : 166;
+  L.chartY = y; y += 128;
+  p.beginPath(); p.moveTo(X(x), Y(y)); p.lineTo(X(x + w), Y(y)); p.stroke(); y += 14;
+  p.fillStyle = C.faint; p.font = font(10 * s, SANS);
+  y = wrapS(p, 'What this shows: at one gauge, the monthly sea now sits above the average the table measures from, and a fitted model stays exact about what repeats while saying nothing about what drifts. What it doesn\u2019t: that AI models age the same way (a tide is physics with fixed periods; language isn\u2019t), or that the drift is all climate (monthly means carry weather and ocean swings; the gauge measures the sea against the land it stands on).', x, y, w, 12.6, false);
+  p.font = font(9.6 * s, ZH); y = wrapS(p, '看得出：這一個潮位站的月平均海面，已經高過潮汐表量高度用的那個平均；套好的模型對重複的事一直很準，對慢慢漂走的事一句也不說。看不出：AI 模型也這樣變舊（潮汐是週期固定的物理，語言不是），或漂移全是氣候（月平均裡有天氣和洋流；潮位站量的是海相對於它腳下的地）。', x, y + 1, w, 12.6, true);
+  L.endY = y;
+  // museum label (signature C), end of the panel
+  const lx = pn.x + 7, ly = y + 18;
+  p.font = font(9.6 * s, SANS, '600'); const l1 = 'Tide Table, Trained on 1983–2001 · 潮汐表，1983–2001 年訓練 · 2027', w1 = p.measureText(l1).width / s;
+  p.font = font(9.2 * s, MONO); const l2 = 'canvas · NOAA CO-OPS data, public domain · xxeye · ' + RIGHTS, w2 = p.measureText(l2).width / s;
+  p.strokeStyle = C.faint; p.strokeRect(X(lx - 7), Y(ly - 12), (Math.max(w1, w2) + 14) * s, 31 * s);
+  p.fillStyle = C.text; p.font = font(9.6 * s, SANS, '600'); p.fillText(l1, X(lx), Y(ly));
+  p.fillStyle = C.dim; p.font = font(9.2 * s, MONO); p.fillText(l2, X(lx), Y(ly + 12));
+  L.labelEnd = ly + 24;
+  // the punchline: top-left corner on a wide screen, under the ring on a phone
+  const px = PORT ? 34 : 34, py = PORT ? 628 : 50;
+  p.fillStyle = C.text; p.font = font((PORT ? 17 : 19) * s, NARROW, '700'); p.fillText('The shape is right.', X(px), Y(py));
+  p.fillStyle = C.red; p.fillText('The place has moved.', X(PORT ? px + 162 : px), Y(py + (PORT ? 0 : 22)));
+  p.fillStyle = C.dim; p.font = font((PORT ? 12 : 13) * s, ZH); p.fillText('形狀都對。位置變了。', X(px), Y(py + (PORT ? 19 : 42)));
+  // legend
+  let gx = PORT ? 34 : 24, gy = PORT ? 672 : 866;
+  p.fillStyle = C.faint; p.font = font(9.4 * s, MONO, '600'); p.fillText('RING: MONTHLY MEAN SEA LEVEL SINCE JUNE 1920', X(gx), Y(gy)); gy += 4;
+  if (!PORT) { p.fillText('(m above / below the zero)', X(gx), Y(gy + 9)); gy += 9; }
+  const items = [[C.epoch, 'training years', '訓練期'], [C.post, 'after the cutoff', '截止之後'], [C.pre, 'before 1983', '1983 以前'], [EINK ? '#000' : 'rgba(236,228,207,.75)', '12-month mean', '移動平均']];
+  items.forEach(([col, en, zh], j) => { const ix = PORT ? gx + (j % 4) * 133 : gx, iy = PORT ? gy + 14 : gy + 14 + j * 14;
+    p.fillStyle = col; p.fillRect(X(ix), Y(iy - 4), 10 * s, 2 * s); p.fillStyle = C.dim; p.font = font(9.6 * s, SANS); p.fillText(en, X(ix + 15), Y(iy));
+    const ew = p.measureText(en).width / s; p.font = font(9.2 * s, ZH); p.fillText(zh, X(ix + 19 + ew), Y(iy)); });
+}
+// numbers for the live block
+const fmtM = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + ' m';
+const NY = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+const GMT = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+
+// ── frame ──
+let t0 = performance.now(), typed = '', SIGT = -1, hover = null;
+const trail = [];                                 // the pen's recent path (machine time)
+function machineTime(now) { const run = ((now - t0) / 1000 * SPEED * 1000) % MONTH; return T_OPEN + run; }
+function frame(now) {
+  if (!plate) drawPlate();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(plate, 0, 0); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const tm = EINK ? T_EINK : machineTime(now);
+  const { cx, cy } = L, sc = scaleM();
+  // pen trail: the last ~50 machine-hours
+  if (!EINK) {
+    if (trail.length && (tm < trail[trail.length - 1].t)) trail.length = 0;
+    const last = trail.length ? trail[trail.length - 1].t : tm - 50 * 36e5;
+    for (let t = last + 6 * 6e4; t <= tm; t += 6 * 6e4) { const a = arms(t); let x = 0, y = 0; for (const c of a) { x += c.f * c.A * Math.cos(c.ang); y += c.f * c.A * Math.sin(c.ang); } trail.push({ t, x, y }); }
+    while (trail.length > 500) trail.shift();
+    g.lineWidth = Math.max(1, 1.3 * S); g.lineCap = 'round';
+    for (let i = 1; i < trail.length; i++) { const a = i / trail.length;
+      g.strokeStyle = `rgba(242,207,122,${(a * a * 0.9).toFixed(3)})`; g.beginPath(); g.moveTo(X(cx + trail[i - 1].x * sc), Y(cy - trail[i - 1].y * sc)); g.lineTo(X(cx + trail[i].x * sc), Y(cy - trail[i].y * sc)); g.stroke();
+      g.strokeStyle = `rgba(255,91,77,${(a * a * 0.35).toFixed(3)})`; g.beginPath(); g.moveTo(X(cx + (trail[i - 1].x + DRIFT) * sc), Y(cy - trail[i - 1].y * sc)); g.lineTo(X(cx + (trail[i].x + DRIFT) * sc), Y(cy - trail[i].y * sc)); g.stroke(); }
+  } else {
+    // e-ink: January 2027 drawn firmer over the year
+    const J = sampleTip(T_EINK, Date.UTC(2027, 1, 1), 10);
+    g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 0.6; g.beginPath();
+    for (let i = 0; i < J.length; i += 2) { const x = X(cx + J[i] * sc), y = Y(cy - J[i + 1] * sc); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,.35)'; g.setLineDash([1, 2]); g.beginPath();
+    for (let i = 0; i < J.length; i += 8) { const x = X(cx + (J[i] + DRIFT) * sc), y = Y(cy - J[i + 1] * sc); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.setLineDash([]);
+  }
+  // the arms, largest first from the zero
+  const A = arms(tm).filter(c => c.A > 0).sort((a, b) => b.A - a.A);
+  let x = 0, y = 0;
+  g.lineCap = 'round';
+  for (let j = 0; j < A.length; j++) { const c = A[j], r = c.f * c.A, nx = x + r * Math.cos(c.ang), ny = y + r * Math.sin(c.ang);
+    g.strokeStyle = j < 6 ? C.brass : C.brass2; g.lineWidth = Math.max(0.8, (j === 0 ? 2.4 : j < 6 ? 1.6 : 0.9) * S);
+    g.beginPath(); g.moveTo(X(cx + x * sc), Y(cy - y * sc)); g.lineTo(X(cx + nx * sc), Y(cy - ny * sc)); g.stroke();
+    g.fillStyle = C.bg; g.strokeStyle = C.brass; g.lineWidth = Math.max(0.6, 0.7 * S); const pr = Math.max(1.2, (j < 6 ? 3.4 - j * 0.35 : 1.3) * S);
+    g.beginPath(); g.arc(X(cx + x * sc), Y(cy - y * sc), pr, 0, 7); g.fill(); g.stroke();
+    x = nx; y = ny; }
+  // pen, drop line to the ruler, reading
+  g.fillStyle = C.epoch; g.beginPath(); g.arc(X(cx + x * sc), Y(cy - y * sc), 3.2 * S, 0, 7); g.fill();
+  g.strokeStyle = EINK ? 'rgba(0,0,0,.6)' : 'rgba(236,228,207,.45)'; g.setLineDash([2 * S, 3 * S]); g.lineWidth = Math.max(0.8, 0.8 * S);
+  g.beginPath(); g.moveTo(X(cx + x * sc), Y(cy - y * sc)); g.lineTo(X(cx + x * sc), Y(cy)); g.stroke(); g.setLineDash([]);
+  g.fillStyle = C.epoch; g.beginPath(); g.moveTo(X(cx + x * sc), Y(cy - 1)); g.lineTo(X(cx + x * sc - 5), Y(cy - 9)); g.lineTo(X(cx + x * sc + 5), Y(cy - 9)); g.fill();
+  g.fillStyle = C.red; g.beginPath(); g.moveTo(X(cx + (x + DRIFT) * sc), Y(cy + 1)); g.lineTo(X(cx + (x + DRIFT) * sc - 4), Y(cy + 8)); g.lineTo(X(cx + (x + DRIFT) * sc + 4), Y(cy + 8)); g.fill();
+  // machine clock under the centre
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = C.dim; g.font = font((PORT ? 9 : 10.5) * S, MONO);
+  g.fillText((EINK ? 'machine set to ' : 'machine clock ') + GMT.format(new Date(tm)) + ' GMT' + (EINK ? '' : ' · 30 min a second'), X(cx), Y(cy + (PORT ? 44 : 52)));
+  g.font = font((PORT ? 9 : 10.2) * S, ZH); g.fillText(EINK ? '預報機設在 2027 年 1 月 1 日 00:00（格林威治）；淡線是 2027 全年、深線是一月' : '預報機時鐘（格林威治）· 一秒轉半小時 · 一個太陰月後回到現在', X(cx), Y(cy + (PORT ? 57 : 67)));
+  g.fillStyle = C.epoch; g.font = font((PORT ? 15 : 19) * S, NARROW, '700'); g.fillText(fmtM(x), X(cx + x * sc), Y(cy - (PORT ? 22 : 26)));
+  drawLive(tm);
+  drawPulleys(A, tm);
+  drawChart(tm);
+  if (SIGT > 0) drawSig(now);
+  if (!EINK) requestAnimationFrame(frame);
+}
+function drawLive(tm) {
+  const pn = L.panel, x = pn.x, w = pn.w; let y = L.liveY;
+  const real = EINK ? T_EINK : Date.now(), h = height(real), rising = height(real + 10 * 6e4) > h;
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.strokeStyle = C.faint; g.lineWidth = Math.max(0.6, 0.6 * S); g.beginPath(); g.moveTo(X(x), Y(y)); g.lineTo(X(x + w), Y(y)); g.stroke(); y += 14;
+  g.fillStyle = C.brass; g.font = font(9.6 * S, MONO, '600'); g.fillText(EINK ? 'PREDICTION' : 'NOW', X(x), Y(y)); g.fillStyle = C.faint; g.font = font(9.6 * S, ZH); g.fillText(EINK ? '預報' : '現在', X(x), Y(y + 12));
+  g.fillStyle = C.epoch; g.font = font(30 * S, NARROW, '700'); const v = fmtM(h); g.fillText(v, X(x + 116), Y(y + 18)); const vw = g.measureText(v).width / S;
+  g.fillStyle = C.text; g.font = font(11.6 * S, SANS); g.fillText((rising ? 'rising' : 'falling') + ' · ' + NY.format(new Date(real)) + ' in New York', X(x + 124 + vw), Y(y + 3));
+  g.fillStyle = C.dim; g.font = font(10.6 * S, ZH); g.fillText((rising ? '漲潮中' : '退潮中') + '，用 37 個常數在' + (EINK ? '這頁' : '你的瀏覽器') + '裡算的', X(x + 124 + vw), Y(y + 18));
+  y += 36;
+  g.fillStyle = C.faint; g.font = font(9.8 * S, SANS);
+  y = wrapSG('Checked against NOAA\u2019s printed table for January 2027: 120 of 120 highs and lows within 2 minutes and 1.4 cm.', x + 116, y, w - 116, 12.6, false);
+  g.font = font(9.4 * S, ZH); wrapSG('跟 NOAA 印好的 2027 年 1 月潮汐表對過：120 次高低潮，全部差在 2 分鐘、1.4 公分以內。', x + 116, y, w - 116, 12.6, true);
+}
+const wrapSG = (t, x, y, w, lh, zh) => (wrap(g, t, X(x), Y(y), w * S, lh * S, zh) - L.oy) / S;
+function drawPulleys(A, tm) {
+  const pn = L.panel, cols = PORT ? 10 : 13, cw = pn.w / cols, rows = Math.ceil(A.length / cols);
+  let y = L.pulleyY;
+  g.strokeStyle = C.faint; g.lineWidth = Math.max(0.6, 0.6 * S); g.beginPath(); g.moveTo(X(pn.x), Y(y)); g.lineTo(X(pn.x + pn.w), Y(y)); g.stroke();
+  g.fillStyle = C.brass; g.font = font(10 * S, MONO, '600'); g.textAlign = 'left'; g.fillText('THE 74 NUMBERS, TURNING', X(pn.x), Y(y + 15));
+  g.fillStyle = C.faint; g.font = font(10 * S, ZH); g.fillText('74 個數，正在轉', X(pn.x + 170), Y(y + 15));
+  y += 24; const rr = Math.min(cw * 0.36, 15);
+  const sorted = A.slice();
+  L.pulleys = [];
+  for (let j = 0; j < sorted.length; j++) { const c = sorted[j], col = j % cols, row = Math.floor(j / cols);
+    const px = pn.x + cw * (col + 0.5), py = y + rr + 2 + row * (rr * 2 + 18), r = Math.max(2.2, rr * Math.sqrt(c.A / sorted[0].A));
+    g.strokeStyle = C.brass2; g.lineWidth = Math.max(0.6, 0.7 * S); g.beginPath(); g.arc(X(px), Y(py), rr * S, 0, 7); g.stroke();
+    g.fillStyle = j < 6 ? C.brass : C.brass2; g.beginPath(); g.arc(X(px), Y(py), r * S, 0, 7); g.fill();
+    g.strokeStyle = C.text; g.lineWidth = Math.max(0.8, 1 * S); g.beginPath(); g.moveTo(X(px), Y(py)); g.lineTo(X(px + Math.cos(c.ang) * rr), Y(py - Math.sin(c.ang) * rr)); g.stroke();
+    g.fillStyle = C.dim; g.font = font(8.6 * S, MONO); g.textAlign = 'center'; g.fillText(c.n, X(px), Y(py + rr + 10));
+    L.pulleys.push({ x: px, y: py, r: rr, c }); }
+  g.textAlign = 'left';
+}
+function drawChart(tm) {
+  const pn = L.panel, x0 = pn.x, w = pn.w, y0 = L.chartY, h = 80, sc = h / 2.6, mid = y0 + 24 + h / 2;
+  g.strokeStyle = C.faint; g.lineWidth = Math.max(0.6, 0.6 * S); g.beginPath(); g.moveTo(X(x0), Y(y0)); g.lineTo(X(x0 + w), Y(y0)); g.stroke();
+  g.fillStyle = C.brass; g.font = font(9.6 * S, MONO, '600'); g.textAlign = 'left'; g.fillText('THE NEXT 72 HOURS, BY THE MACHINE', X(x0), Y(y0 + 14));
+  g.fillStyle = C.faint; g.font = font(9.6 * S, ZH); g.fillText('預報機算的接下來 72 小時', X(x0 + 236), Y(y0 + 14));
+  g.strokeStyle = EINK ? '#bbb' : 'rgba(236,228,207,.18)'; g.beginPath(); g.moveTo(X(x0), Y(mid)); g.lineTo(X(x0 + w), Y(mid)); g.stroke();
+  const N = 180, pts = []; for (let i = 0; i <= N; i++) pts.push(height(tm + i / N * 72 * 36e5));
+  for (let d = 0; d <= 3; d++) { const xx = x0 + d / 3 * w; g.beginPath(); g.moveTo(X(xx), Y(mid - 4)); g.lineTo(X(xx), Y(mid + 4)); g.stroke(); }
+  g.lineWidth = Math.max(1, 1.4 * S);
+  g.strokeStyle = C.epoch; g.beginPath(); pts.forEach((v, i) => { const xx = X(x0 + i / N * w), yy = Y(mid - v * sc); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); }); g.stroke();
+  g.strokeStyle = C.red; g.setLineDash([3 * S, 3 * S]); g.beginPath(); pts.forEach((v, i) => { const xx = X(x0 + i / N * w), yy = Y(mid - (v + DRIFT) * sc); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); }); g.stroke(); g.setLineDash([]);
+  g.fillStyle = C.dim; g.font = font(8.8 * S, MONO); g.textAlign = 'right'; g.fillText('0 = 1983–2001', X(x0 + w), Y(mid - 3));
+  g.textAlign = 'left'; g.fillStyle = C.red; g.font = font(9.6 * S, SANS);
+  g.fillText('- - - SIM: the same curve + 0.132 m, the last 12 months\u2019 average · 模擬：同一條線加 0.132 m', X(x0), Y(y0 + h + 44));
+  g.fillStyle = C.faint; g.font = font(9 * S, SANS);
+  g.fillText('Dec 2025 – Nov 2026, my mean of NOAA\u2019s monthly values; recent months may be preliminary · 近幾個月可能是初步值', X(x0), Y(y0 + h + 57));
+}
+function drawSig(now) {
+  const t = (now - SIGT) / 1000; if (t > 7) { SIGT = -1; return; }
+  const a = Math.min(1, t * 2, (7 - t)), { cx, cy, R } = L;
+  g.save(); g.globalAlpha = a; g.fillStyle = C.epoch; g.font = font(13 * S, MONO, '600'); g.textAlign = 'center';
+  const mid = (monthAngle(MSL.length) + monthAngle(TOTAL - 1)) / 2; g.fillText('xxeye · ' + RIGHTS, X(cx + Math.cos(mid) * (R + 64)), Y(cy + Math.sin(mid) * (R + 64))); g.restore();
+}
+
+// ── hover: teeth and pulleys ──
+addEventListener('mousemove', e => {
+  if (EINK) return; const rect = cv.getBoundingClientRect(), ux = (e.clientX - rect.left - L.ox) / S, uy = (e.clientY - rect.top - L.oy) / S;
+  let msg = null;
+  const dx = ux - L.cx, dy = uy - L.cy, r = Math.hypot(dx, dy);
+  if (r > L.R - L.k * 0.5 && r < L.R + L.k * 0.4) { let a = Math.atan2(dy, dx) + Math.PI / 2; if (a < 0) a += Math.PI * 2; const i = Math.floor(a / (Math.PI * 2) * TOTAL);
+    if (i < MSL.length) { const mo = monthOf(i), v = MSL[i] / 1000, set = i >= E0 && i <= E1 ? 'training window · 訓練期' : i > E1 ? 'after the cutoff · 截止之後' : 'before the window · 訓練期以前';
+      msg = `${MON[mo.m - 1]} ${mo.y}  ${fmtM(v).replace(' m', '')} m\n${set}` + (mo.y >= 2026 ? '\nmay be preliminary · 可能是初步值' : '') + (i === MSL.length - 1 ? `\n27 Nov 02:12 GMT: observed 1.827 m,\npredicted 0.631 m → +1.196 m` : ''); }
+    else msg = 'Dec 2026 – Dec 2029: not yet measured\n還沒量到 · 2029 年預定重訓'; }
+  if (!msg && L.pulleys) for (const q of L.pulleys) if (Math.hypot(ux - q.x, uy - q.y) < q.r + 2) { const c = q.c;
+    msg = `${c.n}  amplitude ${c.A.toFixed(3)} m × node factor ${c.f.toFixed(3)}\nphase ${c.K.toFixed(1)}° · speed ${c.sp.toFixed(4)}°/h` + (c.sp > 0 ? ` · period ${(360 / c.sp).toFixed(2)} h` : ''); }
+  if (msg) { tipEl.textContent = msg; tipEl.style.display = 'block'; tipEl.style.left = Math.min(innerWidth - 300, e.clientX + 14) + 'px'; tipEl.style.top = (e.clientY + 14) + 'px'; } else tipEl.style.display = 'none';
+});
+addEventListener('keydown', e => { typed = (typed + e.key).slice(-5); if (typed.toLowerCase() === SIG) { SIGT = performance.now(); console.log('%cxxeye · https://' + RIGHTS + '/', 'font:14px monospace;color:#d2ad62'); } });
+addEventListener('resize', () => { if (!EINK) layout(); });
+layout();
+document.fonts && document.fonts.ready ? document.fonts.ready.then(() => { plate = null; requestAnimationFrame(frame); }) : requestAnimationFrame(frame);
+</script>
+</body>
+</html>
