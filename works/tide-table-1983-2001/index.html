@@ -126,7 +126,7 @@ function sampleTip(t0, t1, stepMin) {
 
 // ── palette ──
 const C = EINK
-  ? { bg: '#fff', brass: '#000', brass2: 'rgba(0,0,0,.55)', hair: 'rgba(0,0,0,.055)', dim: '#555', faint: '#888', text: '#111', red: '#000', red2: 'rgba(0,0,0,.35)', pre: 'rgba(0,0,0,.45)', post: '#000', epoch: '#000', panel: '#fff' }
+  ? { bg: '#fff', brass: '#000', brass2: 'rgba(0,0,0,.55)', hair: 'rgba(0,0,0,.055)', dim: '#555', faint: '#888', text: '#111', red: '#000', red2: 'rgba(0,0,0,.35)', pre: 'rgba(0,0,0,.28)', post: '#000', epoch: 'rgba(0,0,0,.55)', panel: '#fff' }
   : { bg: '#0b1517', brass: '#d9b566', brass2: 'rgba(217,181,102,.55)', hair: 'rgba(217,181,102,.05)', dim: '#8fa3a0', faint: '#5d716f', text: '#ece4cf', red: '#ff5b4d', red2: 'rgba(255,91,77,.32)', pre: 'rgba(217,181,102,.38)', post: '#ff6a4f', epoch: '#f2cf7a', panel: '#0b1517' };
 
 // ── layout ──
@@ -138,8 +138,8 @@ function layout() {
   const sw = PORT ? 600 : 1600, sh = PORT ? 1960 : 1000;
   S = EINK ? Math.min(W / sw, H / sh) : PORT ? W / sw : Math.min(W / sw, H / sh);
   const ox = (W - sw * S) / 2, oy = PORT ? 0 : (H - sh * S) / 2;
-  const R = PORT ? 236 : 418;
-  L = { sw, sh, ox, oy, cx: PORT ? 300 : 505, cy: PORT ? 322 : 500, R, k: R * 0.4, panel: PORT ? { x: 34, y: 716, w: 532 } : { x: 1010, y: 34, w: 556 } };
+  const R = PORT ? 232 : 392;
+  L = { sw, sh, ox, oy, cx: PORT ? 300 : 486, cy: PORT ? 322 : 500, R, k: R * 0.4, panel: PORT ? { x: 34, y: 716, w: 532 } : { x: 1010, y: 34, w: 556 } };
   const ch = PORT ? Math.ceil(sh * S) : H;
   cv.width = Math.round(W * DPR); cv.height = Math.round(ch * DPR); cv.style.width = W + 'px'; cv.style.height = ch + 'px';
   document.body.classList.toggle('scroll', PORT); document.body.classList.toggle('eink', EINK);
@@ -152,12 +152,12 @@ const T_EINK = Date.UTC(2027, 0, 1, 0, 0);
 const SPEED = 1800;                          // machine runs 30 min of tide per real second
 const MONTH = 29.530589 * 864e5;
 const T_OPEN = EINK ? T_EINK : Date.now();
-const YEAR0 = Date.UTC(new Date(T_OPEN).getUTCFullYear(), 0, 1), YEAR1 = Date.UTC(new Date(T_OPEN).getUTCFullYear() + 1, 0, 1);
+const YEAR0 = Date.UTC(new Date(T_OPEN).getUTCFullYear(), new Date(T_OPEN).getUTCMonth(), 1), YEAR1 = YEAR0 + 2 * MONTH;
 
 // ── precompute: the year engraving, the extent ──
-const YEAR_TRAIL = sampleTip(YEAR0, YEAR1, 12);
+const YEAR_TRAIL = sampleTip(YEAR0, YEAR1, 8);
 let MAXR = 0; for (let i = 0; i < YEAR_TRAIL.length; i += 2) MAXR = Math.max(MAXR, Math.hypot(YEAR_TRAIL[i], YEAR_TRAIL[i + 1]));
-const scaleM = () => (L.R - 98) / MAXR;        // px per metre for the rosette
+const scaleM = () => (L.R - L.k * 0.5 - 52) / MAXR;        // px per metre for the rosette
 
 // ring geometry
 const TOTAL = (2029 - 1920) * 12 + 12 - (MSL0.m - 1);   // Jun 1920 … Dec 2029 = 1,315 slots
@@ -175,13 +175,13 @@ function drawPlate() {
   p.fillStyle = C.bg; p.fillRect(0, 0, W, cv.height / DPR);
   const { cx, cy, R, k } = L, sc = scaleM();
   // guilloché: the whole year's path of the pen, hairline
-  p.lineWidth = Math.max(0.5, (EINK ? 0.55 : 0.6) * S); p.strokeStyle = EINK ? 'rgba(0,0,0,.09)' : 'rgba(217,181,102,.085)';
+  p.lineWidth = Math.max(0.5, (EINK ? 0.5 : 0.6) * S); p.strokeStyle = EINK ? 'rgba(0,0,0,.16)' : 'rgba(217,181,102,.16)';
   p.beginPath();
   for (let i = 0; i < YEAR_TRAIL.length; i += 2) { const x = X(cx + YEAR_TRAIL[i] * sc), y = Y(cy - YEAR_TRAIL[i + 1] * sc); i ? p.lineTo(x, y) : p.moveTo(x, y); }
   p.stroke();
   // red copy: the same year moved by the last 12 months' average (SIM)
-  p.strokeStyle = EINK ? 'rgba(0,0,0,.0)' : 'rgba(255,91,77,.045)';
-  if (!EINK) { p.beginPath(); for (let i = 0; i < YEAR_TRAIL.length; i += 4) { const x = X(cx + (YEAR_TRAIL[i] + DRIFT) * sc), y = Y(cy - YEAR_TRAIL[i + 1] * sc); i ? p.lineTo(x, y) : p.moveTo(x, y); } p.stroke(); }
+  p.strokeStyle = EINK ? 'rgba(0,0,0,.0)' : 'rgba(255,91,77,.10)';
+  if (!EINK) { p.beginPath(); for (let i = 0; i < YEAR_TRAIL.length; i += 2) { const x = X(cx + (YEAR_TRAIL[i] + DRIFT) * sc), y = Y(cy - YEAR_TRAIL[i + 1] * sc); i ? p.lineTo(x, y) : p.moveTo(x, y); } p.stroke(); }
   // ring base circle and epoch arcs
   p.strokeStyle = C.brass2; p.lineWidth = Math.max(0.8, 0.9 * S);
   p.beginPath(); p.arc(X(cx), Y(cy), R * S, 0, Math.PI * 2); p.stroke();
@@ -201,8 +201,8 @@ function drawPlate() {
   const bracket = (i0, i1, r, col, dash) => { p.strokeStyle = col; p.lineWidth = Math.max(1, 1.4 * S); p.setLineDash(dash.map(d => d * S));
     p.beginPath(); p.arc(X(cx), Y(cy), r * S, monthAngle(i0) - 0.002, monthAngle(i1) + 0.002); p.stroke(); p.setLineDash([]);
     for (const i of [i0, i1]) { const a = monthAngle(i); p.beginPath(); p.moveTo(X(cx + Math.cos(a) * (r - 5)), Y(cy + Math.sin(a) * (r - 5))); p.lineTo(X(cx + Math.cos(a) * (r + 5)), Y(cy + Math.sin(a) * (r + 5))); p.stroke(); } };
-  bracket(E0, E1, R + k * 0.36 + 10, C.epoch, []);
-  bracket(N0, N1, R + k * 0.36 + 22, EINK ? '#555' : 'rgba(236,228,207,.55)', [3, 3]);
+  bracket(E0, E1, R + k * 0.36 + 8, C.epoch, []);
+  bracket(N0, N1, R + k * 0.36 + 18, EINK ? '#555' : 'rgba(236,228,207,.55)', [3, 3]);
   // blank arc: not yet measured (Dec 2026 – Dec 2029)
   const b0 = MSL.length, b1 = TOTAL - 1;
   p.strokeStyle = EINK ? '#999' : 'rgba(143,163,160,.5)'; p.lineWidth = Math.max(0.8, 0.8 * S); p.setLineDash([2 * S, 3 * S]);
@@ -217,8 +217,13 @@ function drawPlate() {
   p.fillStyle = C.faint; p.font = font((PORT ? 8.5 : 10) * S, MONO); p.textAlign = 'center'; p.textBaseline = 'middle';
   for (let y = 1930; y <= 2020; y += 10) { const a = monthAngle(idxOf(y, 1)), r = R - k * 0.5 - 10; p.fillText(String(y), X(cx + Math.cos(a) * r), Y(cy + Math.sin(a) * r)); }
   // ring annotations
-  const ann = (i, r, t1, t2, col, al) => { const a = monthAngle(i), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
-    p.textAlign = al || (Math.cos(a) > 0.2 ? 'left' : Math.cos(a) < -0.2 ? 'right' : 'center'); p.textBaseline = 'middle';
+  const ann = (i, r, t1, t2, col, al) => { const a = monthAngle(i); let rr = r, align = al;
+    if (!al && Math.cos(a) < 0.15) { rr = R - k * 0.5 - 44; align = 'left'; } else if (!al) align = Math.cos(a) > 0.2 ? 'left' : 'center';
+    const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+    p.textAlign = align; p.textBaseline = 'middle';
+    p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); const w1 = p.measureText(t1).width / S; p.font = font((PORT ? 8.5 : 9.8) * S, ZH); const w2 = t2 ? p.measureText(t2).width / S : 0, bw = Math.max(w1, w2) + 8;
+    const bx = align === 'left' ? x - 4 : align === 'right' ? x - bw + 4 : x - bw / 2;
+    p.fillStyle = EINK ? 'rgba(255,255,255,.88)' : 'rgba(11,21,23,.82)'; p.fillRect(X(bx), Y(y - 9), bw * S, (t2 ? 30 : 17) * S);
     p.fillStyle = col; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); p.fillText(t1, X(x), Y(y));
     if (t2) { p.fillStyle = C.dim; p.font = font((PORT ? 8.5 : 9.8) * S, ZH); p.fillText(t2, X(x), Y(y + (PORT ? 11 : 13))); } };
   const rA = R + k * 0.36 + 34;
@@ -226,7 +231,7 @@ function drawPlate() {
   ann(Math.round((N0 + N1) / 2), rA + 6, 'NEXT WINDOW 2002–2020 · retrain 2029 (proposed)', '下一期 2002–2020 · 2029 年重訓（預定）', C.text);
   ann(MSL.length + 18, R + 48, 'NOT YET MEASURED', '還沒量到', C.dim, 'center');
   ann(idxOf(1920, 6), R - k * 0.5 - 26, 'JUN 1920', '', C.faint, 'left');
-  ann(E1, R - k * 0.5 - 24, 'CUTOFF 2001-12', '知識截止', C.epoch);
+  ann(E1, R + k * 0.36 + 30, 'CUTOFF 2001-12 · 知識截止', '', C.epoch);
   // the worst night of 2026 on the November 2026 tooth
   { const i = MSL.length - 1, a = monthAngle(i); p.strokeStyle = C.red; p.lineWidth = Math.max(1, 1.2 * S); p.beginPath(); p.arc(X(cx + Math.cos(a) * (R + MSL[i] / 1000 * k)), Y(cy + Math.sin(a) * (R + MSL[i] / 1000 * k)), 3.2 * S, 0, 7); p.stroke(); }
   // centre: ruler (height axis, metres above the 1983–2001 zero)
@@ -238,8 +243,8 @@ function drawPlate() {
   // zero marks: brass = the model's zero (1983–2001); red = where the last 12 months sat
   p.fillStyle = C.brass; p.beginPath(); p.arc(X(cx), Y(cy), 2.6 * S, 0, 7); p.fill();
   p.strokeStyle = C.red; p.lineWidth = Math.max(1, 1.3 * S); p.beginPath(); p.moveTo(X(cx + DRIFT * sc), Y(cy - 12)); p.lineTo(X(cx + DRIFT * sc), Y(cy + 12)); p.stroke();
-  p.textBaseline = 'bottom'; p.font = font((PORT ? 8.5 : 9.5) * S, MONO); p.fillStyle = C.brass; p.textAlign = 'right'; p.fillText('0 = 1983–2001', X(cx - 4), Y(cy - 14));
-  p.fillStyle = C.red; p.textAlign = 'left'; p.fillText('+' + DRIFT.toFixed(3) + ' m · last 12 months', X(cx + DRIFT * sc + 4), Y(cy - 14));
+  p.textBaseline = 'top'; p.font = font((PORT ? 8.5 : 9.5) * S, MONO); p.fillStyle = C.brass; p.textAlign = 'right'; p.fillText('zero: 1983–2001 ·', X(cx - 2), Y(cy + 24));
+  p.fillStyle = C.red; p.textAlign = 'left'; p.fillText('+' + DRIFT.toFixed(3) + ' m: last 12 months', X(cx + DRIFT * sc + 2), Y(cy + 24));
   drawText(p);
   plate = pl;
 }
@@ -275,12 +280,12 @@ const wrapS = (p, t, x, y, w, lh, zh) => (wrap(p, t, X(x), Y(y), w * S, lh * S, 
 const FIELDS = [
   ['TASK', '任務', 'Predict the water at the Battery, New York, years ahead.', '預測紐約巴特里公園的水位，提早好幾年。'],
   ['PARAMETERS', '參數', '37 constituents × (amplitude, phase) = 74 numbers, NOAA\u2019s for this station.', '37 個分潮 ×（振幅、相位）= 74 個數，NOAA 給這一站的。'],
-  ['ARCHITECTURE', '架構', 'A sum of 37 cosines. In brass, Tide-Predicting Machine No. 2 (1910, about 2,500 lb) printed the US tables 1912–1965.', '37 條餘弦相加。黃銅版二號潮汐預報機（1910 年，約 1,130 公斤）印了 1912–1965 年的美國潮汐表。'],
-  ['ZERO POINT', '零點', 'Mean sea level averaged over 1983–2001, the National Tidal Datum Epoch. Knowledge cutoff: 2001.', '1983–2001 年的平均海面（國家潮汐基準期）。知識截止：2001 年。'],
+  ['ARCHITECTURE', '架構', 'A sum of 37 cosines. In brass: Tide-Predicting Machine No. 2, 1912–1965.', '37 條餘弦相加。黃銅版：二號潮汐預報機，1912–1965 年。'],
+  ['ZERO POINT', '零點', 'Mean sea level of 1983–2001 (the National Tidal Datum Epoch). Cutoff: 2001.', '1983–2001 年的平均海面（國家潮汐基準期）。截止：2001 年。'],
   ['NEXT RETRAINING', '下次重訓', '2029 (proposed), on data from 2002–2020.', '2029 年（預定），用 2002–2020 年的資料。'],
   ['OUT OF SCOPE', '不在範圍內', 'Storm surge and sea-level rise, says NOAA\u2019s own user guide.', 'NOAA 自己的使用說明寫：不含暴潮與海平面上升。'],
-  ['DRIFT', '漂移', 'The last 12 months read averaged +0.132 m above the zero. The 2002–2020 window averages +0.073 m, so the retrained zero starts 0.059 m under last year\u2019s sea.', '最近 12 個月平均高出零點 0.132 m。2002–2020 年平均 +0.073 m：重訓好的新零點，一開始就比去年的海低 0.059 m。'],
-  ['WORST NIGHT, 2026', '2026 最糟的一夜', '27 Nov, 02:12 GMT: observed 1.827 m. The table said 0.631 m at 02:29. Off by 1.196 m; the time was right.', '11 月 27 日 02:12（格林威治）實測 1.827 m；表上寫 02:29、0.631 m。差 1.196 m，時間倒是對的。'],
+  ['DRIFT', '漂移', 'Last 12 months: +0.132 m above the zero. The next window averages +0.073 m.', '最近 12 個月高出零點 0.132 m；下一期（2002–2020）平均 +0.073 m。'],
+  ['WORST NIGHT, 2026', '2026 最糟的一夜', '27 Nov, 02:12 GMT: 1.827 m observed; the table said 0.631 m at 02:29. Time right, height off by 1.196 m.', '11 月 27 日 02:12（格林威治）實測 1.827 m；表上寫 02:29、0.631 m。時間對，高度差 1.196 m。'],
 ];
 function drawText(p) {
   const pn = L.panel, s = S; let y = pn.y; const x = pn.x, w = pn.w;
@@ -299,12 +304,12 @@ function drawText(p) {
     y = Math.max(y + 20, y2 - 4) + 2;
   }
   L.liveY = y; y += 84;           // live block (drawn per frame)
-  L.pulleyY = y; y += PORT ? 218 : 166;
-  L.chartY = y; y += 128;
+  L.pulleyY = y; y += PORT ? 218 : 104;
+  L.chartY = y; y += 118;
   p.beginPath(); p.moveTo(X(x), Y(y)); p.lineTo(X(x + w), Y(y)); p.stroke(); y += 14;
   p.fillStyle = C.faint; p.font = font(10 * s, SANS);
-  y = wrapS(p, 'What this shows: at one gauge, the monthly sea now sits above the average the table measures from, and a fitted model stays exact about what repeats while saying nothing about what drifts. What it doesn\u2019t: that AI models age the same way (a tide is physics with fixed periods; language isn\u2019t), or that the drift is all climate (monthly means carry weather and ocean swings; the gauge measures the sea against the land it stands on).', x, y, w, 12.6, false);
-  p.font = font(9.6 * s, ZH); y = wrapS(p, '看得出：這一個潮位站的月平均海面，已經高過潮汐表量高度用的那個平均；套好的模型對重複的事一直很準，對慢慢漂走的事一句也不說。看不出：AI 模型也這樣變舊（潮汐是週期固定的物理，語言不是），或漂移全是氣候（月平均裡有天氣和洋流；潮位站量的是海相對於它腳下的地）。', x, y + 1, w, 12.6, true);
+  y = wrapS(p, 'Shows: at one gauge the monthly sea now sits above the average the table measures from; a fitted model stays exact about what repeats and silent about what drifts. Doesn\u2019t show: that AI models age this way (tides are physics with fixed periods), or that the drift is all climate (monthly means carry weather; the gauge measures the sea against its own land).', x, y, w, 12.6, false);
+  p.font = font(9.6 * s, ZH); y = wrapS(p, '看得出：這一站的月平均海面已經高過潮汐表的零點；套好的模型對重複的事很準，對漂走的事不說話。看不出：AI 模型也這樣變舊（潮汐是週期固定的物理），或漂移全是氣候（月平均裡有天氣；潮位站量的是海相對於它腳下的地）。', x, y + 1, w, 12.6, true);
   L.endY = y;
   // museum label (signature C), end of the panel
   const lx = pn.x + 7, ly = y + 18;
@@ -351,7 +356,7 @@ function frame(now) {
     g.lineWidth = Math.max(1, 1.3 * S); g.lineCap = 'round';
     for (let i = 1; i < trail.length; i++) { const a = i / trail.length;
       g.strokeStyle = `rgba(242,207,122,${(a * a * 0.9).toFixed(3)})`; g.beginPath(); g.moveTo(X(cx + trail[i - 1].x * sc), Y(cy - trail[i - 1].y * sc)); g.lineTo(X(cx + trail[i].x * sc), Y(cy - trail[i].y * sc)); g.stroke();
-      g.strokeStyle = `rgba(255,91,77,${(a * a * 0.35).toFixed(3)})`; g.beginPath(); g.moveTo(X(cx + (trail[i - 1].x + DRIFT) * sc), Y(cy - trail[i - 1].y * sc)); g.lineTo(X(cx + (trail[i].x + DRIFT) * sc), Y(cy - trail[i].y * sc)); g.stroke(); }
+      g.strokeStyle = `rgba(255,91,77,${(a * a * 0.7).toFixed(3)})`; g.beginPath(); g.moveTo(X(cx + (trail[i - 1].x + DRIFT) * sc), Y(cy - trail[i - 1].y * sc)); g.lineTo(X(cx + (trail[i].x + DRIFT) * sc), Y(cy - trail[i].y * sc)); g.stroke(); }
   } else {
     // e-ink: January 2027 drawn firmer over the year
     const J = sampleTip(T_EINK, Date.UTC(2027, 1, 1), 10);
@@ -377,9 +382,10 @@ function frame(now) {
   g.fillStyle = C.epoch; g.beginPath(); g.moveTo(X(cx + x * sc), Y(cy - 1)); g.lineTo(X(cx + x * sc - 5), Y(cy - 9)); g.lineTo(X(cx + x * sc + 5), Y(cy - 9)); g.fill();
   g.fillStyle = C.red; g.beginPath(); g.moveTo(X(cx + (x + DRIFT) * sc), Y(cy + 1)); g.lineTo(X(cx + (x + DRIFT) * sc - 4), Y(cy + 8)); g.lineTo(X(cx + (x + DRIFT) * sc + 4), Y(cy + 8)); g.fill();
   // machine clock under the centre
+  g.fillStyle = EINK ? 'rgba(255,255,255,.9)' : 'rgba(11,21,23,.8)'; g.fillRect(X(cx - (PORT ? 190 : 230)), Y(cy + (PORT ? 34 : 41)), (PORT ? 380 : 460) * S, (PORT ? 27 : 31) * S);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = C.dim; g.font = font((PORT ? 9 : 10.5) * S, MONO);
   g.fillText((EINK ? 'machine set to ' : 'machine clock ') + GMT.format(new Date(tm)) + ' GMT' + (EINK ? '' : ' · 30 min a second'), X(cx), Y(cy + (PORT ? 44 : 52)));
-  g.font = font((PORT ? 9 : 10.2) * S, ZH); g.fillText(EINK ? '預報機設在 2027 年 1 月 1 日 00:00（格林威治）；淡線是 2027 全年、深線是一月' : '預報機時鐘（格林威治）· 一秒轉半小時 · 一個太陰月後回到現在', X(cx), Y(cy + (PORT ? 57 : 67)));
+  g.font = font((PORT ? 9 : 10.2) * S, ZH); g.fillText(EINK ? '預報機設在 2027 年 1 月 1 日 00:00（格林威治）；深線是一月，淡線是之後一個月' : '預報機時鐘（格林威治）· 一秒轉半小時 · 一個太陰月後回到現在', X(cx), Y(cy + (PORT ? 57 : 67)));
   g.fillStyle = C.epoch; g.font = font((PORT ? 15 : 19) * S, NARROW, '700'); g.fillText(fmtM(x), X(cx + x * sc), Y(cy - (PORT ? 22 : 26)));
   drawLive(tm);
   drawPulleys(A, tm);
@@ -403,16 +409,16 @@ function drawLive(tm) {
 }
 const wrapSG = (t, x, y, w, lh, zh) => (wrap(g, t, X(x), Y(y), w * S, lh * S, zh) - L.oy) / S;
 function drawPulleys(A, tm) {
-  const pn = L.panel, cols = PORT ? 10 : 13, cw = pn.w / cols, rows = Math.ceil(A.length / cols);
+  const pn = L.panel, cols = PORT ? 10 : 19, cw = pn.w / cols, rows = Math.ceil(A.length / cols);
   let y = L.pulleyY;
   g.strokeStyle = C.faint; g.lineWidth = Math.max(0.6, 0.6 * S); g.beginPath(); g.moveTo(X(pn.x), Y(y)); g.lineTo(X(pn.x + pn.w), Y(y)); g.stroke();
   g.fillStyle = C.brass; g.font = font(10 * S, MONO, '600'); g.textAlign = 'left'; g.fillText('THE 74 NUMBERS, TURNING', X(pn.x), Y(y + 15));
   g.fillStyle = C.faint; g.font = font(10 * S, ZH); g.fillText('74 個數，正在轉', X(pn.x + 170), Y(y + 15));
-  y += 24; const rr = Math.min(cw * 0.36, 15);
+  y += 22; const rr = Math.min(cw * 0.36, 15);
   const sorted = A.slice();
   L.pulleys = [];
   for (let j = 0; j < sorted.length; j++) { const c = sorted[j], col = j % cols, row = Math.floor(j / cols);
-    const px = pn.x + cw * (col + 0.5), py = y + rr + 2 + row * (rr * 2 + 18), r = Math.max(2.2, rr * Math.sqrt(c.A / sorted[0].A));
+    const px = pn.x + cw * (col + 0.5), py = y + rr + 2 + row * (rr * 2 + 17), r = Math.max(2.2, rr * Math.sqrt(c.A / sorted[0].A));
     g.strokeStyle = C.brass2; g.lineWidth = Math.max(0.6, 0.7 * S); g.beginPath(); g.arc(X(px), Y(py), rr * S, 0, 7); g.stroke();
     g.fillStyle = j < 6 ? C.brass : C.brass2; g.beginPath(); g.arc(X(px), Y(py), r * S, 0, 7); g.fill();
     g.strokeStyle = C.text; g.lineWidth = Math.max(0.8, 1 * S); g.beginPath(); g.moveTo(X(px), Y(py)); g.lineTo(X(px + Math.cos(c.ang) * rr), Y(py - Math.sin(c.ang) * rr)); g.stroke();
