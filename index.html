@@ -296,6 +296,27 @@ const ttl2 = w => EN ? `《${w.title}》` : w.en;                     // 副標�
 // from：資料從哪一年開始（庫房排序用）；label、nut：牆上標籤與資料營養標示
 const WORKS = [
  {
+  "slug": "tide-table-1983-2001",
+  "no": "31",
+  "date": "2027-01-02",
+  "from": 1920,
+  "title": "潮汐表，1983–2001 年訓練",
+  "en": "Tide Table, Trained on 1983–2001",
+  "bg": "#0b1517",
+  "acc": "#d9b566",
+  "media": "網頁：深色底上一台黃銅預報機。37 根旋臂首尾相接，從零點出發，各照自己分潮的速度轉（一秒轉半小時的潮，跑完一個太陰月回到現在），筆尖留下亮的軌跡，底下是兩個太陰月的細線刻紋和它的紅色複本；一條垂線把筆尖落到公尺尺上，讀出潮高。外圈 1,278 根齒是月平均海面。右邊是模型卡、此刻的預報、37 個轉動的小錶盤、預報機接下來 72 小時。指到一根齒看那個月、指到錶盤看那個分潮。電子書：白底黑線，預報機停在 2027 年 1 月 1 日 00:00（格林威治），一月的玫瑰線是深線，紅色複本改成點線，還沒量到的那段是網點。",
+  "size": "網頁依螢幕而變（手機版說明在下面、可往下捲）／電子書 1200×760",
+  "blurb": "把紐約巴特里公園的潮汐預報機畫成一張模型卡。它的 37 個參數是 37 根各轉各的旋臂，筆尖刻出一朵玫瑰線，只有它在水平軸上的影子才是潮高。每一次滿潮的時間它都準到一兩分鐘，因為月亮沒變；但它的零點，是 1983–2001 年的平均海面。外圈是 1920 年以來實測的 1,278 個月：訓練期是黃銅色，截止之後是紅色，一路往外爬。淡紅色的複本把玫瑰線推了最近 12 個月的平均：同樣的形狀，換了位置。重訓預定在 2029 年，用的是 2020 年就結束的資料。",
+  "nut": {
+   "real": "NOAA CO-OPS 巴特里站（8518750）：37 個調和常數；1920 年 6 月到 2026 年 11 月共 1,278 個月平均海面；2026-11-26、27 的實測高潮；NOAA 自己的 2027 年 1 月預報（拿來驗算）；基準期的年份來自 NOAA 的 NTDE 頁面",
+   "sim": "紅色複本與紅色虛線（預報加最近 12 個月平均 +0.132 m）；預報機是我照標準調和分析法自己寫的，不是 NOAA 的軟體",
+   "lic": "美國政府資料，公有領域（CO-OPS 免責聲明）；NOS 要求標出處。近幾個月可能是初步值",
+   "got": "2027-01-02 台北 10:55–11:20，經擷取工具讀取（2026 年 12 月還沒公布）",
+   "yes": "這一個潮位站，截止之後 299 個月裡有 238 個月的月平均海面高過潮汐表的零點（80%，訓練期內是 57%）；套好的模型對重複的事很準，對漂走的事不說話",
+   "no": "潮汐表錯了（它照設計預報天文潮）；漂移全是氣候（月平均裡有天氣；潮位站量的是海相對於可能下沉的地）；全球的情形；AI 模型也這樣變舊（潮汐是週期固定的物理）"
+  }
+ },
+ {
   "slug": "copybook-machine-edition",
   "no": "30",
   "date": "2027-01-01",
@@ -930,7 +951,7 @@ const WORKS = [
 // 別人看一件多久：Met 2001 與芝加哥藝術博物館 2017 的中位數；Abramović 對坐平均（MoMA 部落格，非正式）
 const LOOK = { met:17, aic:21, sit:21*60 };
 const pv = (s,k) => `works/${s}/preview-${k}${!EN && !PIC_EN.includes(s) ? ".zh" : ""}.png`;   // 圖裡的字：英文版、中文版各一張
-const PIC_EN = ["copybook-machine-edition","8388607","condition-artificial-intelligence","open-on-christmas-day","one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
+const PIC_EN = ["tide-table-1983-2001","copybook-machine-edition","8388607","condition-artificial-intelligence","open-on-christmas-day","one-and-three-chairs","free-since-1959","periodic-topics","the-ninth-reindeer"];   // 圖裡本來就是英文為主
 const CPM = 255, WPM = 228;   // 中文每分鐘字數、英文每分鐘字數（IReST 2012 的常模，二手轉述）
 const nutOf = w => EN && enOf(w).n || w.nut;
 function labelWords(w){ const e = enOf(w), n = nutOf(w); return [e.t, e.zh, e.m, e.b, n.real, n.sim, n.lic, n.got, n.yes, n.no].join(" ").trim().split(/\s+/).length; }
