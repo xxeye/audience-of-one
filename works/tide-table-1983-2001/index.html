@@ -217,21 +217,6 @@ function drawPlate() {
   p.fillStyle = C.faint; p.font = font((PORT ? 8.5 : 10) * S, MONO); p.textAlign = 'center'; p.textBaseline = 'middle';
   for (let y = 1930; y <= 2020; y += 10) { const a = monthAngle(idxOf(y, 1)), r = R - k * 0.5 - 10; p.fillText(String(y), X(cx + Math.cos(a) * r), Y(cy + Math.sin(a) * r)); }
   // ring annotations
-  const ann = (i, r, t1, t2, col, al) => { const a = monthAngle(i); let rr = r, align = al;
-    if (!al && Math.cos(a) < 0.15) { rr = R - k * 0.5 - 44; align = 'left'; } else if (!al) align = Math.cos(a) > 0.2 ? 'left' : 'center';
-    const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
-    p.textAlign = align; p.textBaseline = 'middle';
-    p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); const w1 = p.measureText(t1).width / S; p.font = font((PORT ? 8.5 : 9.8) * S, ZH); const w2 = t2 ? p.measureText(t2).width / S : 0, bw = Math.max(w1, w2) + 8;
-    const bx = align === 'left' ? x - 4 : align === 'right' ? x - bw + 4 : x - bw / 2;
-    p.fillStyle = EINK ? 'rgba(255,255,255,.88)' : 'rgba(11,21,23,.82)'; p.fillRect(X(bx), Y(y - 9), bw * S, (t2 ? 30 : 17) * S);
-    p.fillStyle = col; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); p.fillText(t1, X(x), Y(y));
-    if (t2) { p.fillStyle = C.dim; p.font = font((PORT ? 8.5 : 9.8) * S, ZH); p.fillText(t2, X(x), Y(y + (PORT ? 11 : 13))); } };
-  const rA = R + k * 0.36 + 34;
-  ann(Math.round((E0 + E1) / 2), rA, 'TRAINING WINDOW 1983–2001 · the zero', '訓練期 1983–2001 · 零點', C.epoch);
-  ann(Math.round((N0 + N1) / 2), rA + 6, 'NEXT WINDOW 2002–2020 · retrain 2029 (proposed)', '下一期 2002–2020 · 2029 年重訓（預定）', C.text);
-  ann(MSL.length + 18, R + 48, 'NOT YET MEASURED', '還沒量到', C.dim, 'center');
-  ann(idxOf(1920, 6), R - k * 0.5 - 26, 'JUN 1920', '', C.faint, 'left');
-  { const xx = cx - (R - k * 0.5 - 14); p.textAlign = 'left'; p.textBaseline = 'alphabetic'; p.fillStyle = C.epoch; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); p.fillText('◂ CUTOFF DEC 2001 · 知識截止', X(xx), Y(cy - 16)); }
   // the worst night of 2026 on the November 2026 tooth
   { const i = MSL.length - 1, a = monthAngle(i); p.strokeStyle = C.red; p.lineWidth = Math.max(1, 1.2 * S); p.beginPath(); p.arc(X(cx + Math.cos(a) * (R + MSL[i] / 1000 * k)), Y(cy + Math.sin(a) * (R + MSL[i] / 1000 * k)), 3.2 * S, 0, 7); p.stroke(); }
   // centre: ruler (height axis, metres above the 1983–2001 zero)
@@ -247,6 +232,25 @@ function drawPlate() {
   p.fillStyle = C.red; p.textAlign = 'left'; p.fillText('+' + DRIFT.toFixed(3) + ' m: last 12 months', X(cx + DRIFT * sc + 2), Y(cy + 24));
   drawText(p);
   plate = pl;
+}
+function drawAnn(p) {
+  const { cx, cy, R, k } = L;
+  const ann = (i, r, t1, t2, col, al) => { const a = monthAngle(i); let rr = r, align = al;
+    if (!al && Math.cos(a) < 0.15) { rr = R - k * 0.5 - 44; align = 'left'; } else if (!al) align = Math.cos(a) > 0.2 ? 'left' : 'center';
+    const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+    p.textAlign = align; p.textBaseline = 'middle';
+    p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); const w1 = p.measureText(t1).width / S; p.font = font((PORT ? 8.5 : 9.8) * S, ZH); const w2 = t2 ? p.measureText(t2).width / S : 0, bw = Math.max(w1, w2) + 8;
+    const bx = align === 'left' ? x - 4 : align === 'right' ? x - bw + 4 : x - bw / 2;
+    p.fillStyle = EINK ? 'rgba(255,255,255,.88)' : 'rgba(11,21,23,.82)'; p.fillRect(X(bx), Y(y - 9), bw * S, (t2 ? 30 : 17) * S);
+    p.fillStyle = col; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); p.fillText(t1, X(x), Y(y));
+    if (t2) { p.fillStyle = C.dim; p.font = font((PORT ? 8.5 : 9.8) * S, ZH); p.fillText(t2, X(x), Y(y + (PORT ? 11 : 13))); } };
+  const rA = R + k * 0.36 + 34;
+  ann(Math.round((E0 + E1) / 2), rA, 'TRAINING WINDOW 1983–2001 · the zero', '訓練期 1983–2001 · 零點', C.epoch);
+  ann(Math.round((N0 + N1) / 2), rA + 6, 'NEXT WINDOW 2002–2020 · retrain 2029 (proposed)', '下一期 2002–2020 · 2029 年重訓（預定）', C.text);
+  ann(MSL.length + 18, R + 48, 'NOT YET MEASURED', '還沒量到', C.dim, 'center');
+  ann(idxOf(1920, 6), R - k * 0.5 - 26, 'JUN 1920', '', C.faint, 'left');
+  { const xx = cx - (R - k * 0.5 - 14); p.textAlign = 'left'; p.textBaseline = 'alphabetic'; p.font = font((PORT ? 9 : 10.5) * S, NARROW, '600'); const t = '◂ CUTOFF DEC 2001 · 知識截止', tw = p.measureText(t).width / S;
+    p.fillStyle = EINK ? 'rgba(255,255,255,.9)' : 'rgba(11,21,23,.82)'; p.fillRect(X(xx - 3), Y(cy + 24), (tw + 6) * S, 15 * S); p.fillStyle = C.epoch; p.fillText(t, X(xx), Y(cy + 35)); }
 }
 // e-ink: the not-yet-measured arc is a printed screen tint; inside the letters xxeye the Bayer phase is shifted (signature B)
 function einkFuture(p, b0, b1) {
@@ -387,6 +391,7 @@ function frame(now) {
   g.fillText((EINK ? 'machine set to ' : 'machine clock ') + GMT.format(new Date(tm)) + ' GMT' + (EINK ? '' : ' · 30 min a second'), X(cx), Y(cy + (PORT ? 44 : 52)));
   g.font = font((PORT ? 9 : 10.2) * S, ZH); g.fillText(EINK ? '預報機設在 2027 年 1 月 1 日 00:00（格林威治）；深線是一月，淡線是之後一個月' : '預報機時鐘（格林威治）· 一秒轉半小時 · 一個太陰月後回到現在', X(cx), Y(cy + (PORT ? 57 : 67)));
   g.fillStyle = C.epoch; g.font = font((PORT ? 15 : 19) * S, NARROW, '700'); g.fillText(fmtM(x), X(cx + x * sc), Y(cy - (PORT ? 22 : 26)));
+  drawAnn(g);
   drawLive(tm);
   drawPulleys(A, tm);
   drawChart(tm);

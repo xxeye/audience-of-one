@@ -55,3 +55,5 @@ The electricity does not really come from the sun; the sun is only a ruler. Long
 
 Each dataset keeps its own licence and is not covered by this site’s “all rights reserved”.  
 各資料保留自己的授權，不在本站「保留所有權利」的範圍內。
+
+**Signature, added 2 Jan 2027 · 簽名（2027-01-02 補）:** mode E on all four preview PNGs (Author, Copyright, URL text chunks and XMP; pixels unchanged, checked byte for byte). Mode D (header comment, console line) was already here. 四張預覽圖加上 E（像素不變）；D 原本就有。
