@@ -34,6 +34,8 @@ Tone: witty and at a distance. No AI company is named; the AI parallel (a model 
 | NOAA *Tide Predictions User Guide* v4 | predictions do not include other influences, such as storm surge and sea-level rise (paraphrased, the tool didn't give the exact sentence) | same | fetch tool |
 | Tide-Predicting Machine No. 2 facts (1910, ~2,500 lb, US tables 1912–1965) | the ARCHITECTURE line | from data note 17 (NOAA history pages, Wikipedia); not re-read today | — |
 
+**Correction to data note 17.** The note said every US tide prediction is "fitted on" 1983–2001. What NOAA's pages support is narrower: the datums, including the mean sea level the predictions are measured from, are computed over the 1983–2001 epoch; the harmonic constants come from a station's own data record ("a year of data is necessary … stations which have longer series … use multiple years"), and I did not find which years the Battery's constants use. So the piece calls 1983–2001 the *zero point*, not the training data of the whole model.
+
 Computed here (my arithmetic, Python and the page itself):
 - Last 12 months read, Dec 2025 – Nov 2026: mean **+0.132 m** above the zero (December 2026 not yet published; recent months may be preliminary). I used 12 full months so as not to compare a partial year with a full one.
 - The next epoch, 2002–2020: mean of NOAA's monthly values **+0.073 m**. If the new datum were this plain average, the retrained zero would start 0.059 m under the last 12 months. NOAA's real datum computation may include adjustments I haven't read, so the card says "averages", not "the new zero will be".
